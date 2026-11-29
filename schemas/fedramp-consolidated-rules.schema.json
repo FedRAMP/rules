@@ -13,6 +13,24 @@
         "description": { "type": "string" },
         "version": { "type": "string" },
         "last_updated": { "type": "string", "format": "date" },
+        "meta": {
+          "type": "object",
+          "required": ["generated", "baseline", "source", "profiles"],
+          "properties": {
+            "generated": { "type": "boolean" },
+            "baseline": { "type": "string", "minLength": 1 },
+            "source": { "type": "string", "minLength": 1 },
+            "profiles": {
+              "type": "object",
+              "properties": {
+                "20x": { "$ref": "#/$defs/profile_classes" },
+                "rev5": { "$ref": "#/$defs/profile_classes" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
         "default_artifacts": { "$ref": "#/$defs/default_artifacts" }
       },
       "additionalProperties": false
@@ -1002,6 +1020,12 @@
     "applicability_key": {
       "type": "string",
       "enum": ["all", "20x", "rev5"]
+    },
+    "profile_classes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/class_key" },
+      "minItems": 1,
+      "uniqueItems": true
     },
     "class_key": {
       "type": "string",

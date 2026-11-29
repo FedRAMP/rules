@@ -231,12 +231,20 @@ export interface ControlData extends ControlClassData {
   updated?: UpdatedEntry[];
 }
 
+export interface DatasetMeta {
+  generated: boolean;
+  baseline: string;
+  source: string;
+  profiles: Partial<Record<"20x" | "rev5", ClassKey[]>>;
+}
+
 export interface RulesDocument {
   info: {
     title: string;
     description: string;
     version: string;
     last_updated: string;
+    meta?: DatasetMeta;
     default_artifacts?: { FRR: string[]; KSI: string[] };
   };
   FRD: {

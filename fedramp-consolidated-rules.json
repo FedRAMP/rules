@@ -4,6 +4,15 @@
     "description": "This datafile contains the Consolidated Rules for FedRAMP in structured machine-readable text. It includes definitions, requirements, recommendations, and key security indicators.",
     "version": "CR26.v33",
     "last_updated": "2026-12-03",
+    "meta": {
+      "generated": false,
+      "baseline": "CR26",
+      "source": "https://github.com/FedRAMP/rules/blob/main/fedramp-consolidated-rules.json",
+      "profiles": {
+        "20x": ["a", "b", "c"],
+        "rev5": ["b", "c", "d"]
+      }
+    },
     "default_artifacts": {
       "FRR": [
         "Explanation of how the rule is followed, or an explanation of the reason and resulting risk to customers for not following the rule.",
