@@ -3177,29 +3177,6 @@
             }
           },
           "UTC": {
-            "CDS-UTC-AAD": {
-              "name": "Agency Access Denial",
-              "statement": "Providers MUST notify FedRAMP within 5 business days of denying an agency access request for FedRAMP Certification Data.",
-              "force": "MUST",
-              "affects": ["Providers"],
-              "timeframe_type": "bizdays",
-              "timeframe_num": 5,
-              "notification": [
-                {
-                  "party": "FedRAMP",
-                  "method": "form",
-                  "target": "https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51829826617243",
-                  "name": "[CSP] Agency Access Denial"
-                }
-              ],
-              "terms": ["Certification Data"],
-              "updated": [
-                {
-                  "date": "2026-06-24",
-                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
-                }
-              ]
-            },
             "CDS-UTC-AGA": {
               "name": "Agency Access",
               "statement": "Providers SHOULD supply access to the FedRAMP Certification Package with agencies upon request.",
