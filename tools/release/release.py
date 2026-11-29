@@ -20,10 +20,16 @@ RULES = f"{BASE}.json"
 SCHEMA = f"{BASE}.schema.json"
 MIN_RULES = f"{BASE}.min.json"
 MIN_SCHEMA = f"{BASE}.schema.min.json"
-FILES = {RULES, SCHEMA, MIN_RULES, MIN_SCHEMA}
+CORE_FILES = {RULES, SCHEMA, MIN_RULES, MIN_SCHEMA}
+EXPORTS = {'fedramp-definitions': ('definitions',)}
+for framework, classes in [('rev5', 'bcd'), ('20x', 'abc')]:
+    for cls in classes:
+        EXPORTS[f'{framework}/fedramp-providers-{framework}-class-{cls}-rules'] = (framework, cls)
+FILES = CORE_FILES | {stem + suffix for stem in EXPORTS for suffix in ('.json', '.min.json')}
 CURRENT_VERSION = re.compile(r"CR26\.v([0-9]{2}|[1-9][0-9]{2,})")
 DATED_VERSION = re.compile(r"2026\.\d{2}\.\d{2}(?:\.\d{2,})?")
 MAX_FILE = 50 * 1024 * 1024
+MAX_ARCHIVE = 200 * 1024 * 1024
 
 
 def require(condition, message):
@@ -151,15 +157,27 @@ def render_notes(entries):
     return '\n'.join(lines)
 
 
-def make_zip(rules, schema):
+def export_datasets(root):
+    datasets = {}
+    for stem, args in EXPORTS.items():
+        result = subprocess.run(['bun', 'tools/export-profile.ts', *args], cwd=root,
+                                stdout=subprocess.PIPE, check=True)
+        datasets[stem] = result.stdout
+    return datasets
+
+
+def make_zip(rules, schema, datasets):
     version = json_load(rules)['info']['version']
     version_key(version)
     prefix = f'fcr-{version}/'
     buffer = io.BytesIO()
+    members = {RULES: rules, SCHEMA: schema, MIN_RULES: minify(rules), MIN_SCHEMA: minify(schema)}
+    for stem, data in datasets.items():
+        members[stem + '.json'] = data
+        members[stem + '.min.json'] = minify(data)
     # Fixed timestamps, permissions and stored bytes make reruns byte-identical.
     with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_STORED) as archive:
-        for name, data in [(RULES, rules), (SCHEMA, schema),
-                           (MIN_RULES, minify(rules)), (MIN_SCHEMA, minify(schema))]:
+        for name, data in members.items():
             item = zipfile.ZipInfo(prefix + name, date_time=(1980, 1, 1, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
@@ -167,23 +185,31 @@ def make_zip(rules, schema):
     return buffer.getvalue()
 
 
-def read_zip(data, version):
+def read_zip(data, version, *, historical=False):
     version_key(version)
-    require(len(data) <= MAX_FILE * 4, "Release ZIP too large")
+    require(len(data) <= MAX_ARCHIVE, "Release ZIP too large")
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         names = archive.namelist()
-        # Retain support for previously published four-file, root-level ZIPs.
-        prefix = '' if set(names) == FILES else f'fcr-{version}/'
-        require(len(names) == len(FILES) and set(names) == {prefix + name for name in FILES},
+        prefix = f'fcr-{version}/'
+        expected = FILES
+        if historical and len(names) == len(CORE_FILES):
+            expected = CORE_FILES
+            if set(names) == CORE_FILES:
+                prefix = ''
+        require(len(names) == len(expected) and set(names) == {prefix + name for name in expected},
                 "Unexpected ZIP contents")
+        require(sum(item.file_size for item in archive.infolist()) <= MAX_ARCHIVE,
+                "Uncompressed release ZIP too large")
         for item in archive.infolist():
             require(item.file_size <= MAX_FILE and not item.is_dir() and
                     (item.external_attr >> 16) & 0o170000 in (0, 0o100000),
                     "Unsafe or oversized ZIP entry")
-        files = {name: archive.read(prefix + name) for name in FILES}
+        files = {name: archive.read(prefix + name) for name in expected}
     validate(files[RULES], files[SCHEMA], version)
-    require(files[MIN_RULES] == minify(files[RULES]) and
-            files[MIN_SCHEMA] == minify(files[SCHEMA]), "Minified files differ from originals")
+    for name in sorted(expected):
+        if name.endswith('.min.json'):
+            original = name.removesuffix('.min.json') + '.json'
+            require(files[name] == minify(files[original]), f'Minified file differs from original: {name}')
     return files
 
 
@@ -198,7 +224,7 @@ def prepare(root, output, commit, publish=False, ref=''):
     entries = changelog_entries(root / 'CHANGELOG.yml', info, publish)
     output.mkdir(parents=True, exist_ok=True)
     filename = f"{BASE}-{info['version']}.zip"
-    (output / filename).write_bytes(make_zip(rules, schema))
+    (output / filename).write_bytes(make_zip(rules, schema, export_datasets(root)))
     (output / 'release-notes.md').write_text(render_notes(entries))
     manifest = dict(version=info['version'], commit=commit, asset=filename,
                     included_versions=[entry['version'] for entry in entries])
@@ -266,7 +292,7 @@ class GitHub:
         if allow_unfinished and asset['state'] != 'uploaded':
             return None
         require(asset['state'] == 'uploaded', f'Incomplete asset on {version}')
-        require(asset['size'] <= MAX_FILE * 4, 'Release asset too large')
+        require(asset['size'] <= MAX_ARCHIVE, 'Release asset too large')
         return self.api(f"releases/assets/{asset['id']}", binary=True)
 
     def upload(self, version, path, replace=False):
@@ -346,7 +372,8 @@ def publish(github, output, pages, dry_run=False, force=False):
         if name != version:
             data = github.asset(release, name)
             require(data is not None, f'Missing historical ZIP: {name}')
-            archives[name] = read_zip(data, name)
+            files = read_zip(data, name, historical=True)
+            archives[name] = {key: files[key] for key in (MIN_RULES, MIN_SCHEMA)}
     alias = github.tag('2026')
     # A deleted release can leave its moving tag behind. Explicit force mode
     # repairs that orphan too, after the newer-release check above has passed.

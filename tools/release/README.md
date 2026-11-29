@@ -71,23 +71,29 @@ gh workflow run release.yml --ref main -f dry_run=false
 ```
 
 Each release has one uploaded asset:
-`fedramp-consolidated-rules-$VERSION.zip`. It contains exactly four files inside a `fcr-$VERSION/` directory:
+`fedramp-consolidated-rules-$VERSION.zip`. It contains 18 files inside `fcr-$VERSION/`. The four consolidated files are:
 
 - `fedramp-consolidated-rules.json` — unchanged source bytes
 - `fedramp-consolidated-rules.schema.json` — unchanged source bytes from `schemas/`
 - `fedramp-consolidated-rules.min.json` — compact JSON
 - `fedramp-consolidated-rules.schema.min.json` — compact JSON
 
-JSON is parsed and validated against the local Draft 2020-12 schema, including
+The ZIP also includes formatted `.json` and compact `.min.json` files for
+`fedramp-definitions` and six `fedramp-providers-{type}-class-{class}-rules`
+profiles. Definitions sit alongside the consolidated files in `fcr-$VERSION/`.
+The `rev5/` subdirectory contains classes B, C, and D. The `20x/` subdirectory
+contains classes A, B, and C. The release helper runs [the exporter](../export-profile.ts)
+once per dataset and minifies its output for the companion file.
+
+The consolidated rules are validated against the local Draft 2020-12 schema, including
 URI/date formats. Minified files preserve JSON values and UTF-8 text. ZIP entries
 have fixed metadata and use stored compression so reruns produce identical ZIP
 bytes across environments. GitHub also provides its automatic full-repository
 source archives; consumers should choose the named distribution asset.
 
 For changes to class metadata, run the integrated `bun run check` from `tools/`
-before publishing. Packaging's JSON Schema validation does not establish all
-FRR/KSI effective-content constraints or CTL agreement with FRC-CSF-BSL and
-IVV-CSF-AIA. The [current class contract](../../README.md#class-specific-metadata)
+before publishing. During packaging, the exporter checks effective FRR/KSI
+content and CTL agreement with FRC-CSF-BSL and IVV-CSF-AIA. The [current class contract](../../README.md#class-specific-metadata)
 describes the field names and resolution rules; consumers of older releases
 must use those releases' accompanying schemas rather than assume the current
 layout applies to every version.
@@ -126,8 +132,8 @@ Unreleased versions are represented in the notes, not separate files.
 Retain historical releases and their assets: they are the source of Pages
 history. Missing, malformed, or oversized assets stop publication. Conflicting
 bytes for the version being published also stop publication.
-Each original/minified JSON member is limited to 50 MiB. Previously published four-file ZIPs with files at the archive root remain
-supported when rebuilding Pages history. Other layouts require deliberate
+Each original/minified JSON member is limited to 50 MiB. The ZIP and its uncompressed contents are each limited to 200 MiB. Pages history accepts
+previously published four-file ZIPs both at the archive root and under `fcr-$VERSION/`. Other layouts require deliberate
 migration. Rerunning publication of an older root-layout release with this
 helper will reject the changed ZIP bytes by default; use its original workflow
 revision, publish a new version, or explicitly force replacement for testing.
@@ -198,6 +204,7 @@ version, rather than moving version tags or rolling `2026` backward.
 ## Local checks
 
 ```sh
+(cd tools && bun install --frozen-lockfile)  # Use Bun 1.4.4, as in the workflow.
 python3 -m venv /tmp/rules-release-venv
 /tmp/rules-release-venv/bin/pip install -r tools/release/requirements.txt
 /tmp/rules-release-venv/bin/python -m unittest discover -s tools/release -p 'test_*.py'

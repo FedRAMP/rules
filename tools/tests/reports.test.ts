@@ -331,7 +331,6 @@ test("provider JSON exports select and resolve records from the canonical source
   for (const framework of ["20x", "rev5"] as const) {
     const type = framework === "20x" ? "20x" : "Rev5";
     for (const key of ["a", "b", "c", "d"] as const) {
-      if (framework === "rev5" && key === "a") continue;
       const cls = key.toUpperCase() as ClassName;
       const run = Bun.spawnSync(
         [process.execPath, "export-profile.ts", type, cls],
@@ -339,6 +338,15 @@ test("provider JSON exports select and resolve records from the canonical source
           cwd: new URL("..", import.meta.url).pathname,
         },
       );
+      if (
+        (framework === "20x" && key === "d") ||
+        (framework === "rev5" && key === "a")
+      ) {
+        expect(run.exitCode).toBe(1);
+        expect(run.stdout.length).toBe(0);
+        expect(run.stderr.toString()).toContain("Usage:");
+        continue;
+      }
       expect(run.exitCode).toBe(0);
       expect(run.stderr.length).toBe(0);
       const output = JSON.parse(run.stdout.toString());

@@ -11,7 +11,7 @@ import type {
   RulesDocument,
 } from "./src/types";
 
-const usage = "Usage: bun export-profile.ts <definitions | 20x A-D | rev5 B-D>";
+const usage = "Usage: bun export-profile.ts <definitions | 20x A-C | rev5 B-D>";
 
 function scopedSubsets(
   subsets: Record<string, FrrSubsetDefinition> | undefined,
@@ -128,7 +128,8 @@ function exportProfile(args: string[]) {
     args.length !== 2 ||
     (type !== "20x" && type !== "rev5") ||
     (key !== "a" && key !== "b" && key !== "c" && key !== "d") ||
-    (type === "rev5" && key === "a")
+    (type === "rev5" && key === "a") ||
+    (type === "20x" && key === "d")
   )
     throw new Error(usage);
 

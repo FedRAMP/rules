@@ -359,7 +359,7 @@ Start with the root [consolidated rules](../fedramp-consolidated-rules.json) and
 | --- | --- | --- |
 | Complete consolidated rules | One per release | Entire input document, including all metadata and collections |
 | Definitions | One per release | `info` and the entire `FRD` collection, including all type buckets |
-| 20x provider rules | Classes A, B, C, D | `info`, `FRR`, `KSI` |
+| 20x provider rules | Classes A, B, C | `info`, `FRR`, `KSI` |
 | Rev5 provider rules | Classes B, C, D | `info`, `FRR`, `CTL` |
 
 For definitions, run `bun tools/export-profile.ts definitions` from the repository root. The CLI copies the full FRD collection and omits `default_artifacts` from the release-level `info`. For a provider export, copy the same metadata. If the input supplies a `default_artifacts` object, include a filtered copy under its original key. Keep the `FRR` entry for either type and the `KSI` entry for 20x only. An absent map stays absent. The source schema requires both keys whenever the map exists. Preserve the selected entries' values as supplied.

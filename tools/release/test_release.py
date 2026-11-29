@@ -89,7 +89,7 @@ class FakeGitHub:
         self.tags['2026'] = commit
         self.records[version] = dict(id=len(self.records) + 1, tag_name=version,
                                     name=version, body='old notes', draft=False, prerelease=False)
-        self.assets[version] = r.make_zip(rules(version), SCHEMA)
+        self.assets[version] = r.make_zip(rules(version), SCHEMA, {})
 
 
 class ReleaseTests(unittest.TestCase):
@@ -102,6 +102,8 @@ class ReleaseTests(unittest.TestCase):
         (self.root / 'schemas' / r.SCHEMA).write_bytes(SCHEMA)
         self.output = self.root / 'output'
         self.github = FakeGitHub()
+        self.exports = {stem: json.dumps({'dataset': stem}, indent=2).encode() for stem in r.EXPORTS}
+        self.enterContext(patch.object(r, 'export_datasets', return_value=self.exports))
         self.set_entries([entry()])
 
     def set_entries(self, entries):
@@ -178,11 +180,19 @@ class ReleaseTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             self.assertEqual(set(archive.namelist()), {f'fcr-{V}/{name}' for name in r.FILES})
         files = r.read_zip(data, V)
-        self.assertEqual(set(files), r.FILES)
+        expected = r.CORE_FILES | {'fedramp-definitions.json', 'fedramp-definitions.min.json'}
+        for framework, classes in [('rev5', 'bcd'), ('20x', 'abc')]:
+            for cls in classes:
+                stem = f'{framework}/fedramp-providers-{framework}-class-{cls}-rules'
+                expected.update([stem + '.json', stem + '.min.json'])
+        self.assertEqual(set(files), expected)
         self.assertEqual(files[r.RULES], rules())
         self.assertEqual(files[r.SCHEMA], SCHEMA)
         self.assertEqual(json.loads(files[r.MIN_RULES]), json.loads(rules()))
         self.assertNotIn(b'\n', files[r.MIN_RULES])
+        for stem, formatted in self.exports.items():
+            self.assertEqual(files[stem + '.json'], formatted)
+            self.assertEqual(files[stem + '.min.json'], r.minify(formatted))
 
     def test_schema_validation_and_uri_formats(self):
         contract = json.dumps({'type': 'object', 'properties': {'url': {'format': 'uri'}}}).encode()
@@ -202,10 +212,26 @@ class ReleaseTests(unittest.TestCase):
                 archive.writestr(r.MIN_SCHEMA, r.minify(SCHEMA))
                 archive.writestr(name, content)
             with self.assertRaises(ValueError):
-                r.read_zip(data.getvalue(), V)
+                r.read_zip(data.getvalue(), V, historical=True)
+
+    def test_profile_zip_requires_complete_and_matching_pairs(self):
+        self.prepare()
+        files = r.read_zip((self.output / f'{r.BASE}-{V}.zip').read_bytes(), V)
+        name = 'rev5/fedramp-providers-rev5-class-b-rules.min.json'
+        for bad in [None, b'{}']:
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, 'w') as archive:
+                for member, content in files.items():
+                    if member != name or bad is not None:
+                        archive.writestr(f'fcr-{V}/{member}', bad if member == name else content)
+            for historical in (True, False):
+                with self.assertRaises(ValueError):
+                    r.read_zip(data.getvalue(), V, historical=historical)
+        with self.assertRaisesRegex(ValueError, 'Unexpected ZIP contents'):
+            r.read_zip(r.make_zip(rules(), SCHEMA, {}), V)
 
     def test_legacy_root_archives_and_wrong_version_directory(self):
-        files = r.read_zip(r.make_zip(rules(), SCHEMA), V)
+        files = r.read_zip(r.make_zip(rules(), SCHEMA, {}), V, historical=True)
         for prefix in ('', f'fcr-{OLD}/', '../', f'fcr-{V}/nested/'):
             with self.subTest(prefix=prefix):
                 data = io.BytesIO()
@@ -213,10 +239,10 @@ class ReleaseTests(unittest.TestCase):
                     for name, content in files.items():
                         archive.writestr(prefix + name, content)
                 if prefix == '':
-                    self.assertEqual(r.read_zip(data.getvalue(), V), files)
+                    self.assertEqual(r.read_zip(data.getvalue(), V, historical=True), files)
                 else:
                     with self.assertRaisesRegex(ValueError, 'Unexpected ZIP contents'):
-                        r.read_zip(data.getvalue(), V)
+                        r.read_zip(data.getvalue(), V, historical=True)
 
     def test_dry_run_does_not_mutate_github(self):
         self.github.seed()

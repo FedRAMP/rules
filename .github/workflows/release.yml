@@ -34,6 +34,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Install Profile Exporter Dependencies
+        working-directory: tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/release-bun" bun@1.4.4
+          bun_bin="$RUNNER_TEMP/release-bun/node_modules/.bin"
+          "$bun_bin/bun" install --frozen-lockfile
+          echo "$bun_bin" >> "$GITHUB_PATH"
       - name: Install Python Release Dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/release-venv"
@@ -98,6 +105,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Install Profile Exporter Dependencies
+        working-directory: tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/release-bun" bun@1.4.4
+          bun_bin="$RUNNER_TEMP/release-bun/node_modules/.bin"
+          "$bun_bin/bun" install --frozen-lockfile
+          echo "$bun_bin" >> "$GITHUB_PATH"
       - name: Install Python Release Dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/release-venv"
