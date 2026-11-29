@@ -7587,7 +7587,8 @@
             },
             "MKT-IIP-DLA": {
               "name": "Deadline for Assessment",
-              "statement": "Providers MUST demonstrate that an assessment for a FedRAMP Certification Class B, C, or D has been scheduled within 2 years of initial listing in the Initial Implementation Phase.",
+              "statement": "Providers MUST advance from the Initial Implementation Phase within 2 years of initial listing, either by applying for a FedRAMP Certification or scheduling an Initial FedRAMP Assessment.",
+              "note": "Implementation for this rule only requires an acknowledgement that the provider is aware of the 2-year limit on Initial Implementation Phase listing.",
               "corrective_actions": [
                 "If a provider fails to schedule an assessment for a FedRAMP Certification Class B, C, or D within 2 years of initial listing in the Initial Implementation Phase, FedRAMP will remove their listing from the Marketplace until they provide evidence of a scheduled assessment."
               ],
@@ -7595,8 +7596,13 @@
               "affects": ["Providers"],
               "timeframe_type": "years",
               "timeframe_num": 2,
-              "terms": ["Certification Class"],
+              "terms": ["Initial FedRAMP Assessment"],
               "updated": [
+                {
+                  "date": "2026-12-01",
+                  "comment": "Reworded and added a note to clarify that the assessment doesn't have to be scheduled at the time of application.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/64"
+                },
                 {
                   "date": "2026-06-24",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
