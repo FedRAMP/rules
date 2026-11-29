@@ -96,27 +96,3 @@ export function collectControlMetadataIssues(
   }
   return issues;
 }
-
-export function formatControlMetadataSummary(
-  document: RulesDocument,
-  issues: ConsistencyIssue[],
-): string {
-  const controls = Object.values(document.CTL ?? {}).flatMap((family) =>
-    Object.values(family),
-  );
-  return [
-    `Rev5 control metadata: ${controls.length} controls checked; ${issues.length} issues.`,
-    ...CLASSES.map((cls) => {
-      const must = controls.filter(
-        (control) => control.varies_by_class?.[cls]?.force === "MUST",
-      ).length;
-      const may = controls.filter(
-        (control) => control.varies_by_class?.[cls]?.force === "MAY",
-      ).length;
-      const yearly = controls.filter(
-        (control) => control.assess_yearly_by_class?.[cls] === true,
-      ).length;
-      return `  Class ${cls.toUpperCase()}: ${must} MUST, ${may} MAY; ${yearly} assessed yearly.`;
-    }),
-  ].join("\n");
-}

@@ -30,7 +30,9 @@ fedramp-consolidated-rules:
       - "CTL (Rev5 controls): Expanded the control entries from 79 to 409. Each entry identifies whether the control is mandatory or optional for Classes B-D under FRC-CSF-BSL and whether IVV-CSF-AIA lists it for annual assessment."
       - "MKT-IIP (Provider Responsibilities for Initial Implementation Phase Listings): Explicitly includes Classes A-D for both 20x and Rev5 on the Program and Agency paths."
       - "FRC-CSO-PKG (FedRAMP Certification Package): Clarified that the entire SDR Ruleset is applicable, not just a specific top-level SDR rule. [#62](https://github.com/FedRAMP/rules/issues/62) (flagged by @badgerinspace in [community/146](https://github.com/FedRAMP/community/discussions/146#discussioncomment-19720497))."
-      - "AFC-CSO-NOC (Notification of Changes): Added notification method to clarify that providers who use their public security email do not need to notify FedRAMP separately from updating CDS-CSO-PUB Public Information. [#63](https://github.com/FedRAMP/rules/issues/63) (flagged by @nicole-gov)."
+      - "AFC-CSO-NOC (Notification of Changes): When the FedRAMP Security Inbox is publicly listed in CDS-CSO-PUB (Public Information), updating that listing is sufficient. Otherwise, providers use the form now named `[CSPs] Security Inbox Email Change - Significant Change Notification`. [#63](https://github.com/FedRAMP/rules/issues/63) (flagged by @nicole-gov)."
+      - "MKT-IIP-DLA (Deadline for Assessment): The revised statement gives providers two ways to advance from the Initial Implementation Phase within two years of initial listing. They MUST either apply for FedRAMP Certification or schedule an Initial FedRAMP Assessment. The new note clarifies that providers only need to acknowledge the two-year limit when applying for the listing. [#64](https://github.com/FedRAMP/rules/issues/64)."
+      - "CDS-UTC-AAD (Agency Access Denial): Removed the requirement for providers to notify FedRAMP within five business days of denying an agency access request for FedRAMP Certification Data. [#65](https://github.com/FedRAMP/rules/issues/65)."
     schema:
       - "Added optional `issue` URI fields to update-history entries and populated them for six changed definitions, requirements, and indicators."
       - "Added optional boolean `notification[].optional` fields."
@@ -42,6 +44,8 @@ fedramp-consolidated-rules:
       - "KSI indicators now require an effective statement and force for each class A–D. Indicators can supply common or class-specific supporting information, notes, artifacts, schema references, control lists, timeframes, and effective dates."
       - "Each CTL entry now requires `varies_by_class.<class>.force` (`MUST` or `MAY`) and a separate `assess_yearly_by_class.<class>` boolean for each class B–D."
       - "Added optional `notification[].note` text to FRR requirements so each notification method can explain when it applies."
+      - "Dataset versions now use the `CR26.v##` format, beginning with `CR26.v33`. The update date remains in `info.last_updated`."
+      - "Changed `FRR.FRC.info.tag` and `FRR.MKT.info.tag` from `other` to `core`, and `FRR.REC.info.tag` from `other` to `recognition`."
     tooling:
       - "Added reference URL reachability checks to the full test runner and a `test:reference-urls` command, with redirects, HEAD-to-GET fallback, deduplication, timeouts, and tests using mocked responses."
       - "Extended ordering validation and fixes to configured arrays, including update histories across FRD, FRR, KSI, and CTL; added regression tests for stable sorting, source preservation, and repeat runs."
@@ -51,9 +55,10 @@ fedramp-consolidated-rules:
       - "Revised maintenance documentation and branch-changelog instructions."
       - "Added `bun report profile <type> <class>` to list matching provider rules by primary force and `bun report overall` to count FRR rulesets, populated subsets, rules, KSI indicators, and CTL controls."
       - "Validation now resolves class overrides before checking statements, forces, and timeframe dependencies. FRR consistency checks also flag explicit class inclusions already covered by the subset. The test runner reports schema errors with their full JSON paths."
-      - "Added Rev5 control checks against FRC-CSF-BSL and IVV-CSF-AIA, including control enhancements. Missing controls, missing source lists, and incorrect baseline forces or annual assessment flags fail the check. The test summary reports totals by class and the mismatch count."
+      - "Added Rev5 control checks against FRC-CSF-BSL and IVV-CSF-AIA, including control enhancements. Missing controls, missing source lists, and incorrect baseline forces or annual assessment flags fail the check."
       - "Changed reference URL failures to advisory warnings. The test suite skips the live check when the URL set was checked within the last hour. The standalone `test:reference-urls` command still checks immediately."
       - "Documented how to interpret a secondary force within a rule statement and its relationship to the primary `force` field. [#54](https://github.com/FedRAMP/rules/issues/54) (flagged by @kevinraymond in [community/193](https://github.com/FedRAMP/community/discussions/193#discussion-11243198))."
+      - "Release tooling requires the new version format for new releases and continues to recognize historical date-based versions. Maintenance checks warn when rule changes need a version increment. Fixers preserve the version for a maintainer to increment manually."
     contributors:
       - "@tnnrjmsn-eit"
       - "@ExtremoPenguin"

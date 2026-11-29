@@ -119,9 +119,7 @@ the control field and source rule. Metadata-only entries cover source-listed
 controls without inventing guidance, parameters, or history. Common guidance
 and parameters remain valid alongside class metadata. The checker is
 [src/control-metadata.ts](src/control-metadata.ts); it is registered with
-[src/consistency.ts](src/consistency.ts). The final runner summary includes
-control count, issue count, MUST/MAY totals, and annual-assessment totals by
-class. Run the focused suite with `bun test tests/control-metadata.test.ts`;
+[src/consistency.ts](src/consistency.ts). Run the focused suite with `bun test tests/control-metadata.test.ts`;
 use `bun run check` for integrated final diagnostics. Checks do not rewrite
 sources or derived metadata.
 
@@ -212,8 +210,7 @@ New test files are discovered automatically. This ordering and spacing apply to
 
 The runner prints human-readable schema, consistency, and property-order failure
 reports after the test totals, including full paths for schema errors.
-A final Rev5 control summary reports class force and annual-assessment totals
-and the mismatch count. CTL/source mismatches fail the command.
+CTL/source mismatches appear in the consistency failure report and fail the command.
 It also reports advisory warnings for metadata freshness, FRR subset force
 ordering, and unused subsets; those warnings alone do not make the command fail.
 

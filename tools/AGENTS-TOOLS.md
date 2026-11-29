@@ -112,8 +112,8 @@ content or its consumers.
 - Keep [src/control-metadata.ts](src/control-metadata.ts) registered in the
   consistency checks and [tests/control-metadata.test.ts](tests/control-metadata.test.ts)
   in the integrated suite. Both force and annual-flag mismatches, missing CTL
-  entries, and missing source lists must fail. The final runner summary reports
-  class counts and mismatches with source-linked diagnostics.
+  entries, and missing source lists must fail. Report mismatches with
+  source-linked diagnostics in the consistency failure report.
 - Treat the two FRR source rules as authoritative. Never edit them merely to
   make CTL metadata pass validation. An authorized source change requires
   corresponding derived metadata updates and checks; a metadata-only change

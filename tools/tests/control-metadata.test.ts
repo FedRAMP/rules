@@ -2,7 +2,6 @@ import { expect, test } from "bun:test";
 import {
   collectControlMetadataIssues,
   normalizeRev5ControlId,
-  formatControlMetadataSummary,
 } from "../src/control-metadata";
 import {
   collectConsistencyChecks,
@@ -169,24 +168,4 @@ test("CTL schema requires all three forces and annual booleans while retaining g
   control.varies_by_class.b.force = "MUST";
   Object.assign(control.assess_yearly_by_class, { b: "true" });
   expect(validateSchema(document).valid).toBe(false);
-});
-
-test("final control summary reports class totals and mismatch counts", () => {
-  const document = loadRulesDocument();
-  const issues = collectControlMetadataIssues(document);
-  const summary = formatControlMetadataSummary(document, issues);
-  const count = Object.values(document.CTL!).reduce(
-    (n, controls) => n + Object.keys(controls).length,
-    0,
-  );
-  expect(summary).toContain(`${count} controls checked; 0 issues.`);
-  for (const cls of classes)
-    expect(summary).toContain(`Class ${cls.toUpperCase()}:`);
-  document.CTL!.AC!["AC-02"]!.varies_by_class.b.force = "MAY";
-  expect(
-    formatControlMetadataSummary(
-      document,
-      collectControlMetadataIssues(document),
-    ),
-  ).toContain("1 issues.");
 });
