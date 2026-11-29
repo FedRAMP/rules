@@ -14,7 +14,7 @@ import { loadRulesDocument } from "../src/rules";
 
 const rulesDocument = loadRulesDocument();
 const targets = collectReferenceUrls(rulesDocument);
-const referenceCount = targets.length;
+const targetCount = targets.length;
 const cachePath = resolve(
   import.meta.dir,
   "../node_modules/.cache/reference-url-check",
@@ -24,7 +24,7 @@ const recentlyChecked = hasRecentReferenceUrlCheck(cachePath, urlHash);
 const requestTimeoutMs = 10_000;
 
 (recentlyChecked ? test.skip : test)(
-  `check ${referenceCount} reference URLs and warn about reachability issues${recentlyChecked ? " (unchanged URLs checked within the last hour)" : ""}`,
+  `check ${targetCount} reference and notification target URLs and warn about reachability issues${recentlyChecked ? " (unchanged URLs checked within the last hour)" : ""}`,
   async () => {
     const issues = await collectReferenceUrlIssues(rulesDocument, {
       timeoutMs: requestTimeoutMs,
@@ -36,5 +36,5 @@ const requestTimeoutMs = 10_000;
   },
   // Allow every request its full deadline, plus runner overhead. Requests are
   // concurrent and deduplicated, so this is a conservative upper bound.
-  referenceCount * requestTimeoutMs + 5_000,
+  targetCount * requestTimeoutMs + 5_000,
 );

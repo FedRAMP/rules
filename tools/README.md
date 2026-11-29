@@ -225,7 +225,8 @@ ordering, and unused subsets; those warnings alone do not make the command fail.
 Live reference URL checks run in `tests/reference-url-reachability.test.ts`,
 reporting advisory warnings before the test totals. Warnings include
 the full JSON path, original URL, and HTTP status or connection error. The check covers
-`reference_url` and legacy `referenceurl` fields throughout the dataset. It
+`reference_url` and legacy `referenceurl` fields throughout the dataset, along with HTTP and HTTPS destinations in
+`notification[].target`. Email addresses and other non-web targets are skipped. It
 follows redirects, tries GET when HEAD returns an unsuccessful status, and
 checks each distinct URL once (ignoring fragments). Four requests run at a time,
 with a 10-second deadline per URL. Fragment anchors are not validated.
@@ -242,7 +243,7 @@ network failures produce warnings without making the command fail. Invalid or
 unsupported reference URLs are also advisory. This applies to the full test
 suite and the standalone `test:reference-urls` command. Access-denied and connection failures
 are reported as unverified reachability, not proof that the URL is broken.
-Notification targets, schema URLs, and URLs embedded in prose are outside this
+Schema URLs and URLs embedded in prose are outside this
 check's scope. `bun test` also includes the live check; select focused unit-test
 files (for example, `bun test tests/reference-urls.test.ts`) to avoid network requests.
 

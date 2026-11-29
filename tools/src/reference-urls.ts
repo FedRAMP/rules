@@ -8,17 +8,26 @@ export interface ReferenceUrlTarget {
 
 type FetchUrl = (url: string, init: RequestInit) => Promise<Response>;
 
-// Only reference URL fields are in scope, including the legacy FRD spelling.
-// Notification targets, schema URLs, and URLs embedded in prose are separate.
 export function collectReferenceUrls(document: unknown): ReferenceUrlTarget[] {
   const targets: ReferenceUrlTarget[] = [];
-  function visit(value: unknown, path: string): void {
+  function visit(value: unknown, path: string, notificationItem = false): void {
     if (Array.isArray(value)) {
       value.forEach((item, index) => visit(item, `${path}[${index}]`));
     } else if (value !== null && typeof value === "object") {
       for (const [key, child] of Object.entries(value)) {
         const location = path ? `${path}.${key}` : key;
-        if (
+        if (key === "notification" && Array.isArray(child)) {
+          child.forEach((item, index) =>
+            visit(item, `${location}[${index}]`, true),
+          );
+        } else if (
+          notificationItem &&
+          key === "target" &&
+          typeof child === "string" &&
+          /^https?:\/\//i.test(child.trim())
+        ) {
+          targets.push({ location, url: child.trim() });
+        } else if (
           (key === "reference_url" || key === "referenceurl") &&
           typeof child === "string"
         ) {
