@@ -409,7 +409,7 @@ Use the stems `fedramp-consolidated-rules`, `fedramp-definitions`, and `fedramp-
 
 Use `info.version` for the versioned path. Both locations receive identical bytes for a given form. The formatted complete export preserves the original UTF-8 file text. For other formatted exports the reference encoder uses `JSON.stringify(data, null, 2) + "\n"`. All minified exports use `JSON.stringify(data)` with no trailing newline.
 
-These paths belong to the FedRAMP/2026 website. This repository’s [release workflow](release/README.md#consumer-urls-and-history) publishes the consolidated data and schema under different filenames. Its ZIP uses `.min.json` and its Pages URLs serve minified JSON without that suffix.
+These paths belong to the FedRAMP/2026 website. This repository’s [release workflow](release/README.md#consumer-urls-and-history) publishes the consolidated data and schema under different filenames. Its ZIP uses `.min.json` for minified files.
 
 The complete download can be checked against the consolidated schema. Definitions and provider downloads are projections. They omit required collections, and a Rev5 control retains only one of the three required class keys. Verify each projection against the same source revision. Compare parsed records, IDs, array order, missing fields, empty containers, and booleans. Check filenames, newlines and byte equality separately.
 

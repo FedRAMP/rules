@@ -112,8 +112,8 @@ class ReleaseTests(unittest.TestCase):
     def prepare(self, publish=False, ref='refs/heads/main'):
         return r.prepare(self.root, self.output, SHA, publish, ref)
 
-    def publish(self, dry_run=False, directory='pages'):
-        return r.publish(self.github, self.output, self.root / directory, dry_run)
+    def publish(self, dry_run=False):
+        return r.publish(self.github, self.output, dry_run=dry_run)
 
     def test_rollup_boundary_and_contributors(self):
         pending = entry('CR26.v32', False)
@@ -249,16 +249,6 @@ class ReleaseTests(unittest.TestCase):
         self.prepare()
         self.publish(dry_run=True)
         self.assertEqual(self.github.writes, [])
-        pages = self.root / 'pages'
-        self.assertEqual(len(list(pages.iterdir())), 7)
-        self.assertEqual((pages / f'{r.BASE}-2026.json').read_bytes(), r.minify(rules()))
-        self.assertEqual((pages / f'{r.BASE}-{OLD}.json').read_bytes(), r.minify(rules(OLD)))
-        self.assertTrue(all(p.suffix == '.json' or p.name == 'index.html' for p in pages.iterdir()))
-        index = (pages / 'index.html').read_text()
-        for path in pages.glob('*.json'):
-            self.assertIn(f'href="{path.name}"', index)
-        self.assertLess(index.index(f'<h3>{V}</h3>'), index.index(f'<h3>{OLD}</h3>'))
-        self.assertNotIn('<script', index)
 
     def test_publish_and_idempotent_retry(self):
         self.prepare(True)
@@ -267,7 +257,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(self.github.tags['2026'], SHA)
         self.assertEqual(self.github.records[V]['make_latest'], 'true')
         count = len(self.github.writes)
-        self.publish(directory='retry')
+        self.publish()
         self.assertEqual(len(self.github.writes), count)
 
     def test_resume_after_upload_failure(self):
@@ -278,7 +268,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(self.github.records[V]['draft'])
         self.assertNotIn('2026', self.github.tags)
         self.github.fail_upload = False
-        self.publish(directory='retry')
+        self.publish()
         self.assertFalse(self.github.records[V]['draft'])
 
     def test_resume_after_alias_failure(self):
@@ -288,7 +278,7 @@ class ReleaseTests(unittest.TestCase):
             self.publish()
         self.assertFalse(self.github.records[V]['draft'])
         self.github.fail_alias = False
-        self.publish(directory='retry')
+        self.publish()
         self.assertEqual(self.github.tags['2026'], SHA)
 
     def test_tag_notes_and_asset_conflicts(self):
@@ -305,7 +295,7 @@ class ReleaseTests(unittest.TestCase):
                     gh.assets[V] = b'changed'
                 gh.writes = []
                 with self.assertRaises(ValueError):
-                    r.publish(gh, self.output, self.root / field)
+                    r.publish(gh, self.output)
                 self.assertEqual(gh.writes, [])
 
     def test_newer_release_and_missing_history_block_before_writes(self):
@@ -316,7 +306,7 @@ class ReleaseTests(unittest.TestCase):
             if version == OLD:
                 del gh.assets[OLD]
             with self.assertRaises(ValueError):
-                r.publish(gh, self.output, self.root / version)
+                r.publish(gh, self.output)
             self.assertEqual(gh.writes, [])
 
     def test_ignore_drafts_prereleases_and_unrelated_tags(self):
@@ -326,7 +316,7 @@ class ReleaseTests(unittest.TestCase):
                                  ('v1.0.0', {})]:
             self.github.records[version] = dict(tag_name=version, draft=False, prerelease=False) | changes
         self.publish(dry_run=True)
-        self.assertEqual(len(list((self.root / 'pages').iterdir())), 5)
+        self.assertEqual(self.github.writes, [])
 
     def test_force_replaces_current_version_and_preserves_history(self):
         self.github.seed()
@@ -335,7 +325,7 @@ class ReleaseTests(unittest.TestCase):
         self.github.assets[V] = b'old archive layout'
         original_id = self.github.records[V]['id']
         self.prepare(True)
-        r.publish(self.github, self.output, self.root / 'force', force=True)
+        r.publish(self.github, self.output, force=True)
         self.assertEqual(self.github.tags[V], SHA)
         self.assertEqual(self.github.tags['2026'], SHA)
         self.assertEqual(self.github.records[V]['id'], original_id)
@@ -343,12 +333,11 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(self.github.records[V]['draft'])
         self.assertEqual(self.github.assets[V], (self.output / f'{r.BASE}-{V}.zip').read_bytes())
         self.assertEqual(self.github.assets[OLD], historical)
-        self.assertTrue((self.root / 'force' / f'{r.BASE}-{OLD}.json').is_file())
 
     def test_force_dry_run_previews_conflicts_without_writes(self):
         self.github.seed(V, OLD_SHA)
         self.prepare()
-        status = r.publish(self.github, self.output, self.root / 'force', dry_run=True, force=True)
+        status = r.publish(self.github, self.output, dry_run=True, force=True)
         self.assertIn('Force replacement enabled', status)
         self.assertEqual(self.github.writes, [])
         self.assertEqual(self.github.tags[V], OLD_SHA)
@@ -362,13 +351,13 @@ class ReleaseTests(unittest.TestCase):
                 if version_tag_exists:
                     gh.tags[V] = SHA
                 with self.assertRaisesRegex(ValueError, '2026 tag does not point'):
-                    r.publish(gh, self.output, self.root / f'normal-{version_tag_exists}')
+                    r.publish(gh, self.output)
                 self.assertEqual(gh.writes, [])
-                r.publish(gh, self.output, self.root / f'preview-{version_tag_exists}',
+                r.publish(gh, self.output,
                           dry_run=True, force=True)
                 self.assertEqual(gh.writes, [])
                 self.assertEqual(gh.tags['2026'], OLD_SHA)
-                r.publish(gh, self.output, self.root / f'force-{version_tag_exists}', force=True)
+                r.publish(gh, self.output, force=True)
                 self.assertEqual(gh.tags[V], SHA)
                 self.assertEqual(gh.tags['2026'], SHA)
                 self.assertFalse(gh.records[V]['draft'])
@@ -381,11 +370,11 @@ class ReleaseTests(unittest.TestCase):
                 self.prepare(True)
                 setattr(gh, failure, True)
                 with self.assertRaises(RuntimeError):
-                    r.publish(gh, self.output, self.root / failure, force=True)
+                    r.publish(gh, self.output, force=True)
                 self.assertEqual(gh.tags[V], SHA)
                 self.assertEqual(gh.tags['2026'], OLD_SHA)
                 setattr(gh, failure, False)
-                r.publish(gh, self.output, self.root / (failure + '-retry'), force=True)
+                r.publish(gh, self.output, force=True)
                 self.assertEqual(gh.tags['2026'], SHA)
                 self.assertFalse(gh.records[V]['draft'])
 
@@ -399,7 +388,7 @@ class ReleaseTests(unittest.TestCase):
             else:
                 gh.seed('CR26.v34')
             with self.assertRaisesRegex(ValueError, 'immutable|newer version'):
-                r.publish(gh, self.output, self.root / str(immutable), force=True)
+                r.publish(gh, self.output, force=True)
             self.assertEqual(gh.writes, [])
 
     def test_force_can_retry_an_unfinished_asset_upload(self):

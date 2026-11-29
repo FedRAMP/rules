@@ -301,52 +301,13 @@ class GitHub:
                        check=True, timeout=120)
 
 
-def write_pages(directory, archives):
-    require(not directory.exists() or not any(directory.iterdir()), 'Pages output must be empty')
-    directory.mkdir(parents=True, exist_ok=True)
-    latest = max(archives, key=version_key)
-    for version, files in archives.items():
-        (directory / f'{BASE}-{version}.json').write_bytes(files[MIN_RULES])
-        (directory / f'{BASE}-{version}.schema.json').write_bytes(files[MIN_SCHEMA])
-    (directory / f'{BASE}-2026.json').write_bytes(archives[latest][MIN_RULES])
-    (directory / f'{BASE}-2026.schema.json').write_bytes(archives[latest][MIN_SCHEMA])
-    lines = [
-        '<!doctype html>',
-        '<html lang="en">',
-        '<head>',
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<title>FedRAMP Consolidated Rules for 2026</title>',
-        '</head>',
-        '<body>',
-        '<h1>FedRAMP Consolidated Rules for 2026</h1>',
-        '<p>Download the machine-readable rules and their JSON Schema. All JSON files are minified.</p>',
-        '<h2>Current Release</h2>',
-        f'<p>Version {latest}. These links update when a new release is published.</p>',
-        '<ul>',
-    ]
-    for suffix in ('.json', '.schema.json'):
-        name = f'{BASE}-2026{suffix}'
-        lines.append(f'<li><a href="{name}">{name}</a></li>')
-    lines += ['</ul>', '<h2>Versioned Releases</h2>',
-              '<p>Use these links to pin a specific release.</p>']
-    for version in sorted(archives, key=version_key, reverse=True):
-        lines += [f'<h3>{version}</h3>', '<ul>']
-        for suffix in ('.json', '.schema.json'):
-            name = f'{BASE}-{version}{suffix}'
-            lines.append(f'<li><a href="{name}">{name}</a></li>')
-        lines.append('</ul>')
-    lines += ['</body>', '</html>']
-    (directory / 'index.html').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-
-
-def publish(github, output, pages, dry_run=False, force=False):
+def publish(github, output, *, dry_run=False, force=False):
     manifest = json_load((output / 'manifest.json').read_bytes())
     version, commit = manifest['version'], manifest['commit']
     key = version_key(version)
     notes = (output / 'release-notes.md').read_text()
     candidate = (output / manifest['asset']).read_bytes()
-    archives = {version: read_zip(candidate, version)}
+    read_zip(candidate, version)
     existing = github.api(f'releases/tags/{version}', optional=True)
     target = github.tag(version)
     require(force or target in (None, commit), 'Existing version tag points to a different commit')
@@ -372,18 +333,16 @@ def publish(github, output, pages, dry_run=False, force=False):
         if name != version:
             data = github.asset(release, name)
             require(data is not None, f'Missing historical ZIP: {name}')
-            files = read_zip(data, name, historical=True)
-            archives[name] = {key: files[key] for key in (MIN_RULES, MIN_SCHEMA)}
+            read_zip(data, name, historical=True)
     alias = github.tag('2026')
     # A deleted release can leave its moving tag behind. Explicit force mode
     # repairs that orphan too, after the newer-release check above has passed.
     require(force or alias is None or alias == commit or alias in published_commits,
             '2026 tag does not point to a known release; use force replacement to repair it')
-    write_pages(pages, archives)  # Complete validation and Pages staging before mutation.
     if dry_run:
         replacement = (f' Force replacement enabled for {version}: version tag, release notes, ZIP, '
-                       '2026 alias and Pages would be reissued.' if force else '')
-        return ('Dry run: validated notes, ZIP and Pages preview; no tags, releases or deployments changed.'
+                       'and 2026 tag would be reissued.' if force else '')
+        return ('Dry run: validated release notes and ZIP.'
                 + replacement)
     if force and existing:
         # Withdraw the mutable release while replacing its content; retain its ID.
@@ -411,7 +370,7 @@ def publish(github, output, pages, dry_run=False, force=False):
     elif alias != commit:
         github.api('git/refs/tags/2026', 'PATCH', {'sha': commit, 'force': True})
     action = 'force-replaced' if force else 'published'
-    return f'Release {version} {action} and 2026 tag updated. Pages deployment is pending.'
+    return f'Release {version} {action} and 2026 tag updated.'
 
 
 def summary(output, status):
@@ -432,7 +391,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--pages', type=Path, required=True)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--ref', default='')
     parser.add_argument('--repository', required=True)
@@ -442,7 +400,7 @@ def main():
     args = parser.parse_args()
     try:
         prepare(args.root, args.output, args.commit, args.publish, args.ref)
-        status = publish(GitHub(args.repository), args.output, args.pages, dry_run=not args.publish, force=args.force)
+        status = publish(GitHub(args.repository), args.output, dry_run=not args.publish, force=args.force)
         summary(args.output, status)
     except Exception as error:
         status = f'Failed: {error}. Publication may be partial if this was a real run; inspect tags/releases and rerun the same commit.'

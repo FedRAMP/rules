@@ -161,8 +161,7 @@ must also follow [tools/AGENTS-TOOLS.md](tools/AGENTS-TOOLS.md).
 
 Formal releases are published manually through the **Release FedRAMP Consolidated Rules** workflow.
 Each release includes a ZIP with the original rules/schema and `.min.json`
-variants. The `2026` tag follows the newest published release. GitHub Pages serves
-minified current (`-2026`) and permanent versioned JSON/schema files.
+variants. The `2026` tag follows the newest published release.
 
 See [the release guide](tools/release/README.md) for previewing, publishing,
 consumer URL patterns, setup, and recovery. Commits alone do not publish releases.
