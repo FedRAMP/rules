@@ -302,6 +302,20 @@ test("CLI runs requested commands and accepts case-insensitive profile values", 
   }
 });
 
+test("definitions CLI emits the full canonical FRD collection and release metadata", () => {
+  const { info, FRD } = loadRulesDocument();
+  const { default_artifacts, ...metadata } = info;
+  const result = Bun.spawnSync(
+    [process.execPath, "export-profile.ts", "definitions"],
+    {
+      cwd: new URL("..", import.meta.url).pathname,
+    },
+  );
+  expect(result.exitCode).toBe(0);
+  expect(result.stderr.length).toBe(0);
+  expect(JSON.parse(result.stdout.toString())).toEqual({ info: metadata, FRD });
+});
+
 test("provider JSON exports select and resolve records from the canonical source", () => {
   const source = loadRulesDocument();
   function resolved<T extends Requirement | KsiIndicator>(
@@ -379,13 +393,17 @@ test("provider JSON exports select and resolve records from the canonical source
         }
         expect(output.KSI).toEqual(themes);
       } else if (key !== "a") {
+        const baseline =
+          source.FRR.FRC!.data.rev5!.CSF!["FRC-CSF-BSL"]!.varies_by_class![key]!
+            .rev5_controls_list!;
         const expected = Object.fromEntries(
-          Object.entries(source.CTL ?? {})
-            .filter(([, controls]) => Object.keys(controls).length)
-            .map(([family, controls]) => [
-              family,
-              Object.fromEntries(
-                Object.entries(controls).map(([id, control]) => [
+          Object.entries(baseline).map(([family, ids]) => [
+            family,
+            Object.fromEntries(
+              ids.map((sourceId) => {
+                const id = sourceId.replace(/ \((\d+)\)/, "-$1");
+                const control = source.CTL![family]![id]!;
+                return [
                   id,
                   {
                     ...control,
@@ -394,9 +412,10 @@ test("provider JSON exports select and resolve records from the canonical source
                       [key]: control.assess_yearly_by_class[key],
                     },
                   },
-                ]),
-              ),
-            ]),
+                ];
+              }),
+            ),
+          ]),
         );
         expect(output.CTL).toEqual(expected);
       }

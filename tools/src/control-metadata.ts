@@ -24,6 +24,7 @@ export function collectControlMetadataIssues(
     !SOURCES.some((s) => document.FRR?.[s.process]?.data?.rev5?.CSF?.[s.id])
   )
     return issues;
+  const baseline = document.FRR.FRC?.data.rev5?.CSF?.["FRC-CSF-BSL"];
   for (const source of SOURCES) {
     const sourcePath = `FRR.${source.process}.data.rev5.CSF.${source.id}`;
     const rule = document.FRR?.[source.process]?.data?.rev5?.CSF?.[source.id];
@@ -62,6 +63,20 @@ export function collectControlMetadataIssues(
               message: `Duplicate source control ${id}.`,
             });
           included.add(id);
+          if (source.kind === "yearly") {
+            const baselineList =
+              baseline?.varies_by_class?.[cls]?.rev5_controls_list;
+            const familyBaseline = baselineList?.[family] ?? [];
+            if (
+              baselineList &&
+              Array.isArray(familyBaseline) &&
+              !familyBaseline.includes(value)
+            )
+              issues.push({
+                location: `${listPath}.${family}[${index}]`,
+                message: `${id} is in IVV-CSF-AIA but outside the FRC-CSF-BSL baseline for Class ${cls.toUpperCase()}.`,
+              });
+          }
           if (!document.CTL?.[family]?.[id])
             issues.push({
               location: `CTL.${family}.${id}`,

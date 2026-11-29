@@ -133,6 +133,25 @@ test("source edits invalidate metadata without relying on frozen fixture counts"
   ]);
 });
 
+test("an annual control outside its class baseline fails even when CTL matches both lists", () => {
+  const document = loadRulesDocument();
+  const list =
+    document.FRR.FRC!.data.rev5!.CSF!["FRC-CSF-BSL"]!.varies_by_class!.b!
+      .rev5_controls_list!;
+  list.AC = list.AC!.filter((id) => id !== "AC-02");
+  document.CTL!.AC!["AC-02"]!.varies_by_class.b.force = "MAY";
+  expect(collectControlMetadataIssues(document)).toEqual([
+    {
+      location: expect.stringContaining(
+        "IVV-CSF-AIA.varies_by_class.b.rev5_controls_list.AC[",
+      ),
+      message: expect.stringContaining(
+        "AC-02 is in IVV-CSF-AIA but outside the FRC-CSF-BSL baseline for Class B",
+      ),
+    },
+  ]);
+});
+
 test("CTL schema requires all three forces and annual booleans while retaining guidance", () => {
   const document = loadRulesDocument();
   const control = document.CTL!.AC!["AC-02"]!;

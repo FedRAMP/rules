@@ -123,11 +123,11 @@ and parameters remain valid alongside class metadata. The checker is
 use `bun run check` for integrated final diagnostics. Checks do not rewrite
 sources or derived metadata.
 
-## Provider profile JSON
+## Provider profile and definitions JSON
 
 Run `bun tools/export-profile.ts 20x A` or `bun tools/export-profile.ts rev5 C` from the repository root after installing the tools dependencies. Arguments are case-insensitive. The supported downloads are 20x A–D and Rev5 B–D.
 
-The command reads the rules and schema relative to its own checkout and writes one formatted JSON document to stdout. Errors go to stderr with a nonzero exit status. FRR selection follows the profile report below. Each 20x output includes resolved KSI indicators. Each Rev5 output includes the selected class metadata for every control. Definitions are distributed separately.
+The command reads the rules and schema relative to its own checkout and writes one formatted JSON document to stdout. Errors go to stderr with a nonzero exit status. FRR selection follows the profile report below. Each 20x output includes resolved KSI indicators. Each Rev5 output includes only controls in the selected class’s FRC-CSF-BSL baseline, with their class metadata and annual-assessment flags. Run `bun tools/export-profile.ts definitions` from the repository root for the full FRD collection and release metadata without `default_artifacts`.
 
 A caller with this repository checked out at `tools/rules` can invoke `bun tools/rules/tools/export-profile.ts rev5 B` from its own root. The caller chooses filenames and handles minification and publication.
 

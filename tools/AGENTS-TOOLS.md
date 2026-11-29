@@ -362,7 +362,7 @@ Start with the root [consolidated rules](../fedramp-consolidated-rules.json) and
 | 20x provider rules | Classes A, B, C, D | `info`, `FRR`, `KSI` |
 | Rev5 provider rules | Classes B, C, D | `info`, `FRR`, `CTL` |
 
-For definitions, copy the release-level `info` and remove `default_artifacts`. For a provider export, copy the same metadata. If the input supplies a `default_artifacts` object, include a filtered copy under its original key. Keep the `FRR` entry for either type and the `KSI` entry for 20x only. An absent map stays absent. The source schema requires both keys whenever the map exists. Preserve the selected entries' values as supplied.
+For definitions, run `bun tools/export-profile.ts definitions` from the repository root. The CLI copies the full FRD collection and omits `default_artifacts` from the release-level `info`. For a provider export, copy the same metadata. If the input supplies a `default_artifacts` object, include a filtered copy under its original key. Keep the `FRR` entry for either type and the `KSI` entry for 20x only. An absent map stays absent. The source schema requires both keys whenever the map exists. Preserve the selected entries' values as supplied.
 
 Use lowercase type keys (`20x`, `rev5`) for object lookups and filenames. The corresponding strings in `applicability.types` are exactly `20x` and `Rev5`. Class keys in `varies_by_class` and `assess_yearly_by_class` are lowercase. The class label written to subset metadata is uppercase.
 
@@ -394,7 +394,7 @@ Copy every theme at `KSI[themeId]` and preserve its metadata. Rebuild its `indic
 
 ### CTL content for Rev5
 
-For each `CTL[familyId][controlId]`, look up `control.varies_by_class[classKey]`. The current schema requires a variant with a force for every B, C, and D control. Every Rev5 class download therefore contains the same control IDs, including controls marked `MAY` and controls with only metadata. A missing variant or force on an existing control is a source error. For every selected control, require `assess_yearly_by_class[classKey]` to be a JSON boolean. Preserve `false` as well as `true`. A missing or non-boolean flag on a selected control fails the export.
+For each `CTL[familyId][controlId]`, look up `control.varies_by_class[classKey]`. The current schema requires a variant with a force for every B, C, and D control. Include only controls whose selected class force is `MUST`, including baseline controls with only metadata. Every control in IVV-CSF-AIA must appear in FRC-CSF-BSL for the same class. A violation fails validation before the CLI writes output. A missing variant or force on an existing control is a source error. For every selected control, require `assess_yearly_by_class[classKey]` to be a JSON boolean. Preserve `false` as well as `true`. A missing or non-boolean flag on a selected control fails the export.
 
 Copy the control and replace its two class maps with one-entry maps. Keep the full selected variant nested under `varies_by_class[classKey]` and the annual assessment flag under `assess_yearly_by_class[classKey]`. Preserve every other control field, including common guidance and parameters. Keep class-specific guidance and parameters nested. A false annual flag means the control is absent from the IVV-CSF-AIA list for that class. Keep the original family and control IDs, omit families with no selected controls, and emit `"CTL": {}` if none qualify or the source has no `CTL` collection.
 

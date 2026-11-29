@@ -11,7 +11,7 @@ import type {
   RulesDocument,
 } from "./src/types";
 
-const usage = "Usage: bun export-profile.ts <20x A-D | rev5 B-D>";
+const usage = "Usage: bun export-profile.ts <definitions | 20x A-D | rev5 B-D>";
 
 function scopedSubsets(
   subsets: Record<string, FrrSubsetDefinition> | undefined,
@@ -87,29 +87,24 @@ function profileControls(
 ) {
   const families = [];
   for (const [family, controls] of Object.entries(document.CTL ?? {})) {
-    const entries = Object.entries(controls).map(([id, control]) => [
-      id,
-      {
-        ...control,
-        varies_by_class: { [key]: control.varies_by_class[key] },
-        assess_yearly_by_class: { [key]: control.assess_yearly_by_class[key] },
-      },
-    ]);
+    const entries = Object.entries(controls)
+      .filter(([, control]) => control.varies_by_class[key].force === "MUST")
+      .map(([id, control]) => [
+        id,
+        {
+          ...control,
+          varies_by_class: { [key]: control.varies_by_class[key] },
+          assess_yearly_by_class: {
+            [key]: control.assess_yearly_by_class[key],
+          },
+        },
+      ]);
     if (entries.length) families.push([family, Object.fromEntries(entries)]);
   }
   return Object.fromEntries(families);
 }
 
-function exportProfile(args: string[]) {
-  const [type, key] = args.map((value) => value.toLowerCase());
-  if (
-    args.length !== 2 ||
-    (type !== "20x" && type !== "rev5") ||
-    (key !== "a" && key !== "b" && key !== "c" && key !== "d") ||
-    (type === "rev5" && key === "a")
-  )
-    throw new Error(usage);
-
+function loadValidatedRules() {
   const document = loadRulesDocument();
   const validation = validateSchema(document);
   if (!validation.valid)
@@ -119,7 +114,25 @@ function exportProfile(args: string[]) {
     throw new Error(
       issues.map((issue) => issue.location + ": " + issue.message).join("\n"),
     );
+  return document;
+}
 
+function exportProfile(args: string[]) {
+  const [type, key] = args.map((value) => value.toLowerCase());
+  if (type === "definitions" && args.length === 1) {
+    const { info, FRD } = loadValidatedRules();
+    const { default_artifacts, ...metadata } = info;
+    return { info: metadata, FRD };
+  }
+  if (
+    args.length !== 2 ||
+    (type !== "20x" && type !== "rev5") ||
+    (key !== "a" && key !== "b" && key !== "c" && key !== "d") ||
+    (type === "rev5" && key === "a")
+  )
+    throw new Error(usage);
+
+  const document = loadValidatedRules();
   const { default_artifacts, ...metadata } = document.info;
   const info = {
     ...metadata,
