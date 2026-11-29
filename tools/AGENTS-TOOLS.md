@@ -348,3 +348,69 @@ entry with `release: true`; previews allow other branches and false entries.
 Run `python -m unittest discover -s tools/release -p 'test_*.py'` in the release
 virtual environment after changing the helper. Validate the workflow with
 actionlint. Never use a real publication to test the helper; use its dry run.
+
+## Reproducing the FedRAMP JSON downloads
+
+Start with the root [consolidated rules](../fedramp-consolidated-rules.json) and [schema](../schemas/fedramp-consolidated-rules.schema.json) from the same revision. Validate the source, effective FRR/KSI content, and CTL agreement with its two FRR source lists as described under Class Metadata Maintenance. Build each export independently from that document. A rule can resolve to different content in different classes, so keep the input intact as you build each output. All data needed for the JSON exports comes from the consolidated JSON. The changelog supplies release notes for the download page.
+
+### Choose the dataset
+
+| Dataset | Targets | Top-level output |
+| --- | --- | --- |
+| Complete consolidated rules | One per release | Entire input document, including all metadata and collections |
+| Definitions | One per release | `info` and the entire `FRD` collection, including all type buckets |
+| 20x provider rules | Classes A, B, C, D | `info`, `FRR`, `KSI` |
+| Rev5 provider rules | Classes B, C, D | `info`, `FRR`, `CTL` |
+
+For definitions, copy the release-level `info` and remove `default_artifacts`. For a provider export, copy the same metadata. If the input supplies a `default_artifacts` object, include a filtered copy under its original key. Keep the `FRR` entry for either type and the `KSI` entry for 20x only. An absent map stays absent. The source schema requires both keys whenever the map exists. Preserve the selected entries' values as supplied.
+
+Use lowercase type keys (`20x`, `rev5`) for object lookups and filenames. The corresponding strings in `applicability.types` are exactly `20x` and `Rev5`. Class keys in `varies_by_class` and `assess_yearly_by_class` are lowercase. The class label written to subset metadata is uppercase.
+
+### FRR selection for provider rules
+
+For each ruleset at `FRR[rulesetId]`, visit the rules in `data.all` and then `data[typeKey]`. Treat a missing bucket as empty. Each bucket maps subset IDs to objects keyed by rule ID. Apply the same checks to both buckets, including rules under `all`.
+
+Use the [provider profile CLI](export-profile.ts) for these downloads. It uses the same selector as the [profile report](src/reports/profile.ts). For `data.all`, read the common subset declaration. For a framework bucket, combine the common and matching type declarations’ type and class lists. Require the target type and a rule-level `affects` list containing `Providers`. Apply the FRR class flag to inherited class membership. Unresolved provider subsets and duplicate rule IDs are errors.
+
+Preserve each selected rule’s ruleset, data bucket, subset, and ID. Omit empty subsets, buckets, and rulesets. Emit `"FRR": {}` for an empty selection.
+
+Include every matching force. Selection does not filter on status, certification path, or effective dates. Readers still need those fields to determine when a rule applies to their offering. A missing effective statement or force on a selected FRR rule or any KSI indicator is a source validation error.
+
+#### FRR ruleset metadata
+
+Write each retained ruleset as `{ "info": ..., "data": ... }`. Copy its common `info` fields and the selected type's metadata block when present. Drop the other type's block. Collect the subset IDs retained in **either** output bucket. If the common or selected type metadata has a `subsets` map, filter each map independently to that set of IDs. Keep each surviving subset's own fields and applicability metadata, replacing only `applicability.types` and `applicability.classes` with single-element arrays for the target. For example, a Rev5 Class B export writes `["Rev5"]` and `["B"]`. Keep an existing subset map even if filtering leaves it empty. The single class label describes this download and loses the original subset membership, including whether a rule entered through a class exception.
+
+#### Resolve class-specific content for FRR and KSI
+
+Copy the common record and remove `varies_by_class` from the copy. Read the selected class variant from the original record. For every content field supplied by that variant, copy its entire value, including schema-permitted empty containers. Omitted fields inherit the common value. The local [class resolver](src/class-content.ts) implements this operation and removes the FRR selector `applicable`. Preserve all other common fields. Derive the fields to copy from the selected variant in the validated JSON, including fields that appear only in that variant. The release schema validates which keys are allowed. A second field list in consumer code would require a separate update whenever the schema gains a content field. Keep this logic in the rules checkout.
+
+This operation preserves references and artifact maps as stored. Look up names in `terms` in the same release’s definitions download. A `related` rule ID can point outside the selected file. For example, in the CR26.v33 20x Class A download, FRC-CSO-PKG references CPO-CSO-OVR, which is available in the complete download. An entry’s resolved `artifacts` can still contain buckets for another framework.
+
+For example, suppose a provider subset lists Class A and permits 20x. A provider rule in that subset has common `force: "SHOULD"` and a Class B variant `{"applicable": true, "force": "MUST", "following_information_bullets": []}`. The 20x B export includes the rule with `force: "MUST"`, an empty bullet list, and no `varies_by_class`. The 20x A export inherits the common force and bullets if it has no A variant.
+
+### KSI content for 20x
+
+Copy every theme at `KSI[themeId]` and preserve its metadata. Rebuild its `indicators` map with every original indicator ID, applying the FRR/KSI field replacement procedure to each record. The exporter applies no audience, force, or class membership test to indicators. An indicator without a variant for the target class still appears with its common content. Preserve empty themes and indicator maps.
+
+### CTL content for Rev5
+
+For each `CTL[familyId][controlId]`, look up `control.varies_by_class[classKey]`. The current schema requires a variant with a force for every B, C, and D control. Every Rev5 class download therefore contains the same control IDs, including controls marked `MAY` and controls with only metadata. A missing variant or force on an existing control is a source error. For every selected control, require `assess_yearly_by_class[classKey]` to be a JSON boolean. Preserve `false` as well as `true`. A missing or non-boolean flag on a selected control fails the export.
+
+Copy the control and replace its two class maps with one-entry maps. Keep the full selected variant nested under `varies_by_class[classKey]` and the annual assessment flag under `assess_yearly_by_class[classKey]`. Preserve every other control field, including common guidance and parameters. Keep class-specific guidance and parameters nested. A false annual flag means the control is absent from the IVV-CSF-AIA list for that class. Keep the original family and control IDs, omit families with no selected controls, and emit `"CTL": {}` if none qualify or the source has no `CTL` collection.
+
+### Filenames, serialization, and verification
+
+Use the stems `fedramp-consolidated-rules`, `fedramp-definitions`, and `fedramp-providers-{typeKey}-class-{classKey}-rules`. Write each dataset in both forms:
+
+| Location | Formatted | Minified |
+| --- | --- | --- |
+| `sources/latest/` | `{stem}.json` | `{stem}-min.json` |
+| `sources/{version}/` | `{stem}-{version}.json` | `{stem}-{version}-min.json` |
+
+Use `info.version` for the versioned path. Both locations receive identical bytes for a given form. The formatted complete export preserves the original UTF-8 file text. For other formatted exports the reference encoder uses `JSON.stringify(data, null, 2) + "\n"`. All minified exports use `JSON.stringify(data)` with no trailing newline.
+
+These paths belong to the FedRAMP/2026 website. This repository’s [release workflow](release/README.md#consumer-urls-and-history) publishes the consolidated data and schema under different filenames. Its ZIP uses `.min.json` and its Pages URLs serve minified JSON without that suffix.
+
+The complete download can be checked against the consolidated schema. Definitions and provider downloads are projections. They omit required collections, and a Rev5 control retains only one of the three required class keys. Verify each projection against the same source revision. Compare parsed records, IDs, array order, missing fields, empty containers, and booleans. Check filenames, newlines and byte equality separately.
+
+Verify each provider profile against the canonical input. A downstream checkout invokes the CLI from its pinned copy of this repository. Downstream actions own filenames, serialization variants, and publication. Previously generated website files can help identify changes when migrating consumers.

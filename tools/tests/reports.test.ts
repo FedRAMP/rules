@@ -4,7 +4,10 @@ import { runReport } from "../src/reports";
 import { collectOverall } from "../src/reports/overall";
 import { collectProfile, renderProfile } from "../src/reports/profile";
 import type {
+  ClassName,
+  ContentClassKey,
   FrrSubsetDefinition,
+  KsiIndicator,
   Requirement,
   RulesDocument,
 } from "../src/types";
@@ -296,5 +299,107 @@ test("CLI runs requested commands and accepts case-insensitive profile values", 
     expect(result.exitCode).toBe(1);
     expect(result.stdout.toString()).toBe("");
     expect(result.stderr.toString()).toContain("Unknown");
+  }
+});
+
+test("provider JSON exports select and resolve records from the canonical source", () => {
+  const source = loadRulesDocument();
+  function resolved<T extends Requirement | KsiIndicator>(
+    entry: T,
+    key: ContentClassKey,
+  ) {
+    const { varies_by_class, ...common } = entry;
+    const fields = { ...varies_by_class?.[key] };
+    Reflect.deleteProperty(fields, "applicable");
+    return { ...common, ...fields };
+  }
+
+  for (const framework of ["20x", "rev5"] as const) {
+    const type = framework === "20x" ? "20x" : "Rev5";
+    for (const key of ["a", "b", "c", "d"] as const) {
+      if (framework === "rev5" && key === "a") continue;
+      const cls = key.toUpperCase() as ClassName;
+      const run = Bun.spawnSync(
+        [process.execPath, "export-profile.ts", type, cls],
+        {
+          cwd: new URL("..", import.meta.url).pathname,
+        },
+      );
+      expect(run.exitCode).toBe(0);
+      expect(run.stderr.length).toBe(0);
+      const output = JSON.parse(run.stdout.toString());
+      expect(Object.keys(output).sort()).toEqual(
+        [framework === "20x" ? "KSI" : "CTL", "FRR", "info"].sort(),
+      );
+      const expectedInfo = structuredClone(source.info);
+      if (framework === "rev5" && expectedInfo.default_artifacts)
+        Reflect.deleteProperty(expectedInfo.default_artifacts, "KSI");
+      expect(output.info).toEqual(expectedInfo);
+      const expectedIds = [];
+      for (const [processId, doc] of Object.entries(source.FRR)) {
+        for (const scope of ["all", framework] as const) {
+          for (const [subset, rules] of Object.entries(doc.data[scope] ?? {})) {
+            const scopes = [
+              doc.info.subsets?.[subset],
+              scope === "all"
+                ? undefined
+                : doc.info[framework]?.subsets?.[subset],
+            ];
+            for (const [id, rule] of Object.entries(rules)) {
+              const includeClass =
+                rule.varies_by_class?.[key]?.applicable ??
+                scopes.some((s) => s?.applicability.classes.includes(cls));
+              if (
+                includeClass &&
+                scopes.some((s) => s?.applicability.types.includes(type)) &&
+                rule.affects.includes("Providers")
+              ) {
+                expect(output.FRR[processId].data[scope][subset][id]).toEqual(
+                  resolved(rule, key),
+                );
+                expectedIds.push(id);
+              }
+            }
+          }
+        }
+      }
+      const actualIds = Object.values(
+        output.FRR as RulesDocument["FRR"],
+      ).flatMap((doc) =>
+        Object.values(doc.data).flatMap((bucket) =>
+          Object.values(bucket).flatMap(Object.keys),
+        ),
+      );
+      expect(actualIds.sort()).toEqual(expectedIds.sort());
+      if (framework === "20x") {
+        const themes = structuredClone(source.KSI);
+        for (const theme of Object.values(themes)) {
+          for (const [id, indicator] of Object.entries(theme.indicators))
+            theme.indicators[id] = resolved(indicator, key);
+        }
+        expect(output.KSI).toEqual(themes);
+      } else if (key !== "a") {
+        const expected = Object.fromEntries(
+          Object.entries(source.CTL ?? {})
+            .filter(([, controls]) => Object.keys(controls).length)
+            .map(([family, controls]) => [
+              family,
+              Object.fromEntries(
+                Object.entries(controls).map(([id, control]) => [
+                  id,
+                  {
+                    ...control,
+                    varies_by_class: { [key]: control.varies_by_class[key] },
+                    assess_yearly_by_class: {
+                      [key]: control.assess_yearly_by_class[key],
+                    },
+                  },
+                ]),
+              ),
+            ]),
+        );
+        expect(output.CTL).toEqual(expected);
+      }
+    }
   }
 });
