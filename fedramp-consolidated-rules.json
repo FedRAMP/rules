@@ -2598,7 +2598,7 @@
                     "Product Website Link",
                     "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
                     "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List) (Service List))",
+                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
                     "Overview of documentation supplied by the provider for the cloud service offering",
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))"
@@ -2616,11 +2616,11 @@
                     "Product Website Link",
                     "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
                     "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List) (Service List))",
-                    "Link to Secure Configuration Guidance",
+                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
                     "Overview of documentation supplied by the provider for the cloud service offering",
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))",
+                    "Link to Secure Configuration Guidance",
                     "Current FedRAMP Recognized independent assessment service"
                   ]
                 },
@@ -2636,11 +2636,11 @@
                     "Product Website Link",
                     "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
                     "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List) (Service List))",
-                    "Link to Secure Configuration Guidance",
+                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
                     "Overview of documentation supplied by the provider for the cloud service offering",
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))",
+                    "Link to Secure Configuration Guidance",
                     "Current FedRAMP Recognized independent assessment service"
                   ]
                 },
@@ -2656,11 +2656,11 @@
                     "Product Website Link",
                     "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
                     "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List) (Service List))",
-                    "Link to Secure Configuration Guidance",
+                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
                     "Overview of documentation supplied by the provider for the cloud service offering",
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))",
+                    "Link to Secure Configuration Guidance",
                     "Current FedRAMP Recognized independent assessment service"
                   ]
                 }
