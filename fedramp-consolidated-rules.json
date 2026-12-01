@@ -2109,6 +2109,14 @@
               "statement": "Providers MUST supply an Ongoing Certification Report to all necessary parties every 3 months, covering the entire period since the previous summary, in a consistent format that is human readable; this report MUST include high-level summaries of at least the following information (if applicable):",
               "varies_by_class": {
                 "a": {
+                  "following_information": [
+                    "Changes to FedRAMP Certification Data",
+                    "Planned changes to FedRAMP Certification Data during at least the next 3 months",
+                    "Updated recommendations or best practices for security, configuration, usage, or similar aspects of the cloud service offering",
+                    "A list of all agencies that are directly using the product",
+                    "FedRAMP Reportable Incidents or an attestation that no such incidents occurred",
+                    "Lessons learned and changes planned or made as a result of FedRAMP Reportable Incidents (if such occurred)"
+                  ],
                   "applicable": true
                 }
               },
@@ -2977,8 +2985,7 @@
               "name": "Per-Service Certification Materials",
               "varies_by_class": {
                 "a": {
-                  "statement": "Providers MAY supply per-service FedRAMP Certification materials.",
-                  "force": "MAY"
+                  "applicable": false
                 },
                 "b": {
                   "statement": "Providers MAY supply per-service FedRAMP Certification materials.",
@@ -3469,6 +3476,18 @@
             "CPO-CSO-OVR": {
               "name": "Overview of the Cloud Service Offering",
               "statement": "Providers MUST supply a Certification Package Overview within their FedRAMP Certification Package, in both human-readable and JSON formats, that includes at least all of the information required by the following rules:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "Certification Package Overview: CPO-CSO-MTD (Certification Package Overview Metadata)",
+                    "Certification Data Sharing: CDS-CSO-PUB (Public Information)",
+                    "Certification Data Sharing: CDS-CSO-SVC (Public Service List)",
+                    "Certification Data Sharing: CDS-CSO-IRP (Include Relevant Policies)",
+                    "Minimum Assessment Scope: MAS-CSO-IIR (Identify Information Resources)"
+                  ],
+                  "applicable": true
+                }
+              },
               "following_information": [
                 "Certification Package Overview: CPO-CSO-MTD (Certification Package Overview Metadata)",
                 "Certification Data Sharing: CDS-CSO-PUB (Public Information)",
@@ -3523,6 +3542,11 @@
             "CPO-CSO-MTD": {
               "name": "Certification Package Overview Metadata",
               "statement": "Providers MUST also include the following basic metadata in their Certification Package Overview:",
+              "varies_by_class": {
+                "a": {
+                  "applicable": true
+                }
+              },
               "following_information": [
                 "Name, title, and contact information of official that is responsible and accountable for the FedRAMP Certification Package",
                 "Version",
@@ -4022,8 +4046,7 @@
               "name": "Fresh Independent Assessment",
               "varies_by_class": {
                 "a": {
-                  "statement": "Providers MAY supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months; a FedRAMP independent assessment is not expected for Class A Certification however.",
-                  "force": "MAY"
+                  "applicable": false
                 },
                 "b": {
                   "statement": "Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.",
@@ -4074,6 +4097,11 @@
             "FRC-APP-USA": {
               "name": "Updating Stale Assessments",
               "statement": "Providers MAY freshen a stale initial independent verification and validation assessment by having a FedRAMP Recognized independent assessment service review any changes between the original assessment and the current status of the cloud service offering in place of a full re-assessment, UNLESS the stale assessment is more than 9 months old.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "force": "MAY",
               "affects": ["Providers"],
               "terms": [
@@ -4132,6 +4160,11 @@
             "FRC-CCL-DCC": {
               "name": "Downgrading Certification Class",
               "statement": "Providers MUST apply for a new FedRAMP Certification to downgrade their Certification Class.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "notes": [
                 "Downgrade paths include moving from D to C, B, or A; C to B or A; or B to A.",
                 "FRC-CCL-DNP (Downgrade Notification Period) applies - please DO NOT downgrade Certification Class without providing advance notification to all necessary parties!"
@@ -4155,6 +4188,11 @@
             "FRC-CCL-DNP": {
               "name": "Downgrade Notification Period",
               "statement": "Providers SHOULD notify all necessary parties at least 120 days in advance of an intended downgrade or cancellation of FedRAMP Certification.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "note": "Downgrading or canceling FedRAMP Certification will have severe negative consequences for the provider and their agency customers and should only be done after careful consideration and planning... but if it must be done, notify all necessary parties as soon as possible.",
               "force": "SHOULD",
               "affects": ["Providers"],
@@ -4174,8 +4212,7 @@
               "name": "Automated Verification and Validation of Key Security Indicators",
               "varies_by_class": {
                 "a": {
-                  "statement": "Providers MAY implement automated methods to persistently verify and validate the accuracy and completeness of Key Security Indicators.",
-                  "force": "MAY"
+                  "applicable": false
                 },
                 "b": {
                   "statement": "Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of Key Security Indicators with at least 1 automated method for each Key Security Indicator.",
@@ -4208,8 +4245,7 @@
               "name": "Automated Verification and Validation of FedRAMP Rules",
               "varies_by_class": {
                 "a": {
-                  "statement": "Providers MAY implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.",
-                  "force": "MAY"
+                  "applicable": false
                 },
                 "b": {
                   "statement": "Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.",
@@ -4247,6 +4283,11 @@
             "FRC-CSX-MAS": {
               "name": "Application within MAS",
               "statement": "Providers SHOULD apply ALL Key Security Indicators to ALL aspects of their cloud service offering that are within the FedRAMP Minimum Assessment Scope.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "force": "SHOULD",
               "affects": ["Providers"],
               "terms": ["Cloud Service Offering", "Minimum Assessment Scope"],
@@ -6287,6 +6328,11 @@
             "IEC-CSO-AIR": {
               "name": "Automated Incident Reporting",
               "statement": "Providers SHOULD use automation to minimize human intervention in the process of reporting FedRAMP Reportable Incidents to all affected parties.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "danger": "Modern cloud services should not be reporting incidents by hand-crafting emails!",
               "force": "SHOULD",
               "affects": ["Providers"],
@@ -9256,6 +9302,11 @@
             "VDR-CSO-DFR": {
               "name": "Design For Resilience",
               "statement": "Providers SHOULD make design and architecture decisions for their cloud service offering that mitigate the risk of vulnerabilities by default AND decrease the risk and complexity of vulnerability detection and response.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "force": "SHOULD",
               "affects": ["Providers"],
               "terms": [
@@ -9274,6 +9325,11 @@
             "VDR-CSO-ADT": {
               "name": "Automate Detection",
               "statement": "Providers SHOULD use automated services to improve and streamline vulnerability detection and response.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["ra-5", "si-2.2", "si-3", "si-4.2", "si-4.5"],
@@ -9296,6 +9352,11 @@
             "VDR-CSO-DAC": {
               "name": "Detect After Changes",
               "statement": "Providers SHOULD automatically perform vulnerability detection on representative samples of new or significantly changed information resources.",
+              "varies_by_class": {
+                "a": {
+                  "applicable": false
+                }
+              },
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["ra-5"],
@@ -9389,8 +9450,7 @@
               "name": "Non-Machine Verification and Validation",
               "varies_by_class": {
                 "a": {
-                  "statement": "Providers SHOULD verify and validate the status of non-machine-based information resources at least once every 3 months.",
-                  "force": "SHOULD"
+                  "applicable": false
                 },
                 "b": {
                   "statement": "Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.",
@@ -9514,78 +9574,7 @@
               "name": "Mitigation and Remediation Expectations",
               "varies_by_class": {
                 "a": {
-                  "statement": "Providers SHOULD partially mitigate vulnerabilities, fully mitigate vulnerabilities, or remediate vulnerabilities to a lower potential agency impact within the timeframes from evaluation shown below, factoring for the current Potential Agency Impact N-rating as defined in VER-EVA-EPA (Estimate Potential Agency Impact), internet reachability, and likely exploitability.",
-                  "pain_timeframes": {
-                    "1": {},
-                    "2": {
-                      "irv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 96,
-                        "description": "Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nirv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 160,
-                        "description": "Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nlev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 192,
-                        "description": "Not Likely Exploitable Vulnerability"
-                      }
-                    },
-                    "3": {
-                      "irv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 32,
-                        "description": "Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nirv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 64,
-                        "description": "Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nlev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 192,
-                        "description": "Not Likely Exploitable Vulnerability"
-                      }
-                    },
-                    "4": {
-                      "irv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 8,
-                        "description": "Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nirv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 32,
-                        "description": "Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nlev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 64,
-                        "description": "Not Likely Exploitable Vulnerability"
-                      }
-                    },
-                    "5": {
-                      "irv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 4,
-                        "description": "Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nirv_lev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 8,
-                        "description": "Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability"
-                      },
-                      "nlev": {
-                        "timeframe_type": "days",
-                        "timeframe_num": 32,
-                        "description": "Not Likely Exploitable Vulnerability"
-                      }
-                    }
-                  }
+                  "statement": "Providers SHOULD partially mitigate vulnerabilities, fully mitigate vulnerabilities, or remediate vulnerabilities to a lower potential agency impact within appropriate timeframes."
                 },
                 "b": {
                   "statement": "Providers SHOULD partially mitigate vulnerabilities, fully mitigate vulnerabilities, or remediate vulnerabilities to a lower potential agency impact within the timeframes from evaluation shown below, factoring for the current Potential Agency Impact N-rating as defined in VER-EVA-EPA (Estimate Potential Agency Impact), internet reachability, and likely exploitability:",
