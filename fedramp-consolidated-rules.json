@@ -8900,7 +8900,7 @@
                 "a": {
                   "following_information": [
                     "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
-                    "Link to supporting documentation in their external security framework materials (if applicable)."
+                    "Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable)."
                   ],
                   "notes": [
                     "Most rules are likely to be unique federal requirements and may not have direct equivalents in external security frameworks, but providers should still attempt to map external frameworks where it might be helpful (such as incident response activities which will be different from federal-specific requirements but still show alignment).",
