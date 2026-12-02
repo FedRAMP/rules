@@ -4,6 +4,8 @@ This repository contains the machine-readable FedRAMP Consolidated Rules for
 2026. Use it to read, analyze, and integrate structured definitions, process
 rules, and security indicators.
 
+> The main branch in this repository is the source of truth for the latest rules.
+
 ## Repository Contents
 
 - [fedramp-consolidated-rules.json](fedramp-consolidated-rules.json) is the
