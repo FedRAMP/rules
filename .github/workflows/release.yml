@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Preview Release Notes, ZIP Assets, and Pages Without Publishing
+        description: Preview Release Notes and ZIP Assets Without Publishing
         type: boolean
         required: true
         default: true
@@ -34,6 +34,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Install Profile Exporter Dependencies
+        working-directory: tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/release-bun" bun@1.4.4
+          bun_bin="$RUNNER_TEMP/release-bun/node_modules/.bin"
+          "$bun_bin/bun" install --frozen-lockfile
+          echo "$bun_bin" >> "$GITHUB_PATH"
       - name: Install Python Release Dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/release-venv"
@@ -67,20 +74,13 @@ jobs:
             extra_args+=(--force)
           fi
           "$RUNNER_TEMP/release-venv/bin/python" tools/release/release.py "${extra_args[@]}" \
-            --output "$RUNNER_TEMP/release" --pages "$RUNNER_TEMP/pages" \
+            --output "$RUNNER_TEMP/release" \
             --commit "$RELEASE_SHA" --ref "$RELEASE_REF" --repository "$RELEASE_REPOSITORY"
       - name: Upload Release Notes and ZIP Preview
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Rules Release Preview Files
           path: ${{ runner.temp }}/release/
-          if-no-files-found: error
-          retention-days: 14
-      - name: Upload Minified Pages Preview Files
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: Minified Pages Preview Files
-          path: ${{ runner.temp }}/pages/
           if-no-files-found: error
           retention-days: 14
 
@@ -98,6 +98,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Install Profile Exporter Dependencies
+        working-directory: tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/release-bun" bun@1.4.4
+          bun_bin="$RUNNER_TEMP/release-bun/node_modules/.bin"
+          "$bun_bin/bun" install --frozen-lockfile
+          echo "$bun_bin" >> "$GITHUB_PATH"
       - name: Install Python Release Dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/release-venv"
@@ -115,41 +122,5 @@ jobs:
             extra_args+=(--force)
           fi
           "$RUNNER_TEMP/release-venv/bin/python" tools/release/release.py "${extra_args[@]}" \
-            --output "$RUNNER_TEMP/release" --pages "$RUNNER_TEMP/pages" \
+            --output "$RUNNER_TEMP/release" \
             --commit "$RELEASE_SHA" --ref "$RELEASE_REF" --repository "$RELEASE_REPOSITORY" --publish
-      - name: Upload Complete Versioned Pages Collection
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: ${{ runner.temp }}/pages
-
-  deploy:
-    name: Deploy Versioned Rules to Pages
-    needs: publish
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy Versioned JSON to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
-        with:
-          timeout: 480000
-      - name: Report GitHub Pages Deployment Result
-        if: ${{ always() }}
-        env:
-          DEPLOY_RESULT: ${{ steps.deployment.outcome }}
-          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
-        run: |
-          {
-            printf '## GitHub Pages Deployment Result\n\nResult: %s\n\n' "$DEPLOY_RESULT"
-            if [[ "$DEPLOY_RESULT" == success ]]; then
-              printf 'Pages URL: %s\n' "$PAGE_URL"
-            else
-              printf 'The release and 2026 tag were published, but Pages deployment failed. Rerun this workflow at the same commit to repair distribution.\n'
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"

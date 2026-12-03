@@ -1,133 +1,36 @@
-# Instructions For Information Analysis
+# Instructions for rules analysis
 
-## Start Here
+For a provider question, download the JSON for the certification type and class from [Latest Rules](https://www.fedramp.gov/2026/sources/rules/). The same page lists definitions and the consolidated dataset for other actors or cross-profile analysis. Use the [narrative index](https://www.fedramp.gov/2026/llms.txt) for process guidance. The [agent guide](https://www.fedramp.gov/2026/sources/#agents) explains how to read and cite the two sources together.
 
-Use these two authoritative files:
+For analysis of the consolidated source, use the [consolidated rules](fedramp-consolidated-rules.json) and [Draft 2020-12 schema](schemas/fedramp-consolidated-rules.schema.json) from the revision under review. For a branch question, use the checkout. Upstream `main` holds the latest rules source. To reproduce a published release, use the rules and schema from its release ZIP. Record the release name (`info.meta.baseline` + `.v` + `info.version`), `info.last_updated`, and the commit when comparing revisions.
 
-- [fedramp-consolidated-rules.json](fedramp-consolidated-rules.json): the
-  FedRAMP Consolidated Rules for 2026, including definitions and indicators.
-- [schemas/fedramp-consolidated-rules.schema.json](schemas/fedramp-consolidated-rules.schema.json):
-  the expected data shape and allowed values, using JSON Schema Draft 2020-12.
+Analysis is read-only by default. For consolidated data, parse the JSON and validate it against the matching consolidated schema before relying on automated results. If validation fails or cannot run, identify the limitation. For edits, tooling work, or a branch changelog, follow the [maintenance instructions](tools/AGENTS-TOOLS.md).
 
-Default to read-only analysis. Parse the JSON with a real JSON parser and
-validate it against the local schema before relying on automated analysis.
-If validation fails or cannot be run, disclose that limitation and avoid
-unsupported conclusions. Read the relevant entries with their surrounding
-metadata; this guide is a navigation aid, not a substitute for the source.
+## Find a record
 
-The `tools/` directory is only relevant to FedRAMP developers during project
-maintenance; most users and information-analysis agents should ignore it.
-For maintenance tasks, including edits, tooling support, or branch changelogs,
-first read [tools/AGENTS-TOOLS.md](tools/AGENTS-TOOLS.md).
+IDs are object keys. Read the entire entry and its enclosing metadata.
 
-## Locate The Information
+| Collection | Lookup path | Read with the entry |
+| --- | --- | --- |
+| Dataset | `info` | Release metadata, profiles, and any default artifacts |
+| Definitions | `FRD.data.<bucket>.<id>` | `FRD.info`, term, definition, aliases (`alts`), notes, references |
+| Process rules | `FRR.<process>.data.<bucket>.<subset>.<id>` | Process `info`, subset declaration, rule audience and supporting information |
+| Key Security Indicators | `KSI.<theme>.indicators.<id>` | Theme status, capability statement and effective force |
+| Rev5 controls, when present | `CTL.<family>.<id>` | Guidance, parameters, class forces and annual assessment flags |
 
-The schema requires four top-level sections; the current dataset also includes
-the optional `CTL` section:
+For example, `jq -e '.FRR.AFC.data.all.FRP["AFC-FRP-VRE"]' fedramp-consolidated-rules.json` retrieves the complete rule. Use the dataset's definition where a term is defined.
 
-| Section          | Contents                                                                | Lookup path                                                    |
-| ---------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `info`           | Dataset title, description, version, update date, and default artifacts | `info`                                                         |
-| `FRD`            | Controlled definitions and their metadata                               | `FRD.data.<applicability>.<definition ID>`                     |
-| `FRR`            | Process documents, requirements, and recommendations                    | `FRR.<process>.data.<applicability>.<subset>.<requirement ID>` |
-| `KSI`            | Security themes and indicators                                          | `KSI.<theme>.indicators.<indicator ID>`                        |
-| `CTL` (optional) | Control guidance and parameters                                         | `CTL.<family>.<control ID>`                                    |
+## Interpret a rule
 
-For `CTL`, read each control's common `guidance` and `parameters` and any
-`varies_by_class` entries. Schema support does not imply that every optional
-field or class variant is populated; inspect the JSON before drawing conclusions.
+1. Identify the certification type, path, class, affected party, and date relevant to the question. For FRD and FRR, read shared `all` content and the matching `20x` or `rev5` bucket. The certification type value for Rev5 is `Rev5`.
+2. For FRR, start with the common subset declaration under `info.subsets`. For rules in a framework bucket, also read that framework’s subset declaration. Check the subset’s `applicability.types`, `paths`, `classes`, and `affects`, and the rule’s own `affects`. A class-level `applicable` value of true includes that class, false excludes it, and omission inherits subset membership.
+3. Read FRD/FRR document status and effective metadata (common or framework-specific), or theme status for KSI. Distinguish required, optional, and future adoption. Check obtain, maintain, optional-adoption, and grace dates, comments and warnings, and any entry or class effective date.
+4. For FRR and KSI, resolve each field from the selected lowercase class entry in `varies_by_class`. A supplied field replaces the entire common value, including a list or object. Omitted fields inherit common content. Read the resulting statement, force, timeframes, supporting information, and artifacts together. Use dataset default artifacts only when present. Each applicable FRR class and each KSI class A–D requires an effective statement and force. [Worked examples and class metadata](README.md#class-specific-metadata)
+5. Preserve the force of the statement. MUST and MUST NOT are binding, SHOULD and SHOULD NOT allow justified exceptions, and MAY permits a choice. A secondary obligation can depend on taking that choice. For example, if a provider MAY do X and MUST do Y if it does X, Y is required only when the provider chooses X.
+6. For CTL, compare each B–D force with the class control list in `FRR.FRC.data.rev5.CSF.FRC-CSF-BSL` and each annual flag with the corresponding list in `FRR.IVV.data.rev5.CSF.IVV-CSF-AIA`. Both lists are at `varies_by_class.<class>.rev5_controls_list`. A false annual flag means the control is absent from that list. Preserve common and class-specific guidance and parameters. [Control IDs, enhancements, and assessment flags](README.md#rev5-control-metadata)
 
-**Definitions:** IDs follow `FRD-XXX`, such as `FRD-ACV`. Read `term`,
-`definition`, `alts`, and any notes or references. Use the FRD meaning whenever
-a defined term appears in a rule or indicator; use plain-language meaning when
-no definition exists. Shared definitions are in `FRD.data.all`; the schema also
-allows framework-specific definitions in `FRD.data.20x` and `FRD.data.rev5`.
-Definition IDs are object keys, not an `id` field in each definition.
+Cite the stable ID and JSON path for each finding. For a system review, identify the configuration, records, tests, or other evidence supporting the finding and say what remains unknown. Schema validation checks stored data. Applicability, CTL agreement with source rules, and implementation evidence each need their own checks.
 
-**Process rules:** Process keys include `VDR`, `FRC`, `CCM`, and `SCN`.
-Each process has `info` metadata and a `data` tree. Subsets identify actors,
-scopes, or process buckets. Requirement IDs follow `PROCESS-SUBSET-KEY`, with
-three-character segments; the final segment can contain letters or digits.
-For example, `AFC-FRP-VRE` is at `FRR.AFC.data.all.FRP.AFC-FRP-VRE`.
-Requirement IDs are object keys.
+## Narrative guidance
 
-**Security indicators:** Theme keys include `IAM`, `CNA`, `MLA`, and `SCR`.
-Indicator IDs follow `KSI-THEME-KEY`, such as `KSI-CED-RAT` at
-`KSI.CED.indicators.KSI-CED-RAT`. Theme metadata, including `status`, lives
-directly on the theme. KSI does not use FRR's `info`/`data`/subset hierarchy,
-and KSI indicators and their class variants do not have a `force` field.
-
-## Interpret Applicability And Meaning
-
-1. **State the scope.** Record `info.version` and `info.last_updated`, the
-   framework (`20x` or `rev5`), certification path, service class, actor, and
-   relevant date. Identify unknowns that could change the answer.
-2. **Include shared content.** For FRD and FRR, consider `all` plus the matching
-   framework bucket when present. `all` means shared across frameworks, not
-   universally applicable to every actor or class. Resolve FRR subsets from
-   common `info.subsets` plus matching `info.20x.subsets` or
-   `info.rev5.subsets`. Read their descriptions and `applicability.types`,
-   `paths`, `classes`, and `affects`, together with each requirement's `affects`.
-   Preserve schema vocabulary and case: for example, the bucket `rev5` differs
-   from the certification type value `Rev5`.
-3. **Check status and timing.** FRD and FRR status is under their document
-   `info.status`; KSI status is `KSI.<theme>.status`. Distinguish `stable`,
-   `placeholder`, and `empty`. For FRD and FRR, effective metadata is either
-   common `info.effective` or paired `info.20x.effective` and
-   `info.rev5.effective`. Read `is` (`required`, `optional`, or `no`), comments,
-   warnings, and the separate obtain, maintain, optional-adoption, and grace
-   dates. Check entry-level and class-specific `effective_date` where present.
-   Neither `stable` nor an update date alone establishes current applicability.
-4. **Select the statement shape.** FRR has either top-level `statement` and
-   `force`, or `varies_by_class` with statements and forces inside each class.
-   KSI has either a top-level `statement` or class-specific statements.
-   Class keys are lowercase `a`, `b`, `c`, and `d`; not all are necessarily
-   present. Do not invent missing variants or copy another class's statement.
-   Read class-specific following information, notes, artifacts, control lists,
-   effective dates, and timeframes where the schema permits them, together with
-   the entry's common information.
-5. **Respect the force.** In FRR, `MUST` and `MUST NOT` are hard requirements;
-   `SHOULD` and `SHOULD NOT` are expected practices with possible justified
-   exceptions; `MAY` is optional or permitted behavior. Interpret KSI through
-   its capability statement and applicable process rules without inventing a
-   normative force.
-6. **Read the supporting details.** Include following information and bullets,
-   notes, examples, corrective actions, notifications, references, related IDs,
-   and timeframes as relevant. Consult `info.default_artifacts.FRR` or
-   `info.default_artifacts.KSI` and applicable entry/class `artifacts` buckets
-   (`all`, `20x`, `rev5`). Control mappings and artifact lists are analysis
-   signals; they do not replace the statement or prove implementation.
-
-## Produce Traceable Analysis
-
-Cite stable definition, rule, or indicator IDs and relevant JSON paths for each
-finding, mapping, or recommendation. For document or dataset metadata, cite its
-exact path. Resolve related IDs and terms from the dataset instead of guessing.
-
-When reviewing a system, codebase, infrastructure configuration, or operational
-process, map IDs to concrete evidence such as configuration, access controls,
-logs, tests, policies, or runbooks. State evidence found, evidence missing, and
-conclusions inferred, with assumptions, confidence, and next actions where
-useful. Prefer narrowly scoped findings; do not claim compliance from silence
-or from a control mapping alone.
-
-## Additional Context
-
-Use these resources when the analysis needs information beyond this dataset:
-
-- [FedRAMP/2026](https://github.com/fedramp/2026): narrative text and the website
-  project accompanying the structured rules.
-- [FedRAMP/2026-markdown](https://github.com/fedramp/2026-markdown): generated
-  Markdown combining structured rules and narrative text for reading and AI
-  ingestion; `_sources.json` records the source commits.
-- [FedRAMP community discussions](https://github.com/FedRAMP/community/discussions/):
-  community questions, announcements, and discussion.
-- [FedRAMP 2026 discussions](https://github.com/FedRAMP/2026/discussions/):
-  discussion associated with the 2026 project.
-- [FedRAMP Help](https://help.fedramp.gov): help articles and support information.
-
-Cite the specific page, discussion, or comment when using external context,
-and distinguish participant opinions or proposals from published requirements.
-Compare source commits and dates with the dataset version; generated content
-and discussions may describe a different revision. Report discrepancies rather
-than silently replacing local rule content with external text.
+For a site branch or an unpublished page, read the Markdown under `content/` at the revision being analyzed. For a published site version that includes the narrative exports, use the [LLM index](https://www.fedramp.gov/2026/llms.txt) to find guidance or search the [full narrative text](https://www.fedramp.gov/2026/llms-full.txt). The site builds the full text from manually maintained Markdown in source-path order. Each entry includes its source path, title, and published URL. Cite that page when using its guidance.

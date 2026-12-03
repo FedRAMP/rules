@@ -20,9 +20,18 @@ RULES = f"{BASE}.json"
 SCHEMA = f"{BASE}.schema.json"
 MIN_RULES = f"{BASE}.min.json"
 MIN_SCHEMA = f"{BASE}.schema.min.json"
-FILES = {RULES, SCHEMA, MIN_RULES, MIN_SCHEMA}
-VERSION = re.compile(r"2026\.\d{2}\.\d{2}(?:\.\d{2,})?")
+CORE_FILES = {RULES, SCHEMA, MIN_RULES, MIN_SCHEMA}
+EXPORTS = {'fedramp-definitions': ('definitions',)}
+for framework, classes in [('rev5', 'bcd'), ('20x', 'abc')]:
+    for cls in classes:
+        EXPORTS[f'{framework}/fedramp-providers-{framework}-class-{cls}-rules'] = (framework, cls)
+FILES = CORE_FILES | {stem + suffix for stem in EXPORTS for suffix in ('.json', '.min.json')}
+MINOR = re.compile(r"[0-9]{2}")
+# Older combined identifiers could exceed two digits. Keep their archives readable.
+RELEASE_NAME = re.compile(r"([A-Za-z0-9][A-Za-z0-9_-]*)\.v([0-9]{2}|[1-9][0-9]{2,})")
+DATED_VERSION = re.compile(r"2026\.\d{2}\.\d{2}(?:\.\d{2,})?")
 MAX_FILE = 50 * 1024 * 1024
+MAX_ARCHIVE = 200 * 1024 * 1024
 
 
 def require(condition, message):
@@ -59,11 +68,36 @@ def json_load(data):
 
 
 def version_key(version):
-    require(isinstance(version, str) and VERSION.fullmatch(version),
-            f"Invalid 2026 version: {version!r}")
+    require(isinstance(version, str), f"Invalid 2026 version: {version!r}")
+    minor = RELEASE_NAME.fullmatch(version)
+    if minor:
+        return (1, minor[1], int(minor[2]))
+    require(DATED_VERSION.fullmatch(version), f"Invalid 2026 version: {version!r}")
     parts = tuple(map(int, version.split('.')))
     dt.date(*parts[:3])
-    return parts[:3] + (parts[3] if len(parts) == 4 else 0,)
+    return (0, *parts[:3], parts[3] if len(parts) == 4 else 0)
+
+
+def release_name(info, *, historical=False):
+    version = info.get('version')
+    if historical and isinstance(version, str) and not MINOR.fullmatch(version):
+        version_key(version)
+        return version
+    require(isinstance(version, str) and MINOR.fullmatch(version),
+            'info.version must be a two-digit string such as "33"')
+    meta = info.get('meta')
+    baseline = meta.get('baseline') if isinstance(meta, dict) else None
+    require(isinstance(baseline, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*', baseline),
+            'info.meta.baseline must be a release tag component such as CR26')
+    return f'{baseline}.v{version}'
+
+
+def validate_update_date(version, value):
+    require(isinstance(value, str), "last_updated must be a quoted date")
+    date = dt.date.fromisoformat(value)
+    require(value == date.isoformat(), "Expected YYYY-MM-DD for last_updated")
+    if DATED_VERSION.fullmatch(version):
+        require(version[:10].replace('.', '-') == value, "Version and last_updated dates differ")
 
 
 def minify(data):
@@ -71,15 +105,15 @@ def minify(data):
                       allow_nan=False).encode('utf-8')
 
 
-def validate(rules, schema, version):
+def validate(rules, schema, version, *, historical=False):
     document, contract = json_load(rules), json_load(schema)
     Draft202012Validator.check_schema(contract)
     # Registry has no network retriever: external references cannot fetch resources.
     Draft202012Validator(contract, format_checker=FormatChecker(),
                          registry=Registry()).validate(document)
-    require(document['info']['version'] == version, "Archive/dataset version mismatch")
-    date = dt.date.fromisoformat(document['info']['last_updated'])
-    require(date == dt.date(*version_key(version)[:3]), "Version and last_updated dates differ")
+    require(release_name(document['info'], historical=historical) == version, "Archive/dataset version mismatch")
+    version_key(version)
+    validate_update_date(version, document['info']['last_updated'])
     return document
 
 
@@ -95,13 +129,14 @@ def changelog_entries(path, info, publish):
                 "Missing required changelog fields")
         require(set(entry) <= {'version', 'last_updated', 'release', 'rules', 'schema',
                                'tooling', 'contributors'}, "Unknown changelog fields")
+        # Bare two-digit entries belong to the active dataset baseline.
+        if isinstance(entry['version'], str) and MINOR.fullmatch(entry['version']):
+            entry['version'] = release_name({**info, 'version': entry['version']})
         key = version_key(entry['version'])
         require(previous is None or previous > key, "Versions must be unique and newest first")
         previous = key
         require(type(entry['release']) is bool, "release must be a boolean")
-        require(isinstance(entry['last_updated'], str), "last_updated must be a quoted string")
-        require(dt.date.fromisoformat(entry['last_updated']) == dt.date(*key[:3]),
-                "Changelog date must match version date")
+        validate_update_date(entry['version'], entry['last_updated'])
         for field in ('rules', 'schema', 'tooling', 'contributors'):
             values = entry.get(field, [])
             require(isinstance(values, list) and all(isinstance(x, str) and x.strip() for x in values),
@@ -109,7 +144,7 @@ def changelog_entries(path, info, publish):
         require(all(re.fullmatch(r'@[A-Za-z0-9][A-Za-z0-9-]*', x)
                     for x in entry.get('contributors', [])), "Invalid contributor handle")
     current = entries[0]
-    require(current['version'] == info['version'] and current['last_updated'] == info['last_updated'],
+    require(current['version'] == release_name(info) and current['last_updated'] == info['last_updated'],
             "Newest changelog metadata must match rules JSON")
     require(not publish or current['release'], "Real publication requires release: true")
     included = [current]
@@ -141,15 +176,26 @@ def render_notes(entries):
     return '\n'.join(lines)
 
 
-def make_zip(rules, schema):
-    version = json_load(rules)['info']['version']
-    version_key(version)
+def export_datasets(root):
+    datasets = {}
+    for stem, args in EXPORTS.items():
+        result = subprocess.run(['bun', 'tools/export-profile.ts', *args], cwd=root,
+                                stdout=subprocess.PIPE, check=True)
+        datasets[stem] = result.stdout
+    return datasets
+
+
+def make_zip(rules, schema, datasets):
+    version = release_name(json_load(rules)['info'], historical=True)
     prefix = f'fcr-{version}/'
     buffer = io.BytesIO()
+    members = {RULES: rules, SCHEMA: schema, MIN_RULES: minify(rules), MIN_SCHEMA: minify(schema)}
+    for stem, data in datasets.items():
+        members[stem + '.json'] = data
+        members[stem + '.min.json'] = minify(data)
     # Fixed timestamps, permissions and stored bytes make reruns byte-identical.
     with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_STORED) as archive:
-        for name, data in [(RULES, rules), (SCHEMA, schema),
-                           (MIN_RULES, minify(rules)), (MIN_SCHEMA, minify(schema))]:
+        for name, data in members.items():
             item = zipfile.ZipInfo(prefix + name, date_time=(1980, 1, 1, 0, 0, 0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
@@ -157,23 +203,31 @@ def make_zip(rules, schema):
     return buffer.getvalue()
 
 
-def read_zip(data, version):
+def read_zip(data, version, *, historical=False):
     version_key(version)
-    require(len(data) <= MAX_FILE * 4, "Release ZIP too large")
+    require(len(data) <= MAX_ARCHIVE, "Release ZIP too large")
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         names = archive.namelist()
-        # Retain support for previously published four-file, root-level ZIPs.
-        prefix = '' if set(names) == FILES else f'fcr-{version}/'
-        require(len(names) == len(FILES) and set(names) == {prefix + name for name in FILES},
+        prefix = f'fcr-{version}/'
+        expected = FILES
+        if historical and len(names) == len(CORE_FILES):
+            expected = CORE_FILES
+            if set(names) == CORE_FILES:
+                prefix = ''
+        require(len(names) == len(expected) and set(names) == {prefix + name for name in expected},
                 "Unexpected ZIP contents")
+        require(sum(item.file_size for item in archive.infolist()) <= MAX_ARCHIVE,
+                "Uncompressed release ZIP too large")
         for item in archive.infolist():
             require(item.file_size <= MAX_FILE and not item.is_dir() and
                     (item.external_attr >> 16) & 0o170000 in (0, 0o100000),
                     "Unsafe or oversized ZIP entry")
-        files = {name: archive.read(prefix + name) for name in FILES}
-    validate(files[RULES], files[SCHEMA], version)
-    require(files[MIN_RULES] == minify(files[RULES]) and
-            files[MIN_SCHEMA] == minify(files[SCHEMA]), "Minified files differ from originals")
+        files = {name: archive.read(prefix + name) for name in expected}
+    validate(files[RULES], files[SCHEMA], version, historical=historical)
+    for name in sorted(expected):
+        if name.endswith('.min.json'):
+            original = name.removesuffix('.min.json') + '.json'
+            require(files[name] == minify(files[original]), f'Minified file differs from original: {name}')
     return files
 
 
@@ -183,13 +237,14 @@ def prepare(root, output, commit, publish=False, ref=''):
     rules = (root / RULES).read_bytes()
     schema = (root / 'schemas' / SCHEMA).read_bytes()
     info = json_load(rules)['info']
-    validate(rules, schema, info['version'])
+    version = release_name(info)
+    validate(rules, schema, version)
     entries = changelog_entries(root / 'CHANGELOG.yml', info, publish)
     output.mkdir(parents=True, exist_ok=True)
-    filename = f"{BASE}-{info['version']}.zip"
-    (output / filename).write_bytes(make_zip(rules, schema))
+    filename = f"{BASE}-{version}.zip"
+    (output / filename).write_bytes(make_zip(rules, schema, export_datasets(root)))
     (output / 'release-notes.md').write_text(render_notes(entries))
-    manifest = dict(version=info['version'], commit=commit, asset=filename,
+    manifest = dict(version=version, commit=commit, asset=filename,
                     included_versions=[entry['version'] for entry in entries])
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return manifest
@@ -255,7 +310,7 @@ class GitHub:
         if allow_unfinished and asset['state'] != 'uploaded':
             return None
         require(asset['state'] == 'uploaded', f'Incomplete asset on {version}')
-        require(asset['size'] <= MAX_FILE * 4, 'Release asset too large')
+        require(asset['size'] <= MAX_ARCHIVE, 'Release asset too large')
         return self.api(f"releases/assets/{asset['id']}", binary=True)
 
     def upload(self, version, path, replace=False):
@@ -264,52 +319,13 @@ class GitHub:
                        check=True, timeout=120)
 
 
-def write_pages(directory, archives):
-    require(not directory.exists() or not any(directory.iterdir()), 'Pages output must be empty')
-    directory.mkdir(parents=True, exist_ok=True)
-    latest = max(archives, key=version_key)
-    for version, files in archives.items():
-        (directory / f'{BASE}-{version}.json').write_bytes(files[MIN_RULES])
-        (directory / f'{BASE}-{version}.schema.json').write_bytes(files[MIN_SCHEMA])
-    (directory / f'{BASE}-2026.json').write_bytes(archives[latest][MIN_RULES])
-    (directory / f'{BASE}-2026.schema.json').write_bytes(archives[latest][MIN_SCHEMA])
-    lines = [
-        '<!doctype html>',
-        '<html lang="en">',
-        '<head>',
-        '<meta charset="utf-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<title>FedRAMP Consolidated Rules for 2026</title>',
-        '</head>',
-        '<body>',
-        '<h1>FedRAMP Consolidated Rules for 2026</h1>',
-        '<p>Download the machine-readable rules and their JSON Schema. All JSON files are minified.</p>',
-        '<h2>Current Release</h2>',
-        f'<p>Version {latest}. These links update when a new release is published.</p>',
-        '<ul>',
-    ]
-    for suffix in ('.json', '.schema.json'):
-        name = f'{BASE}-2026{suffix}'
-        lines.append(f'<li><a href="{name}">{name}</a></li>')
-    lines += ['</ul>', '<h2>Versioned Releases</h2>',
-              '<p>Use these links to pin a specific release.</p>']
-    for version in sorted(archives, key=version_key, reverse=True):
-        lines += [f'<h3>{version}</h3>', '<ul>']
-        for suffix in ('.json', '.schema.json'):
-            name = f'{BASE}-{version}{suffix}'
-            lines.append(f'<li><a href="{name}">{name}</a></li>')
-        lines.append('</ul>')
-    lines += ['</body>', '</html>']
-    (directory / 'index.html').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-
-
-def publish(github, output, pages, dry_run=False, force=False):
+def publish(github, output, *, dry_run=False, force=False):
     manifest = json_load((output / 'manifest.json').read_bytes())
     version, commit = manifest['version'], manifest['commit']
     key = version_key(version)
     notes = (output / 'release-notes.md').read_text()
     candidate = (output / manifest['asset']).read_bytes()
-    archives = {version: read_zip(candidate, version)}
+    read_zip(candidate, version)
     existing = github.api(f'releases/tags/{version}', optional=True)
     target = github.tag(version)
     require(force or target in (None, commit), 'Existing version tag points to a different commit')
@@ -325,7 +341,7 @@ def publish(github, output, pages, dry_run=False, force=False):
     published_commits = set()
     for release in github.releases():
         name = release['tag_name']
-        if release['draft'] or release['prerelease'] or not VERSION.fullmatch(name):
+        if release['draft'] or release['prerelease'] or not (RELEASE_NAME.fullmatch(name) or DATED_VERSION.fullmatch(name)):
             continue
         require(version_key(name) <= key, 'A newer version is already published; refusing rollback')
         release_commit = github.tag(name)
@@ -335,17 +351,16 @@ def publish(github, output, pages, dry_run=False, force=False):
         if name != version:
             data = github.asset(release, name)
             require(data is not None, f'Missing historical ZIP: {name}')
-            archives[name] = read_zip(data, name)
+            read_zip(data, name, historical=True)
     alias = github.tag('2026')
     # A deleted release can leave its moving tag behind. Explicit force mode
     # repairs that orphan too, after the newer-release check above has passed.
     require(force or alias is None or alias == commit or alias in published_commits,
             '2026 tag does not point to a known release; use force replacement to repair it')
-    write_pages(pages, archives)  # Complete validation and Pages staging before mutation.
     if dry_run:
-        replacement = (f' Force replacement enabled for {version}: dated tag, release notes, ZIP, '
-                       '2026 alias and Pages would be reissued.' if force else '')
-        return ('Dry run: validated notes, ZIP and Pages preview; no tags, releases or deployments changed.'
+        replacement = (f' Force replacement enabled for {version}: version tag, release notes, ZIP, '
+                       'and 2026 tag would be reissued.' if force else '')
+        return ('Dry run: validated release notes and ZIP.'
                 + replacement)
     if force and existing:
         # Withdraw the mutable release while replacing its content; retain its ID.
@@ -373,7 +388,7 @@ def publish(github, output, pages, dry_run=False, force=False):
     elif alias != commit:
         github.api('git/refs/tags/2026', 'PATCH', {'sha': commit, 'force': True})
     action = 'force-replaced' if force else 'published'
-    return f'Release {version} {action} and 2026 tag updated. Pages deployment is pending.'
+    return f'Release {version} {action} and 2026 tag updated.'
 
 
 def summary(output, status):
@@ -394,17 +409,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--pages', type=Path, required=True)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--ref', default='')
     parser.add_argument('--repository', required=True)
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--force', action='store_true',
-                        help='Replace the selected version, including its dated tag, notes and ZIP')
+                        help='Replace the selected version, including its version tag, notes and ZIP')
     args = parser.parse_args()
     try:
         prepare(args.root, args.output, args.commit, args.publish, args.ref)
-        status = publish(GitHub(args.repository), args.output, args.pages, dry_run=not args.publish, force=args.force)
+        status = publish(GitHub(args.repository), args.output, dry_run=not args.publish, force=args.force)
         summary(args.output, status)
     except Exception as error:
         status = f'Failed: {error}. Publication may be partial if this was a real run; inspect tags/releases and rerun the same commit.'

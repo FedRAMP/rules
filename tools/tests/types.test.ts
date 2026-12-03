@@ -11,20 +11,18 @@ import type {
 // Compile-time regressions: these must not become accepted public shapes again.
 type Assert<T extends true> = T;
 type TypeContracts = [
-  Assert<"force" extends keyof KsiIndicator ? false : true>,
+  Assert<"force" extends keyof KsiIndicator ? true : false>,
   Assert<"theme" extends keyof KsiTheme ? false : true>,
   Assert<{} extends Pick<KsiTheme, "status"> ? false : true>,
   Assert<KsiIndicator[] extends KsiTheme["indicators"] ? false : true>,
   Assert<
     "a" extends keyof NonNullable<ControlData["varies_by_class"]> ? false : true
   >,
-  Assert<{} extends NonNullable<Requirement["varies_by_class"]> ? false : true>,
+  Assert<"varies_by_class" extends keyof KsiIndicator ? true : false>,
+  Assert<"force_by_class" extends keyof KsiIndicator ? false : true>,
+  Assert<"applicability" extends keyof Requirement ? false : true>,
   Assert<
-    { b: { statement: string } } extends NonNullable<
-      KsiIndicator["varies_by_class"]
-    >
-      ? false
-      : true
+    "g" extends keyof NonNullable<Requirement["varies_by_class"]> ? false : true
   >,
 ];
 
@@ -40,7 +38,8 @@ test("typed definitions, class variants, artifacts, metadata, and controls satis
     info: {
       title: "Test",
       description: "Typed fixture",
-      version: "1",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-10-31",
       default_artifacts: { FRR: [], KSI: [] },
     },
@@ -125,20 +124,27 @@ test("typed definitions, class variants, artifacts, metadata, and controls satis
           "KSI-TST-ONE": {
             name: "Indicator",
             statement: "A capability.",
+            varies_by_class: {
+              a: { force: "MAY" },
+              b: { force: "MUST" },
+              c: { force: "MUST" },
+              d: { force: "MUST" },
+            },
             controls: [],
             updated,
           },
           "KSI-TST-TWO": {
-            name: "Variants",
+            name: "Class-specific force",
+            statement: "A capability.",
+            varies_by_class: {
+              a: { force: "MAY" },
+              b: { force: "SHOULD" },
+              c: { force: "MUST" },
+              d: { force: "MUST" },
+            },
             controls: [],
             updated,
-            varies_by_class: {
-              b: {
-                statement: "A capability.",
-                artifacts: { "20x": ["Evidence"] },
-              },
-              c: { statement: "A capability." },
-            },
+            artifacts: { "20x": ["Evidence"] },
           },
         },
       },
@@ -147,8 +153,14 @@ test("typed definitions, class variants, artifacts, metadata, and controls satis
       AC: {
         "AC-01": {
           guidance: ["Guidance"],
+          assess_yearly_by_class: { b: false, c: true, d: true },
           varies_by_class: {
-            b: { parameters: [{ parameterId: "p1", value: "value" }] },
+            b: {
+              force: "MUST",
+              parameters: [{ parameterId: "p1", value: "value" }],
+            },
+            c: { force: "MUST" },
+            d: { force: "MUST" },
           },
           updated,
         },

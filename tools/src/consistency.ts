@@ -1,3 +1,9 @@
+import { collectControlMetadataIssues } from "./control-metadata";
+import {
+  getApplicableClasses,
+  getRuleSubsets,
+  resolveClassContent,
+} from "./class-content";
 import { visitIndicators, visitRequirements } from "./traversal";
 import { loadSchemaDocument } from "./rules";
 import {
@@ -9,6 +15,7 @@ import { findArrayItemOrderRule, loadOrderConfig } from "./order-config";
 import type {
   AffectedParty,
   ClassKey,
+  ClassName,
   DefinitionEntry,
   FrrSubsetDefinition,
   KsiIndicator,
@@ -107,6 +114,10 @@ export function collectConsistencyChecks(
 ): ConsistencyCheck[] {
   return [
     {
+      title: "Rev5 control metadata",
+      issues: collectControlMetadataIssues(document),
+    },
+    {
       title: "Unique rule IDs",
       issues: collectDuplicateRuleIdIssues(document),
     },
@@ -125,6 +136,14 @@ export function collectConsistencyChecks(
     {
       title: "FRR subset applicability affects",
       issues: collectFrrSubsetApplicabilityAffectsIssues(document),
+    },
+    {
+      title: "FRR additional applicability redundancy",
+      issues: collectFrrAdditionalApplicabilityIssues(document),
+    },
+    {
+      title: "FRR class-variant applicability",
+      issues: collectFrrClassVariantApplicabilityIssues(document),
     },
     {
       title: "Audit history consistency",
@@ -628,6 +647,61 @@ function collectFrrInfoSubsetEntries(
   return entries;
 }
 
+export function collectFrrClassVariantApplicabilityIssues(
+  document: RulesDocument,
+): ConsistencyIssue[] {
+  const issues: ConsistencyIssue[] = [];
+  for (const { requirement, location } of collectRequirementEntries(document)) {
+    const classes = getApplicableClasses(
+      requirement,
+      getRuleSubsets(document, location),
+    );
+    for (const name of classes) {
+      const key = name.toLowerCase() as ClassKey;
+      const content = resolveClassContent(requirement, key);
+      const missing = ["statement", "force"].filter(
+        (field) => typeof content[field as "statement" | "force"] !== "string",
+      );
+      if (missing.length)
+        issues.push(
+          issue(
+            `${location}.varies_by_class.${key}`,
+            `Class ${name} is applicable but has no effective ${missing.join(" or ")} after inheritance.`,
+          ),
+        );
+    }
+  }
+  return issues;
+}
+
+export function collectFrrAdditionalApplicabilityIssues(
+  document: RulesDocument,
+): ConsistencyIssue[] {
+  const issues: ConsistencyIssue[] = [];
+  for (const { requirement, location } of collectRequirementEntries(document)) {
+    const subsets = getRuleSubsets(document, location);
+    const inherited = new Set(
+      subsets.flatMap((subset) => subset.applicability.classes),
+    );
+    for (const [key, variant] of Object.entries(
+      requirement.varies_by_class ?? {},
+    )) {
+      if (
+        variant.applicable === true &&
+        inherited.has(key.toUpperCase() as ClassName)
+      ) {
+        issues.push(
+          issue(
+            `${location}.varies_by_class.${key}.applicable`,
+            `Class ${key.toUpperCase()} is already included by subset applicability.`,
+          ),
+        );
+      }
+    }
+  }
+  return issues;
+}
+
 function collectFrrSubsetRequirementAffects(entry: FrrSubsetDeclarationEntry): {
   affects: string[];
   requirementLocations: string[];
@@ -729,13 +803,14 @@ function compareForces(left: string, right: string): number {
 }
 
 function getRequirementOrderingForce(requirement: Requirement): string | null {
-  if (typeof requirement.force === "string") {
-    return requirement.force;
-  }
-
-  const classForces = Object.values(requirement.varies_by_class ?? {})
-    .map((entry) => entry.force)
-    .filter((force) => typeof force === "string");
+  const classForces = [
+    requirement.force,
+    ...Object.values(requirement.varies_by_class ?? {}).map(
+      (entry) => entry.force,
+    ),
+  ].filter(
+    (force): force is NonNullable<typeof force> => typeof force === "string",
+  );
 
   return classForces.sort(compareForces)[0] ?? null;
 }
@@ -1354,6 +1429,10 @@ function collectRequirementRuleTextParts(
       addTextList(
         `${classLocation}.following_information`,
         classEntry?.following_information,
+      );
+      addTextList(
+        `${classLocation}.following_information_bullets`,
+        classEntry?.following_information_bullets,
       );
     }
   }

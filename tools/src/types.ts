@@ -27,7 +27,6 @@ export type TimeframeType =
   | "months"
   | "years";
 export type Artifacts = Partial<Record<ApplicabilityKey, string[]>>;
-export type ClassVariants<T> = { b: T; c: T } & Partial<Record<"a" | "d", T>>;
 
 export interface UpdatedEntry {
   date: string;
@@ -66,19 +65,6 @@ export interface EffectiveEntry {
   signup_url?: string;
 }
 
-type ScalarTimeframe =
-  | { timeframe_type: TimeframeType; timeframe_num: number }
-  | { timeframe_type?: never; timeframe_num?: never };
-
-type RequirementTimeframe =
-  | (ScalarTimeframe & { timeframe_num_min?: never; timeframe_num_max?: never })
-  | {
-      timeframe_type: TimeframeType;
-      timeframe_num?: never;
-      timeframe_num_min: number;
-      timeframe_num_max: number;
-    };
-
 export interface PainTimeframeEntry {
   timeframe_type: TimeframeType;
   timeframe_num: number;
@@ -90,19 +76,30 @@ export type PainTimeframes = Record<
   Record<string, PainTimeframeEntry>
 >;
 
-export type RequirementLevel = {
-  statement: string;
+export type ContentClassKey = "a" | "b" | "c" | "d";
+export interface ClassContent {
+  statement?: string;
   following_information?: string[];
+  following_information_bullets?: string[];
   rev5_controls_list?: Record<string, string[]>;
   note?: string;
   notes?: string[];
-  force: Force;
+  force?: Force;
   effective_date?: EffectiveDates;
   pain_timeframes?: PainTimeframes;
   artifacts?: Artifacts;
-} & ScalarTimeframe;
-
-export type RequirementByClass = ClassVariants<RequirementLevel>;
+  schema?: RuleSchemaReference;
+  timeframe_type?: TimeframeType;
+  timeframe_num?: number;
+  timeframe_num_min?: number;
+  timeframe_num_max?: number;
+}
+export type RequirementLevel = ClassContent & {
+  applicable?: boolean;
+};
+export type RequirementByClass = Partial<
+  Record<ContentClassKey, RequirementLevel>
+>;
 
 // A deliberately partial view shared by text/history helpers; it is not a
 // declaration of the allowed fields on a KSI indicator or FRR requirement.
@@ -114,7 +111,7 @@ export interface RequirementLike {
   following_information_bullets?: string[];
   terms?: string[];
   updated?: UpdatedEntry[];
-  varies_by_class?: Partial<Record<ClassKey, { statement: string }>>;
+  varies_by_class?: Partial<Record<ContentClassKey, ClassContent>>;
 }
 
 export interface RuleSchemaReference {
@@ -158,29 +155,17 @@ export type Requirement = {
   controls?: string[];
   terms?: string[];
   updated: UpdatedEntry[];
-} & RequirementTimeframe &
-  (
-    | { statement: string; force: Force; varies_by_class?: never }
-    | { statement?: never; force?: never; varies_by_class: RequirementByClass }
-  );
+} & ClassContent & { varies_by_class?: RequirementByClass };
 
-export interface KsiIndicatorLevel {
-  statement: string;
-  artifacts?: Artifacts;
-}
-
-export type KsiIndicator = {
+export type KsiIndicator = ClassContent & {
   name: string;
+  varies_by_class?: Partial<Record<ContentClassKey, ClassContent>>;
   controls: string[];
   reference?: string;
   reference_url?: string;
   updated: UpdatedEntry[];
-  artifacts?: Artifacts;
   terms?: string[];
-} & (
-  | { statement: string; varies_by_class?: never }
-  | { statement?: never; varies_by_class: ClassVariants<KsiIndicatorLevel> }
-);
+};
 
 export interface KsiTheme {
   id: string;
@@ -238,8 +223,19 @@ export interface ControlClassData {
 }
 
 export interface ControlData extends ControlClassData {
-  varies_by_class?: Partial<Record<"b" | "c" | "d", ControlClassData>>;
+  varies_by_class: Record<
+    "b" | "c" | "d",
+    ControlClassData & { force: "MUST" | "MAY" }
+  >;
+  assess_yearly_by_class: Record<"b" | "c" | "d", boolean>;
   updated?: UpdatedEntry[];
+}
+
+export interface DatasetMeta {
+  generated: boolean;
+  baseline: string;
+  source: string;
+  profiles: Partial<Record<"20x" | "rev5", ClassKey[]>>;
 }
 
 export interface RulesDocument {
@@ -248,6 +244,7 @@ export interface RulesDocument {
     description: string;
     version: string;
     last_updated: string;
+    meta: DatasetMeta;
     default_artifacts?: { FRR: string[]; KSI: string[] };
   };
   FRD: {

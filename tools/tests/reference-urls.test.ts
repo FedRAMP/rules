@@ -18,6 +18,17 @@ test("reference URL discovery includes legacy fields and preserves entry paths",
       },
     },
     examples: [{ reference_url: "https://example.com/c" }],
+    varies_by_class: {
+      b: {
+        notification: [
+          { method: "form", target: "https://example.com/form" },
+          { method: "web", target: "HTTP://example.com/notices" },
+          { method: "email", target: "info@example.com" },
+          { method: "varies", target: "varies by provider" },
+        ],
+      },
+    },
+    target: "https://example.com/unrelated",
     schema: { url: "https://example.com/ignored" },
     reference_url_web_name: "ignored",
   };
@@ -31,6 +42,14 @@ test("reference URL discovery includes legacy fields and preserves entry paths",
       url: "https://example.com/b",
     },
     { location: "examples[0].reference_url", url: "https://example.com/c" },
+    {
+      location: "varies_by_class.b.notification[0].target",
+      url: "https://example.com/form",
+    },
+    {
+      location: "varies_by_class.b.notification[1].target",
+      url: "HTTP://example.com/notices",
+    },
   ]);
 });
 
@@ -39,7 +58,7 @@ test("references to the same page share a request and retain every failing locat
   const issues = await collectReferenceUrlIssues(
     {
       first: { reference_url: "https://example.com/missing#one" },
-      second: { referenceurl: "https://example.com/missing#two" },
+      notification: [{ target: "https://example.com/missing#two" }],
     },
     {
       fetchUrl: async (url, init) => {
@@ -55,10 +74,10 @@ test("references to the same page share a request and retain every failing locat
   ]);
   expect(issues.map((issue) => issue.location)).toEqual([
     "first.reference_url",
-    "second.referenceurl",
+    "notification[0].target",
   ]);
   const report = formatReferenceUrlReport(issues);
-  expect(report).toContain("Reference URL validation failed with 2 issues:");
+  expect(report).toContain("Reference URL validation warning: 2 issues:");
   expect(report).toContain("first.reference_url");
   expect(report).toContain("https://example.com/missing#two");
   expect(report).toContain("HTTP 404");

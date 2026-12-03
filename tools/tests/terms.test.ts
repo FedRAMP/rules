@@ -32,7 +32,8 @@ function createTermSyncDocument(ignoreInTerms?: boolean): RulesDocument {
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-09-13",
     },
     FRD: {
@@ -95,10 +96,8 @@ function createTermSyncDocument(ignoreInTerms?: boolean): RulesDocument {
             name: "Test indicator",
             controls: [],
             updated: fixtureHistory(),
-            varies_by_class: {
-              b: { statement: "Providers are required to notify an agency." },
-              c: { statement: "Providers are required to notify an agency." },
-            },
+            statement: "Providers are required to notify an agency.",
+            varies_by_class: { a: { force: "MAY" }, b: { force: "MUST" }, c: { force: "MUST" }, d: { force: "MUST" } },
             terms: [],
           },
         },
@@ -154,10 +153,7 @@ test.each(["all", "20x", "rev5"])(
     const requirement = document.FRR.MAS!.data.all!.CSO!["MAS-CSO-TST"]!;
     const indicator = Object.values(document.KSI.IAM!.indicators)[0]!;
     requirement.terms = ["Agency", "MUST", "Provider"];
-    indicator.varies_by_class = {
-      b: { statement: "This behavior is required." },
-      c: { statement: "This behavior is required." },
-    };
+    indicator.statement = "This behavior is required.";
     indicator.terms = ["MUST"];
 
     const changes = collectTermSyncChanges(document);
@@ -196,7 +192,8 @@ test("definition title fixes update the term without appending to updated histor
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {
@@ -247,7 +244,8 @@ test("term sync updates terms without appending to updated history by default", 
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {
@@ -309,7 +307,8 @@ test("term sync prepends an updated entry when comment mode is enabled", () => {
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {
@@ -375,7 +374,8 @@ test("term sync appends to an existing comment when comment mode is enabled and 
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {

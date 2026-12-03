@@ -12,19 +12,27 @@ import release as r
 
 SHA = 'a' * 40
 OLD_SHA = 'b' * 40
-V = '2026.11.02.01'
+V = 'CR26.v33'
 OLD = '2026.10.01.01'
 SCHEMA = json.dumps({'$schema': 'https://json-schema.org/draft/2020-12/schema',
                      'type': 'object', 'required': ['info']}).encode()
 
 
+def fixture_date(version):
+    if r.RELEASE_NAME.fullmatch(version):
+        return '2026-11-02'
+    return version[:10].replace('.', '-')
+
+
 def rules(version=V):
-    return json.dumps({'info': {'version': version, 'last_updated': version[:10].replace('.', '-')}},
-                      indent=2).encode()
+    info = {'version': version, 'last_updated': fixture_date(version)}
+    if match := r.RELEASE_NAME.fullmatch(version):
+        info.update(version=match[2], meta={'baseline': match[1]})
+    return json.dumps({'info': info}, indent=2).encode()
 
 
 def entry(version=V, released=True):
-    return dict(version=version, last_updated=version[:10].replace('.', '-'), release=released,
+    return dict(version=version.split('.v')[-1], last_updated=fixture_date(version), release=released,
                 rules=['Rule [link](https://example.com)'], schema=['Schema change'],
                 tooling=['Hidden tooling'], contributors=['@Example'])
 
@@ -83,7 +91,7 @@ class FakeGitHub:
         self.tags['2026'] = commit
         self.records[version] = dict(id=len(self.records) + 1, tag_name=version,
                                     name=version, body='old notes', draft=False, prerelease=False)
-        self.assets[version] = r.make_zip(rules(version), SCHEMA)
+        self.assets[version] = r.make_zip(rules(version), SCHEMA, {})
 
 
 class ReleaseTests(unittest.TestCase):
@@ -96,6 +104,8 @@ class ReleaseTests(unittest.TestCase):
         (self.root / 'schemas' / r.SCHEMA).write_bytes(SCHEMA)
         self.output = self.root / 'output'
         self.github = FakeGitHub()
+        self.exports = {stem: json.dumps({'dataset': stem}, indent=2).encode() for stem in r.EXPORTS}
+        self.enterContext(patch.object(r, 'export_datasets', return_value=self.exports))
         self.set_entries([entry()])
 
     def set_entries(self, entries):
@@ -104,23 +114,47 @@ class ReleaseTests(unittest.TestCase):
     def prepare(self, publish=False, ref='refs/heads/main'):
         return r.prepare(self.root, self.output, SHA, publish, ref)
 
-    def publish(self, dry_run=False, directory='pages'):
-        return r.publish(self.github, self.output, self.root / directory, dry_run)
+    def publish(self, dry_run=False):
+        return r.publish(self.github, self.output, dry_run=dry_run)
 
     def test_rollup_boundary_and_contributors(self):
-        pending = entry('2026.11.01.01', False)
+        pending = entry('CR26.v32', False)
         pending['contributors'] = ['@example', '@Another']
         self.set_entries([entry(), pending, entry(OLD), entry('2026.09.01.01', False)])
         manifest = self.prepare()
-        self.assertEqual(manifest['included_versions'], [V, '2026.11.01.01'])
+        self.assertEqual(manifest['included_versions'], [V, 'CR26.v32'])
         notes = (self.output / 'release-notes.md').read_text()
         self.assertIn('@Example, @Another', notes)
         self.assertNotIn('Hidden tooling', notes)
         self.assertNotIn(OLD, notes)
         self.assertIn('[link](https://example.com)', notes)
 
+    def test_release_name_uses_dataset_baseline_and_preserves_leading_zero(self):
+        version = 'CR27.v03'
+        (self.root / r.RULES).write_bytes(rules(version))
+        self.set_entries([entry(version), dict(entry(), version=V)])
+        manifest = self.prepare()
+        self.assertEqual(manifest['version'], version)
+        self.assertEqual(manifest['asset'], f'{r.BASE}-{version}.zip')
+        self.assertIn(f'## {version}', (self.output / 'release-notes.md').read_text())
+        files = r.read_zip((self.output / manifest['asset']).read_bytes(), version)
+        self.assertEqual(json.loads(files[r.RULES])['info']['version'], '03')
+
+    def test_current_and_historical_version_formats(self):
+        for version in (33, '3', '100', '3a', V, OLD):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                r.release_name({'version': version, 'meta': {'baseline': 'CR26'}})
+        for baseline in (None, '', '../other'):
+            with self.subTest(baseline=baseline), self.assertRaises(ValueError):
+                r.release_name({'version': '33', 'meta': {'baseline': baseline}})
+        old = json.dumps({'info': {'version': V, 'last_updated': fixture_date(V)}}).encode()
+        archive = r.make_zip(old, SCHEMA, {})
+        self.assertEqual(r.read_zip(archive, V, historical=True)[r.RULES], old)
+        with self.assertRaisesRegex(ValueError, 'mismatch'):
+            r.validate(rules('CR27.v33'), SCHEMA, V)
+
     def test_first_release_includes_all_pending_entries(self):
-        self.set_entries([entry(), entry('2026.11.01.01', False), entry(OLD, False)])
+        self.set_entries([entry(), entry('CR26.v32', False), entry(OLD, False)])
         self.assertEqual(len(self.prepare()['included_versions']), 3)
 
     def test_release_and_branch_eligibility(self):
@@ -155,6 +189,12 @@ class ReleaseTests(unittest.TestCase):
             r.json_load('{"a": 1, "a": 2}')
 
     def test_numeric_version_order(self):
+        self.assertGreater(r.version_key('CR26.v100'), r.version_key('CR26.v99'))
+        self.assertGreater(r.version_key('CR26.v01'), r.version_key(OLD))
+        for version in ('CR26.33', 'CR26.v1', 'CR26.v001', 'CR26.v33-preview'):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                r.version_key(version)
+
         self.assertGreater(r.version_key('2026.11.02.100'), r.version_key('2026.11.02.99'))
         self.assertEqual(r.version_key('2026.11.02'), r.version_key('2026.11.02.00'))
 
@@ -166,11 +206,19 @@ class ReleaseTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
             self.assertEqual(set(archive.namelist()), {f'fcr-{V}/{name}' for name in r.FILES})
         files = r.read_zip(data, V)
-        self.assertEqual(set(files), r.FILES)
+        expected = r.CORE_FILES | {'fedramp-definitions.json', 'fedramp-definitions.min.json'}
+        for framework, classes in [('rev5', 'bcd'), ('20x', 'abc')]:
+            for cls in classes:
+                stem = f'{framework}/fedramp-providers-{framework}-class-{cls}-rules'
+                expected.update([stem + '.json', stem + '.min.json'])
+        self.assertEqual(set(files), expected)
         self.assertEqual(files[r.RULES], rules())
         self.assertEqual(files[r.SCHEMA], SCHEMA)
         self.assertEqual(json.loads(files[r.MIN_RULES]), json.loads(rules()))
         self.assertNotIn(b'\n', files[r.MIN_RULES])
+        for stem, formatted in self.exports.items():
+            self.assertEqual(files[stem + '.json'], formatted)
+            self.assertEqual(files[stem + '.min.json'], r.minify(formatted))
 
     def test_schema_validation_and_uri_formats(self):
         contract = json.dumps({'type': 'object', 'properties': {'url': {'format': 'uri'}}}).encode()
@@ -190,10 +238,26 @@ class ReleaseTests(unittest.TestCase):
                 archive.writestr(r.MIN_SCHEMA, r.minify(SCHEMA))
                 archive.writestr(name, content)
             with self.assertRaises(ValueError):
-                r.read_zip(data.getvalue(), V)
+                r.read_zip(data.getvalue(), V, historical=True)
+
+    def test_profile_zip_requires_complete_and_matching_pairs(self):
+        self.prepare()
+        files = r.read_zip((self.output / f'{r.BASE}-{V}.zip').read_bytes(), V)
+        name = 'rev5/fedramp-providers-rev5-class-b-rules.min.json'
+        for bad in [None, b'{}']:
+            data = io.BytesIO()
+            with zipfile.ZipFile(data, 'w') as archive:
+                for member, content in files.items():
+                    if member != name or bad is not None:
+                        archive.writestr(f'fcr-{V}/{member}', bad if member == name else content)
+            for historical in (True, False):
+                with self.assertRaises(ValueError):
+                    r.read_zip(data.getvalue(), V, historical=historical)
+        with self.assertRaisesRegex(ValueError, 'Unexpected ZIP contents'):
+            r.read_zip(r.make_zip(rules(), SCHEMA, {}), V)
 
     def test_legacy_root_archives_and_wrong_version_directory(self):
-        files = r.read_zip(r.make_zip(rules(), SCHEMA), V)
+        files = r.read_zip(r.make_zip(rules(), SCHEMA, {}), V, historical=True)
         for prefix in ('', f'fcr-{OLD}/', '../', f'fcr-{V}/nested/'):
             with self.subTest(prefix=prefix):
                 data = io.BytesIO()
@@ -201,26 +265,16 @@ class ReleaseTests(unittest.TestCase):
                     for name, content in files.items():
                         archive.writestr(prefix + name, content)
                 if prefix == '':
-                    self.assertEqual(r.read_zip(data.getvalue(), V), files)
+                    self.assertEqual(r.read_zip(data.getvalue(), V, historical=True), files)
                 else:
                     with self.assertRaisesRegex(ValueError, 'Unexpected ZIP contents'):
-                        r.read_zip(data.getvalue(), V)
+                        r.read_zip(data.getvalue(), V, historical=True)
 
     def test_dry_run_does_not_mutate_github(self):
         self.github.seed()
         self.prepare()
         self.publish(dry_run=True)
         self.assertEqual(self.github.writes, [])
-        pages = self.root / 'pages'
-        self.assertEqual(len(list(pages.iterdir())), 7)
-        self.assertEqual((pages / f'{r.BASE}-2026.json').read_bytes(), r.minify(rules()))
-        self.assertEqual((pages / f'{r.BASE}-{OLD}.json').read_bytes(), r.minify(rules(OLD)))
-        self.assertTrue(all(p.suffix == '.json' or p.name == 'index.html' for p in pages.iterdir()))
-        index = (pages / 'index.html').read_text()
-        for path in pages.glob('*.json'):
-            self.assertIn(f'href="{path.name}"', index)
-        self.assertLess(index.index(f'<h3>{V}</h3>'), index.index(f'<h3>{OLD}</h3>'))
-        self.assertNotIn('<script', index)
 
     def test_publish_and_idempotent_retry(self):
         self.prepare(True)
@@ -229,7 +283,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(self.github.tags['2026'], SHA)
         self.assertEqual(self.github.records[V]['make_latest'], 'true')
         count = len(self.github.writes)
-        self.publish(directory='retry')
+        self.publish()
         self.assertEqual(len(self.github.writes), count)
 
     def test_resume_after_upload_failure(self):
@@ -240,7 +294,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue(self.github.records[V]['draft'])
         self.assertNotIn('2026', self.github.tags)
         self.github.fail_upload = False
-        self.publish(directory='retry')
+        self.publish()
         self.assertFalse(self.github.records[V]['draft'])
 
     def test_resume_after_alias_failure(self):
@@ -250,7 +304,7 @@ class ReleaseTests(unittest.TestCase):
             self.publish()
         self.assertFalse(self.github.records[V]['draft'])
         self.github.fail_alias = False
-        self.publish(directory='retry')
+        self.publish()
         self.assertEqual(self.github.tags['2026'], SHA)
 
     def test_tag_notes_and_asset_conflicts(self):
@@ -267,28 +321,28 @@ class ReleaseTests(unittest.TestCase):
                     gh.assets[V] = b'changed'
                 gh.writes = []
                 with self.assertRaises(ValueError):
-                    r.publish(gh, self.output, self.root / field)
+                    r.publish(gh, self.output)
                 self.assertEqual(gh.writes, [])
 
     def test_newer_release_and_missing_history_block_before_writes(self):
         self.prepare(True)
-        for version in (OLD, '2026.12.01.01'):
+        for version in (OLD, 'CR26.v34'):
             gh = FakeGitHub()
             gh.seed(version)
             if version == OLD:
                 del gh.assets[OLD]
             with self.assertRaises(ValueError):
-                r.publish(gh, self.output, self.root / version)
+                r.publish(gh, self.output)
             self.assertEqual(gh.writes, [])
 
     def test_ignore_drafts_prereleases_and_unrelated_tags(self):
         self.prepare()
-        for version, changes in [('2026.12.01.01', {'draft': True}),
-                                 ('2026.12.02.01', {'prerelease': True}),
+        for version, changes in [('CR26.v34', {'draft': True}),
+                                 ('CR26.v35', {'prerelease': True}),
                                  ('v1.0.0', {})]:
             self.github.records[version] = dict(tag_name=version, draft=False, prerelease=False) | changes
         self.publish(dry_run=True)
-        self.assertEqual(len(list((self.root / 'pages').iterdir())), 5)
+        self.assertEqual(self.github.writes, [])
 
     def test_force_replaces_current_version_and_preserves_history(self):
         self.github.seed()
@@ -297,7 +351,7 @@ class ReleaseTests(unittest.TestCase):
         self.github.assets[V] = b'old archive layout'
         original_id = self.github.records[V]['id']
         self.prepare(True)
-        r.publish(self.github, self.output, self.root / 'force', force=True)
+        r.publish(self.github, self.output, force=True)
         self.assertEqual(self.github.tags[V], SHA)
         self.assertEqual(self.github.tags['2026'], SHA)
         self.assertEqual(self.github.records[V]['id'], original_id)
@@ -305,32 +359,31 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(self.github.records[V]['draft'])
         self.assertEqual(self.github.assets[V], (self.output / f'{r.BASE}-{V}.zip').read_bytes())
         self.assertEqual(self.github.assets[OLD], historical)
-        self.assertTrue((self.root / 'force' / f'{r.BASE}-{OLD}.json').is_file())
 
     def test_force_dry_run_previews_conflicts_without_writes(self):
         self.github.seed(V, OLD_SHA)
         self.prepare()
-        status = r.publish(self.github, self.output, self.root / 'force', dry_run=True, force=True)
+        status = r.publish(self.github, self.output, dry_run=True, force=True)
         self.assertIn('Force replacement enabled', status)
         self.assertEqual(self.github.writes, [])
         self.assertEqual(self.github.tags[V], OLD_SHA)
 
     def test_force_repairs_orphan_alias_without_existing_release(self):
         self.prepare(True)
-        for dated_tag_exists in (False, True):
-            with self.subTest(dated_tag_exists=dated_tag_exists):
+        for version_tag_exists in (False, True):
+            with self.subTest(version_tag_exists=version_tag_exists):
                 gh = FakeGitHub()
                 gh.tags['2026'] = OLD_SHA
-                if dated_tag_exists:
+                if version_tag_exists:
                     gh.tags[V] = SHA
                 with self.assertRaisesRegex(ValueError, '2026 tag does not point'):
-                    r.publish(gh, self.output, self.root / f'normal-{dated_tag_exists}')
+                    r.publish(gh, self.output)
                 self.assertEqual(gh.writes, [])
-                r.publish(gh, self.output, self.root / f'preview-{dated_tag_exists}',
+                r.publish(gh, self.output,
                           dry_run=True, force=True)
                 self.assertEqual(gh.writes, [])
                 self.assertEqual(gh.tags['2026'], OLD_SHA)
-                r.publish(gh, self.output, self.root / f'force-{dated_tag_exists}', force=True)
+                r.publish(gh, self.output, force=True)
                 self.assertEqual(gh.tags[V], SHA)
                 self.assertEqual(gh.tags['2026'], SHA)
                 self.assertFalse(gh.records[V]['draft'])
@@ -343,11 +396,11 @@ class ReleaseTests(unittest.TestCase):
                 self.prepare(True)
                 setattr(gh, failure, True)
                 with self.assertRaises(RuntimeError):
-                    r.publish(gh, self.output, self.root / failure, force=True)
+                    r.publish(gh, self.output, force=True)
                 self.assertEqual(gh.tags[V], SHA)
                 self.assertEqual(gh.tags['2026'], OLD_SHA)
                 setattr(gh, failure, False)
-                r.publish(gh, self.output, self.root / (failure + '-retry'), force=True)
+                r.publish(gh, self.output, force=True)
                 self.assertEqual(gh.tags['2026'], SHA)
                 self.assertFalse(gh.records[V]['draft'])
 
@@ -359,9 +412,9 @@ class ReleaseTests(unittest.TestCase):
             if immutable:
                 gh.records[V]['immutable'] = True
             else:
-                gh.seed('2026.12.01.01')
+                gh.seed('CR26.v34')
             with self.assertRaisesRegex(ValueError, 'immutable|newer version'):
-                r.publish(gh, self.output, self.root / str(immutable), force=True)
+                r.publish(gh, self.output, force=True)
             self.assertEqual(gh.writes, [])
 
     def test_force_can_retry_an_unfinished_asset_upload(self):

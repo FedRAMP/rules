@@ -1,4 +1,6 @@
 import { expect, test } from "bun:test";
+import Ajv2020 from "ajv/dist/2020";
+import addFormats from "ajv-formats";
 
 import { validateSchema } from "../src/schema-validation";
 import {
@@ -49,7 +51,8 @@ function minimalRulesDocument(): RulesDocument {
     info: {
       title: "Test Rules",
       description: "Minimal schema fixture.",
-      version: "2026.01.01-test",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-01-01",
     },
     FRD: {
@@ -94,18 +97,6 @@ function hasSingleRequirementStatement(entity: MutableRuleEntity): boolean {
   );
 }
 
-function hasSingleIndicatorStatement(entity: MutableRuleEntity): boolean {
-  return (
-    typeof entity.statement === "string" && !isRecord(entity.varies_by_class)
-  );
-}
-
-function hasClassSpecificStatement(entity: MutableRuleEntity): boolean {
-  return (
-    isRecord(entity.varies_by_class) && typeof entity.statement !== "string"
-  );
-}
-
 function findFrrRequirement(
   document: RulesDocument,
   predicate: (entity: MutableRuleEntity) => boolean,
@@ -127,26 +118,17 @@ function findFrrRequirement(
   return match;
 }
 
-function findKsiIndicator(
-  document: RulesDocument,
-  predicate: (entity: MutableRuleEntity) => boolean,
-  description: string,
-): MutableRuleEntity {
-  let match: MutableRuleEntity | undefined;
-
-  visitIndicators(document, ({ indicator }) => {
-    const entity = indicator as unknown as MutableRuleEntity;
-    if (!match && predicate(entity)) {
-      match = entity;
-    }
-  });
-
-  if (!match) {
-    throw new Error(`Expected the rules document to contain ${description}.`);
+test("the dataset requires a baseline and an exactly two-digit version string", () => {
+  const validate = (input: unknown) => validateSchema(input as RulesDocument).valid;
+  const document = minimalRulesDocument();
+  expect(validate(document)).toBe(true);
+  for (const version of ["1", "100", "CR26.v01", 1]) {
+    expect(validate({ ...document, info: { ...document.info, version } })).toBe(false);
   }
-
-  return match;
-}
+  const { meta, ...info } = document.info;
+  expect(validate({ ...document, info })).toBe(false);
+  expect(validate({ ...document, info: { ...info, meta: { ...meta, baseline: "" } } })).toBe(false);
+});
 
 test("the consolidated rules document matches the configured schema", () => {
   const result = validateSchema();
@@ -559,75 +541,98 @@ test("the schema keeps common-only info properties out of certification blocks",
   );
 });
 
-test("the schema rejects FRR requirements that mix top-level and class-specific statements", () => {
-  const singleStatementDocument = cloneDocument(loadRulesDocument());
-  const singleStatementRequirement = findFrrRequirement(
-    singleStatementDocument,
+test("FRR allows partial class overrides alongside common content", () => {
+  const document = cloneDocument(loadRulesDocument());
+  const rule = findFrrRequirement(
+    document,
     hasSingleRequirementStatement,
-    "an FRR requirement with a top-level statement",
+    "a common statement",
   );
-  singleStatementRequirement.varies_by_class = {
-    b: {
-      statement: singleStatementRequirement.statement,
-      force: singleStatementRequirement.force,
-    },
-    c: {
-      statement: singleStatementRequirement.statement,
-      force: singleStatementRequirement.force,
-    },
-  };
-
-  expectSchemaRejects(
-    "FRR branch guard for single-statement requirement with varies_by_class",
-    singleStatementDocument,
-  );
-
-  const classSpecificDocument = cloneDocument(loadRulesDocument());
-  findFrrRequirement(
-    classSpecificDocument,
-    hasClassSpecificStatement,
-    "an FRR requirement with class-specific statements",
-  ).statement =
-    "This invalid top-level statement should not be allowed next to varies_by_class.";
-
-  expectSchemaRejects(
-    "FRR branch guard for class-specific requirement with top-level statement",
-    classSpecificDocument,
-  );
+  rule.varies_by_class = { a: { note: "A note" }, b: { force: "MAY" } };
+  expectSchemaAccepts("partial override", document);
 });
 
-test("the schema rejects KSI indicators that mix top-level and class-specific statements", () => {
-  const singleStatementDocument = cloneDocument(loadRulesDocument());
-  findKsiIndicator(
-    singleStatementDocument,
-    hasSingleIndicatorStatement,
-    "a KSI indicator with a top-level statement",
-  ).varies_by_class = {
-    b: {
-      statement:
-        "This invalid class-specific statement should not be allowed next to a top-level statement.",
-    },
-    c: {
-      statement:
-        "This invalid class-specific statement should not be allowed next to a top-level statement.",
+test("KSI requires effective statements and forces for A-D and rejects legacy forces", () => {
+  const schema = loadSchemaDocument() as { $defs: Record<string, unknown> };
+  const ajv = new Ajv2020({ strict: true, allErrors: true });
+  addFormats(ajv as any);
+  const validate = ajv.compile({
+    $defs: schema.$defs,
+    $ref: "#/$defs/ksi_indicator",
+  });
+  visitIndicators(loadRulesDocument(), ({ indicator }) => {
+    expect(validate(indicator)).toBe(true);
+    expect(validate({ ...indicator, force_by_class: { a: "MAY" } })).toBe(
+      false,
+    );
+  });
+  const common = {
+    name: "Fixture",
+    statement: "Capability",
+    force: "MUST",
+    controls: [],
+    updated: [{ date: "2026-11-15", comment: "Fixture" }],
+  };
+  expect(validate(common)).toBe(true);
+  expect(
+    validate({ ...common, varies_by_class: { a: { force: "MAY" } } }),
+  ).toBe(true);
+  expect(
+    validate({ ...common, varies_by_class: { e: { force: "MAY" } } }),
+  ).toBe(false);
+  expect(
+    validate({ ...common, varies_by_class: { a: { force: "INVALID" } } }),
+  ).toBe(false);
+  const variants = Object.fromEntries(
+    ["a", "b", "c", "d"].map((c) => [
+      c,
+      { statement: "Capability", force: "MUST" },
+    ]),
+  );
+  const onlyVariants = {
+    name: "Fixture",
+    controls: [],
+    updated: common.updated,
+    varies_by_class: variants,
+  };
+  expect(validate(onlyVariants)).toBe(true);
+  delete variants.a;
+  expect(validate(onlyVariants)).toBe(false);
+});
+
+test("class overrides replace entire fields and inherit missing fields", async () => {
+  const { resolveClassContent } = await import("../src/class-content");
+  const rule = {
+    statement: "Common",
+    force: "MUST" as const,
+    artifacts: { all: ["Common"], rev5: ["Rev5"] },
+    following_information: ["One", "Two"],
+    varies_by_class: {
+      a: { artifacts: { all: [] }, following_information: [] },
     },
   };
+  expect(resolveClassContent(rule, "a")).toEqual({
+    statement: "Common",
+    force: "MUST",
+    artifacts: { all: [] },
+    following_information: [],
+  });
+  expect(resolveClassContent(rule, "b").artifacts).toEqual(rule.artifacts);
+});
 
-  expectSchemaRejects(
-    "KSI branch guard for single-statement indicator with varies_by_class",
-    singleStatementDocument,
+test("timeframe dependencies are validated after class inheritance", () => {
+  const document = loadRulesDocument();
+  const rule = findFrrRequirement(
+    document,
+    hasSingleRequirementStatement,
+    "a common statement",
   );
-
-  const classSpecificDocument = cloneDocument(loadRulesDocument());
-  findKsiIndicator(
-    classSpecificDocument,
-    hasClassSpecificStatement,
-    "a KSI indicator with class-specific statements",
-  ).statement =
-    "This invalid top-level statement should not be allowed next to varies_by_class.";
-
-  expectSchemaRejects(
-    "KSI branch guard for class-specific indicator with top-level statement",
-    classSpecificDocument,
-  );
+  Object.assign(rule, {
+    timeframe_type: "days",
+    timeframe_num: 10,
+    varies_by_class: { a: { timeframe_num: 20 } },
+  });
+  expectSchemaAccepts("inherited timeframe type", document);
+  Reflect.deleteProperty(rule, "timeframe_type");
+  expectSchemaRejects("missing effective timeframe type", document);
 });
