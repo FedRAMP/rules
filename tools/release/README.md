@@ -1,33 +1,21 @@
 # Rules releases
 
-The **Release FedRAMP Consolidated Rules** workflow is manual. Pushes and tool changes never publish a
-release. It operates in whichever repository contains it; it does not publish
-from this fork into another repository.
+Run the manual [release workflow](../../.github/workflows/release.yml) to preview notes and downloads or publish a GitHub release. It operates in the repository where it is dispatched. Only publication updates releases and tags.
 
 ## One-time repository setup
 
-1. Ensure repository/organization policy permits the workflow's `GITHUB_TOKEN`
-   to create releases and version tags and update the `2026` tag. Tag rulesets must
-   permit these operations; the workflow uses only `GITHUB_TOKEN` and does not
-   bypass rulesets. No separately created token or Actions secret is configured.
-2. Merge the workflow into the default branch so GitHub exposes its manual Run
-   workflow button. Production publication is restricted to `main`.
-
-All jobs use Ubuntu 26.04 and each has a ten-minute timeout. The two-job run can
-therefore exceed ten minutes overall. Runs share one concurrency group and do
-not cancel an active run; GitHub may replace an older pending run with a newer
-pending run. Only official GitHub actions are used, pinned to full commit SHAs.
-The Python release dependencies, including transitive dependencies, are pinned
-in `requirements.txt`; Python 3.13 or newer is required.
+Enable the workflow on the default branch. The preview uses read access. For publication, repository policy must allow the built-in `GITHUB_TOKEN` to write contents, create releases, and update the version tag and the moving `2026` tag. Tag rulesets still apply.
 
 ## Prepare a version
 
-Edit the rules metadata and prepend an entry to `CHANGELOG.yml`. New versions use
-`CR26.v##`. Manually increment the minor number with each update, padding single digits
-with a leading zero. After `CR26.v99` comes `CR26.v100`.
+Edit the rules metadata and prepend an entry to `CHANGELOG.yml`. Store the baseline in `info.meta.baseline` and the version as a quoted, two-digit
+string in `info.version`. For example, `"CR26"` and `"03"` produce the release
+name `CR26.v03`. Use that name for changelog entries, Git tags, release notes,
+and ZIP filenames. The exported JSON preserves both source fields.
 
-The changelog is newest first. Its latest `version` and quoted `last_updated`
-must match the rules JSON. Record the update date separately as `YYYY-MM-DD`.
+The changelog is newest first. Its latest entry must match the dataset release name and
+quoted `last_updated`. A bare two-digit changelog version uses the current
+dataset baseline. Use qualified names to keep history unambiguous across baselines. Record the update date separately as `YYYY-MM-DD`.
 Historical dated versions retain their original tags, filenames, and date
 checks. All CR26 versions sort after those historical releases.
 
@@ -66,114 +54,40 @@ gh run list --workflow release.yml --limit 5
 gh workflow run release.yml --ref main -f dry_run=false
 ```
 
-Each release has one uploaded asset:
-`fedramp-consolidated-rules-$VERSION.zip`. It contains 18 files inside `fcr-$VERSION/`. The four consolidated files are:
-
-- `fedramp-consolidated-rules.json` — unchanged source bytes
-- `fedramp-consolidated-rules.schema.json` — unchanged source bytes from `schemas/`
-- `fedramp-consolidated-rules.min.json` — compact JSON
-- `fedramp-consolidated-rules.schema.min.json` — compact JSON
-
-The ZIP also includes formatted `.json` and compact `.min.json` files for
-`fedramp-definitions` and six `fedramp-providers-{type}-class-{class}-rules`
-profiles. Definitions sit alongside the consolidated files in `fcr-$VERSION/`.
-The `rev5/` subdirectory contains classes B, C, and D. The `20x/` subdirectory
-contains classes A, B, and C. The release helper runs [the exporter](../export-profile.ts)
-once per dataset and minifies its output for the companion file.
-
-The consolidated rules are validated against the local Draft 2020-12 schema, including
-URI/date formats. Minified files preserve JSON values and UTF-8 text. ZIP entries
-have fixed metadata and use stored compression so reruns produce identical ZIP
-bytes across environments. GitHub also provides its automatic full-repository
-source archives; consumers should choose the named distribution asset.
-
-For changes to class metadata, run the integrated `bun run check` from `tools/`
-before publishing. During packaging, the exporter checks effective FRR/KSI
-content and CTL agreement with FRC-CSF-BSL and IVV-CSF-AIA. The [current class contract](../../README.md#class-specific-metadata)
-describes the field names and resolution rules; consumers of older releases
-must use those releases' accompanying schemas rather than assume the current
-layout applies to every version.
-
 ## Consumer URLs and history
 
-Download the ZIP from the repository's latest release at `/releases/latest`.
-For a pinned version, use `/releases/download/$VERSION/fedramp-consolidated-rules-$VERSION.zip`
-under the repository URL. The `2026` Git tag follows the latest published version.
-Version tags and releases stay fixed unless force replacement is selected.
+Find the latest release at `/releases/latest` under the repository URL. Download a pinned asset from `/releases/download/$VERSION/fedramp-consolidated-rules-$VERSION.zip`, using the combined release name for `$VERSION`. The `2026` Git tag follows the newest published release.
 
-The workflow validates historical release assets before publishing. Missing, malformed, or oversized assets stop publication. Conflicting
-bytes for the version being published also stop publication.
-Each original/minified JSON member is limited to 50 MiB. The ZIP and its uncompressed contents are each limited to 200 MiB. The validator accepts
-previously published four-file ZIPs both at the archive root and under `fcr-$VERSION/`. Other layouts require deliberate
-migration. Rerunning publication of an older root-layout release with this
-helper will reject the changed ZIP bytes by default; use its original workflow
-revision, publish a new version, or explicitly force replacement for testing.
-The new version must be at least as recent as all already published versions.
+Each ZIP contains the following formatted and minified JSON under `fcr-$VERSION/`.
+
+- The original consolidated rules and schema, plus their `.min.json` copies.
+- The definitions export alongside the consolidated files.
+- Provider profiles for 20x Classes A–C in `20x/` and Rev5 Classes B–D in `rev5/`.
+
+The [exporter](../export-profile.ts) validates effective class content and CTL/source agreement before generating datasets. The helper checks the rules against the accompanying schema and verifies each minified file against its original. Fixed archive metadata makes repeated builds reproducible.
+
+The release helper also validates earlier release assets. It accepts historical four-file ZIPs at the archive root or under a version directory. A missing or malformed historical asset blocks publication. When reproducing an old release, use its original workflow revision to reproduce its ZIP layout.
 
 ## Diagnosing GitHub permission failures
 
-This workflow uses only the built-in `GITHUB_TOKEN`. The publishing job requests
-`contents: write`; preview jobs remain read-only. API failures identify the HTTP
-method, endpoint, and GitHub's error response. For a 403, inspect that operation,
-the job's effective token permissions, and applicable repository rules before
-changing authentication. A generic 403 alone does not establish that a separate
-token is required. Do not add `actions: write` as a substitute for workflow-file
-permissions; they are different capabilities.
+For a 403, inspect the failing HTTP method, endpoint, GitHub response, effective token permissions, and applicable rulesets. The publish job requests `contents: write`. A generic 403 does not identify which permission or rule caused it.
 
 ## Force replacement for fork testing
 
-The **Force Replace Existing Release, Tag, and Assets** checkbox defaults to off.
-Select it to reissue the newest version from the commit selected at dispatch,
-without incrementing the version. Start a new workflow run on `main` to use the
-latest commit; **Re-run all jobs** retains the original run's commit and inputs.
+Use `force_replace` to deliberately reissue the newest release in a test fork. Select the target repository and commit before dispatch. Preview the replacement first with both `dry_run` and `force_replace` checked. Publication requires `main` and `release: true`.
 
-With both preview and force checked, the workflow previews the replacement and
-makes no remote changes. With preview unchecked and force checked, it updates
-the version tag, release name/notes, ZIP, and `2026` tag. Historical
-versions remain intact. It also repairs a leftover `2026` tag when its release
-record has been deleted. For an existing release, it retains the release ID,
-temporarily makes the release
-a draft, replaces the ZIP, and republishes it as latest. A failed replacement
-can leave it in draft; retry with force enabled to finish.
-
-```sh
-# Preview a replacement on this fork:
-gh workflow run release.yml --repo FedRAMP/rules-releasemgt --ref main \
-  -f dry_run=true -f force_replace=true
-# Actually replace the release on this fork:
-gh workflow run release.yml --repo FedRAMP/rules-releasemgt --ref main \
-  -f dry_run=false -f force_replace=true
-```
-
-Force mode still requires valid data, `main`, and `release: true` for publication.
-It refuses to roll back past a newer published version. GitHub-enforced immutable
-releases cannot be replaced, and tag protection rules still apply. Use new
-versions for normal consumer releases: force mode deliberately changes the
-contents behind previously pinned version URLs. The local helper accepts the
-equivalent `--force` flag; it remains read-only unless `--publish` is also passed.
+A replacement retains the existing release ID, moves it to draft, replaces its ZIP and notes, republishes it as latest, and updates the version and `2026` tags. This changes the bytes consumers receive at a pinned URL. The helper can repair an orphaned moving tag. A newer published version, GitHub release immutability, or tag protection can prevent replacement. The local CLI equivalents are `--force` for a replacement preview and `--force --publish` for the write.
 
 ## Failures and retries
 
-Preparation validates the release ZIP and historical archives before remote writes.
-Publication creates the version tag, creates a draft release, uploads and verifies
-the ZIP, publishes the release as latest, and advances `2026`.
-These operations are not one transaction. A failure can leave a version tag, draft, or
-published release with the `2026` tag still pointing to the prior commit.
+Publication creates a version tag and draft release, uploads and verifies the ZIP, publishes the release, then advances `2026`. A failure can leave a draft, partial upload, or stale moving tag. Inspect the failed operation and the existing release before retrying.
 
-Use **Re-run all jobs** on the same run to retain its original commit. Matching
-existing tags, notes, and ZIP bytes are accepted; without force, conflicting state fails rather
-than overwriting a published release. Missing uploads on matching drafts are
-resumed.
-
-Do not manually edit published notes or assets if you want automatic retries to
-succeed. A partial/unrecognized upload fails for inspection instead of being
-automatically deleted. Correct released content by publishing a new
-version, rather than moving version tags or rolling `2026` backward.
+Use **Re-run all jobs** to retry the original commit and inputs. The helper accepts matching tags, notes, and ZIPs, and resumes a missing upload on a matching draft. Conflicting content or an unrecognized partial upload requires inspection. Retry an interrupted force replacement with the same force setting. To release corrected content to consumers, prepare a new version and dispatch a new run.
 
 ## Local checks
 
 ```sh
-(cd tools && bun install --frozen-lockfile)  # Use Bun 1.4.4, as in the workflow.
+(cd tools && bun install --frozen-lockfile)  # Use the Bun version pinned in the release workflow.
 python3 -m venv /tmp/rules-release-venv
 /tmp/rules-release-venv/bin/pip install -r tools/release/requirements.txt
 /tmp/rules-release-venv/bin/python -m unittest discover -s tools/release -p 'test_*.py'

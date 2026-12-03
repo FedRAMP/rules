@@ -51,7 +51,8 @@ function minimalRulesDocument(): RulesDocument {
     info: {
       title: "Test Rules",
       description: "Minimal schema fixture.",
-      version: "2026.01.01-test",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-01-01",
     },
     FRD: {
@@ -116,6 +117,18 @@ function findFrrRequirement(
 
   return match;
 }
+
+test("the dataset requires a baseline and an exactly two-digit version string", () => {
+  const validate = (input: unknown) => validateSchema(input as RulesDocument).valid;
+  const document = minimalRulesDocument();
+  expect(validate(document)).toBe(true);
+  for (const version of ["1", "100", "CR26.v01", 1]) {
+    expect(validate({ ...document, info: { ...document.info, version } })).toBe(false);
+  }
+  const { meta, ...info } = document.info;
+  expect(validate({ ...document, info })).toBe(false);
+  expect(validate({ ...document, info: { ...info, meta: { ...meta, baseline: "" } } })).toBe(false);
+});
 
 test("the consolidated rules document matches the configured schema", () => {
   const result = validateSchema();

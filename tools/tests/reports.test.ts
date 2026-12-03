@@ -285,7 +285,8 @@ test("CLI runs requested commands and accepts case-insensitive profile values", 
     });
     expect(result.exitCode).toBe(0);
     const text = result.stdout.toString();
-    expect(text).toContain("Dataset:");
+    const { info } = loadRulesDocument();
+    expect(text).toContain(`Dataset: ${info.meta.baseline}.v${info.version} (updated ${info.last_updated})`);
     expect(text).toContain(args[0] === "overall" ? "Controls:" : "MUST (");
   }
   for (const args of [

@@ -244,7 +244,7 @@ export interface RulesDocument {
     description: string;
     version: string;
     last_updated: string;
-    meta?: DatasetMeta;
+    meta: DatasetMeta;
     default_artifacts?: { FRR: string[]; KSI: string[] };
   };
   FRD: {

@@ -38,7 +38,8 @@ test("typed definitions, class variants, artifacts, metadata, and controls satis
     info: {
       title: "Test",
       description: "Typed fixture",
-      version: "1",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-10-31",
       default_artifacts: { FRR: [], KSI: [] },
     },

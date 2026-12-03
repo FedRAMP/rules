@@ -32,7 +32,8 @@ function createTermSyncDocument(ignoreInTerms?: boolean): RulesDocument {
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-09-13",
     },
     FRD: {
@@ -191,7 +192,8 @@ test("definition title fixes update the term without appending to updated histor
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {
@@ -242,7 +244,8 @@ test("term sync updates terms without appending to updated history by default", 
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {
@@ -304,7 +307,8 @@ test("term sync prepends an updated entry when comment mode is enabled", () => {
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {
@@ -370,7 +374,8 @@ test("term sync appends to an existing comment when comment mode is enabled and 
     info: {
       title: "Test",
       description: "Test",
-      version: "1.0.0",
+      version: "01",
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
     FRD: {

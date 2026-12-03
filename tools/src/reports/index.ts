@@ -1,3 +1,4 @@
+import { releaseName } from "../version";
 import { loadRulesDocument, loadSchemaDocument } from "../rules";
 import { requireStringEnum } from "../schema-metadata";
 import { validateSchema } from "../schema-validation";
@@ -104,5 +105,5 @@ export function runReport(
       `Schema validation failed:\n${validation.humanReadableErrors.join("\n")}`,
     );
   const body = report.run(context, reportArgs);
-  return `Dataset: ${context.document.info.version} (updated ${context.document.info.last_updated})\n\n${body}`;
+  return `Dataset: ${releaseName(context.document.info)} (updated ${context.document.info.last_updated})\n\n${body}`;
 }

@@ -19,18 +19,20 @@ SCHEMA = json.dumps({'$schema': 'https://json-schema.org/draft/2020-12/schema',
 
 
 def fixture_date(version):
-    if version.startswith('CR26.v'):
+    if r.RELEASE_NAME.fullmatch(version):
         return '2026-11-02'
     return version[:10].replace('.', '-')
 
 
 def rules(version=V):
-    return json.dumps({'info': {'version': version, 'last_updated': fixture_date(version)}},
-                      indent=2).encode()
+    info = {'version': version, 'last_updated': fixture_date(version)}
+    if match := r.RELEASE_NAME.fullmatch(version):
+        info.update(version=match[2], meta={'baseline': match[1]})
+    return json.dumps({'info': info}, indent=2).encode()
 
 
 def entry(version=V, released=True):
-    return dict(version=version, last_updated=fixture_date(version), release=released,
+    return dict(version=version.split('.v')[-1], last_updated=fixture_date(version), release=released,
                 rules=['Rule [link](https://example.com)'], schema=['Schema change'],
                 tooling=['Hidden tooling'], contributors=['@Example'])
 
@@ -126,6 +128,30 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotIn('Hidden tooling', notes)
         self.assertNotIn(OLD, notes)
         self.assertIn('[link](https://example.com)', notes)
+
+    def test_release_name_uses_dataset_baseline_and_preserves_leading_zero(self):
+        version = 'CR27.v03'
+        (self.root / r.RULES).write_bytes(rules(version))
+        self.set_entries([entry(version), dict(entry(), version=V)])
+        manifest = self.prepare()
+        self.assertEqual(manifest['version'], version)
+        self.assertEqual(manifest['asset'], f'{r.BASE}-{version}.zip')
+        self.assertIn(f'## {version}', (self.output / 'release-notes.md').read_text())
+        files = r.read_zip((self.output / manifest['asset']).read_bytes(), version)
+        self.assertEqual(json.loads(files[r.RULES])['info']['version'], '03')
+
+    def test_current_and_historical_version_formats(self):
+        for version in (33, '3', '100', '3a', V, OLD):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                r.release_name({'version': version, 'meta': {'baseline': 'CR26'}})
+        for baseline in (None, '', '../other'):
+            with self.subTest(baseline=baseline), self.assertRaises(ValueError):
+                r.release_name({'version': '33', 'meta': {'baseline': baseline}})
+        old = json.dumps({'info': {'version': V, 'last_updated': fixture_date(V)}}).encode()
+        archive = r.make_zip(old, SCHEMA, {})
+        self.assertEqual(r.read_zip(archive, V, historical=True)[r.RULES], old)
+        with self.assertRaisesRegex(ValueError, 'mismatch'):
+            r.validate(rules('CR27.v33'), SCHEMA, V)
 
     def test_first_release_includes_all_pending_entries(self):
         self.set_entries([entry(), entry('CR26.v32', False), entry(OLD, False)])

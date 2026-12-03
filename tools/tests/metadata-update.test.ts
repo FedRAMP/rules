@@ -14,6 +14,7 @@ function testDocument(version: string, lastUpdated: string): RulesDocument {
       title: "Test",
       description: "Test",
       version,
+      meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: lastUpdated,
     },
     FRD: { info: {}, data: { all: {} } },
@@ -24,7 +25,7 @@ function testDocument(version: string, lastUpdated: string): RulesDocument {
 
 test("metadata freshness warnings detect a stale info.last_updated with a valid version", () => {
   const warnings = collectMetadataFreshnessWarnings(
-    testDocument("CR26.v33", "2026-05-28"),
+    testDocument("33", "2026-05-28"),
     { date: "2026-05-29", shortHash: "abc1234" },
   );
 
@@ -40,7 +41,7 @@ test("metadata freshness warnings detect a stale info.last_updated with a valid 
 test("metadata freshness warnings accept matching date metadata", () => {
   expect(
     collectMetadataFreshnessWarnings(
-      testDocument("CR26.v33", "2026-05-29"),
+      testDocument("33", "2026-05-29"),
       { date: "2026-05-29", shortHash: "abc1234" },
     ),
   ).toEqual([]);
@@ -58,7 +59,7 @@ test("rules updates warn until a maintainer increments the version", () => {
   const repoRoot = mkdtempSync(join(tmpdir(), "rules-version-"));
   const rulesPath = join(repoRoot, "rules.json");
   const git = (...args: string[]) => execFileSync("git", args, { cwd: repoRoot });
-  const doc = testDocument("CR26.v99", "2026-05-29");
+  const doc = testDocument("98", "2026-05-29");
   const warnings = () => collectVersionIncrementWarnings(doc, { repoRoot, rulesPath });
   const commit = () => {
     writeFileSync(rulesPath, JSON.stringify(doc));
@@ -76,9 +77,13 @@ test("rules updates warn until a maintainer increments the version", () => {
     expect(warnings().map(w => w.field)).toEqual(["info.version"]);
     commit();
     expect(warnings().map(w => w.field)).toEqual(["info.version"]);
-    doc.info.version = "CR26.v100";
+    doc.info.version = "99";
     expect(warnings()).toEqual([]);
     commit();
+    expect(warnings()).toEqual([]);
+    doc.info.version = "01";
+    expect(warnings().map(w => w.field)).toEqual(["info.version"]);
+    doc.info.meta.baseline = "CR27";
     expect(warnings()).toEqual([]);
   } finally {
     rmSync(repoRoot, { recursive: true, force: true });

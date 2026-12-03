@@ -1,4 +1,4 @@
-import { rulesVersionPattern } from "./version";
+import { releaseName, rulesVersionPattern } from "./version";
 import { relative } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { getRepoRoot, getResolvedPaths } from "./config";
@@ -64,7 +64,7 @@ export function collectMetadataFreshnessWarnings(
       field: "info.version",
       message: `info.version is ${JSON.stringify(
         document.info.version,
-      )}; expected a version such as CR26.v33.`,
+      )}; expected a two-digit string such as "33".`,
     });
   }
 
@@ -80,8 +80,8 @@ export function collectVersionIncrementWarnings(
   document: RulesDocument,
   { repoRoot, rulesPath }: { repoRoot: string; rulesPath: string } = getResolvedPaths(),
 ): MetadataFreshnessWarning[] {
-  const current = rulesVersionPattern.exec(document.info.version);
-  if (!current) return []; // The format check reports this separately.
+  // The schema reports missing baseline or invalid version fields.
+  if (!document.info.meta?.baseline || !rulesVersionPattern.test(document.info.version)) return [];
 
   const path = relative(repoRoot, rulesPath);
   const git = (...args: string[]) =>
@@ -104,13 +104,19 @@ export function collectVersionIncrementWarnings(
     } catch {
       return [historyWarning];
     }
-    const prior = rulesVersionPattern.exec(previous.info.version);
-    if (!prior || BigInt(current[1]!) > BigInt(prior[1]!)) return [];
-    if (previous.info.version !== document.info.version ||
+    // Git history may store the combined name or an older date-based identifier.
+    const priorName = rulesVersionPattern.test(previous.info.version) && previous.info.meta
+      ? releaseName(previous.info)
+      : previous.info.version;
+    const prefix = `${document.info.meta.baseline}.v`;
+    if (!priorName.startsWith(prefix)) return [];
+    const priorMinor = priorName.slice(prefix.length);
+    if (!/^[0-9]+$/.test(priorMinor) || Number(document.info.version) > Number(priorMinor)) return [];
+    if (priorName !== releaseName(document.info) ||
         !isDeepStrictEqual(content, contentForVersionCheck(previous))) {
       return [{
         field: "info.version",
-        message: `The rules at ${hash.slice(0, 7)} already use ${previous.info.version}. Manually increment info.version for this update.`,
+        message: `The rules at ${hash.slice(0, 7)} already use ${priorName}. Manually increment info.version for this update.`,
       }];
     }
   }

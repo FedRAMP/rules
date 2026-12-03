@@ -1,20 +1,10 @@
 # FedRAMP Rules Maintenance Tools
 
-This directory contains internal Bun and TypeScript tooling for FedRAMP
-developers maintaining the rules dataset, schema, and supporting tools. Most
-users consuming the information should use the [root README](../README.md)
-and can ignore this directory.
-
-The [rules JSON](../fedramp-consolidated-rules.json) defines the content;
-the [schema](../schemas/fedramp-consolidated-rules.schema.json) defines its
-shape. Tooling supports those files. **Maintenance agents must read
-[AGENTS-TOOLS.md](AGENTS-TOOLS.md)** for edit guardrails, testing guidance, and
-changelog instructions.
+Use these tools for validation, reporting, exports, and authorized changes to the dataset. For edit boundaries and branch changelogs, see the [maintenance instructions](AGENTS-TOOLS.md).
 
 ## Setup
 
-Run the commands in this guide from `tools/`. Use Bun 1.3.14 to match the
-current [CI workflow](../.github/workflows/check.yml).
+Run commands from `tools/` except where the repository root is specified. Use the Bun version pinned in the [check workflow](../.github/workflows/check.yml) to reproduce CI. The [local tool-version file](.tool-versions) currently pins an older version.
 
 ```bash
 bun install --frozen-lockfile
@@ -59,69 +49,11 @@ Command definitions are in [package.json](package.json); tests are in
 
 ## Class Content
 
-FRR and KSI share optional class content overrides in `varies_by_class.a` through
-`.d`. Each supplied field replaces the whole inherited value; nested objects
-are not merged and arrays are not concatenated. Missing fields inherit common
-content. Class-only statements and forces remain valid when every applicable
-class has effective content. KSI requires effective statements and forces for
-A–D and does not support `applicable`. FRD has no structured class overrides. CTL uses
-the separate contract below.
-
-The shared override fields are `statement`, `following_information`,
-`following_information_bullets`, `force`, `notes`, `schema`, `note`, `artifacts`,
-`timeframe_type`, `timeframe_num`, `timeframe_num_min`, `timeframe_num_max`,
-`rev5_controls_list`, `pain_timeframes`, and `effective_date`. These are also
-allowed as top-level defaults. Names, identity, and history are not overridden.
-FRR additionally permits `applicable` in each class entry. True includes that
-class, false excludes it, and omission inherits subset membership. Omission
-must not be converted to false through a truthiness check; null and empty
-strings are invalid. Class `force` and class membership are separate concepts.
-
-Use [src/class-content.ts](src/class-content.ts) for FRR/KSI field resolution
-and FRR class membership. It removes `applicable` from resolved content.
-Do not use this resolver for CTL guidance or parameters. See the
-[root README](../README.md#class-specific-metadata) for consumer examples.
-
-Legacy `force_by_class`, rule-level `applicability`, and class-level `applies`
-or `applicability.add`/`applicability.exclude` are rejected. Subset applicability
-is unchanged. Historical comments retain the terminology used when written.
-
-The JSON Schema validates stored fields and KSI statement/force coverage.
-`validateSchema` also resolves FRR subset/class applicability and validates
-required effective statements, forces, and timeframe dependencies after
-inheritance. A class can override a timeframe number while inheriting its type.
-Raw JSON Schema validation alone does not perform this cross-entry resolution.
-
-Term extraction retains its existing scope: top-level statements and supporting
-text, plus class-specific statements. It does not newly index class-specific
-supporting text. Shared supporting text remains in its existing variants when
-lifting it would change derived term lists.
+Use [the shared resolver](src/class-content.ts) for FRR/KSI field inheritance and FRR class membership. The schema defines which fields can vary. Validation checks effective statements, forces, and timeframe dependencies after inheritance. Term extraction reads common supporting text and class-specific statements. When moving text, check the resulting term lists as well as effective rule content. [Class semantics and examples](../README.md#class-specific-metadata)
 
 ### Rev5 Control Metadata
 
-Every CTL entry has `varies_by_class.b/c/d.force` (`MUST` or `MAY`) and
-`assess_yearly_by_class.b/c/d` (booleans). The force is `MUST` exactly when the
-control appears in `FRC-CSF-BSL.varies_by_class.<class>.rev5_controls_list`;
-otherwise it is `MAY`. The full source rule is
-`FRR.FRC.data.rev5.CSF.FRC-CSF-BSL`. The annual flag is true exactly when the
-control appears in
-`FRR.IVV.data.rev5.CSF.IVV-CSF-AIA.varies_by_class.<class>.rev5_controls_list`.
-False means absence from that list, not exemption from other assessments.
-All three class forces and annual booleans are mandatory; the annual object
-is outside `varies_by_class`, and CTL has no top-level force or `applicable`.
-Control enhancement IDs are normalized from source notation such as `AC-02 (01)` to CTL keys such as `AC-02-01`.
-
-`bun run check` includes `tests/control-metadata.test.ts` and a read-only
-consistency check against both source rules. Missing controls, missing source
-lists, missing metadata, and incorrect forces or annual flags fail validation.
-The final output includes class totals and the mismatch count; failures name
-the control field and source rule. Metadata-only entries cover source-listed
-controls without inventing guidance, parameters, or history. Common guidance
-and parameters remain valid alongside class metadata. The checker is
-[src/control-metadata.ts](src/control-metadata.ts); it is registered with
-[src/consistency.ts](src/consistency.ts). Run the focused suite with `bun test tests/control-metadata.test.ts`;
-use `bun run check` for integrated final diagnostics. Checks do not rewrite
-sources or derived metadata.
+The [control metadata checker](src/control-metadata.ts) verifies each class B–D force against FRC-CSF-BSL and each annual assessment flag against IVV-CSF-AIA. It also checks enhancements, missing controls and source lists, and annual-list membership in the class baseline. Preserve common and class-specific guidance and parameters. Run `bun test tests/control-metadata.test.ts` for the focused check or `bun run check` for full diagnostics. [Source fields and control notation](../README.md#rev5-control-metadata)
 
 ## Provider profile and definitions JSON
 
@@ -151,49 +83,13 @@ and report errors exit nonzero with diagnostics on stderr.
 
 ### Profile
 
-The profile report lists each matching FRR rule as `ID (Name)`, ordered by
-force: MUST, MUST NOT, SHOULD, SHOULD NOT, MAY, then unspecified. Rules retain
-dataset order within each force group, with a force header above each nonempty
-group. It considers `data.all` and the requested framework's bucket. Common
-subset metadata applies to both; framework-specific subset metadata applies
-to rules in that framework's bucket. If both declare a subset, their values
-are combined. `varies_by_class.<class>.applicable: true` includes a class;
-`applicable: false` excludes it. Omit `applicable` to inherit subset applicability;
-null and empty strings are invalid. Types, paths,
-and actors cannot be adjusted per rule. Both type and class must match.
-Empty lists match nothing, and class additions do not cross framework data buckets.
+The report considers shared rules and the selected framework bucket. It combines the applicable subset type and class lists, applies the rule’s class inclusion or exclusion, and requires the rule’s own `affects` to contain `Providers`. It includes every certification path and does not filter on status or dates. Use those dimensions when deciding what applies to a particular offering.
 
-Profiles include only rules whose own `affects` array contains `Providers`,
-including rules that also affect other parties. `Everyone` alone does not
-match this filter. Profiles include all certification paths without filtering
-status or effective dates. They describe type/class matches, not a determination of
-every obligation currently applicable to a particular offering.
-
-Force counts use the primary `force` field, selecting the requested class
-override where present and otherwise inheriting the top-level force. A matching
-rule without an effective force is counted as `unspecified` by the collector;
-the report runner rejects missing required effective content during validation.
-Secondary forces
-within statement text are not separately counted. Missing subset declarations
-or duplicate rule IDs cause an error.
-
-Each force header includes its rule count, for example `MUST (41):`, followed
-by a blank line and the rules. Empty groups are omitted. There are no trailing
-party or force summaries. A profile with no matches prints `0 rules`.
+Output lists each matching ID and name under its effective primary force, with a count for each group and dataset order within the group. Secondary forces in statement text do not contribute to the count. An empty selection prints `0 rules`.
 
 ### Overall
 
-| Total | Counted entries |
-| --- | --- |
-| Rulesets | All FRR process entries, including empty rulesets |
-| Subsets | Nonempty subset buckets in each ruleset/data scope; repeated subset keys in different scopes count separately |
-| Rules | FRR requirement entries; class variants count as one rule |
-| KSIs | Indicator entries across KSI themes |
-| Controls | Control entries across CTL families; absent CTL counts as zero |
-
-The CLI is [report.ts](report.ts); the registry and individual report modules
-are in [src/reports/](src/reports/). See [AGENTS-TOOLS.md](AGENTS-TOOLS.md#reporting-framework)
-for extension guidance.
+`bun report overall` counts FRR rulesets (including empty ones), populated subsets per ruleset and data bucket, FRR rules, KSI indicators, and CTL controls. A class variant does not add another record.
 
 ## Checks
 
@@ -203,7 +99,7 @@ These commands inspect the project without rewriting the canonical files:
 | ------------------- | ------------------------------------------------------------------------------ |
 | `bun run check`     | Runs typechecking, then the full test runner if typechecking passes.           |
 | `bun run typecheck` | Runs `tsc --noEmit`.                                                           |
-| `bun run test`      | Runs all Bun tests, including live reference URLs, then prints final diagnostics. |
+| `bun run test`      | Runs the Bun test suite and prints final diagnostics. |
 
 Run `bun run check` for changes to rules, schema, tooling, or tests. Coverage
 includes schema validation, formatting, ID/container alignment, subset
@@ -211,41 +107,11 @@ applicability, effective dates, normative force, terms, property and array
 ordering, artifact applicability, update history, text hygiene, class variants,
 controlled vocabulary, cross-references, CTL/source agreement, and fix behavior.
 
-The runner orders suites approximately fastest to slowest, with live reference
-URL checks last, and separates Bun's final duration summary with a blank line.
-New test files are discovered automatically. This ordering and spacing apply to
-`bun run test` and `bun run check`; direct `bun test` uses Bun's default output.
+The runner prints schema, consistency, and ordering errors with paths. CTL/source mismatches fail the check. Metadata freshness, unused subsets, subset force ordering, and URL reachability produce advisory warnings.
 
-The runner prints human-readable schema, consistency, and property-order failure
-reports after the test totals, including full paths for schema errors.
-CTL/source mismatches appear in the consistency failure report and fail the command.
-It also reports advisory warnings for metadata freshness, FRR subset force
-ordering, and unused subsets; those warnings alone do not make the command fail.
+The live check follows links in `reference_url`, legacy `referenceurl`, and HTTP(S) notification targets. It skips email addresses, schema URLs, and links embedded in prose. It deduplicates URLs, follows redirects, and tries GET after an unsuccessful HEAD response. A failed connection leaves reachability unverified.
 
-Live reference URL checks run in `tests/reference-url-reachability.test.ts`,
-reporting advisory warnings before the test totals. Warnings include
-the full JSON path, original URL, and HTTP status or connection error. The check covers
-`reference_url` and legacy `referenceurl` fields throughout the dataset, along with HTTP and HTTPS destinations in
-`notification[].target`. Email addresses and other non-web targets are skipped. It
-follows redirects, tries GET when HEAD returns an unsuccessful status, and
-checks each distinct URL once (ignoring fragments). Four requests run at a time,
-with a 10-second deadline per URL. Fragment anchors are not validated.
-
-The test skips live requests for one hour after a completed run, including runs
-with warnings. It stores the completion time and a hash of the sorted, distinct
-URL strings in `node_modules/.cache/reference-url-check`. Changed URLs trigger
-an immediate check; missing or unreadable cache files also trigger a check.
-Fresh CI installations have no cache. Run `bun run test:reference-urls` to check
-immediately without using the cache, or delete the cache file to reset it.
-
-Non-successful responses, including access-denied/rate-limit responses, and
-network failures produce warnings without making the command fail. Invalid or
-unsupported reference URLs are also advisory. This applies to the full test
-suite and the standalone `test:reference-urls` command. Access-denied and connection failures
-are reported as unverified reachability, not proof that the URL is broken.
-Schema URLs and URLs embedded in prose are outside this
-check's scope. `bun test` also includes the live check; select focused unit-test
-files (for example, `bun test tests/reference-urls.test.ts`) to avoid network requests.
+The full suite reuses a completed check for one hour when the URL set is unchanged, including runs with warnings. Run `bun run test:reference-urls` for a fresh check. Unit tests in `tests/reference-urls.test.ts` use mocked responses.
 
 Use focused aliases while working:
 
@@ -325,7 +191,8 @@ and sets `info.last_updated` to the entry date. The entry date defaults to the e
 The fixer does not rewrite references to renamed IDs; inspect references when reviewing
 an ID change.
 
-Only a maintainer increments `info.version`. The check warns when the working
+Only a maintainer increments the two-digit string `info.version` within a baseline.
+Reports and releases display `info.meta.baseline` and the version together, for example `CR26.v33`. The check warns when the working
 rules have changed since the last committed rules snapshot without a higher minor
 version. It also checks the latest committed rules update when the working copy
 matches it. Formatting and changes to `info.last_updated` alone do not require
@@ -344,7 +211,7 @@ This sets `core.hooksPath` to `.githooks`. On every commit, the
 
 1. Runs Prettier in write mode on both the rules JSON and schema.
 2. Stages both files with `git add`.
-3. Runs `bun check` from `tools/`.
+3. Runs `bun run check` from `tools/`.
 
 These writes and staging changes occur even for documentation or tooling
 commits. The hook can include existing edits to the canonical files in the
@@ -353,7 +220,7 @@ Inspect the working tree and staged diff before committing. The hook's
 `bunx prettier` invocation may need network access if Prettier is not available
 locally; this is separate from the check suite.
 
-The [CI workflow](../.github/workflows/check.yml) runs on pushes with Bun 1.3.14,
+The [CI workflow](../.github/workflows/check.yml) runs on pushes,
 installs dependencies using `bun install --frozen-lockfile`, and runs
 `bun run check` from `tools/`.
 
@@ -362,8 +229,6 @@ installs dependencies using `bun install --frozen-lockfile`, and runs
 - **Stale URL-test alias:** `package.json` still defines `test:schema-urls`,
   but its target `tests/schema-urls.test.ts` is absent. It is not a supported
   focused check, and the full suite does not test live schema URL reachability.
-- **Bun version mismatch:** [.tool-versions](.tool-versions) currently specifies
-  Bun 1.3.1, while CI uses 1.3.14. Use the CI version when reproducing checks.
 - **Warnings or data failures during tooling work:** Report the affected IDs
   and paths. Keep existing rules issues separate from tooling regressions;
   do not edit the dataset merely to clear a warning or make a new test pass.

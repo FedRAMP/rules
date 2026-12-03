@@ -4,7 +4,7 @@ This repository contains the machine-readable FedRAMP Consolidated Rules for
 2026. Use it to read, analyze, and integrate structured definitions, process
 rules, and security indicators.
 
-> The main branch in this repository is the source of truth for the latest rules.
+Use upstream `main` for the latest source, a branch checkout for its proposed changes, and a release ZIP for a specific published revision.
 
 ## Repository Contents
 
@@ -73,8 +73,7 @@ other classes inherit the defaults:
 ```
 
 This is a content fragment, not a complete rule or indicator. Identity, history,
-and other required fields still follow the schema. The complete override field
-list is in the [maintenance guide](tools/README.md#class-content).
+and other required fields still follow the schema. The schema defines the allowed override fields.
 
 ### FRR Class Applicability
 
@@ -133,37 +132,23 @@ content and timeframe dependencies after inheritance, and comparing CTL
 metadata with its source rules. The maintenance tools perform these additional
 checks; schema validity alone does not prove source agreement or compliance.
 
-## Related Resources
+## Related resources
 
-- [FedRAMP/2026](https://github.com/fedramp/2026) contains the narrative content
-  and website project that accompanies the structured rules.
-- [FedRAMP/2026-markdown](https://github.com/fedramp/2026-markdown) provides
-  generated Markdown combining the structured rules and narrative content for
-  direct reading and AI ingestion. Its `_sources.json` records source commits.
-- [FedRAMP community discussions](https://github.com/FedRAMP/community/discussions/)
-  and [FedRAMP 2026 discussions](https://github.com/FedRAMP/2026/discussions/)
-  provide additional discussion and context.
-- [FedRAMP Help](https://help.fedramp.gov) provides help articles and support.
+The [2026 website source](https://github.com/FedRAMP/2026/tree/main/content) contains the accompanying narrative guidance. For a branch review, read `content/` at that revision. On site versions with narrative exports, use the [LLM index](https://www.fedramp.gov/2026/llms.txt) to find a page and the [full narrative text](https://www.fedramp.gov/2026/llms-full.txt) to search across pages. The [site’s Sources page](https://www.fedramp.gov/2026/sources/) provides its published rules downloads.
 
-Related resources can reflect different revisions. Check their source versions
-and dates when comparing them with this dataset.
+[FedRAMP Help](https://help.fedramp.gov), [community discussions](https://github.com/FedRAMP/community/discussions/), and [2026 project discussions](https://github.com/FedRAMP/2026/discussions/) provide support and context. Check the revision and date when comparing them with this dataset.
 
 ## Maintenance
 
-The [tools/](tools/) directory is internal maintenance infrastructure for
-FedRAMP developers. Most users and agents analyzing the information should
-ignore it; installing or running these tools is not required to consume the
-dataset.
-
-FedRAMP developers can use [tools/README.md](tools/README.md) for setup,
-validation, normalization, tests, and Git hooks. Maintenance agents
-must also follow [tools/AGENTS-TOOLS.md](tools/AGENTS-TOOLS.md).
+Use the [tools README](tools/README.md) for setup, commands, and their side effects. For a branch changelog, follow the [changelog instructions](tools/AGENTS-TOOLS.md#changelog-generation).
 
 ## Releases and versioned downloads
 
+For release names, join `info.meta.baseline` and the two-digit `info.version` with `.v`.
+For example, `"CR26"` and `"33"` identify release `CR26.v33`.
+
 Formal releases are published manually through the **Release FedRAMP Consolidated Rules** workflow.
-Each release includes a ZIP with the original rules/schema and `.min.json`
-variants. The `2026` tag follows the newest published release.
+The release ZIP includes the consolidated rules and schema, definitions, and provider profiles in formatted and minified JSON. The `2026` tag follows the newest published release.
 
 See [the release guide](tools/release/README.md) for previewing, publishing,
 consumer URL patterns, setup, and recovery. Commits alone do not publish releases.
