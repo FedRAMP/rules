@@ -1,8 +1,10 @@
 # Instructions for rules analysis
 
-Use the [consolidated rules](fedramp-consolidated-rules.json) and [Draft 2020-12 schema](schemas/fedramp-consolidated-rules.schema.json) from the revision under review. For a branch question, use the checkout. Upstream `main` holds the latest rules source. To reproduce a published release, use the rules and schema from its release ZIP. Record the release name (`info.meta.baseline` + `.v` + `info.version`), `info.last_updated`, and the commit when comparing revisions.
+For a provider question, download the JSON for the certification type and class from [Latest Rules](https://www.fedramp.gov/2026/sources/rules/). The same page lists definitions and the consolidated dataset for other actors or cross-profile analysis. Use the [narrative index](https://www.fedramp.gov/2026/llms.txt) for process guidance. The [agent guide](https://www.fedramp.gov/2026/sources/#agents) explains how to read and cite the two sources together.
 
-Analysis is read-only by default. Parse the JSON and validate it against the matching schema before relying on automated results. If validation fails or cannot run, identify the limitation. For edits, tooling work, or a branch changelog, follow the [maintenance instructions](tools/AGENTS-TOOLS.md).
+For analysis of the consolidated source, use the [consolidated rules](fedramp-consolidated-rules.json) and [Draft 2020-12 schema](schemas/fedramp-consolidated-rules.schema.json) from the revision under review. For a branch question, use the checkout. Upstream `main` holds the latest rules source. To reproduce a published release, use the rules and schema from its release ZIP. Record the release name (`info.meta.baseline` + `.v` + `info.version`), `info.last_updated`, and the commit when comparing revisions.
+
+Analysis is read-only by default. For consolidated data, parse the JSON and validate it against the matching consolidated schema before relying on automated results. If validation fails or cannot run, identify the limitation. For edits, tooling work, or a branch changelog, follow the [maintenance instructions](tools/AGENTS-TOOLS.md).
 
 ## Find a record
 
@@ -32,5 +34,3 @@ Cite the stable ID and JSON path for each finding. For a system review, identify
 ## Narrative guidance
 
 For a site branch or an unpublished page, read the Markdown under `content/` at the revision being analyzed. For a published site version that includes the narrative exports, use the [LLM index](https://www.fedramp.gov/2026/llms.txt) to find guidance or search the [full narrative text](https://www.fedramp.gov/2026/llms-full.txt). The site builds the full text from manually maintained Markdown in source-path order. Each entry includes its source path, title, and published URL. Cite that page when using its guidance.
-
-Generated rule-page Markdown directs readers to the site's Sources page. If the matching JSON is already available, look up the ID there. Use the [site’s consolidated JSON](https://www.fedramp.gov/2026/sources/latest/fedramp-consolidated-rules-min.json) when the question concerns the release available on the site. Check its release metadata before comparing it with the checkout. Cite discussions as context and identify differences from the rule text.
