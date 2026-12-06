@@ -1,0 +1,1192 @@
+{
+  "info": {
+    "title": "FedRAMP 20x Phase 4 Pilot Rules (Overlay)",
+    "description": "This datafile contains FedRAMP 20x Phase 4 Pilot Rules - it is intended to be used as an overlay for the FedRAMP Consolidated Rules for 2026. All CR26 rules apply, with any changes in this data file laid over those rules.",
+    "version": "01",
+    "last_updated": "2026-12-08",
+    "meta": {
+      "generated": false,
+      "baseline": "CR26",
+      "overlay": true,
+      "overlay_name": "20xP4",
+      "source": "https://github.com/FedRAMP/rules/blob/main/20x-phase4-pilot-rules.json",
+      "profiles": {
+        "20x": ["D"],
+        "A-130": ["G"]
+      }
+    }
+  },
+  "FRD": {
+    "info": {
+      "name": "FedRAMP Definitions",
+      "short_name": "FRD",
+      "web_name": "definitions",
+      "purpose": "FedRAMP Definitions establish a shared understanding for terms when the plain-language meaning is not precise enough to support consistent use across the rules. When a defined term appears in a rule, the definition is a critical part of that rule and must be followed precisely, even if the term is commonly used differently elsewhere; when no definition exists, the plain-language meaning is expected.",
+      "status": "pilot",
+      "effective": {
+        "is": "pilot",
+        "current_status": "20x Phase 4 Pilot"
+      }
+    },
+    "data": {
+      "all": {
+        "FRD-AGP": {
+          "term": "Agency Provider",
+          "definition": "The federal agency provider responsible for a cloud service offering in the context of FedRAMP Certification under the Agency-Provided Offering ruleset.",
+          "alts": [
+            "agency providers"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "FRD-APO": {
+          "term": "Agency-Provided Offering",
+          "definition": "A cloud service offering within the scope of agency-provided offerings; that is, a cloud service offering operated by an agency and offered as a shared service to other agencies.",
+          "alts": [
+            "agency-provided offerings"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "FRD-FOR": {
+          "term": "Foreign Ownership, Control, Or Influence (FOCI)",
+          "definition": "A condition that occurs when a foreign entity has the power to direct or influence the management or operations of a cloud service offering used or relied upon by agencies. The full extent of the definition of FOCI includes any federal definition or regulation that defines the extent of possible foreign ownership, control, or influence as it might apply to a cloud service offering.",
+          "tag": "FOCI",
+          "alts": [
+            "foreign ownership, control, or influence",
+            "FOCI"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "FRD-FPS": {
+          "term": "Foreign Person",
+          "definition": "Has the meaning given in 31 CFR 800.224, that is: “(1) Any foreign national, foreign government, or foreign entity; or (2) Any entity over which control is exercised or exercisable by a foreign national, foreign government, or foreign entity.”",
+          "alts": [
+            "foreign persons"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "FRR": {
+    "APO": {
+      "info": {
+        "name": "Agency-Provided Offerings",
+        "short_name": "APO",
+        "web_name": "agency-provided-offerings",
+        "purpose": "The Agency-Provided Offerings (APO) ruleset establishes a new FedRAMP Certification pathway specifically for agency-provided cloud services that already meet government information security regulations. This ruleset exempts agency-provided cloud services from FedRAMP rules that are designed for the assessment and assurance of commercial cloud services whose operators are not subject to the rules and regulations that apply to agencies. This ruleset effectively establishes clear reciprocity between an agency authorization to operate and a FedRAMP Certification for agency-provided cloud service offerings.",
+        "status": "pilot",
+        "tag": "A-130",
+        "effective": {
+          "is": "pilot",
+          "current_status": "20x Phase 4 Pilot"
+        },
+        "subsets": {
+          "AGP": {
+            "name": "General Agency Provider Responsibilities",
+            "description": "These rules apply to agency providers in the Class G pilot.",
+            "applicability": {
+              "types": [
+                "A-130"
+              ],
+              "paths": [
+                "Agency"
+              ],
+              "classes": [
+                "G"
+              ],
+              "affects": [
+                "Agency Providers"
+              ]
+            }
+          }
+        }
+      },
+      "data": {
+        "all": {
+          "AGP": {
+            "APO-AGP-PFR": {
+              "name": "Pick One FedRAMP Certification",
+              "statement": "Agency Providers MUST obtain and maintain only one FedRAMP Certification for an agency-provided offering.",
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-ATO": {
+              "name": "Authorization to Operate",
+              "statement": "Agency Providers MUST obtain and maintain an agency authorization to operate for an agency-provided offering, following the requirements and expectations of the OMB A-130 and related requirements, that accepts the risk of allowing other agencies to also use the agency-provided offering.",
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-POI": {
+              "name": "Public Offering Information",
+              "statement": "Agency Providers MUST publicly share up-to-date information about the agency-provided offering in both human-readable and JSON formats, including at least the following information:",
+              "following_information": [
+                "FedRAMP ID",
+                "Service Model",
+                "Deployment Model",
+                "Business Category",
+                "FIPS-200 Information System Impact Level (Low, Moderate, or High)",
+                "Authorizing Official Position Information (agency, title, etc. - personal name not required)",
+                "Potential Customer Point of  Contact Information",
+                "Security Contact Information",
+                "Product Website Link",
+                "Link to Product Logo",
+                "Overall Service Description",
+                "Link to Secure Configuration Guidance",
+                "Overview of documentation supplied by the agency provider for the agency-provided offering",
+                "Instructions on how to request authorization materials",
+                "Date of the next upcoming continuous collaborative monitoring meeting (if the agency provides such)"
+              ],
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering",
+                "Security Category"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-MKT": {
+              "name": "FedRAMP Marketplace and Application",
+              "statement": "Agency Providers MUST apply for a FedRAMP Marketplace listing and a FedRAMP Certification assessment from FedRAMP to have their agency-provided cloud service offering FedRAMP Certified; agency providers are encouraged to engage directly with FedRAMP early in this process and will receive additional support from FedRAMP to complete the process.",
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-ADS": {
+              "name": "Authorization Data Sharing",
+              "statement": "Agency Providers MUST supply authorization materials to current and prospective agency customers directly, using either a FedRAMP-compatible trust center or similar agency approved mechanism to distribute authorization materials; these materials are likely to include at least the following:",
+              "following_information": [
+                "System Security and Privacy Plan",
+                "Incident Response Plan",
+                "Secure Configuration Guidance",
+                "Agency Use Template / Customer Responsibility Matrix",
+                "Agency Customer Support and Security Support Information",
+                "Collaborative Continuous Monitoring Plan",
+                "FedRAMP Agency-Provided Offerings Ruleset Implementation Summaries"
+              ],
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering",
+                "Incident",
+                "Likely",
+                "Trust Center",
+                "Vulnerability Response"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-IMP": {
+              "name": "Implementation Summary",
+              "statement": "Agency Providers MUST supply an implementation summary to all necessary parties that provides a high level summary of the implementation and justification for each rule in this FedRAMP Agency-Provided Offerings ruleset.",
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering",
+                "All Necessary Parties"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-SCG": {
+              "name": "Secure Configuration Guidance",
+              "statement": "Agency Providers MUST supply guidance for agency tenants that explains how to securely configure and operate the cloud service.",
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-AFC": {
+              "name": "Addressing FedRAMP Communication",
+              "statement": "Agency Providers MUST promptly and appropriately respond to urgent security communications from FedRAMP, preferably by designating a FedRAMP Security Inbox to receive email from FedRAMP and agency partners; this FedRAMP Security Inbox email should be clearly marked in the information provided to FedRAMP.",
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "FedRAMP Security Inbox",
+                "Promptly",
+                "Vulnerability Response"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-AUN": {
+              "name": "Agency Use Notifications",
+              "statement": "Agency Providers MUST promptly notify FedRAMP each time a new agency customer authorizes the use or operation of the agency-provided cloud service, along with any changes to existing customer use.",
+              "force": "MUST",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Promptly"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-ATU": {
+              "name": "Authorization to Use Templates",
+              "statement": "Agency Providers SHOULD supply template Authorization to Use packages that can be used by agency customers to populate an Authorization to Use, including a template for the application of Secure Configuration Guidance by the agency customer such as a Customer Responsibility Matrix.",
+              "force": "SHOULD",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-CCR": {
+              "name": "Collaborative Continuous Reporting",
+              "statement": "Agency Providers SHOULD supply continuous monitoring reports to all necessary parties, at least quarterly, that summarize the information security continuous monitoring program activities performed during the period since the last report; these reports SHOULD have a risk-based focus on relevant information that agency customers will need to make continuous risk decisions and include copies of critical agency Plans of Action and Milestones that might affect agency customers.",
+              "force": "SHOULD",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "All Necessary Parties"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-TCN": {
+              "name": "Transformative Change Notifications",
+              "statement": "Agency Providers SHOULD notify all necessary parties within 1 month of completing an agency-identified transformative change.",
+              "force": "SHOULD",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "All Necessary Parties",
+                "Transformative Change"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-RIS": {
+              "name": "Responsible Information Sharing",
+              "statement": "Agency Providers SHOULD NOT include sensitive information in their shared authorization materials that would likely enable a threat actor to gain unauthorized access, cause harm, disrupt operations, or otherwise have a negative adverse impact on the agency-provided offering.",
+              "force": "SHOULD NOT",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering",
+                "Likely"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-TCW": {
+              "name": "Transformative Change Warnings",
+              "statement": "Agency Providers MAY notify all necessary parties of plans to initiate transformative changes at least 31 days before starting the transformative change, including a summary of any likely security impacts or changes in risk.",
+              "force": "MAY",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "All Necessary Parties",
+                "Likely",
+                "Transformative Change"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-FRA": {
+              "name": "FedRAMP Recognized Assessor",
+              "statement": "Agency Providers MAY use a FedRAMP Recognized Independent Assessment Service to independently assess the security and privacy decisions made in the authorization of the cloud service offering if the authorizing official determines doing so is efficient and in the best interests of the government; however, independent assessments are NOT required or expected by FedRAMP for FedRAMP Class G Certifications as the authorizing official is entirely responsible for the A-130 process and is already independently reviewed by existing government oversight.",
+              "force": "MAY",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Cloud Service Offering",
+                "FedRAMP Recognized"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-CCM": {
+              "name": "Collaborative Continuous Meetings",
+              "statement": "Agency Providers MAY host persistent collaborative meetings with agency customers to review significant changes and other security information that agency customers would benefit from discussing synchronously.",
+              "force": "MAY",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Persistently",
+                "Significant Change"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-IOR": {
+              "name": "Ignore Other Rules",
+              "statement": "Agency Providers with a Class G FedRAMP Certification MAY ignore all other rules that apply to Providers in the Consolidated Rules for 2026, except for those in the Agency-Provided Offerings ruleset.",
+              "force": "MAY",
+              "affects": [
+                "Agency Providers"
+              ],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "CDS": {
+      "info": {
+        "name": "Certification Data Sharing",
+        "short_name": "CDS",
+        "web_name": "certification-data-sharing",
+        "purpose": "The Certification Data Sharing rules allow providers to store and share FedRAMP Certification Data through the platform they choose as long as it follows FedRAMP rules for access, accuracy, and transparency. This helps customers and the public review consistent, current security and compliance information while recognizing that the information usually remains the provider's intellectual property and is not federal information.",
+        "status": "pilot",
+        "tag": "boundary",
+        "20x": {
+          "effective": {
+            "is": "pilot",
+            "current_status": "20x Phase 4 Pilot"
+          },
+          "subsets": {
+            "CSX": {
+              "name": "20x-Specific Provider Responsibilities",
+              "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "Providers"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "20x": {
+          "CSX": {
+            "CDS-CSX-API": {
+              "name": "API Certification Data",
+              "statement": "Providers MUST responsibly supply all machine-readable parts of the FedRAMP Certification Package via web-compatible Application Programming Interface (API).",
+              "force": "MUST",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "Certification Package",
+                "Machine-Readable",
+                "Responsibly"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "CMU": {
+      "info": {
+        "name": "Cryptographic Module Use",
+        "short_name": "CMU",
+        "web_name": "cryptographic-module-use",
+        "purpose": "The Cryptographic Module Use rules clarify how providers should select and use cryptographic modules. These rules allow risk-based decisions for some services while still encouraging validated cryptographic modules whenever they are technically feasible and reasonable.",
+        "status": "pilot",
+        "tag": "boundary",
+        "20x": {
+          "effective": {
+            "is": "pilot",
+            "current_status": "20x Phase 4 Pilot"
+          },
+          "subsets": {
+            "CSO": {
+              "name": "Cloud Service Provider Responsibilities",
+              "description": "These rules apply to providers for FedRAMP Certifications.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "Providers"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "20x": {
+          "CSO": {
+            "CMU-CSO-PQS": {
+              "name": "Post-Quantum Cryptography Status",
+              "statement": "Providers MUST document the post-quantum cryptography status of digital key establishment and digital signatures used to protect federal customer data, also adding at least the following information:",
+              "following_information": [
+                "Whether each algorithm is Post-Quantum Cryptography, part of a hybrid implementation with post-quantum cryptography, or neither",
+                "The target date to transition it to post-quantum cryptography or a hybrid implementation (if available and applicable)"
+              ],
+              "force": "MUST",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "Federal Customer Data"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "FRC": {
+      "info": {
+        "name": "FedRAMP Certification",
+        "short_name": "FRC",
+        "web_name": "fedramp-certification",
+        "purpose": "This ruleset explains how cloud service offerings obtain and maintain FedRAMP Certification across certification classes and paths.",
+        "status": "pilot",
+        "tag": "core",
+        "20x": {
+          "effective": {
+            "is": "pilot",
+            "current_status": "20x Phase 4 Pilot"
+          },
+          "subsets": {
+            "FRA": {
+              "name": "FedRAMP Responsibilities",
+              "description": "These rules apply to FedRAMP when setting expectations for specific cloud service providers.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "FedRAMP"
+                ]
+              }
+            },
+            "CLD": {
+              "name": "20x Class D-Specific Provider Responsibilities",
+              "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "Providers"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "20x": {
+          "FRA": {
+            "FRC-FRA-FOD": {
+              "name": "FOCI Determinations are Agency Specific",
+              "statement": "FedRAMP MUST NOT request details of the foreign ownership, control, or influence of providers and will not make determinations about whether a provider's foreign ownership, control, or influence is acceptable.",
+              "force": "MUST NOT",
+              "affects": [
+                "FedRAMP"
+              ],
+              "terms": [
+                "Foreign Ownership, Control, Or Influence (FOCI)"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          },
+          "CLD": {
+            "FRC-CLD-PCD": {
+              "name": "Progressive Certification to Class D",
+              "statement": "Providers MUST maintain a 20x Class C Certification without corrective action for at least 6 months OR receive a special exemption from FedRAMP to apply directly for a 20x Class D Certification due to an urgent critical need; such exemptions may include cloud services prioritized by the FedRAMP Board and limited pilots.",
+              "force": "MUST",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "FRC-CLD-CCH": {
+              "name": "Certified Cloud Hosting",
+              "statement": "Providers MUST be deployed on a FedRAMP Class C or FedRAMP Class D Certified Infrastructure-as-a-Service/Platform-as-a-Service offering; OR meet all applicable FedRAMP 20x Class D Self-Hosted or Hybrid-Hosted rules.",
+              "force": "MUST",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "FRC-CLD-CTP": {
+              "name": "Certified Third-Party Services",
+              "statement": "Providers SHOULD limit the likely handling of federal customer data within the cloud service offering to third-party information resources that are included in a FedRAMP Class B, Class C, Class D, or Class G Certified offering.",
+              "force": "SHOULD",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "FedRAMP Certified",
+                "Federal Customer Data",
+                "Handle",
+                "Information Resource",
+                "Likely",
+                "Third-Party Information Resource"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SDR": {
+      "info": {
+        "name": "Security Decision Record",
+        "short_name": "SDR",
+        "web_name": "security-decision-record",
+        "purpose": "The Security Decision Record replaced a traditional System Security Plan with a persistently maintained, verified, and validated record of the security decisions made by the cloud service provider over the lifecycle of their cloud service offering.",
+        "status": "pilot",
+        "tag": "materials",
+        "20x": {
+          "effective": {
+            "is": "pilot",
+            "current_status": "20x Phase 4 Pilot"
+          },
+          "subsets": {
+            "CSX": {
+              "name": "20x-Specific Provider Responsibilities",
+              "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "Providers"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "20x": {
+          "CSX": {
+            "SDR-CSX-KMT": {
+              "name": "Key Security Indicator Metrics",
+              "statement": "Providers MUST also include historical metrics in their Security Decision Record, supplying at least the following information for each applicable Key Security Indicator:",
+              "following_information": [
+                "Summary of each metric over the past 30 days",
+                "Summary of metric up to the past year (where available)",
+                "Metric data (including status of persistent validation) every 4 hours up to the past year (where available)"
+              ],
+              "force": "MUST",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "Persistently",
+                "Security Decision Record (SDR)",
+                "Validation"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "VDR": {
+      "info": {
+        "name": "Vulnerability Detection and Response",
+        "short_name": "VDR",
+        "web_name": "vulnerability-detection-and-response",
+        "purpose": "The Vulnerability Detection and Response rules require providers to continuously identify, analyze, prioritize, mitigate, and remediate vulnerabilities and related exposures through automated systems. These rules give providers flexibility in implementation while ensuring agencies receive the information needed to support ongoing authorization decisions.",
+        "status": "pilot",
+        "tag": "boundary",
+        "20x": {
+          "effective": {
+            "is": "pilot",
+            "current_status": "20x Phase 4 Pilot"
+          },
+          "subsets": {
+            "TFR": {
+              "name": "Timeframes",
+              "description": "These rules apply to timeframes for vulnerability detection and response.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "Providers"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "20x": {
+          "TFR": {
+            "VDR-TFR-MVX": {
+              "name": "Persistent Machine Verification and Validation for 20x",
+              "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every 3 days.",
+              "force": "MUST",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "Information Resource",
+                "Machine-Based (Information Resources)",
+                "Validation",
+                "Verification"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "VER": {
+      "info": {
+        "name": "Vulnerability Evaluation and Reporting",
+        "short_name": "VER",
+        "web_name": "vulnerability-evaluation-and-reporting",
+        "purpose": "The Vulnerability Evaluation and Reporting rules require cloud service providers to determine when vulnerabilities are likely to impact federal customers and report the status of such vulnerabilities to all necessary parties.",
+        "status": "pilot",
+        "tag": "assurance",
+        "20x": {
+          "effective": {
+            "is": "pilot",
+            "current_status": "20x Phase 4 Pilot"
+          },
+          "subsets": {
+            "EVA": {
+              "name": "Evaluation",
+              "description": "These rules apply to the evaluation of vulnerabilities.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "Providers"
+                ]
+              }
+            },
+            "TFR": {
+              "name": "Timeframes",
+              "description": "These rules apply to timeframes for vulnerability detection and response.",
+              "applicability": {
+                "types": [
+                  "20x"
+                ],
+                "paths": [
+                  "Program"
+                ],
+                "classes": [
+                  "D"
+                ],
+                "affects": [
+                  "Providers"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "20x": {
+          "EVA": {
+            "VER-EVA-IOC": {
+              "name": "Indicators of Compromise",
+              "statement": "Providers SHOULD evaluate detected vulnerabilities, considering the context of the cloud service offering, to determine when the likelihood of exploitation is high enough to initiate forensic activities such as searching for indicators of compromise; then do so.",
+              "force": "SHOULD",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "Cloud Service Offering",
+                "Likely",
+                "Vulnerability",
+                "Vulnerability Detection"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          },
+          "TFR": {
+            "VER-TFR-MRH": {
+              "name": "Historical Activity",
+              "statement": "Providers MUST make all recent historical vulnerability detection and response activity available in JSON format for automated retrieval by all necessary parties (e.g. using an API service or similar); this information SHOULD be updated persistently, at least once every 7 days.",
+              "force": "MUST",
+              "affects": [
+                "Providers"
+              ],
+              "terms": [
+                "All Necessary Parties",
+                "Persistently",
+                "Vulnerability",
+                "Vulnerability Detection",
+                "Vulnerability Response"
+              ],
+              "updated": [
+                {
+                  "date": "2026-12-08",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "KSI": {
+    "CMT": {
+      "id": "KSI-CMT",
+      "name": "Change Management",
+      "web_name": "change-management",
+      "short_name": "CMT",
+      "status": "pilot",
+      "indicators": {
+        "KSI-CMT-TNP": {
+          "name": "Testing in Non-Production Environments",
+          "statement": "Planned changes are persistently verified and validated in simulated or non-production environments before production environments.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Persistently",
+            "Validation",
+            "Verification"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        }
+      }
+    },
+    "IAM": {
+      "id": "KSI-IAM",
+      "name": "Identity and Access Management",
+      "web_name": "identity-and-access-management",
+      "short_name": "IAM",
+      "status": "pilot",
+      "indicators": {
+        "KSI-IAM-MST": {
+          "name": "Monitoring Suitability",
+          "statement": "Privileged and high risk information resources have their access, privileges, suitability, and activities persistently reviewed and evaluated.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Information Resource",
+            "Persistently"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "KSI-IAM-MPI": {
+          "name": "Managing Personnel Identities",
+          "statement": "The background and identity of personnel is persistently verified and validated, based on their privileges and assigned roles.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Persistently",
+            "Validation",
+            "Verification"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        }
+      }
+    },
+    "PIY": {
+      "id": "KSI-PIY",
+      "name": "Policy and Inventory",
+      "web_name": "policy-and-inventory",
+      "short_name": "PIY",
+      "status": "pilot",
+      "indicators": {
+        "KSI-PIY-DFC": {
+          "name": "Detecting FOCI Changes",
+          "statement": "Changes in foreign ownership, control, or influence are detected and appropriate actions are taken.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Foreign Ownership, Control, Or Influence (FOCI)",
+            "Vulnerability Detection"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "KSI-PIY-RFP": {
+          "name": "Reviewing Foreign Persons",
+          "statement": "Foreign persons able to direct or decide matters affecting the cloud service offering are persistently reviewed.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Cloud Service Offering",
+            "Foreign Person",
+            "Persistently"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "KSI-PIY-RFB": {
+          "name": "Reviewing Foreign Businesses",
+          "statement": "Foreign business relationships that support the cloud service offering are persistently reviewed for ongoing risks.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Cloud Service Offering",
+            "Persistently"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "KSI-PIY-MFD": {
+          "name": "Maintaining FOCI Determinations or Mitigations",
+          "statement": "Foreign ownership, control, or influence determinations and/or mitigation agreements, issued by U.S. government agencies covering the entity that operates the cloud service offering, are persistently reviewed and maintained.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Cloud Service Offering",
+            "Foreign Ownership, Control, Or Influence (FOCI)",
+            "Persistently"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        }
+      }
+    },
+    "RPL": {
+      "id": "KSI-RPL",
+      "name": "Recovery Planning",
+      "web_name": "recovery-planning",
+      "short_name": "RPL",
+      "status": "pilot",
+      "indicators": {
+        "KSI-RPL-MCA": {
+          "name": "Maintaining Cryptographic Access",
+          "statement": "The ability to make critical information available in the event of cryptographic key loss or failure is persistently reviewed.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Persistently"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        }
+      }
+    },
+    "SVC": {
+      "id": "KSI-SVC",
+      "name": "Service Configuration",
+      "web_name": "service-configuration",
+      "short_name": "SVC",
+      "status": "pilot",
+      "indicators": {
+        "KSI-SVC-IED": {
+          "name": "Inspecting Encrypted Data",
+          "statement": "Encrypted data is appropriately and responsibly inspected during transmission for malicious content and compliance with organizational data policies.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [
+            "Responsibly"
+          ],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        },
+        "KSI-SVC-UAS": {
+          "name": "Using Automated Security",
+          "statement": "Processes critical to the security of the system are supported by automated tools to ensure compliance and consistency.",
+          "force": "MUST",
+          "affects": [
+            "Providers"
+          ],
+          "terms": [],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
