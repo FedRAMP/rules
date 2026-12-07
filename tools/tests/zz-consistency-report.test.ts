@@ -1,3 +1,4 @@
+import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 
 import {
@@ -11,16 +12,17 @@ import {
   collectFrrUnusedSubsetWarnings,
   collectInlineRuleDisplayNameIssues,
   collectRelatedRuleReferenceIssues,
+  formatConsistencyIssues,
   formatConsistencyReport,
 } from "../src/consistency";
-import { loadRulesDocument } from "../src/rules";
 import type { RulesDocument } from "../src/types";
 
-test("consistency validation report", () => {
-  const checks = collectConsistencyChecks(loadRulesDocument());
+rulesTest("consistency validation report", (document, _path, base) => {
+  const checks = collectConsistencyChecks(document, base);
 
-  if (checks.some((check) => check.issues.length > 0)) {
-    throw new Error(formatConsistencyReport(checks));
+  const failures = checks.filter(check => check.issues.length);
+  if (failures.length) {
+    throw new Error(failures.map(check => formatConsistencyIssues(check.title, check.issues)).join("\n"));
   }
 });
 

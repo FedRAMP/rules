@@ -18,6 +18,14 @@ export interface IndicatorVisit {
   indicator: KsiIndicator;
 }
 
+// Overlay entries shadow inherited entries by stable ID, even across buckets.
+export function withInheritedEntries<T extends { id: string }>(
+  local: T[], inherited: T[],
+): T[] {
+  const localIds = new Set(local.map(entry => entry.id));
+  return [...inherited.filter(entry => !localIds.has(entry.id)), ...local];
+}
+
 export function getDefinitionEntries(document: RulesDocument): Array<{
   id: string;
   source: string;

@@ -1,3 +1,4 @@
+import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 
 import {
@@ -11,20 +12,19 @@ import {
   collectRelatedFixPlan,
   collectSubsetAffectsFixPlan,
 } from "../src/fix";
-import { loadRulesDocument, loadSchemaDocument } from "../src/rules";
+import { loadSchemaDocument } from "../src/rules";
 import type { RulesDocument } from "../src/types";
 
-test("the auto-fix planner reflects the current configured dataset", () => {
-  const document = loadRulesDocument();
+rulesTest("the auto-fix planner reflects each rules document", (document, _path, base) => {
   const schema = loadSchemaDocument();
-  const plan = collectAutoFixPlan(document, schema);
-  const displayNamesPlan = collectDisplayNamesFixPlan(document);
+  const plan = collectAutoFixPlan(document, schema, base);
+  const displayNamesPlan = collectDisplayNamesFixPlan(document, base);
   const orderPlan = collectOrderFixPlan(document, schema);
   const relatedPlan = collectRelatedFixPlan(document);
   const subsetAffectsPlan = collectSubsetAffectsFixPlan(document);
 
   expect(plan.definitionTermIssueCount).toBe(0);
-  expect(plan.termSyncIssueCount).toBe(0);
+  expect(plan.termSyncIssueCount, "Term synchronization issues").toBe(0);
   expect(plan.idIssueCount).toBe(0);
   expect(plan.needsTermsFix).toBe(false);
   expect(plan.needsIdsFix).toBe(false);

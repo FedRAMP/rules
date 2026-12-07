@@ -1,5 +1,5 @@
 import { test } from "bun:test";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import {
   hasRecentReferenceUrlCheck,
   recordReferenceUrlCheck,
@@ -8,11 +8,27 @@ import {
 import {
   collectReferenceUrls,
   collectReferenceUrlIssues,
-  formatReferenceUrlReport,
 } from "../src/reference-urls";
 import { loadRulesDocument } from "../src/rules";
 
-const rulesDocument = loadRulesDocument();
+import { rulesFiles } from "./rules-test";
+
+// Inspect one combined tree so identical URLs share one request and cache.
+const readErrors: string[] = [];
+const rulesDocument = Object.fromEntries(
+  rulesFiles.map((path) => {
+    try {
+      return [basename(path), loadRulesDocument(path)];
+    } catch (error) {
+      // The rules-file tests report read and parse failures. Check reachable
+      // inputs even when another document cannot be loaded.
+      readErrors.push(
+        `${basename(path)}: ${error instanceof Error ? error.message : error}`,
+      );
+      return [basename(path), {}];
+    }
+  }),
+);
 const targets = collectReferenceUrls(rulesDocument);
 const targetCount = targets.length;
 const cachePath = resolve(
@@ -20,7 +36,10 @@ const cachePath = resolve(
   "../node_modules/.cache/reference-url-check",
 );
 const urlHash = referenceUrlHash(targets);
-const recentlyChecked = hasRecentReferenceUrlCheck(cachePath, urlHash);
+const recentlyChecked =
+  !readErrors.length &&
+  !process.env.FEDRAMP_FRESH_URL_CHECK &&
+  hasRecentReferenceUrlCheck(cachePath, urlHash);
 const requestTimeoutMs = 10_000;
 
 (recentlyChecked ? test.skip : test)(
@@ -30,8 +49,16 @@ const requestTimeoutMs = 10_000;
       timeoutMs: requestTimeoutMs,
     });
     if (issues.length > 0) {
-      console.warn(formatReferenceUrlReport(issues));
+      console.warn(
+        issues
+          .map((issue) => {
+            const location = issue.location.replace(".json.", ".json: ");
+            return `${location}: ${issue.message.replace(/\n\s*/g, " ")}`;
+          })
+          .join("\n"),
+      );
     }
+    if (readErrors.length) throw new Error(readErrors.join("\n"));
     recordReferenceUrlCheck(cachePath, urlHash);
   },
   // Allow every request its full deadline, plus runner overhead. Requests are

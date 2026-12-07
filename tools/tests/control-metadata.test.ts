@@ -1,3 +1,4 @@
+import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 import {
   collectControlMetadataIssues,
@@ -12,13 +13,12 @@ import { validateSchema } from "../src/schema-validation";
 
 const classes = ["b", "c", "d"] as const;
 
-test("every CTL class force and annual assessment flag matches the source rules", () => {
-  const document = loadRulesDocument();
-  const baseline = document.FRR.FRC!.data.rev5!.CSF!["FRC-CSF-BSL"]!;
-  const annual = document.FRR.IVV!.data.rev5!.CSF!["IVV-CSF-AIA"]!;
+rulesTest("every CTL class force and annual assessment flag matches the source rules", (document) => {
+  const baseline = document.FRR.FRC?.data.rev5?.CSF?.["FRC-CSF-BSL"]!;
+  const annual = document.FRR.IVV?.data.rev5?.CSF?.["IVV-CSF-AIA"]!;
   // Independently turn CTL keys back into source notation rather than using
   // the production normalizer to derive expected membership.
-  for (const [family, controls] of Object.entries(document.CTL!)) {
+  for (const [family, controls] of Object.entries(document.CTL ?? {})) {
     for (const [id, ctl] of Object.entries(controls)) {
       const [prefix, number, enhancement] = id.split("-");
       const sourceId = `${prefix}-${number}${enhancement ? ` (${enhancement})` : ""}`;

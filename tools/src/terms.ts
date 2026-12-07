@@ -1,4 +1,4 @@
-import { getDefinitionEntries, getSearchableTextParts, visitIndicators, visitRequirements } from "./traversal";
+import { withInheritedEntries, getDefinitionEntries, getSearchableTextParts, visitIndicators, visitRequirements } from "./traversal";
 import type { KsiIndicator, Requirement, RequirementLike, RulesDocument } from "./types";
 
 export interface TermSyncChange {
@@ -47,10 +47,14 @@ function collectMatches(
   return [...matches].sort();
 }
 
-function buildTermLookup(document: RulesDocument): Map<string, string> {
+function buildTermLookup(document: RulesDocument, base?: RulesDocument): Map<string, string> {
   const lookup = new Map<string, string>();
 
-  for (const { definition } of getDefinitionEntries(document)) {
+  const entries = withInheritedEntries(
+    getDefinitionEntries(document),
+    base ? getDefinitionEntries(base) : [],
+  );
+  for (const { definition } of entries) {
     if (definition.ignore_in_terms === true) {
       continue;
     }
@@ -111,8 +115,8 @@ export function collectDefinitionTermTitleChanges(document: RulesDocument): Defi
   return changes;
 }
 
-export function collectTermSyncChanges(document: RulesDocument): TermSyncChange[] {
-  const lookup = buildTermLookup(document);
+export function collectTermSyncChanges(document: RulesDocument, base?: RulesDocument): TermSyncChange[] {
+  const lookup = buildTermLookup(document, base);
   const changes: TermSyncChange[] = [];
 
   visitRequirements(document, ({ id, location, requirement }) => {
@@ -201,8 +205,9 @@ export function applyTermSync(
     addComment?: boolean;
     entryDate?: string;
   },
+  base?: RulesDocument,
 ): TermSyncChange[] {
-  const changes = collectTermSyncChanges(document);
+  const changes = collectTermSyncChanges(document, base);
   const addComment = options?.addComment ?? false;
   const entryDate = options?.entryDate ?? getTodayDate();
 

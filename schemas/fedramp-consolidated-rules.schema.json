@@ -24,12 +24,15 @@
           "properties": {
             "generated": { "type": "boolean" },
             "baseline": { "type": "string", "minLength": 1 },
+            "overlay": { "type": "boolean" },
+            "overlay_name": { "type": "string", "minLength": 1 },
             "source": { "type": "string", "minLength": 1 },
             "profiles": {
               "type": "object",
               "properties": {
                 "20x": { "$ref": "#/$defs/profile_classes" },
-                "rev5": { "$ref": "#/$defs/profile_classes" }
+                "rev5": { "$ref": "#/$defs/profile_classes" },
+                "A-130": { "$ref": "#/$defs/profile_classes" }
               },
               "additionalProperties": false
             }
@@ -52,15 +55,7 @@
     "FRR": {
       "type": "object",
       "propertyNames": { "$ref": "#/$defs/frr_document_key" },
-      "additionalProperties": {
-        "type": "object",
-        "required": ["info", "data"],
-        "properties": {
-          "info": { "$ref": "#/$defs/frr_document_info" },
-          "data": { "$ref": "#/$defs/data_container_frr" }
-        },
-        "additionalProperties": false
-      }
+      "additionalProperties": { "$ref": "#/$defs/frr_document" }
     },
     "KSI": {
       "type": "object",
@@ -244,6 +239,15 @@
       },
       "additionalProperties": false
     },
+    "frr_document": {
+      "type": "object",
+      "required": ["info", "data"],
+      "properties": {
+        "info": { "$ref": "#/$defs/frr_document_info" },
+        "data": { "$ref": "#/$defs/data_container_frr" }
+      },
+      "additionalProperties": false
+    },
     "frr_document_info": {
       "type": "object",
       "required": ["name", "short_name", "web_name", "purpose", "status"],
@@ -258,7 +262,8 @@
         "subsets": { "$ref": "#/$defs/frr_info_subsets" },
         "flows": { "$ref": "#/$defs/info_flows" },
         "20x": { "$ref": "#/$defs/frr_document_info_certification" },
-        "rev5": { "$ref": "#/$defs/frr_document_info_certification" }
+        "rev5": { "$ref": "#/$defs/frr_document_info_certification" },
+        "A-130": { "$ref": "#/$defs/frr_document_info_certification" }
       },
       "allOf": [{ "$ref": "#/$defs/document_info_effective_rules" }],
       "additionalProperties": false
@@ -274,11 +279,12 @@
     },
     "document_status": {
       "type": "string",
-      "enum": ["stable", "placeholder", "empty"]
+      "enum": ["stable", "placeholder", "empty", "pilot"]
     },
     "frr_data_subset_name": {
       "enum": [
         "FRP",
+        "AGP",
         "AGC",
         "CSO",
         "CSF",
@@ -305,6 +311,8 @@
         "TRF",
         "UTC",
         "CLA",
+        "FRA",
+        "CLD",
         "APP",
         "APS",
         "USE",
@@ -419,6 +427,10 @@
           },
           "then": {
             "properties": {
+              "A-130": {
+                "type": "object",
+                "properties": { "effective": false }
+              },
               "20x": {
                 "not": {
                   "type": "object",
@@ -498,7 +510,10 @@
       "type": "object",
       "required": ["is"],
       "properties": {
-        "is": { "type": "string", "enum": ["required", "optional", "no"] },
+        "is": {
+          "type": "string",
+          "enum": ["required", "optional", "no", "pilot"]
+        },
         "current_status": { "type": "string" },
         "date": { "$ref": "#/$defs/effective_dates" },
         "comments": { "type": "array", "items": { "type": "string" } },
@@ -1034,7 +1049,7 @@
     },
     "class_key": {
       "type": "string",
-      "enum": ["a", "b", "c", "d", "g"]
+      "enum": ["a", "b", "c", "d", "g", "A", "B", "C", "D", "G"]
     },
     "class_name": {
       "type": "string",
@@ -1042,7 +1057,7 @@
     },
     "certification_type": {
       "type": "string",
-      "enum": ["20x", "Rev5"]
+      "enum": ["20x", "Rev5", "A-130"]
     },
     "certification_path": {
       "type": "string",
@@ -1056,6 +1071,7 @@
         "Assessors",
         "FedRAMP",
         "Providers",
+        "Agency Providers",
         "Everyone"
       ]
     },

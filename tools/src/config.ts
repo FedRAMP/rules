@@ -32,6 +32,7 @@ export function getResolvedPaths() {
     repoRoot: REPO_ROOT,
     configPath: CONFIG_PATH,
     rulesPath: resolveFromConfig(config.rulesFile),
+    overlayPath: resolve(REPO_ROOT, "20x-phase4-pilot-rules.json"),
     schemaPath: resolveFromConfig(config.schemaFile),
   };
 }

@@ -3,8 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { getResolvedPaths } from "./config";
 import type { RulesDocument } from "./types";
 
-export function loadRulesDocument(): RulesDocument {
-  const { rulesPath } = getResolvedPaths();
+export function loadRulesDocument(rulesPath = getResolvedPaths().rulesPath): RulesDocument {
   return JSON.parse(readFileSync(rulesPath, "utf-8")) as RulesDocument;
 }
 

@@ -1,3 +1,4 @@
+import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
@@ -130,13 +131,13 @@ test("the dataset requires a baseline and an exactly two-digit version string", 
   expect(validate({ ...document, info: { ...info, meta: { ...meta, baseline: "" } } })).toBe(false);
 });
 
-test("the consolidated rules document matches the configured schema", () => {
-  const result = validateSchema();
+rulesTest("each rules document matches the configured schema", (document) => {
+  const result = validateSchema(document);
 
   if (!result.valid) {
     throw new Error(
       [
-        "The consolidated rules document does not match the schema:",
+        `Schema validation failed with ${result.humanReadableErrors.length} issues:`,
         ...result.humanReadableErrors.map((error) => `- ${error}`),
       ].join("\n"),
     );
@@ -552,20 +553,36 @@ test("FRR allows partial class overrides alongside common content", () => {
   expectSchemaAccepts("partial override", document);
 });
 
-test("KSI requires effective statements and forces for A-D and rejects legacy forces", () => {
+function indicatorValidator() {
   const schema = loadSchemaDocument() as { $defs: Record<string, unknown> };
   const ajv = new Ajv2020({ strict: true, allErrors: true });
   addFormats(ajv as any);
-  const validate = ajv.compile({
+  return ajv.compile({
     $defs: schema.$defs,
     $ref: "#/$defs/ksi_indicator",
   });
-  visitIndicators(loadRulesDocument(), ({ indicator }) => {
-    expect(validate(indicator)).toBe(true);
-    expect(validate({ ...indicator, force_by_class: { a: "MAY" } })).toBe(
-      false,
-    );
+}
+
+rulesTest("stored KSI indicators validate and reject legacy forces", (document) => {
+  const validate = indicatorValidator();
+  const invalid: string[] = [];
+  const acceptsLegacyForce: string[] = [];
+  visitIndicators(document, ({ indicator, id }) => {
+    if (!validate(indicator)) invalid.push(id);
+    if (validate({ ...indicator, force_by_class: { a: "MAY" } })) {
+      acceptsLegacyForce.push(id);
+    }
   });
+  const issues = [];
+  if (invalid.length) issues.push(`Invalid KSI indicators: ${invalid.join(", ")}`);
+  if (acceptsLegacyForce.length) {
+    issues.push(`Accepted legacy force_by_class: ${acceptsLegacyForce.join(", ")}`);
+  }
+  if (issues.length) throw new Error(issues.join("\n"));
+});
+
+test("KSI requires effective statements and forces for A-D", () => {
+  const validate = indicatorValidator();
   const common = {
     name: "Fixture",
     statement: "Capability",

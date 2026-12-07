@@ -4,12 +4,13 @@ These instructions cover changes to rules, schema, tools, tests, documentation, 
 
 ## Editing and validation
 
+- Keep Phase 4 content scoped to pilot participants in reports, profile exports, and other tooling. Consolidated lookups must resolve against the consolidated file alone. A pilot lookup may inherit consolidated entries and use the overlay entry when both define the same ID. Running checks or fixes on both files does not extend pilot applicability to other offerings.
 - Edit the canonical rules JSON only when the user specifically requests it. If a tooling or test task reveals a data issue, report the ID, path, and effect. If resolving the task requires a rules edit outside the request, describe the proposed rule or metadata change and obtain approval first.
 - Keep rule IDs stable unless correcting or changing an ID is part of the task. Preserve schema-driven property order. Update entry history when changing meaning. A maintainer increments the version.
 - Test validators with in-memory fixtures or cloned documents. A requested check may reveal existing errors or warnings. Keep those findings visible and distinguish them from regressions.
 - Use the shared configuration, traversal, class resolver, schema validation, and consistency helpers. When restructuring data, compare effective values and applicability for every affected class before and after. Moving supporting text can change derived terms. For Rev5 controls, verify baseline forces and annual flags against their two FRR source rules. [Implementation reference](README.md#configuration-and-implementation)
 - For changes to rules, schema, tools, or tests, run focused checks during development and `bun run check` for integrated validation. For documentation alone, verify links, command references, examples, and `git diff --check`. For release helper or workflow changes, use the [release checks](release/README.md#local-checks).
-- All `fix` commands, including aliases, can rewrite and format the configured rules file. Use a separate `--output` path to produce a candidate. Installing Git hooks changes repo configuration. The pre-commit hook formats and stages **both** canonical JSON files before running checks, including on documentation commits. [Fix flags](README.md#fixes) and [hook behavior](README.md#git-hooks-and-ci)
+- All `fix` commands, including aliases, can rewrite and format both rules files. Use a separate `--output` path to produce a consolidated candidate or add `--target overlay` for a Phase 4 candidate. Installing Git hooks changes repo configuration. The pre-commit hook formats and stages **both** canonical JSON files before running checks, including on documentation commits. [Fix flags](README.md#fixes) and [hook behavior](README.md#git-hooks-and-ci)
 
 ## Reports and exports
 

@@ -99,7 +99,7 @@ These commands inspect the project without rewriting the canonical files:
 | ------------------- | ------------------------------------------------------------------------------ |
 | `bun run check`     | Runs typechecking, then the full test runner if typechecking passes.           |
 | `bun run typecheck` | Runs `tsc --noEmit`.                                                           |
-| `bun run test`      | Runs the Bun test suite and prints final diagnostics. |
+| `bun run test`      | Runs the Bun test suite and reports findings by file. |
 
 Run `bun run check` for changes to rules, schema, tooling, or tests. Coverage
 includes schema validation, formatting, ID/container alignment, subset
@@ -107,7 +107,7 @@ applicability, effective dates, normative force, terms, property and array
 ordering, artifact applicability, update history, text hygiene, class variants,
 controlled vocabulary, cross-references, CTL/source agreement, and fix behavior.
 
-The runner prints schema, consistency, and ordering errors with paths. CTL/source mismatches fail the check. Metadata freshness, unused subsets, subset force ordering, and URL reachability produce advisory warnings.
+Each data check reports one result across both rules files. The consolidated rules resolve references against their own entries. Phase 4 references and terms also resolve against consolidated entries, with Phase 4 taking precedence for the same ID. Schema, formatting, and ordering checks inspect the entries stored in each file. Each finding starts with the filename. Both files use the consolidated schema. CTL/source mismatches fail the check. Metadata freshness, unused subsets, subset force ordering, and URL reachability produce advisory warnings.
 
 The live check follows links in `reference_url`, legacy `referenceurl`, and HTTP(S) notification targets. It skips email addresses, schema URLs, and links embedded in prose. It deduplicates URLs, follows redirects, and tries GET after an unsuccessful HEAD response. A failed connection leaves reachability unverified.
 
@@ -119,7 +119,7 @@ Use focused aliases while working:
 | -------------------------------- | ----------------------------------------------------------- |
 | `bun run test:schema`            | Dataset/schema validation and schema contract cases.        |
 | `bun run test:schema-validation` | Schema error messages and locations.                        |
-| `bun run test:formatting`        | Prettier formatting of both canonical JSON files.           |
+| `bun run test:formatting`        | Prettier formatting of both rules files and the schema.           |
 | `bun run test:ids`               | Requirement ID alignment.                                   |
 | `bun run test:effective-dates`   | Certification-specific timing rules.                        |
 | `bun run test:force`             | Statement/force consistency.                                |
@@ -129,14 +129,15 @@ Use focused aliases while working:
 | `bun run test:reference-urls`    | Live reference URL checks with a standalone warning report. |
 | `bun run test:fix`               | Fix planning and application.                               |
 
-Focused unit-test aliases invoke Bun directly and do not include the full
-runner's final reports. `test:reference-urls` runs the live checker directly.
+Focused aliases run the selected tests directly.
 Artifact-applicability and metadata-warning tests are included in the full suite and can also be run directly with `bun test` and their test paths.
 
 ## Fixes
 
-**Fix commands write to the configured rules JSON by default.** They also run
-Prettier on that file even when no normalization is needed. There is no CLI
+**Fix commands process the consolidated rules first, then the Phase 4 overlay.**
+Overlay term and display-name fixes use the updated consolidated entries and give
+overlay entries precedence for the same ID. Each pass edits only its own records.
+In-place runs also check Prettier formatting on each selected file. There is no CLI
 dry-run mode. Maintenance agents must follow the rules-edit guardrail in
 [AGENTS-TOOLS.md](AGENTS-TOOLS.md) before any direct or indirect rules edit.
 
@@ -161,6 +162,7 @@ Pass flags after `--`:
 
 | Flag                      | Behavior                                                                                                                                                               |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--target <target>`       | Selects `both`, `consolidated`, or `overlay`. The default is `both` for in-place fixes and `consolidated` when a single `--output` or `--report` path is supplied. |
 | `--scope <scope>`         | Selects `auto`, `terms`, `ids`, `order`, `related`, `display-names`, or `subset-affects`; aliases set this automatically.                                              |
 | `--output <path>`         | Writes changed rules to that path and skips in-place formatting. Use a separate path to leave the source untouched. If no fixes are needed, no output file is created. |
 | `--report <path>`         | Writes the ID fix report when ID fixes are needed; supported only with the `ids` scope. It does not prevent rules edits.                                               |

@@ -1,3 +1,4 @@
+import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 
 import {
@@ -12,9 +13,9 @@ import type { RulesDocument } from "../src/types";
 import { collectAutoFixPlan, applyAutoFixes } from "../src/fix";
 import { collectAuditHistoryIssues } from "../src/consistency";
 
-test("the consolidated rules document follows the configured property order", () => {
+rulesTest("each rules document follows the configured property order", (document) => {
   const issues = collectPropertyOrderIssues(
-    loadRulesDocument(),
+    document,
     loadSchemaDocument(),
   );
 

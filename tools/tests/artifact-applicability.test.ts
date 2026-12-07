@@ -1,3 +1,4 @@
+import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 
 import {
@@ -147,8 +148,7 @@ function sortIssues(issues: ConsistencyIssue[]): ConsistencyIssue[] {
   );
 }
 
-test("current artifact applicability keys match their containing data scope", () => {
-  const document = loadRulesDocument();
+rulesTest("current artifact applicability keys match their containing data scope", (document) => {
   const issues = collectArtifactApplicabilityIssues(document);
   const expectedIssues = collectExpectedArtifactApplicabilityIssues(document);
 

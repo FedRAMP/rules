@@ -107,10 +107,10 @@ export interface SubsetAffectsFixResult {
   fixedCount: number;
 }
 
-export function collectTermsFixPlan(document: RulesDocument): TermsFixPlan {
+export function collectTermsFixPlan(document: RulesDocument, base?: RulesDocument): TermsFixPlan {
   const definitionTermIssueCount =
     collectDefinitionTermTitleChanges(document).length;
-  const termSyncIssueCount = collectTermSyncChanges(document).length;
+  const termSyncIssueCount = collectTermSyncChanges(document, base).length;
 
   return {
     definitionTermIssueCount,
@@ -125,13 +125,14 @@ export function applyTermsFix(
     addComment?: boolean;
     entryDate?: string;
   },
+  base?: RulesDocument,
 ): TermsFixResult {
   const definitionTermFixedCount =
     applyDefinitionTermTitleChanges(document).length;
   const termSyncFixedCount = applyTermSync(document, {
     addComment: options?.addComment,
     entryDate: options?.entryDate,
-  }).length;
+  }, base).length;
 
   return {
     document,
@@ -208,8 +209,9 @@ export function applyRelatedFix(document: RulesDocument): RelatedFixResult {
 
 export function collectDisplayNamesFixPlan(
   document: RulesDocument,
+  base?: RulesDocument,
 ): DisplayNamesFixPlan {
-  const issueCount = collectInlineRuleDisplayNameFixes(document).reduce(
+  const issueCount = collectInlineRuleDisplayNameFixes(document, base).reduce(
     (total, fix) => total + fix.fixedIds.length,
     0,
   );
@@ -222,8 +224,9 @@ export function collectDisplayNamesFixPlan(
 
 export function applyDisplayNamesFix(
   document: RulesDocument,
+  base?: RulesDocument,
 ): DisplayNamesFixResult {
-  return applyInlineRuleDisplayNameFixes(document);
+  return applyInlineRuleDisplayNameFixes(document, base);
 }
 
 export function collectSubsetAffectsFixPlan(
@@ -275,10 +278,11 @@ export interface AutoFixResult {
 export function collectAutoFixPlan(
   document: RulesDocument,
   schemaDocument: unknown,
+  base?: RulesDocument,
 ): AutoFixPlan {
-  const termsPlan = collectTermsFixPlan(document);
+  const termsPlan = collectTermsFixPlan(document, base);
   const idsPlan = collectIdsFixPlan(document);
-  const displayNamesPlan = collectDisplayNamesFixPlan(document);
+  const displayNamesPlan = collectDisplayNamesFixPlan(document, base);
   const relatedPlan = collectRelatedFixPlan(document);
   const subsetAffectsPlan = collectSubsetAffectsFixPlan(document);
   const orderPlan = collectOrderFixPlan(document, schemaDocument);
@@ -307,8 +311,9 @@ export function applyAutoFixes(
     addTermComments?: boolean;
     entryDate?: string;
   },
+  base?: RulesDocument,
 ): AutoFixResult {
-  const plan = collectAutoFixPlan(document, schemaDocument);
+  const plan = collectAutoFixPlan(document, schemaDocument, base);
   const entryDate = options?.entryDate ?? document.info.last_updated;
   const addTermComments = options?.addTermComments ?? false;
 
@@ -330,18 +335,18 @@ export function applyAutoFixes(
     idSkippedCount = idResult.skippedCount;
   }
 
-  if (plan.needsTermsFix) {
+  if (plan.needsDisplayNamesFix) {
+    const displayNamesResult = applyDisplayNamesFix(working, base);
+    inlineRuleDisplayNameFixedCount = displayNamesResult.fixedCount;
+  }
+
+  if (plan.needsTermsFix || inlineRuleDisplayNameFixedCount > 0) {
     const termsResult = applyTermsFix(working, {
       addComment: addTermComments,
       entryDate,
-    });
+    }, base);
     definitionTermFixedCount = termsResult.definitionTermFixedCount;
     termSyncFixedCount = termsResult.termSyncFixedCount;
-  }
-
-  if (plan.needsDisplayNamesFix) {
-    const displayNamesResult = applyDisplayNamesFix(working);
-    inlineRuleDisplayNameFixedCount = displayNamesResult.fixedCount;
   }
 
   if (plan.needsRelatedFix) {

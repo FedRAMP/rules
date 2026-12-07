@@ -1,26 +1,20 @@
 import { readFile } from "node:fs/promises";
-import { relative } from "node:path";
-
+import { basename } from "node:path";
 import { test } from "bun:test";
 import { check } from "prettier";
+import { getResolvedPaths } from "../src/config";
+import { rulesTest } from "./rules-test";
 
-import { getRepoRoot, getResolvedPaths } from "../src/config";
-
-const { rulesPath, schemaPath } = getResolvedPaths();
-
-const formattedJsonFiles = [rulesPath, schemaPath];
-
-for (const filePath of formattedJsonFiles) {
-  const repoRelativePath = relative(getRepoRoot(), filePath);
-
-  test(`${repoRelativePath} is formatted with Prettier`, async () => {
-    const source = await readFile(filePath, "utf-8");
-    const isFormatted = await check(source, { filepath: filePath });
-
-    if (!isFormatted) {
-      throw new Error(
-        `${repoRelativePath} is not formatted with Prettier. Run: bun run prettier --write ../${repoRelativePath}`,
-      );
-    }
-  });
+async function checkFormatting(path: string) {
+  if (!(await check(await readFile(path, "utf8"), { filepath: path }))) {
+    throw new Error("File is not formatted with Prettier.");
+  }
 }
+
+rulesTest("rules files are formatted with Prettier", (_, path) =>
+  checkFormatting(path),
+);
+
+const { schemaPath } = getResolvedPaths();
+test(`${basename(schemaPath)} is formatted with Prettier`, () =>
+  checkFormatting(schemaPath));

@@ -1,6 +1,6 @@
-import { expect, test } from "bun:test";
+import { rulesTest } from "./rules-test";
+import { expect } from "bun:test";
 
-import { loadRulesDocument } from "../src/rules";
 import type { RulesDocument } from "../src/types";
 
 const MAX_OBTAIN_DATE = "2027-01-01";
@@ -119,8 +119,8 @@ function collectEffectiveDateIssues(
   return issues;
 }
 
-test("certification-specific effective dates follow the timing rules", () => {
-  const issues = collectEffectiveDateIssues(loadRulesDocument());
+rulesTest("certification-specific effective dates follow the timing rules", (document) => {
+  const issues = collectEffectiveDateIssues(document);
 
   if (issues.length > 0) {
     throw new Error(

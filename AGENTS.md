@@ -1,5 +1,9 @@
 # Instructions for rules analysis
 
+**Use the Consolidated Rules for 2026 by default.** The [Phase 4 pilot overlay](20x-phase4-pilot-rules.json) applies only to cloud service offerings participating in the FedRAMP 20x Phase 4 pilots. If participation in the relevant pilot is unknown, use the consolidated rules alone. A matching certification type or class does not establish participation.
+
+For a confirmed participant, start with the consolidated rules and apply only the overlay entries that cover the offering’s pilot and profile. When citing an overlay definition, rule, or KSI, identify it as pilot-specific. For all other offerings, use the consolidated rules and their profile exports without importing pilot definitions, requirements, or indicators.
+
 For a provider question, download the JSON for the certification type and class from [Latest Rules](https://www.fedramp.gov/2026/sources/rules/). The same page lists definitions and the consolidated dataset for other actors or cross-profile analysis. Use the [narrative index](https://www.fedramp.gov/2026/llms.txt) for process guidance. The [agent guide](https://www.fedramp.gov/2026/sources/#agents) explains how to read and cite the two sources together.
 
 For analysis of the consolidated source, use the [consolidated rules](fedramp-consolidated-rules.json) and [Draft 2020-12 schema](schemas/fedramp-consolidated-rules.schema.json) from the revision under review. For a branch question, use the checkout. Upstream `main` holds the latest rules source. To reproduce a published release, use the rules and schema from its release ZIP. Record the release name (`info.meta.baseline` + `.v` + `info.version`), `info.last_updated`, and the commit when comparing revisions.

@@ -1,9 +1,9 @@
-import { expect, test } from "bun:test";
+import { rulesTest } from "./rules-test";
+import { expect } from "bun:test";
 
 import { findForceIssues } from "../src/keywords";
-import { loadRulesDocument } from "../src/rules";
 
-test("all force values match the first normative keyword in each statement", () => {
-  const issues = findForceIssues(loadRulesDocument());
+rulesTest("all force values match the first normative keyword in each statement", (document) => {
+  const issues = findForceIssues(document);
   expect(issues).toEqual([]);
 });

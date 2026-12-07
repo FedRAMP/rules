@@ -4,7 +4,7 @@ import {
   getRuleSubsets,
   resolveClassContent,
 } from "./class-content";
-import { visitIndicators, visitRequirements } from "./traversal";
+import { withInheritedEntries, visitIndicators, visitRequirements } from "./traversal";
 import { loadSchemaDocument } from "./rules";
 import {
   getSchemaPattern,
@@ -111,6 +111,7 @@ export function formatConsistencyReport(checks: ConsistencyCheck[]): string {
 
 export function collectConsistencyChecks(
   document: RulesDocument,
+  base?: RulesDocument,
 ): ConsistencyCheck[] {
   return [
     {
@@ -123,7 +124,7 @@ export function collectConsistencyChecks(
     },
     {
       title: "Unique rule names",
-      issues: collectDuplicateRuleNameIssues(document),
+      issues: collectDuplicateRuleNameIssues(document, base),
     },
     {
       title: "Full ID alignment",
@@ -163,15 +164,15 @@ export function collectConsistencyChecks(
     },
     {
       title: "FRD term lookup determinism",
-      issues: collectFrdTermLookupIssues(document),
+      issues: collectFrdTermLookupIssues(document, base),
     },
     {
       title: "Cross-reference integrity",
-      issues: collectCrossReferenceIssues(document),
+      issues: collectCrossReferenceIssues(document, base),
     },
     {
       title: "Inline rule display names",
-      issues: collectInlineRuleDisplayNameIssues(document),
+      issues: collectInlineRuleDisplayNameIssues(document, base),
     },
     {
       title: "Related rule references",
@@ -388,18 +389,25 @@ function collectDuplicateNameIssues(
 
 export function collectDuplicateRuleNameIssues(
   document: RulesDocument,
+  base?: RulesDocument,
 ): ConsistencyIssue[] {
   return [
     ...collectDuplicateNameIssues(
       "requirement",
-      collectRequirementEntries(document).map((entry) => ({
+      withInheritedEntries(
+        collectRequirementEntries(document),
+        base ? collectRequirementEntries(base) : [],
+      ).map((entry) => ({
         name: entry.requirement.name,
         location: entry.location,
       })),
     ),
     ...collectDuplicateNameIssues(
       "indicator",
-      collectIndicatorEntries(document).map((entry) => ({
+      withInheritedEntries(
+        collectIndicatorEntries(document),
+        base ? collectIndicatorEntries(base) : [],
+      ).map((entry) => ({
         name: entry.indicator.name,
         location: entry.location,
       })),
@@ -1229,13 +1237,18 @@ function normalizeTermCandidate(candidate: string): string {
 
 export function collectFrdTermLookupIssues(
   document: RulesDocument,
+  base?: RulesDocument,
 ): ConsistencyIssue[] {
   const candidateMap = new Map<
     string,
     Map<string, { id: string; term: string; location: string }>
   >();
 
-  for (const entry of collectDefinitionEntries(document)) {
+  const entries = withInheritedEntries(
+    collectDefinitionEntries(document),
+    base ? collectDefinitionEntries(base) : [],
+  );
+  for (const entry of entries) {
     const candidates = [
       entry.definition.term,
       ...(entry.definition.alts ?? []),
@@ -1274,39 +1287,16 @@ export function collectFrdTermLookupIssues(
   );
 }
 
-function collectReferenceIds(document: RulesDocument): {
-  requirementIds: Set<string>;
-  indicatorIds: Set<string>;
-  webNames: Set<string>;
-} {
-  const requirementIds = new Set(
-    collectRequirementEntries(document).map((entry) => entry.id),
-  );
-  const indicatorIds = new Set(
-    collectIndicatorEntries(document).map((entry) => entry.id),
-  );
-  const webNames = new Set<string>();
-
-  for (const section of Object.values(document.FRR ?? {})) {
-    if (typeof section.info.web_name === "string") {
-      webNames.add(section.info.web_name);
-    }
-  }
-  for (const theme of Object.values(document.KSI ?? {})) {
-    if (typeof theme.web_name === "string") {
-      webNames.add(theme.web_name);
-    }
-  }
-
-  return { requirementIds, indicatorIds, webNames };
-}
-
 export function collectCrossReferenceIssues(
   document: RulesDocument,
+  base?: RulesDocument,
 ): ConsistencyIssue[] {
   const issues: ConsistencyIssue[] = [];
-  const { requirementIds, indicatorIds, webNames } =
-    collectReferenceIds(document);
+  const names = collectRuleReferenceNames(document, base);
+  const webNames = new Set([
+    ...Object.values({ ...base?.FRR, ...document.FRR }).map(section => section.info.web_name),
+    ...Object.values({ ...base?.KSI, ...document.KSI }).map(theme => theme.web_name),
+  ]);
 
   walkJson(document, [], (value, path) => {
     const location = formatPath(path);
@@ -1331,7 +1321,7 @@ export function collectCrossReferenceIssues(
       if (!id) {
         continue;
       }
-      if (!indicatorIds.has(id)) {
+      if (!names.indicators.has(id)) {
         issues.push(
           issue(location, `referenced KSI indicator ID ${id} does not exist.`),
         );
@@ -1343,7 +1333,7 @@ export function collectCrossReferenceIssues(
       if (!id) {
         continue;
       }
-      if (!requirementIds.has(id)) {
+      if (!names.requirements.has(id)) {
         issues.push(
           issue(
             location,
@@ -1475,33 +1465,19 @@ function collectRequirementRuleMentionSources(
   return mentions;
 }
 
-function collectRequirementNameMap(
-  entries: ReturnType<typeof collectRequirementEntries>,
-): Map<string, string> {
-  return new Map(
-    entries
-      .filter((entry) => typeof entry.requirement.name === "string")
-      .map((entry) => [entry.id, entry.requirement.name]),
-  );
+function collectRuleReferenceNames(document: RulesDocument, base?: RulesDocument) {
+  const requirements = new Map<string, string>();
+  const indicators = new Map<string, string>();
+  for (const source of base ? [base, document] : [document]) {
+    visitRequirements(source, ({ id, requirement }) => requirements.set(id, requirement.name));
+    visitIndicators(source, ({ id, indicator }) => indicators.set(id, indicator.name));
+  }
+  return { requirements, indicators };
 }
 
-function collectIndicatorNameMap(
-  entries: ReturnType<typeof collectIndicatorEntries>,
-): Map<string, string> {
-  return new Map(
-    entries
-      .filter((entry) => typeof entry.indicator.name === "string")
-      .map((entry) => [entry.id, entry.indicator.name]),
-  );
-}
-
-function collectRuleReferenceNameMap(
-  document: RulesDocument,
-): Map<string, string> {
-  return new Map([
-    ...collectRequirementNameMap(collectRequirementEntries(document)),
-    ...collectIndicatorNameMap(collectIndicatorEntries(document)),
-  ]);
+function collectRuleReferenceNameMap(document: RulesDocument, base?: RulesDocument) {
+  const { requirements, indicators } = collectRuleReferenceNames(document, base);
+  return new Map([...requirements, ...indicators]);
 }
 
 function describeInlineRuleReference(id: string): {
@@ -1523,9 +1499,10 @@ function describeInlineRuleReference(id: string): {
 
 export function collectInlineRuleDisplayNameIssues(
   document: RulesDocument,
+  base?: RulesDocument,
 ): ConsistencyIssue[] {
   const issues: ConsistencyIssue[] = [];
-  const referenceNames = collectRuleReferenceNameMap(document);
+  const referenceNames = collectRuleReferenceNameMap(document, base);
 
   for (const { location, requirement } of collectRequirementEntries(document)) {
     for (const part of collectRequirementRuleTextParts(location, requirement)) {
@@ -1624,12 +1601,13 @@ function fixInlineRuleDisplayText(
 
 function collectInlineRuleDisplayNameFixTargets(
   document: RulesDocument,
+  base?: RulesDocument,
 ): Array<{
   part: RuleTextPart;
   nextText: string;
   fixedIds: string[];
 }> {
-  const referenceNames = collectRuleReferenceNameMap(document);
+  const referenceNames = collectRuleReferenceNameMap(document, base);
   const targets: Array<{
     part: RuleTextPart;
     nextText: string;
@@ -1654,19 +1632,20 @@ function collectInlineRuleDisplayNameFixTargets(
 
 export function collectInlineRuleDisplayNameFixes(
   document: RulesDocument,
+  base?: RulesDocument,
 ): InlineRuleDisplayNameFix[] {
-  return collectInlineRuleDisplayNameFixTargets(document).map((target) => ({
+  return collectInlineRuleDisplayNameFixTargets(document, base).map((target) => ({
     location: target.part.location,
     fixedIds: target.fixedIds,
   }));
 }
 
-export function applyInlineRuleDisplayNameFixes(document: RulesDocument): {
+export function applyInlineRuleDisplayNameFixes(document: RulesDocument, base?: RulesDocument): {
   document: RulesDocument;
   fixes: InlineRuleDisplayNameFix[];
   fixedCount: number;
 } {
-  const targets = collectInlineRuleDisplayNameFixTargets(document);
+  const targets = collectInlineRuleDisplayNameFixTargets(document, base);
   const fixes = targets.map((target) => ({
     location: target.part.location,
     fixedIds: target.fixedIds,

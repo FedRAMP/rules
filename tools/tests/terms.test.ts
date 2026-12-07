@@ -1,6 +1,6 @@
+import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 
-import { loadRulesDocument } from "../src/rules";
 import {
   TERM_UPDATE_COMMENT,
   applyDefinitionTermTitleChanges,
@@ -168,14 +168,18 @@ test.each(["all", "20x", "rev5"])(
   },
 );
 
-test("all FRD terms use the default title casing", () => {
-  const changes = collectDefinitionTermTitleChanges(loadRulesDocument());
-  expect(changes).toEqual([]);
+rulesTest("all FRD terms use the default title casing", (document) => {
+  const changes = collectDefinitionTermTitleChanges(document);
+  if (changes.length) throw new Error(changes.map(change =>
+    `${change.location}: expected ${change.nextTerm}, found ${change.currentTerm}`
+  ).join("\n"));
 });
 
-test("all terms arrays match the structured term extraction rules", () => {
-  const changes = collectTermSyncChanges(loadRulesDocument());
-  expect(changes).toEqual([]);
+rulesTest("all terms arrays match the structured term extraction rules", (document, _path, base) => {
+  const changes = collectTermSyncChanges(document, base);
+  if (changes.length) throw new Error(changes.map(change =>
+    `${change.location}: expected ${JSON.stringify(change.nextTerms)}, found ${JSON.stringify(change.currentTerms)}`
+  ).join("\n"));
 });
 
 test("default title casing capitalizes title words while preserving intentional mixed case", () => {

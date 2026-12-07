@@ -1,7 +1,7 @@
 {
   "info": {
     "title": "FedRAMP 20x Phase 4 Pilot Rules (Overlay)",
-    "description": "This datafile contains FedRAMP 20x Phase 4 Pilot Rules - it is intended to be used as an overlay for the FedRAMP Consolidated Rules for 2026. All CR26 rules apply, with any changes in this data file laid over those rules.",
+    "description": "Do NOT use these rules unless you are a 20x Phase 4 pilot participant! This datafile contains FedRAMP 20x Phase 4 Pilot Rules - it is intended to be used as an overlay for the FedRAMP Consolidated Rules for 2026. All CR26 rules apply, with any changes in this data file laid over those rules.",
     "version": "01",
     "last_updated": "2026-12-08",
     "meta": {
@@ -33,9 +33,7 @@
         "FRD-AGP": {
           "term": "Agency Provider",
           "definition": "The federal agency provider responsible for a cloud service offering in the context of FedRAMP Certification under the Agency-Provided Offering ruleset.",
-          "alts": [
-            "agency providers"
-          ],
+          "alts": ["agency providers"],
           "updated": [
             {
               "date": "2026-12-08",
@@ -46,9 +44,7 @@
         "FRD-APO": {
           "term": "Agency-Provided Offering",
           "definition": "A cloud service offering within the scope of agency-provided offerings; that is, a cloud service offering operated by an agency and offered as a shared service to other agencies.",
-          "alts": [
-            "agency-provided offerings"
-          ],
+          "alts": ["agency-provided offerings"],
           "updated": [
             {
               "date": "2026-12-08",
@@ -60,10 +56,7 @@
           "term": "Foreign Ownership, Control, Or Influence (FOCI)",
           "definition": "A condition that occurs when a foreign entity has the power to direct or influence the management or operations of a cloud service offering used or relied upon by agencies. The full extent of the definition of FOCI includes any federal definition or regulation that defines the extent of possible foreign ownership, control, or influence as it might apply to a cloud service offering.",
           "tag": "FOCI",
-          "alts": [
-            "foreign ownership, control, or influence",
-            "FOCI"
-          ],
+          "alts": ["foreign ownership, control, or influence", "FOCI"],
           "updated": [
             {
               "date": "2026-12-08",
@@ -74,9 +67,7 @@
         "FRD-FPS": {
           "term": "Foreign Person",
           "definition": "Has the meaning given in 31 CFR 800.224, that is: “(1) Any foreign national, foreign government, or foreign entity; or (2) Any entity over which control is exercised or exercisable by a foreign national, foreign government, or foreign entity.”",
-          "alts": [
-            "foreign persons"
-          ],
+          "alts": ["foreign persons"],
           "updated": [
             {
               "date": "2026-12-08",
@@ -96,28 +87,31 @@
         "purpose": "The Agency-Provided Offerings (APO) ruleset establishes a new FedRAMP Certification pathway specifically for agency-provided cloud services that already meet government information security regulations. This ruleset exempts agency-provided cloud services from FedRAMP rules that are designed for the assessment and assurance of commercial cloud services whose operators are not subject to the rules and regulations that apply to agencies. This ruleset effectively establishes clear reciprocity between an agency authorization to operate and a FedRAMP Certification for agency-provided cloud service offerings.",
         "status": "pilot",
         "tag": "A-130",
-        "effective": {
-          "is": "pilot",
-          "current_status": "20x Phase 4 Pilot"
-        },
         "subsets": {
           "AGP": {
             "name": "General Agency Provider Responsibilities",
             "description": "These rules apply to agency providers in the Class G pilot.",
             "applicability": {
-              "types": [
-                "A-130"
-              ],
-              "paths": [
-                "Agency"
-              ],
-              "classes": [
-                "G"
-              ],
-              "affects": [
-                "Agency Providers"
-              ]
+              "types": ["A-130"],
+              "paths": ["Agency"],
+              "classes": ["G"],
+              "affects": ["Agency Providers"]
             }
+          }
+        },
+        "20x": {
+          "effective": {
+            "is": "no"
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "no"
+          }
+        },
+        "A-130": {
+          "effective": {
+            "is": "pilot"
           }
         }
       },
@@ -128,13 +122,8 @@
               "name": "Pick One FedRAMP Certification",
               "statement": "Agency Providers MUST obtain and maintain only one FedRAMP Certification for an agency-provided offering.",
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering"
-              ],
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -146,13 +135,8 @@
               "name": "Authorization to Operate",
               "statement": "Agency Providers MUST obtain and maintain an agency authorization to operate for an agency-provided offering, following the requirements and expectations of the OMB A-130 and related requirements, that accepts the risk of allowing other agencies to also use the agency-provided offering.",
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering"
-              ],
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -181,9 +165,7 @@
                 "Date of the next upcoming continuous collaborative monitoring meeting (if the agency provides such)"
               ],
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "Agency-Provided Offering",
@@ -200,9 +182,7 @@
               "name": "FedRAMP Marketplace and Application",
               "statement": "Agency Providers MUST apply for a FedRAMP Marketplace listing and a FedRAMP Certification assessment from FedRAMP to have their agency-provided cloud service offering FedRAMP Certified; agency providers are encouraged to engage directly with FedRAMP early in this process and will receive additional support from FedRAMP to complete the process.",
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "Cloud Service Offering",
@@ -228,9 +208,7 @@
                 "FedRAMP Agency-Provided Offerings Ruleset Implementation Summaries"
               ],
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "Agency-Provided Offering",
@@ -250,9 +228,7 @@
               "name": "Implementation Summary",
               "statement": "Agency Providers MUST supply an implementation summary to all necessary parties that provides a high level summary of the implementation and justification for each rule in this FedRAMP Agency-Provided Offerings ruleset.",
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "Agency-Provided Offering",
@@ -269,12 +245,8 @@
               "name": "Secure Configuration Guidance",
               "statement": "Agency Providers MUST supply guidance for agency tenants that explains how to securely configure and operate the cloud service.",
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
-              "terms": [
-                "Agency Provider"
-              ],
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -286,9 +258,7 @@
               "name": "Addressing FedRAMP Communication",
               "statement": "Agency Providers MUST promptly and appropriately respond to urgent security communications from FedRAMP, preferably by designating a FedRAMP Security Inbox to receive email from FedRAMP and agency partners; this FedRAMP Security Inbox email should be clearly marked in the information provided to FedRAMP.",
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "FedRAMP Security Inbox",
@@ -306,13 +276,8 @@
               "name": "Agency Use Notifications",
               "statement": "Agency Providers MUST promptly notify FedRAMP each time a new agency customer authorizes the use or operation of the agency-provided cloud service, along with any changes to existing customer use.",
               "force": "MUST",
-              "affects": [
-                "Agency Providers"
-              ],
-              "terms": [
-                "Agency Provider",
-                "Promptly"
-              ],
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "Promptly"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -324,12 +289,8 @@
               "name": "Authorization to Use Templates",
               "statement": "Agency Providers SHOULD supply template Authorization to Use packages that can be used by agency customers to populate an Authorization to Use, including a template for the application of Secure Configuration Guidance by the agency customer such as a Customer Responsibility Matrix.",
               "force": "SHOULD",
-              "affects": [
-                "Agency Providers"
-              ],
-              "terms": [
-                "Agency Provider"
-              ],
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -341,13 +302,8 @@
               "name": "Collaborative Continuous Reporting",
               "statement": "Agency Providers SHOULD supply continuous monitoring reports to all necessary parties, at least quarterly, that summarize the information security continuous monitoring program activities performed during the period since the last report; these reports SHOULD have a risk-based focus on relevant information that agency customers will need to make continuous risk decisions and include copies of critical agency Plans of Action and Milestones that might affect agency customers.",
               "force": "SHOULD",
-              "affects": [
-                "Agency Providers"
-              ],
-              "terms": [
-                "Agency Provider",
-                "All Necessary Parties"
-              ],
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "All Necessary Parties"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -359,9 +315,7 @@
               "name": "Transformative Change Notifications",
               "statement": "Agency Providers SHOULD notify all necessary parties within 1 month of completing an agency-identified transformative change.",
               "force": "SHOULD",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "All Necessary Parties",
@@ -375,12 +329,10 @@
               ]
             },
             "APO-AGP-RIS": {
-              "name": "Responsible Information Sharing",
+              "name": "Responsible Information Sharing (Agencies)",
               "statement": "Agency Providers SHOULD NOT include sensitive information in their shared authorization materials that would likely enable a threat actor to gain unauthorized access, cause harm, disrupt operations, or otherwise have a negative adverse impact on the agency-provided offering.",
               "force": "SHOULD NOT",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "Agency-Provided Offering",
@@ -397,9 +349,7 @@
               "name": "Transformative Change Warnings",
               "statement": "Agency Providers MAY notify all necessary parties of plans to initiate transformative changes at least 31 days before starting the transformative change, including a summary of any likely security impacts or changes in risk.",
               "force": "MAY",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "All Necessary Parties",
@@ -417,9 +367,7 @@
               "name": "FedRAMP Recognized Assessor",
               "statement": "Agency Providers MAY use a FedRAMP Recognized Independent Assessment Service to independently assess the security and privacy decisions made in the authorization of the cloud service offering if the authorizing official determines doing so is efficient and in the best interests of the government; however, independent assessments are NOT required or expected by FedRAMP for FedRAMP Class G Certifications as the authorizing official is entirely responsible for the A-130 process and is already independently reviewed by existing government oversight.",
               "force": "MAY",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "Cloud Service Offering",
@@ -436,9 +384,7 @@
               "name": "Collaborative Continuous Meetings",
               "statement": "Agency Providers MAY host persistent collaborative meetings with agency customers to review significant changes and other security information that agency customers would benefit from discussing synchronously.",
               "force": "MAY",
-              "affects": [
-                "Agency Providers"
-              ],
+              "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
                 "Persistently",
@@ -455,13 +401,8 @@
               "name": "Ignore Other Rules",
               "statement": "Agency Providers with a Class G FedRAMP Certification MAY ignore all other rules that apply to Providers in the Consolidated Rules for 2026, except for those in the Agency-Provided Offerings ruleset.",
               "force": "MAY",
-              "affects": [
-                "Agency Providers"
-              ],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering"
-              ],
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -491,20 +432,17 @@
               "name": "20x-Specific Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "Providers"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["Providers"]
               }
             }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "no"
           }
         }
       },
@@ -515,9 +453,7 @@
               "name": "API Certification Data",
               "statement": "Providers MUST responsibly supply all machine-readable parts of the FedRAMP Certification Package via web-compatible Application Programming Interface (API).",
               "force": "MUST",
-              "affects": [
-                "Providers"
-              ],
+              "affects": ["Providers"],
               "terms": [
                 "Certification Package",
                 "Machine-Readable",
@@ -552,20 +488,17 @@
               "name": "Cloud Service Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP Certifications.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "Providers"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["Providers"]
               }
             }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "no"
           }
         }
       },
@@ -580,12 +513,8 @@
                 "The target date to transition it to post-quantum cryptography or a hybrid implementation (if available and applicable)"
               ],
               "force": "MUST",
-              "affects": [
-                "Providers"
-              ],
-              "terms": [
-                "Federal Customer Data"
-              ],
+              "affects": ["Providers"],
+              "terms": ["Federal Customer Data"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -615,38 +544,27 @@
               "name": "FedRAMP Responsibilities",
               "description": "These rules apply to FedRAMP when setting expectations for specific cloud service providers.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "FedRAMP"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["FedRAMP"]
               }
             },
             "CLD": {
               "name": "20x Class D-Specific Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "Providers"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["Providers"]
               }
             }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "no"
           }
         }
       },
@@ -657,12 +575,8 @@
               "name": "FOCI Determinations are Agency Specific",
               "statement": "FedRAMP MUST NOT request details of the foreign ownership, control, or influence of providers and will not make determinations about whether a provider's foreign ownership, control, or influence is acceptable.",
               "force": "MUST NOT",
-              "affects": [
-                "FedRAMP"
-              ],
-              "terms": [
-                "Foreign Ownership, Control, Or Influence (FOCI)"
-              ],
+              "affects": ["FedRAMP"],
+              "terms": ["Foreign Ownership, Control, Or Influence (FOCI)"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -676,9 +590,7 @@
               "name": "Progressive Certification to Class D",
               "statement": "Providers MUST maintain a 20x Class C Certification without corrective action for at least 6 months OR receive a special exemption from FedRAMP to apply directly for a 20x Class D Certification due to an urgent critical need; such exemptions may include cloud services prioritized by the FedRAMP Board and limited pilots.",
               "force": "MUST",
-              "affects": [
-                "Providers"
-              ],
+              "affects": ["Providers"],
               "terms": [],
               "updated": [
                 {
@@ -691,12 +603,8 @@
               "name": "Certified Cloud Hosting",
               "statement": "Providers MUST be deployed on a FedRAMP Class C or FedRAMP Class D Certified Infrastructure-as-a-Service/Platform-as-a-Service offering; OR meet all applicable FedRAMP 20x Class D Self-Hosted or Hybrid-Hosted rules.",
               "force": "MUST",
-              "affects": [
-                "Providers"
-              ],
-              "terms": [
-                "FedRAMP Certified"
-              ],
+              "affects": ["Providers"],
+              "terms": ["FedRAMP Certified"],
               "updated": [
                 {
                   "date": "2026-12-08",
@@ -708,9 +616,7 @@
               "name": "Certified Third-Party Services",
               "statement": "Providers SHOULD limit the likely handling of federal customer data within the cloud service offering to third-party information resources that are included in a FedRAMP Class B, Class C, Class D, or Class G Certified offering.",
               "force": "SHOULD",
-              "affects": [
-                "Providers"
-              ],
+              "affects": ["Providers"],
               "terms": [
                 "Cloud Service Offering",
                 "FedRAMP Certified",
@@ -749,20 +655,17 @@
               "name": "20x-Specific Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "Providers"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["Providers"]
               }
             }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "no"
           }
         }
       },
@@ -778,9 +681,7 @@
                 "Metric data (including status of persistent validation) every 4 hours up to the past year (where available)"
               ],
               "force": "MUST",
-              "affects": [
-                "Providers"
-              ],
+              "affects": ["Providers"],
               "terms": [
                 "Persistently",
                 "Security Decision Record (SDR)",
@@ -815,20 +716,17 @@
               "name": "Timeframes",
               "description": "These rules apply to timeframes for vulnerability detection and response.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "Providers"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["Providers"]
               }
             }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "no"
           }
         }
       },
@@ -839,9 +737,7 @@
               "name": "Persistent Machine Verification and Validation for 20x",
               "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every 3 days.",
               "force": "MUST",
-              "affects": [
-                "Providers"
-              ],
+              "affects": ["Providers"],
               "terms": [
                 "Information Resource",
                 "Machine-Based (Information Resources)",
@@ -877,38 +773,27 @@
               "name": "Evaluation",
               "description": "These rules apply to the evaluation of vulnerabilities.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "Providers"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["Providers"]
               }
             },
             "TFR": {
               "name": "Timeframes",
               "description": "These rules apply to timeframes for vulnerability detection and response.",
               "applicability": {
-                "types": [
-                  "20x"
-                ],
-                "paths": [
-                  "Program"
-                ],
-                "classes": [
-                  "D"
-                ],
-                "affects": [
-                  "Providers"
-                ]
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["Providers"]
               }
             }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "no"
           }
         }
       },
@@ -919,9 +804,7 @@
               "name": "Indicators of Compromise",
               "statement": "Providers SHOULD evaluate detected vulnerabilities, considering the context of the cloud service offering, to determine when the likelihood of exploitation is high enough to initiate forensic activities such as searching for indicators of compromise; then do so.",
               "force": "SHOULD",
-              "affects": [
-                "Providers"
-              ],
+              "affects": ["Providers"],
               "terms": [
                 "Cloud Service Offering",
                 "Likely",
@@ -941,9 +824,7 @@
               "name": "Historical Activity",
               "statement": "Providers MUST make all recent historical vulnerability detection and response activity available in JSON format for automated retrieval by all necessary parties (e.g. using an API service or similar); this information SHOULD be updated persistently, at least once every 7 days.",
               "force": "MUST",
-              "affects": [
-                "Providers"
-              ],
+              "affects": ["Providers"],
               "terms": [
                 "All Necessary Parties",
                 "Persistently",
@@ -974,21 +855,28 @@
         "KSI-CMT-TNP": {
           "name": "Testing in Non-Production Environments",
           "statement": "Planned changes are persistently verified and validated in simulated or non-production environments before production environments.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [
-            "Persistently",
-            "Validation",
-            "Verification"
-          ],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": ["Persistently", "Validation", "Verification"],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         }
       }
     },
@@ -1002,39 +890,54 @@
         "KSI-IAM-MST": {
           "name": "Monitoring Suitability",
           "statement": "Privileged and high risk information resources have their access, privileges, suitability, and activities persistently reviewed and evaluated.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [
-            "Information Resource",
-            "Persistently"
-          ],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": ["Information Resource", "Persistently"],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         },
         "KSI-IAM-MPI": {
           "name": "Managing Personnel Identities",
           "statement": "The background and identity of personnel is persistently verified and validated, based on their privileges and assigned roles.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [
-            "Persistently",
-            "Validation",
-            "Verification"
-          ],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": ["Persistently", "Validation", "Verification"],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         }
       }
     },
@@ -1048,76 +951,113 @@
         "KSI-PIY-DFC": {
           "name": "Detecting FOCI Changes",
           "statement": "Changes in foreign ownership, control, or influence are detected and appropriate actions are taken.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
+          "controls": [],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
           ],
           "terms": [
             "Foreign Ownership, Control, Or Influence (FOCI)",
             "Vulnerability Detection"
           ],
-          "updated": [
-            {
-              "date": "2026-12-08",
-              "comment": "Initial release for 20x Phase 4."
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
             }
-          ]
+          }
         },
         "KSI-PIY-RFP": {
           "name": "Reviewing Foreign Persons",
           "statement": "Foreign persons able to direct or decide matters affecting the cloud service offering are persistently reviewed.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [
-            "Cloud Service Offering",
-            "Foreign Person",
-            "Persistently"
-          ],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": ["Cloud Service Offering", "Foreign Person", "Persistently"],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         },
         "KSI-PIY-RFB": {
           "name": "Reviewing Foreign Businesses",
           "statement": "Foreign business relationships that support the cloud service offering are persistently reviewed for ongoing risks.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [
-            "Cloud Service Offering",
-            "Persistently"
-          ],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": ["Cloud Service Offering", "Persistently"],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         },
         "KSI-PIY-MFD": {
           "name": "Maintaining FOCI Determinations or Mitigations",
           "statement": "Foreign ownership, control, or influence determinations and/or mitigation agreements, issued by U.S. government agencies covering the entity that operates the cloud service offering, are persistently reviewed and maintained.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
+          "controls": [],
+          "updated": [
+            {
+              "date": "2026-12-08",
+              "comment": "Initial release for 20x Phase 4."
+            }
           ],
           "terms": [
             "Cloud Service Offering",
             "Foreign Ownership, Control, Or Influence (FOCI)",
             "Persistently"
           ],
-          "updated": [
-            {
-              "date": "2026-12-08",
-              "comment": "Initial release for 20x Phase 4."
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
             }
-          ]
+          }
         }
       }
     },
@@ -1131,19 +1071,28 @@
         "KSI-RPL-MCA": {
           "name": "Maintaining Cryptographic Access",
           "statement": "The ability to make critical information available in the event of cryptographic key loss or failure is persistently reviewed.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [
-            "Persistently"
-          ],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": ["Persistently"],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         }
       }
     },
@@ -1157,34 +1106,54 @@
         "KSI-SVC-IED": {
           "name": "Inspecting Encrypted Data",
           "statement": "Encrypted data is appropriately and responsibly inspected during transmission for malicious content and compliance with organizational data policies.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [
-            "Responsibly"
-          ],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": ["Responsibly"],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         },
         "KSI-SVC-UAS": {
           "name": "Using Automated Security",
           "statement": "Processes critical to the security of the system are supported by automated tools to ensure compliance and consistency.",
-          "force": "MUST",
-          "affects": [
-            "Providers"
-          ],
-          "terms": [],
+          "controls": [],
           "updated": [
             {
               "date": "2026-12-08",
               "comment": "Initial release for 20x Phase 4."
             }
-          ]
+          ],
+          "terms": [],
+          "varies_by_class": {
+            "a": {
+              "force": "MAY"
+            },
+            "b": {
+              "force": "MAY"
+            },
+            "c": {
+              "force": "MAY"
+            },
+            "d": {
+              "force": "MUST"
+            }
+          }
         }
       }
     }

@@ -21,6 +21,7 @@
       "by": "explicit",
       "keys": [
         "FRP",
+        "AGP",
         "AGC",
         "CSO",
         "CSF",
@@ -47,6 +48,8 @@
         "TRF",
         "UTC",
         "CLA",
+        "FRA",
+        "CLD",
         "APP",
         "APS",
         "USE",
