@@ -1,0 +1,148 @@
+import { expect, test } from "bun:test";
+import { classMentions, textQuality } from "../src/checks/text";
+import { titles } from "../src/checks/glossary";
+import { check, document, index, schema } from "./fixtures";
+
+test("all stored strings get basic hygiene, punctuation and repeated words are prose only", () => {
+  const values = ["", " ", " left", "right ", "one\ttwo", "one\ntwo", "a  b", "Also.  Extra."];
+  const issues = textQuality(index({ values }));
+  expect(issues.map((i) => i.code)).toEqual([
+    "blank-string",
+    "blank-string",
+    "surrounding-whitespace",
+    "surrounding-whitespace",
+    "control-character",
+    "control-character",
+    "repeated-space",
+    "repeated-space",
+  ]);
+  expect(issues.map((i) => i.at.pointer)).toEqual(values.map((_, i) => "/values/" + i));
+  expect(
+    textQuality(
+      index({
+        note: "Use [...] or ... or …",
+        url: "https://example.org/a..b",
+        target: "a!!@example.org",
+        statement: "Visit https://example.org/a..b now.",
+      }),
+    ),
+  ).toEqual([]);
+  for (const mark of ["..", "....", "!!", ",,", ";;", "::", "??"])
+    expect(textQuality(index({ note: "Check" + mark }))).toMatchObject([
+      { code: "doubled-punctuation", actual: "Check" + mark, severity: "error" },
+    ]);
+  expect(textQuality(index({ note: "They had Had time." }))).toMatchObject([
+    { code: "repeated-word", actual: "had Had", severity: "warning" },
+  ]);
+});
+
+test("empty strings do not duplicate schema and wording findings", async () => {
+  const d = document();
+  d.info.meta.source = "";
+  d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"].statement = "  ";
+  expect((await check(d)).result.findings.map((f) => [f.code, f.at.pointer])).toEqual([
+    ["blank-string", "/FRR/ABC/data/all/DEF/ABC-DEF-ONE/statement"],
+    ["blank-string", "/info/meta/source"],
+  ]);
+});
+
+test("only class-specific statements must refer exclusively to their own class", () => {
+  const d = document();
+  const check = classMentions(schema);
+  const rule = d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
+  rule.statement = "Class A and Class B MUST act.";
+  Object.assign(rule, {
+    varies_by_class: { b: { statement: "Class B MUST act.", note: "Class C" } },
+  });
+  expect(check(index(d))).toEqual([]);
+  Object.assign(rule, {
+    varies_by_class: { b: { statement: "Providers MUST give each class a deadline." } },
+  });
+  expect(check(index(d))).toEqual([]);
+  for (const mention of [
+    "CLASS G",
+    "Classes B & G",
+    "CLASSES B/G",
+    "CLASSES B AND G",
+    "class g",
+    "classes b through g",
+  ]) {
+    Object.assign(rule, { varies_by_class: { b: { statement: mention + " MUST act." } } });
+    expect(check(index(d))).toMatchObject([{ code: "wrong-class", actual: ["G"], expected: "B" }]);
+  }
+  Object.assign(rule, { varies_by_class: { b: { statement: "class a MUST act." } } });
+  expect(check(index(d))).toMatchObject([{ code: "wrong-class", actual: ["A"], expected: "B" }]);
+  for (const item of [rule, d.KSI.ABC.indicators["KSI-ABC-ONE"]])
+    Object.assign(item, { varies_by_class: { b: { statement: "Classes B, C, and G MUST act." } } });
+  expect(check(index(d)).map((i) => [i.code, i.actual, i.expected])).toEqual(
+    Array(2).fill(["wrong-class", ["C", "G"], "B"]),
+  );
+});
+
+test("definition titles preserve acronyms and approved spellings and suggest a correction", () => {
+  const d = document();
+  const term = d.FRD.data.all["FRD-ONE"];
+  const expected = "FedRAMP Third-Party IdP OAuth API";
+  term.term = expected;
+  expect(titles(index(d))).toEqual([]);
+  term.term = "Provider’s Assessment Of FedRAMP's Controls";
+  expect(titles(index(d))).toEqual([]);
+  term.term = "Fedramp third-party Idp Oauth API";
+  expect(titles(index(d))).toMatchObject([
+    { code: "definition-title", expected, actual: term.term },
+  ]);
+});
+
+test("aliases replace by ID including ignored terms, inherited ambiguity stays with its owner", async () => {
+  const base = document(),
+    overlay = document();
+  const def = base.FRD.data.all["FRD-ONE"];
+  Object.assign(def, { alts: ["impact level", "Impact Level"], ignore_in_terms: true });
+  const other = { ...def, term: "Impact Level", alts: [] };
+  Object.assign(overlay.FRD.data.all, { "FRD-TWO": other });
+  expect((await check(base, overlay)).result.findings).toEqual([]);
+  Reflect.deleteProperty(overlay.FRD.data.all, "FRD-ONE");
+  const report = await check(base, overlay);
+  expect(report.result.findings).toMatchObject([
+    {
+      code: "ambiguous-definition",
+      at: { sourceId: "extra", pointer: "/FRD/data/all/FRD-TWO/term" },
+      related: [
+        { sourceId: "main", pointer: "/FRD/data/all/FRD-ONE/alts/0" },
+        { sourceId: "main", pointer: "/FRD/data/all/FRD-ONE/alts/1" },
+      ],
+    },
+  ]);
+  Object.assign(base.FRD.data.all, { "FRD-TWO": other });
+  const empty = document();
+  Reflect.deleteProperty(empty.FRD.data.all, "FRD-ONE");
+  expect((await check(base, empty)).result.findings).toMatchObject([
+    { code: "ambiguous-definition", at: { sourceId: "main" } },
+  ]);
+  Object.assign(other, { term: "Other", alts: [" IMPACT LEVEL "] });
+  expect((await check(base)).result.findings.map((f) => f.code)).toEqual([
+    "ambiguous-definition",
+    "surrounding-whitespace",
+  ]);
+});
+
+test("duplicate labels, blank constrained strings and distinct punctuation positions", async () => {
+  const d = document();
+  Object.assign(d.FRD.data.all, { "FRD-TWO": d.FRD.data.all["FRD-ONE"] });
+  d.info.last_updated = "";
+  d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"].force = "";
+  expect((await check(d)).result.findings.map((f) => f.code)).toEqual([
+    "duplicate-name",
+    "blank-string",
+    "blank-string",
+  ]);
+  const prose = textQuality(
+    index({ note: "End.. Go!!", other: "See https://example.org See the report." }),
+  );
+  expect(new Set(prose.map((f) => f.message)).size).toBe(2);
+  expect(prose.map((f) => f.code)).toEqual(["doubled-punctuation", "doubled-punctuation"]);
+  Object.assign(d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"], {
+    varies_by_class: { b: { statement: "Providers in Classes B–D MUST act." } },
+  });
+  expect(classMentions(schema)(index(d))).toMatchObject([{ code: "wrong-class", actual: ["D"] }]);
+});

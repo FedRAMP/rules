@@ -1,0 +1,36 @@
+name: Run rules checks
+description: Preserve the package status and both human and machine reports.
+inputs:
+  command:
+    description: Package script to run in tools
+    required: true
+  build:
+    description: Prepared candidate directory for test:outputs
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Run package command
+      shell: bash
+      working-directory: tools
+      env:
+        NO_COLOR: "1"
+        COMMAND: ${{ inputs.command }}
+        BUILD: ${{ inputs.build }}
+      run: bash "$GITHUB_ACTION_PATH/run.sh"
+    - name: Upload complete diagnostics
+      id: report
+      if: ${{ always() }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: checks-${{ github.job }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/validation-report/
+        if-no-files-found: error
+        retention-days: 14
+    - name: Show the beginning of the report
+      if: ${{ always() }}
+      shell: bash
+      env:
+        REPORT_URL: ${{ steps.report.outputs.artifact-url }}
+        COMMAND: ${{ inputs.command }}
+      run: python3 -I -B "$GITHUB_ACTION_PATH/summary.py" >> "$GITHUB_STEP_SUMMARY"

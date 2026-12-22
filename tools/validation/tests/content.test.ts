@@ -1,0 +1,346 @@
+import { expect, test } from "bun:test";
+import { renderText } from "../src";
+import { contentFor } from "../src/fedramp/content";
+import { membership } from "../src/fedramp/applicability";
+import { completeness, evidenceScope } from "../src/checks/content";
+import { check, content, document, index } from "./fixtures";
+
+const parent = "/FRR/ABC/data/all/DEF/ABC-DEF-ONE";
+const member = (data: ReturnType<typeof document>) => data.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
+const indicator = (data: ReturnType<typeof document>) => data.KSI.ABC.indicators["KSI-ABC-ONE"];
+
+test("all evidence scopes work in shared rules, only matching scopes in restricted buckets", () => {
+  const scopes = ["all", "20x", "rev5"];
+  for (const bucket of scopes)
+    for (const scope of scopes) {
+      const artifacts = { [scope]: ["Evidence"] };
+      const entry = { artifacts, varies_by_class: { a: { artifacts } } };
+      const data = { [bucket]: { DEF: { "ABC-DEF-ONE": entry } } };
+      const issues = evidenceScope(index({ FRR: { ABC: { data } } }));
+      const p = parent.replace("/all/", "/" + bucket + "/");
+      expect(issues.map((i) => i.at.pointer)).toEqual(
+        bucket === "all" || bucket === scope
+          ? []
+          : [p + "/artifacts/" + scope, p + "/varies_by_class/a/artifacts/" + scope],
+      );
+    }
+});
+
+test("calendar formats cover shared, framework, entry and class dates without chronology", async () => {
+  const d = document();
+  const date = {
+    obtain: "2032-01-01",
+    maintain: "2028-02-29",
+    optional_adoption: "2034-01-01",
+    grace: { default: "2026-01-01", until_next_assessment: false, expires: "2025-01-01" },
+  };
+  const effective = { is: "required", date };
+  Object.assign(d.FRD.info, { effective });
+  Reflect.deleteProperty(d.FRR.ABC.info, "effective");
+  Object.assign(d.FRR.ABC.info, { "20x": { effective }, rev5: { effective } });
+  const variant = { effective_date: date };
+  Object.assign(member(d), { effective_date: date, varies_by_class: { a: variant } });
+  Object.assign(indicator(d), { varies_by_class: { b: variant } });
+  const errors = async () =>
+    (await check(d)).result.findings.filter((f) => f.checkId === "schema.validate");
+  expect(await errors()).toEqual([]);
+  date.optional_adoption = date.grace.expires = "2027-02-29";
+  const paths = [
+    "/FRD/info/effective/date",
+    "/FRR/ABC/info/20x/effective/date",
+    "/FRR/ABC/info/rev5/effective/date",
+    parent + "/effective_date",
+    parent + "/varies_by_class/a/effective_date",
+    "/KSI/ABC/indicators/KSI-ABC-ONE/varies_by_class/b/effective_date",
+  ];
+  expect((await errors()).map((f) => f.at.pointer).sort()).toEqual(
+    paths.flatMap((path) => [path + "/optional_adoption", path + "/grace/expires"]).sort(),
+  );
+});
+
+test("whole-field inheritance keeps each origin and never merges lists, objects or siblings", () => {
+  const d = document();
+  Object.assign(member(d), {
+    following_information: ["common"],
+    artifacts: { all: ["all"], rev5: ["old"] },
+    varies_by_class: {
+      a: { following_information: [], artifacts: { "20x": ["new"] }, applicable: true },
+      b: { statement: "B only", note: "Private" },
+    },
+  });
+  const record = index(d).rules[0]!;
+  const resolved = contentFor(record);
+  const a = resolved.forClass("A"),
+    b = resolved.forClass("B");
+  expect(resolved.forClass("C")).toBe(resolved.common);
+  expect(a.fields.following_information).toEqual([]);
+  expect(a.fields.artifacts).toEqual({ "20x": ["new"] });
+  expect(a.fields.statement).toBe(content.statement);
+  expect(a.origin("note")).toBeUndefined();
+  expect(a.origin("force")).toBe(parent + "/force");
+  expect(a.origin("artifacts")).toBe(parent + "/varies_by_class/a/artifacts");
+  expect(b.origin("statement")).toBe(parent + "/varies_by_class/b/statement");
+  expect(b.fields.artifacts).toEqual({ all: ["all"], rev5: ["old"] });
+  expect(a.fields).not.toHaveProperty("applicable");
+  expect(b.fields).not.toHaveProperty("varies_by_class");
+  expect(record.fields.artifacts).toEqual(b.fields.artifacts);
+});
+
+test("only affected FRR classes lack content, grouped by class alongside unrelated schema errors", async () => {
+  const d = document();
+  const r = member(d);
+  Reflect.deleteProperty(r, "statement");
+  Reflect.deleteProperty(r, "force");
+  Object.assign(r, {
+    varies_by_class: {
+      a: content,
+      b: { ...content, note: "B" },
+      c: { ...content, applicable: true },
+    },
+  });
+  expect((await check(d)).result.findings).toEqual([]);
+  Reflect.deleteProperty(r, "name");
+  Object.assign(r, {
+    varies_by_class: {
+      a: content,
+      b: { note: "B" },
+      c: { statement: "C MUST act.", applicable: true },
+    },
+  });
+  const report = await check(d);
+  expect(report.result.status).toBe(1);
+  expect(report.result.findings).toMatchObject([
+    { code: "required", expected: "name", at: { pointer: parent } },
+    {
+      code: "missing-content",
+      actual: { class: "B", missing: ["statement", "force"] },
+      at: { pointer: parent + "/varies_by_class/b" },
+    },
+    {
+      code: "missing-content",
+      actual: { class: "C", missing: ["force"] },
+      at: { pointer: parent + "/varies_by_class/c" },
+    },
+  ]);
+  for (const text of ["Class B", "Class C", "No common value", "ABC-DEF-ONE", "name"])
+    expect(renderText(report)).toContain(text);
+});
+
+test("absent variants point to the record, bare exclusions create no obligation", async () => {
+  const d = document();
+  const r = member(d);
+  Reflect.deleteProperty(r, "force");
+  Object.assign(r, { varies_by_class: { a: { force: "MUST" }, b: { applicable: false } } });
+  expect((await check(d)).result.status).toBe(0);
+  Object.assign(r, { varies_by_class: { a: { force: "MUST" } } });
+  const { result } = await check(d);
+  expect(result.findings).toMatchObject([
+    { at: { pointer: parent }, actual: { class: "B", missing: ["force"] } },
+  ]);
+  Object.assign(r, { varies_by_class: { a: { applicable: false }, b: { applicable: false } } });
+  const excluded = await check(d);
+  expect(excluded.result.findings.map((f) => f.code)).toEqual([
+    "missing-content",
+    "incomplete-applicability",
+  ]);
+});
+
+test("class-independent construction checks common presence and timeframe dependencies", async () => {
+  const d = document();
+  const r = member(d);
+  const affects = ["Assessors"];
+  Object.assign(d.FRR.ABC.info.subsets.DEF, {
+    applicability: { types: [], paths: [], classes: [], affects },
+  });
+  Object.assign(r, { affects, timeframe_num: 3, timeframe_type: "days" });
+  expect((await check(d)).result.status).toBe(0);
+  Reflect.deleteProperty(r, "timeframe_type");
+  Reflect.deleteProperty(r, "statement");
+  Reflect.deleteProperty(r, "force");
+  Object.assign(r, { varies_by_class: { a: { note: "No membership" } } });
+  const { result } = await check(d);
+  expect(result.findings).toMatchObject([
+    { code: "missing-content", at: { pointer: parent }, expected: ["statement", "force"] },
+    { code: "content-dependency", at: { pointer: parent + "/timeframe_num" } },
+  ]);
+});
+
+test("FRR and KSI missing content replaces only the redundant presence alternatives", async () => {
+  const d = document();
+  for (const r of [member(d), indicator(d)]) {
+    Reflect.deleteProperty(r, "statement");
+    Reflect.deleteProperty(r, "force");
+  }
+  const { result } = await check(d);
+  expect(result.findings.map((f) => f.actual)).toEqual(
+    ["A", "B", "A", "B", "C", "D"].map((name) => ({
+      class: name,
+      missing: ["statement", "force"],
+    })),
+  );
+  expect(result.findings.every((f) => f.code === "missing-content")).toBe(true);
+  const k = indicator(d);
+  Object.assign(k, { varies_by_class: { a: content, b: content, c: { note: "c" }, d: content } });
+  const pilot = await check(document(), d);
+  const ksi = pilot.result.findings.filter((f) => f.at.pointer.startsWith("/KSI/"));
+  expect(ksi).toMatchObject([
+    {
+      code: "missing-content",
+      at: { sourceId: "extra", pointer: "/KSI/ABC/indicators/KSI-ABC-ONE/varies_by_class/c" },
+      actual: { class: "C", missing: ["statement", "force"] },
+    },
+  ]);
+});
+
+test("a single bad common field stays at its stored origin, including when classes inherit", async () => {
+  const d = document();
+  Object.assign(member(d), {
+    force: "UNKNOWN",
+    timeframe_num: 4,
+    varies_by_class: { a: { note: "Another" } },
+  });
+  const { result } = await check(d);
+  expect(result.findings.map((f) => [f.code, f.at.pointer])).toEqual([
+    ["enum", parent + "/force"],
+    ["content-dependency", parent + "/timeframe_num"],
+  ]);
+});
+
+test("partial timeframe overrides can complete a common unit, never borrow a sibling unit", async () => {
+  const d = document();
+  const r = member(d);
+  Object.assign(r, {
+    timeframe_type: "days",
+    varies_by_class: { a: { timeframe_num: 3 }, b: { timeframe_num: 6 } },
+  });
+  expect((await check(d)).result.status).toBe(0);
+  Reflect.deleteProperty(r, "timeframe_type");
+  Object.assign(r, {
+    varies_by_class: {
+      a: {
+        statement: "Providers MUST act within 3 days.",
+        timeframe_type: "days",
+        timeframe_num: 3,
+      },
+      b: { timeframe_num: 6 },
+    },
+  });
+  const { result } = await check(d);
+  expect(result.findings).toMatchObject([
+    { code: "content-dependency", at: { pointer: parent + "/varies_by_class/b/timeframe_num" } },
+  ]);
+});
+
+test("stored partial variants outside membership still receive structural and evidence checks", async () => {
+  const d = document();
+  const section = d.FRR.ABC;
+  const r = member(d);
+  Object.assign(r, {
+    artifacts: { "20x": ["local"] },
+    varies_by_class: { c: { artifacts: { "20x": [] }, applicable: false } },
+  });
+  Object.assign(section.data, { "20x": section.data.all });
+  Reflect.deleteProperty(section.data, "all");
+  expect((await check(d)).result.status).toBe(0);
+  Object.assign(r, {
+    artifacts: { all: ["common"] },
+    varies_by_class: { c: { artifacts: { rev5: [] }, timeframe_num: 5, applicable: false } },
+  });
+  const { result } = await check(d);
+  const p = parent.replace("/all/", "/20x/");
+  expect(result.findings.map((f) => [f.code, f.at.pointer])).toEqual([
+    ["evidence-scope", p + "/artifacts/all"],
+    ["evidence-scope", p + "/varies_by_class/c/artifacts/rev5"],
+    ["content-dependency", p + "/varies_by_class/c/timeframe_num"],
+  ]);
+});
+
+test("schema remains authoritative for non-FRR membership flags", async () => {
+  const d = document();
+  Object.assign(indicator(d), { varies_by_class: { a: { applicable: false } } });
+  expect((await check(d)).result.findings).toMatchObject([
+    {
+      checkId: "schema.validate",
+      code: "additionalProperties",
+      at: { pointer: "/KSI/ABC/indicators/KSI-ABC-ONE/varies_by_class/a/applicable" },
+    },
+  ]);
+});
+
+test("invalid records and evidence keys do not produce cascading semantic errors", async () => {
+  const d = document();
+  const section = d.FRR.ABC;
+  Object.assign(member(d), { artifacts: { bogus: [] } });
+  Object.assign(section.data.all.DEF, { "ABC-DEF-TWO": null });
+  Object.assign(d.KSI.ABC.indicators, { "KSI-ABC-ONE": null });
+  Object.assign(section.data, { "20x": section.data.all });
+  Reflect.deleteProperty(section.data, "all");
+  const { result } = await check(d);
+  expect(result.findings.map((f) => [f.checkId, f.code])).toEqual([
+    ["schema.validate", "additionalProperties"],
+    ["schema.validate", "type"],
+    ["schema.validate", "type"],
+  ]);
+});
+
+test("a rejected uppercase variant cannot exclude an inherited class", async () => {
+  const d = document();
+  Reflect.deleteProperty(member(d), "force");
+  Object.assign(member(d), { varies_by_class: { A: { applicable: false }, b: { force: "MUST" } } });
+  const { result } = await check(d);
+  expect(result.findings.map((f) => f.code)).toEqual(["missing-content", "additionalProperties"]);
+  expect(result.findings[0]!.actual).toEqual({ class: "A", missing: ["force"] });
+});
+
+test("a shared missing bound stays at the trigger even with distinct unit overrides", async () => {
+  const d = document();
+  Object.assign(member(d), {
+    timeframe_num_min: 1,
+    timeframe_type: "days",
+    varies_by_class: { a: { timeframe_type: "months" } },
+  });
+  const { result } = await check(d);
+  expect(result.findings.map((f) => [f.code, f.at.pointer])).toEqual([
+    ["content-dependency", parent + "/timeframe_num_min"],
+  ]);
+  expect(result.findings[0]!.expected).toEqual(["timeframe_num_max"]);
+  expect(result.findings[0]!.related?.map((site) => site.pointer).sort()).toEqual([
+    parent + "/timeframe_type",
+    parent + "/varies_by_class/a/timeframe_type",
+  ]);
+});
+
+test("cached dimensions, profiles and all effective values are immutable", () => {
+  const d = document();
+  Reflect.deleteProperty(member(d), "force");
+  Object.assign(member(d), { varies_by_class: { a: { note: "Example" } } });
+  const data = index(d);
+  const r = data.rules[0]!;
+  const m = membership(r),
+    c = contentFor(r),
+    dim = r.group.declarations[0]!.dimensions;
+  for (const value of [
+    m,
+    m.profiles,
+    m.choices,
+    m.inherited,
+    m.classes,
+    m.parties,
+    m.redundant,
+    m.profiles[0],
+    m.profiles[0]!.classes,
+    m.profiles[0]!.types,
+    dim,
+    dim.paths,
+    c,
+    c.variants,
+    c.variants[0],
+    c.common,
+    c.common.fields,
+  ]) {
+    expect(Object.isFrozen(value)).toBe(true);
+  }
+  expect(() => Reflect.apply(Array.prototype.splice, c.classes, [1])).toThrow();
+  expect(Reflect.set(c.variants, "a", {})).toBe(false);
+  expect(completeness(data)).toHaveLength(2);
+});

@@ -46,13 +46,27 @@ There is no automatic contributor discovery from commits.
 ## Preview and publish
 
 In **Actions → Release FedRAMP Consolidated Rules → Run workflow**, select a branch and leave
-**dry_run** checked. A preview may use `release: false`. Review the job summary
-and download `Rules Release Preview Files` for the notes, manifest, and ZIP.
-Previews check GitHub releases and tags for conflicts.
+**dry_run** checked. A preview may use `release: false`. The workflow prepares a
+candidate without publication credentials at the dispatched commit. It retains
+the existing Python discovery step pending [Actions verification](../../TEST-INTEGRATION.md#actions-verification).
+The `Rules Release Candidate <attempt>` artifact contains the notes, manifest,
+versioned ZIP, exporter evidence and a copy of the generator. An artifact can
+exist even when verification fails. Check the job conclusion.
+
+The read-only verification job downloads the same-run artifact by ID outside
+the checkout. It compares the digest from preparation and runs the shared
+`bun run test:outputs --build` against that exact directory. Inspect both
+the source prerequisites and all export and release results in the uploaded
+checks report. Only a successful verification permits the read-only GitHub
+preview of releases and tags. A preview still requires a GitHub token.
 
 Commit and push the intended dataset, schema, changelog, and workflow changes to
 `main`. Run again on `main` with **dry_run** unchecked to publish. The workflow
-first repeats the preview, then publishes exactly the dispatched commit. By
+prepares and verifies its own candidate, then repeats the preview. The
+write job requires both earlier jobs, downloads their candidate by ID,
+rechecks its digest and eligibility, and calls the existing publisher with
+that directory. It installs only Python dependencies and cannot regenerate
+the ZIP. Neither force mode nor reruns bypass verification. By
 default, reusing a published version for changed content or a different commit
 is rejected. Use the explicit replacement option below for fork testing.
 
@@ -87,7 +101,7 @@ For a 403, inspect the failing HTTP method, endpoint, GitHub response, effective
 
 Use `force_replace` to deliberately reissue the newest release in a test fork. Select the target repository and commit before dispatch. Preview the replacement first with both `dry_run` and `force_replace` checked. Publication requires `main` and `release: true`.
 
-A replacement retains the existing release ID, moves it to draft, replaces its ZIP and notes, republishes it as latest, and updates the version and `2026` tags. This changes the bytes consumers receive at a pinned URL. The helper can repair an orphaned moving tag. A newer published version, GitHub release immutability, or tag protection can prevent replacement. The local CLI equivalents are `--force` for a replacement preview and `--force --publish` for the write.
+A replacement retains the existing release ID, moves it to draft, replaces its ZIP and notes, republishes it as latest, and updates the version and `2026` tags. This changes the bytes consumers receive at a pinned URL. The helper can repair an orphaned moving tag. A newer published version, GitHub release immutability, or tag protection can prevent replacement. Use the workflow for these operations. The standalone release CLI can regenerate assets outside the workflow handoff.
 
 ## Failures and retries
 
@@ -97,21 +111,38 @@ Use **Re-run all jobs** to retry the original commit and inputs. The helper acce
 
 ## Local checks
 
+Use [setup](../README.md#setup) with the [pinned Bun](../../mise.toml)
+and Python 3.13+ on `PATH`. No remote preflight or separate Python test
+command is needed for shared verification. From the repository root run
+the commands individually to see their statuses.
+
 ```sh
-(cd tools && bun install --frozen-lockfile)  # Use the Bun version pinned in the release workflow.
-python3 -m venv /tmp/rules-release-venv
-/tmp/rules-release-venv/bin/pip install -r tools/release/requirements.txt
-/tmp/rules-release-venv/bin/python -m unittest discover -s tools/release -p 'test_*.py'
-# Read-only GitHub preflight; use a new or empty output directory.
-/tmp/rules-release-venv/bin/python tools/release/release.py \
-  --output /tmp/rules-release-preview \
-  --commit "$(git rev-parse HEAD)" --ref "$(git symbolic-ref HEAD)" \
-  --repository "$(gh repo view --json nameWithOwner --jq .nameWithOwner)"
+proof=$(mktemp -d)
+(cd tools && bun run test:all --keep-build "$proof/build" --format json > "$proof/full.json")
+(cd tools && bun run test:outputs --build "$proof/build")
+(cd tools && bun run test:release --build "$proof/build")
 ```
 
-Local previews use the working-tree files, which may differ from the supplied
-commit. Actions always uses a clean checkout of the dispatched commit. Unit
-tests simulate GitHub writes and failure recovery; they do not publish anything.
-Run `bun run check` from `tools/` for the existing maintenance suite. Validate
-`.github/workflows/release.yml` with actionlint; older actionlint runner catalogs
-need the narrow `-ignore 'label "ubuntu-26.04" is unknown'` allowance.
+The shared release suite checks the consolidated changelog only. Production
+preparation retains checks of both changelog sections. To reproduce the
+offline portion of dispatch use a new destination. Stop if preparation or
+identity verification fails. These commands never invoke a GitHub client.
+
+```sh
+commit=$(git rev-parse HEAD)
+digest=$(python3 -I -B tools/release/candidate.py prepare "$proof/candidate" --commit "$commit") &&
+python3 -I -B tools/release/candidate.py check "$proof/candidate" --commit "$commit" --digest "$digest" &&
+(cd tools && bun run test:outputs --build "$proof/candidate" --format both > "$proof/actual.json")
+```
+
+A local invocation uses the working tree, including uncommitted changes.
+The supplied commit label alone cannot authenticate local bytes. The
+workflow checks out the dispatched SHA and carries the expected digest
+separately from the candidate. [Current blockers](../../TEST-INTEGRATION.md)
+include a null pilot history field and seven generator path errors. Keep them
+visible. The service-facing [consumer](consume.py) and `release.py` CLI are
+outside offline verification.
+
+For workflow edits run `actionlint .github/workflows/*.yml`. Version 1.7.12
+needs the narrow `-ignore 'label "ubuntu-26.04" is unknown'` allowance for
+the existing hosted runner label. Verify that label in Actions.

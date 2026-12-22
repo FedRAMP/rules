@@ -141,7 +141,7 @@ def validate_changelog_sequence(entries, baseline):
         for field in ('rules', 'schema', 'tooling', 'contributors'):
             values = entry.get(field, [])
             require(isinstance(values, list) and all(isinstance(x, str) and x.strip() for x in values),
-                    f"{field} must be an array of nonempty strings")
+                    f"CHANGELOG.yml {entry['version']}.{field} must be an array of nonempty strings. Use [] when empty.")
         require(all(re.fullmatch(r'@[A-Za-z0-9][A-Za-z0-9-]*', x)
                     for x in entry.get('contributors', [])), "Invalid contributor handle")
 
@@ -191,11 +191,19 @@ def render_notes(entries):
     return '\n'.join(lines)
 
 
-def export_datasets(root):
+def export_datasets(root, calls=None):
     datasets = {}
     for stem, args in EXPORTS.items():
-        result = subprocess.run(['bun', 'tools/export-profile.ts', *args], cwd=root,
-                                stdout=subprocess.PIPE, check=True)
+        # The workflow records outcomes from the actual calls used by make_zip.
+        # Keep standalone callers' original command and stderr behavior.
+        flags = [] if calls is None else ['--no-install', '--no-env-file']
+        env = None if calls is None else {'PATH': os.environ['PATH'], 'NO_COLOR': '1'}
+        result = subprocess.run(['bun', *flags, 'tools/export-profile.ts', *args], cwd=root,
+                                stdout=subprocess.PIPE, check=True, env=env,
+                                stderr=subprocess.PIPE if calls is not None else None)
+        if calls is not None:
+            calls.append(dict(name="-".join(args), exit=result.returncode,
+                              bytes=len(result.stdout), stderr=result.stderr.decode().strip()))
         datasets[stem] = result.stdout
     return datasets
 
@@ -246,7 +254,7 @@ def read_zip(data, version, *, historical=False):
     return files
 
 
-def prepare(root, output, commit, publish=False, ref=''):
+def prepare(root, output, commit, publish=False, ref='', *, calls=None):
     require(re.fullmatch('[0-9a-f]{40}', commit), "Expected full commit SHA")
     require(not publish or ref == 'refs/heads/main', "Real publication requires main")
     rules = (root / RULES).read_bytes()
@@ -257,7 +265,7 @@ def prepare(root, output, commit, publish=False, ref=''):
     entries = changelog_entries(root / 'CHANGELOG.yml', info, publish)
     output.mkdir(parents=True, exist_ok=True)
     filename = f"{BASE}-{version}.zip"
-    (output / filename).write_bytes(make_zip(rules, schema, export_datasets(root)))
+    (output / filename).write_bytes(make_zip(rules, schema, export_datasets(root, calls)))
     (output / 'release-notes.md').write_text(render_notes(entries))
     manifest = dict(version=version, commit=commit, asset=filename,
                     included_versions=[entry['version'] for entry in entries])

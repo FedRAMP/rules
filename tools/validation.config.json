@@ -1,0 +1,18 @@
+{
+  "schema": "../schemas/fedramp-consolidated-rules.schema.json",
+  "ordering": "./validation/order-config.json",
+  "toolsProject": "./validation.host.json",
+  "sources": [
+    {
+      "id": "consolidated",
+      "role": "consolidated",
+      "path": "../fedramp-consolidated-rules.json"
+    },
+    {
+      "id": "phase4",
+      "role": "overlay",
+      "base": "consolidated",
+      "path": "../20x-phase4-pilot-rules.json"
+    }
+  ]
+}

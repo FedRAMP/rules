@@ -10,6 +10,8 @@ For analysis of the consolidated source, use the [consolidated rules](fedramp-co
 
 Analysis is read-only by default. For consolidated data, parse the JSON and validate it against the matching consolidated schema before relying on automated results. If validation fails or cannot run, identify the limitation. For edits, tooling work, or a branch changelog, follow the [maintenance instructions](tools/AGENTS-TOOLS.md).
 
+For a checkout with the [shared framework](tools/README.md#checks), run `bun run check:rules` in `tools/` after [setup](tools/README.md#setup). Add `--format json` for the selected and completed checks, unavailable work, input hashes and exact findings. The command checks both documents independently, with overlay-first lookup only for pilot-specific references. Verify `schema.validate` completed on the relevant input and review its findings separately from the other checks. Exit `1` reports defects and `2` means verification was incomplete. Keep unrelated findings visible. The legacy default can contact live URLs. See the [cutover gates](TEST-INTEGRATION.md#actions-verification) before changing authority.
+
 ## Find a record
 
 IDs are object keys. Read the entire entry and its enclosing metadata.

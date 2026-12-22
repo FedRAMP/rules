@@ -1,0 +1,11 @@
+{
+  "alphabetical": [
+    "FRD.data.*",
+    "FRR",
+    "KSI",
+    "FRR.*.info.subsets",
+    "FRR.*.info.*.subsets",
+    "FRR.*.data.*",
+    "FRR.*.data.*.*"
+  ]
+}

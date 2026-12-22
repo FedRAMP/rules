@@ -1,0 +1,39 @@
+name: Set up rules tools
+description: Use the repository Bun pin, both Bun locks and the pinned release environment.
+inputs:
+  cache:
+    description: Allow mise to reuse a cached installation. Release jobs use a clean install.
+    required: false
+    default: "false"
+  python-only:
+    description: Skip Bun entirely in the publisher.
+    required: false
+    default: "false"
+  bun-only:
+    description: Skip Python for the legacy job. Its TypeScript project includes both Bun trees.
+    required: false
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      if: inputs.python-only != 'true'
+      with:
+        cache: ${{ inputs.cache }}
+    - name: Install locked Bun dependencies
+      if: inputs.python-only != 'true'
+      shell: bash
+      working-directory: tools
+      run: |
+        bun --version
+        bun run setup:validation
+    - name: Install Python release dependencies
+      if: inputs.bun-only != 'true'
+      shell: bash
+      run: |
+        python3 -c 'import sys; print(sys.version); sys.exit(sys.version_info < (3, 13))'
+        python3 -m venv "$RUNNER_TEMP/release-venv"
+        bin="$RUNNER_TEMP/release-venv/bin"
+        "$bin/python" -m pip install --disable-pip-version-check --no-deps -r tools/release/requirements.txt
+        "$bin/python" -m pip check
+        echo "$bin" >> "$GITHUB_PATH"

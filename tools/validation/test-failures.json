@@ -1,0 +1,939 @@
+[
+  {
+    "id": "source-bytes",
+    "select": "document",
+    "edit": [],
+    "expect": [],
+    "pass": ["json.parse", "json.duplicate-key", "fedramp.formatting", "schema.validate"]
+  },
+  {
+    "id": "json-syntax",
+    "select": "document",
+    "edit": [{ "op": "syntax", "path": "" }],
+    "expect": [{ "checkId": "json.parse", "code": "syntax", "severity": "error", "path": "" }]
+  },
+  {
+    "id": "json-overflow",
+    "select": "document",
+    "edit": [{ "op": "overflow", "path": "" }],
+    "expect": [{ "checkId": "json.parse", "code": "number-range", "severity": "error", "path": "" }]
+  },
+  {
+    "id": "json-utf8",
+    "select": "document",
+    "edit": [{ "op": "utf8", "path": "" }],
+    "expect": [{ "checkId": "json.parse", "code": "invalid-utf8", "severity": "error", "path": "" }]
+  },
+  {
+    "id": "duplicate-key",
+    "select": "metadata",
+    "edit": [{ "op": "duplicate", "path": "/version" }],
+    "expect": [
+      {
+        "checkId": "json.duplicate-key",
+        "code": "duplicate-key",
+        "severity": "error",
+        "path": "/version",
+        "related": ["/version"]
+      }
+    ]
+  },
+  {
+    "id": "compact",
+    "select": "document",
+    "edit": [{ "op": "compact", "path": "" }],
+    "expect": [
+      { "checkId": "fedramp.formatting", "code": "formatting", "severity": "warning", "path": "" }
+    ]
+  },
+  {
+    "id": "header",
+    "select": "definition-header",
+    "edit": [{ "op": "set", "path": "/short_name", "value": "XYZ" }],
+    "expect": [
+      {
+        "checkId": "fedramp.id-placement",
+        "code": "container-identity",
+        "severity": "error",
+        "path": "/short_name"
+      }
+    ]
+  },
+  {
+    "id": "wrong-rule",
+    "select": "aligned-rule",
+    "edit": [{ "op": "rename", "path": "/{key}", "value": "/{replacement}" }],
+    "expect": [
+      {
+        "checkId": "fedramp.id-placement",
+        "code": "misplaced-rule",
+        "severity": "error",
+        "path": "/{replacement}"
+      }
+    ]
+  },
+  {
+    "id": "wrong-indicator",
+    "select": "aligned-indicator",
+    "edit": [{ "op": "rename", "path": "/{key}", "value": "/{replacement}" }],
+    "expect": [
+      {
+        "checkId": "fedramp.id-placement",
+        "code": "misplaced-indicator",
+        "severity": "error",
+        "path": "/{replacement}"
+      }
+    ]
+  },
+  {
+    "id": "occupied",
+    "select": "aligned-rule",
+    "edit": [{ "op": "copy", "path": "/{key}", "value": "/{replacement}" }],
+    "expect": [
+      {
+        "checkId": "fedramp.id-placement",
+        "code": "occupied-target",
+        "severity": "error",
+        "path": "/{replacement}",
+        "related": ["/{key}"]
+      }
+    ]
+  },
+  {
+    "id": "family-copy",
+    "select": "control-pair",
+    "edit": [{ "op": "copy", "path": "$key", "value": "$copy" }],
+    "expect": [
+      {
+        "checkId": "fedramp.id-placement",
+        "code": "misplaced-control",
+        "severity": "error",
+        "path": "$copy"
+      },
+      {
+        "checkId": "fedramp.unique-ids",
+        "code": "duplicate-id",
+        "severity": "error",
+        "path": "$key",
+        "related": ["$copy"]
+      }
+    ]
+  },
+  {
+    "id": "duplicate-label",
+    "select": "distinct-labels",
+    "edit": [{ "op": "set", "path": "$name", "value": "$label" }],
+    "expect": [
+      {
+        "checkId": "fedramp.unique-names",
+        "code": "duplicate-name",
+        "severity": "error",
+        "path": "$term",
+        "actual": "$label",
+        "related": ["$name"]
+      }
+    ]
+  },
+  {
+    "id": "inconsistent-subset",
+    "select": "shared-subset",
+    "edit": [{ "op": "set", "path": "/name", "value": "Contradictory Label" }],
+    "expect": [
+      {
+        "checkId": "fedramp.subset-identity",
+        "code": "subset-identity",
+        "severity": "error",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "missing-subset",
+    "select": "single-group",
+    "edit": [{ "op": "remove", "path": "$declaration" }],
+    "expect": [
+      {
+        "checkId": "fedramp.declarations",
+        "code": "undeclared-subset",
+        "severity": "error",
+        "path": "$group"
+      }
+    ]
+  },
+  {
+    "id": "unused-subset",
+    "select": "single-group",
+    "edit": [{ "op": "set", "path": "$group", "value": {} }],
+    "expect": [
+      {
+        "checkId": "fedramp.declarations",
+        "code": "unused-subset",
+        "severity": "warning",
+        "path": "$declaration"
+      }
+    ]
+  },
+  {
+    "id": "wrong-scope",
+    "select": "local-rev5",
+    "edit": [{ "op": "set", "path": "/applicability/types", "value": ["20x"] }],
+    "expect": [
+      {
+        "checkId": "fedramp.declarations",
+        "code": "framework-mismatch",
+        "severity": "error",
+        "path": "/applicability/types"
+      }
+    ]
+  },
+  {
+    "id": "wrong-bucket",
+    "select": "shared-frameworks",
+    "edit": [{ "op": "set", "path": "$types", "value": ["Rev5"] }],
+    "expect": [
+      {
+        "checkId": "fedramp.declarations",
+        "code": "uncovered-bucket",
+        "severity": "error",
+        "path": "$group"
+      }
+    ]
+  },
+  {
+    "id": "mixed-audience",
+    "select": "provider",
+    "edit": [{ "op": "set", "path": "/affects", "value": ["Providers", "Assessors"] }],
+    "expect": [
+      {
+        "checkId": "fedramp.audience",
+        "code": "mixed-audience",
+        "severity": "error",
+        "path": "/affects"
+      }
+    ]
+  },
+  {
+    "id": "rule-audience",
+    "select": "rule",
+    "edit": [{ "op": "set", "path": "/affects", "value": ["Providers", "Assessors"] }],
+    "expect": [
+      {
+        "checkId": "fedramp.audience",
+        "code": "rule-audience",
+        "severity": "error",
+        "path": "/affects"
+      }
+    ]
+  },
+  {
+    "id": "no-path",
+    "select": "provider",
+    "edit": [{ "op": "set", "path": "/paths", "value": [] }],
+    "expect": [
+      {
+        "checkId": "fedramp.applicability",
+        "code": "incomplete-applicability",
+        "severity": "error",
+        "path": "/paths"
+      }
+    ]
+  },
+  {
+    "id": "redundant-inclusion",
+    "select": "includes-a",
+    "edit": [{ "op": "set", "path": "/varies_by_class", "value": { "a": { "applicable": true } } }],
+    "expect": [
+      {
+        "checkId": "fedramp.applicability",
+        "code": "redundant-inclusion",
+        "severity": "error",
+        "path": "/varies_by_class/a/applicable"
+      }
+    ]
+  },
+  {
+    "id": "inherited-override",
+    "select": "includes-a",
+    "edit": [
+      { "op": "set", "path": "/varies_by_class", "value": { "a": { "note": "Review evidence." } } }
+    ],
+    "expect": [],
+    "pass": ["fedramp.applicability", "fedramp.completeness"]
+  },
+  {
+    "id": "empty-dimensions",
+    "select": "independent",
+    "edit": [],
+    "expect": [],
+    "pass": [
+      "fedramp.applicability",
+      "fedramp.audience",
+      "fedramp.declarations",
+      "fedramp.subset-identity",
+      "fedramp.force",
+      "fedramp.completeness",
+      "fedramp.content-dependencies"
+    ]
+  },
+  {
+    "id": "sibling-force",
+    "select": "variant-force",
+    "edit": [{ "op": "remove", "path": "/varies_by_class/{key}/force" }],
+    "expect": [
+      {
+        "checkId": "fedramp.completeness",
+        "code": "missing-content",
+        "severity": "error",
+        "path": "/varies_by_class/{key}",
+        "expected": ["force"],
+        "actual": { "class": "$cls", "missing": ["force"] }
+      }
+    ]
+  },
+  {
+    "id": "name-and-force",
+    "select": "variant-force",
+    "edit": [
+      { "op": "remove", "path": "/name" },
+      { "op": "remove", "path": "/varies_by_class/{key}/force" }
+    ],
+    "expect": [
+      {
+        "checkId": "schema.validate",
+        "code": "required",
+        "severity": "error",
+        "path": "",
+        "expected": "name"
+      },
+      {
+        "checkId": "fedramp.completeness",
+        "code": "missing-content",
+        "severity": "error",
+        "path": "/varies_by_class/{key}",
+        "expected": ["force"],
+        "actual": { "class": "$cls", "missing": ["force"] }
+      }
+    ]
+  },
+  {
+    "id": "scoped-evidence",
+    "select": "restricted",
+    "edit": [{ "op": "set", "path": "/artifacts", "value": "$valid" }],
+    "expect": [],
+    "pass": ["fedramp.evidence-scope"]
+  },
+  {
+    "id": "wrong-evidence",
+    "select": "restricted",
+    "edit": [{ "op": "set", "path": "/artifacts", "value": { "all": ["Report"] } }],
+    "expect": [
+      {
+        "checkId": "fedramp.evidence-scope",
+        "code": "evidence-scope",
+        "severity": "error",
+        "path": "/artifacts/all",
+        "expected": "$scope"
+      }
+    ]
+  },
+  {
+    "id": "missing-unit",
+    "select": "independent-untimed",
+    "edit": [{ "op": "set", "path": "/timeframe_num", "value": 1 }],
+    "expect": [
+      {
+        "checkId": "fedramp.content-dependencies",
+        "code": "content-dependency",
+        "severity": "error",
+        "path": "/timeframe_num",
+        "expected": ["timeframe_type"]
+      }
+    ]
+  },
+  {
+    "id": "independent-force",
+    "select": "independent",
+    "edit": [{ "op": "set", "path": "/force", "value": "$otherForce" }],
+    "expect": [
+      {
+        "checkId": "fedramp.force",
+        "code": "force-mismatch",
+        "severity": "error",
+        "path": "/force",
+        "expected": "$force",
+        "actual": "$otherForce"
+      }
+    ]
+  },
+  {
+    "id": "missing-keyword",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/statement", "value": "Providers act." }],
+    "expect": [
+      {
+        "checkId": "fedramp.force",
+        "code": "missing-keyword",
+        "severity": "error",
+        "path": "/statement"
+      }
+    ]
+  },
+  {
+    "id": "conditional-negation",
+    "select": "untimed",
+    "edit": [
+      {
+        "op": "set",
+        "path": "/statement",
+        "value": "Providers SHOULD NOT act but MUST report if they do."
+      },
+      { "op": "set", "path": "/force", "value": "SHOULD NOT" }
+    ],
+    "expect": [],
+    "pass": ["fedramp.force", "fedramp.timeframes"]
+  },
+  {
+    "id": "unchanged-range",
+    "select": "range",
+    "edit": [],
+    "expect": [],
+    "pass": ["fedramp.timeframes", "fedramp.force", "fedramp.content-dependencies"]
+  },
+  {
+    "id": "lower-bound",
+    "select": "range",
+    "edit": [{ "op": "set", "path": "/timeframe_num_min", "value": "$smaller" }],
+    "expect": [
+      {
+        "checkId": "fedramp.timeframes",
+        "code": "timeframe-mismatch",
+        "severity": "error",
+        "path": "/timeframe_num_min",
+        "expected": { "timeframe_num_min": "$lower" },
+        "actual": { "timeframe_num_min": "$smaller" }
+      }
+    ]
+  },
+  {
+    "id": "range-unit",
+    "select": "range",
+    "edit": [{ "op": "set", "path": "/timeframe_type", "value": "months" }],
+    "expect": [
+      {
+        "checkId": "fedramp.timeframes",
+        "code": "timeframe-mismatch",
+        "severity": "error",
+        "path": "/timeframe_type",
+        "expected": { "timeframe_type": "bizdays" }
+      }
+    ]
+  },
+  {
+    "id": "swapped-bounds",
+    "select": "range",
+    "edit": [{ "op": "swap", "path": "/timeframe_num_min", "value": "/timeframe_num_max" }],
+    "expect": [
+      {
+        "checkId": "fedramp.timeframes",
+        "code": "non-increasing-range",
+        "severity": "error",
+        "path": "/timeframe_num_min"
+      }
+    ]
+  },
+  {
+    "id": "equal-bounds",
+    "select": "range",
+    "edit": [{ "op": "set", "path": "/timeframe_num_max", "value": "$lower" }],
+    "expect": [
+      {
+        "checkId": "fedramp.timeframes",
+        "code": "non-increasing-range",
+        "severity": "error",
+        "path": "/timeframe_num_min"
+      }
+    ]
+  },
+  {
+    "id": "inherited-unit",
+    "select": "inherited-unit",
+    "edit": [{ "op": "set", "path": "/timeframe_type", "value": "$wrongUnit" }],
+    "expect": [
+      {
+        "checkId": "fedramp.timeframes",
+        "code": "timeframe-mismatch",
+        "severity": "error",
+        "path": "/timeframe_type",
+        "expected": { "timeframe_type": "$unit" },
+        "related": "$related"
+      }
+    ]
+  },
+  {
+    "id": "omitted-time",
+    "select": "untimed",
+    "edit": [
+      { "op": "set", "path": "/statement", "value": "Providers MUST deliver every 3 months." }
+    ],
+    "expect": [
+      {
+        "checkId": "fedramp.timeframes",
+        "code": "missing-timeframe",
+        "severity": "error",
+        "path": "/statement"
+      }
+    ]
+  },
+  {
+    "id": "uncertain-time",
+    "select": "untimed",
+    "edit": [
+      { "op": "set", "path": "/statement", "value": "Providers MUST report the past 30 days." }
+    ],
+    "expect": [
+      {
+        "checkId": "fedramp.timeframes",
+        "code": "review-timeframe",
+        "severity": "warning",
+        "path": "/statement"
+      }
+    ]
+  },
+  {
+    "id": "blank-string",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": "" }],
+    "expect": [
+      {
+        "checkId": "fedramp.text-quality",
+        "code": "blank-string",
+        "severity": "error",
+        "path": "/note"
+      }
+    ]
+  },
+  {
+    "id": "surrounding-whitespace",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": " Check." }],
+    "expect": [
+      {
+        "checkId": "fedramp.text-quality",
+        "code": "surrounding-whitespace",
+        "severity": "error",
+        "path": "/note"
+      }
+    ]
+  },
+  {
+    "id": "control-character",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": "New\tline." }],
+    "expect": [
+      {
+        "checkId": "fedramp.text-quality",
+        "code": "control-character",
+        "severity": "error",
+        "path": "/note"
+      }
+    ]
+  },
+  {
+    "id": "repeated-space",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": "One  space." }],
+    "expect": [
+      {
+        "checkId": "fedramp.text-quality",
+        "code": "repeated-space",
+        "severity": "error",
+        "path": "/note"
+      }
+    ]
+  },
+  {
+    "id": "doubled-punctuation",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": "Extra.." }],
+    "expect": [
+      {
+        "checkId": "fedramp.text-quality",
+        "code": "doubled-punctuation",
+        "severity": "error",
+        "path": "/note"
+      }
+    ]
+  },
+  {
+    "id": "repeated-word",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": "Review review." }],
+    "expect": [
+      {
+        "checkId": "fedramp.text-quality",
+        "code": "repeated-word",
+        "severity": "warning",
+        "path": "/note"
+      }
+    ]
+  },
+  {
+    "id": "ellipsis",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": "Text [...] omitted..." }],
+    "expect": [],
+    "pass": ["fedramp.text-quality"]
+  },
+  {
+    "id": "two-defects",
+    "select": "independent",
+    "edit": [
+      { "op": "set", "path": "/force", "value": "$otherForce" },
+      { "op": "set", "path": "/note", "value": "Review  this." }
+    ],
+    "expect": [
+      {
+        "checkId": "fedramp.force",
+        "code": "force-mismatch",
+        "severity": "error",
+        "path": "/force",
+        "expected": "$force",
+        "actual": "$otherForce"
+      },
+      {
+        "checkId": "fedramp.text-quality",
+        "code": "repeated-space",
+        "severity": "error",
+        "path": "/note"
+      }
+    ]
+  },
+  {
+    "id": "wrong-class",
+    "select": "class-statement",
+    "edit": [{ "op": "set", "path": "/statement", "value": "$cross" }],
+    "expect": [
+      {
+        "checkId": "fedramp.class-mentions",
+        "code": "wrong-class",
+        "severity": "error",
+        "path": "/statement"
+      }
+    ]
+  },
+  {
+    "id": "title",
+    "select": "definition",
+    "edit": [{ "op": "set", "path": "/term", "value": "oAuth service" }],
+    "expect": [
+      {
+        "checkId": "fedramp.definition-titles",
+        "code": "definition-title",
+        "severity": "error",
+        "path": "/term",
+        "expected": "OAuth Service"
+      }
+    ]
+  },
+  {
+    "id": "mixed-case",
+    "select": "definition",
+    "edit": [{ "op": "set", "path": "/term", "value": "FedRAMP IdP OAuth" }],
+    "expect": [],
+    "pass": ["fedramp.definition-titles", "fedramp.glossary", "fedramp.unique-names"]
+  },
+  {
+    "id": "alias",
+    "select": "alias-pair",
+    "edit": [{ "op": "set", "path": "/alts", "value": ["$other"] }],
+    "expect": [
+      {
+        "checkId": "fedramp.glossary",
+        "code": "ambiguous-definition",
+        "severity": "error",
+        "path": "/alts/0"
+      }
+    ]
+  },
+  {
+    "id": "stale-name",
+    "select": "named-citation",
+    "edit": [{ "op": "set", "path": "$note", "value": "$stale" }],
+    "expect": [
+      {
+        "checkId": "fedramp.citations",
+        "code": "citation-name",
+        "severity": "error",
+        "path": "$note",
+        "expected": "$phrase"
+      }
+    ]
+  },
+  {
+    "id": "second-name",
+    "select": "named-citation",
+    "edit": [{ "op": "set", "path": "$note", "value": "$extra" }],
+    "expect": [
+      {
+        "checkId": "fedramp.citations",
+        "code": "review-citation",
+        "severity": "warning",
+        "path": "$note",
+        "expected": "$phrase"
+      }
+    ]
+  },
+  {
+    "id": "unknown-reference",
+    "select": "untimed",
+    "edit": [{ "op": "set", "path": "/note", "value": "See {unknown}." }],
+    "expect": [
+      {
+        "checkId": "fedramp.citations",
+        "code": "unknown-citation",
+        "severity": "error",
+        "path": "/note",
+        "actual": "$unknown"
+      }
+    ]
+  },
+  {
+    "id": "history-reference",
+    "select": "history",
+    "edit": [{ "op": "set", "path": "/updated/0/comment", "value": "See ZZZ-XXX-OLD." }],
+    "expect": [],
+    "pass": ["fedramp.citations", "fedramp.history"]
+  },
+  {
+    "id": "missing-controls",
+    "select": "controls",
+    "edit": [{ "op": "remove", "path": "/CTL" }],
+    "expect": [
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "missing-controls",
+        "severity": "error",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "missing-source",
+    "select": "control-source",
+    "edit": [{ "op": "remove", "path": "/{key}" }],
+    "expect": [
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "missing-control-source",
+        "severity": "error",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "missing-list",
+    "select": "list-parent",
+    "edit": [{ "op": "remove", "path": "/rev5_controls_list" }],
+    "expect": [
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "missing-control-list",
+        "severity": "error",
+        "path": ""
+      }
+    ]
+  },
+  {
+    "id": "wrong-list-family",
+    "select": "list",
+    "edit": [{ "op": "set", "path": "/{wrong}/{index}", "value": "$first" }],
+    "expect": [
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "list-family",
+        "severity": "error",
+        "path": "/{wrong}/{index}"
+      }
+    ]
+  },
+  {
+    "id": "annual-containment",
+    "select": "annual-member",
+    "edit": [
+      { "op": "remove", "path": "$remove" },
+      { "op": "set", "path": "$control", "value": "MAY" }
+    ],
+    "expect": [
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "annual-outside-baseline",
+        "severity": "error",
+        "path": "$annual"
+      }
+    ]
+  },
+  {
+    "id": "force-and-flag",
+    "select": "control",
+    "edit": [
+      { "op": "set", "path": "/varies_by_class/b/force", "value": "$force" },
+      { "op": "set", "path": "/assess_yearly_by_class/b", "value": "$flag" }
+    ],
+    "expect": [
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "control-force",
+        "severity": "error",
+        "path": "/varies_by_class/b/force"
+      },
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "annual-flag",
+        "severity": "error",
+        "path": "/assess_yearly_by_class/b"
+      }
+    ]
+  },
+  {
+    "id": "missing-enhancement",
+    "select": "listed-enhancement",
+    "edit": [{ "op": "remove", "path": "$key" }],
+    "expect": [
+      {
+        "checkId": "fedramp.rev5-controls",
+        "code": "missing-control",
+        "severity": "error",
+        "path": "/CTL",
+        "expected": "$key",
+        "related": "$sites"
+      }
+    ]
+  },
+  {
+    "id": "control-agreement",
+    "select": "control",
+    "edit": [],
+    "expect": [],
+    "pass": ["fedramp.rev5-controls", "fedramp.unique-ids", "fedramp.id-placement"]
+  },
+  {
+    "id": "duplicate-history",
+    "select": "ordered-history",
+    "edit": [{ "op": "set", "path": "/updated/1", "value": "$first" }],
+    "expect": [
+      {
+        "checkId": "fedramp.history",
+        "code": "duplicate-version",
+        "severity": "error",
+        "path": "/updated/0/version",
+        "related": ["/updated/1/version"]
+      }
+    ]
+  },
+  {
+    "id": "history-order",
+    "select": "ordered-history",
+    "edit": [
+      {
+        "op": "set",
+        "path": "/updated",
+        "value": [
+          { "version": "01", "comment": "Earlier." },
+          { "version": "02", "comment": "Later." }
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "checkId": "fedramp.history",
+        "code": "history-order",
+        "severity": "error",
+        "path": "/updated"
+      }
+    ]
+  },
+  {
+    "id": "legacy-position",
+    "select": "undated-history",
+    "edit": [{ "op": "set", "path": "/updated/0/version", "value": "$undated" }],
+    "expect": [
+      {
+        "checkId": "fedramp.history",
+        "code": "unorderable-version",
+        "severity": "error",
+        "path": "/updated/0/version"
+      }
+    ]
+  },
+  {
+    "id": "properties",
+    "select": "metadata",
+    "edit": [{ "op": "move-last", "path": "/title" }],
+    "expect": [
+      { "checkId": "fedramp.layout", "code": "property-order", "severity": "error", "path": "" }
+    ]
+  },
+  {
+    "id": "alphabetical",
+    "select": "sorted-group",
+    "edit": [{ "op": "move-last", "path": "/{key}" }],
+    "expect": [{ "checkId": "fedramp.layout", "code": "id-order", "severity": "error", "path": "" }]
+  },
+  {
+    "id": "clean-order",
+    "select": "sorted-group",
+    "edit": [],
+    "expect": [],
+    "pass": ["fedramp.layout"]
+  },
+  {
+    "id": "clean-class",
+    "select": "class-statement",
+    "edit": [],
+    "expect": [],
+    "pass": ["fedramp.class-mentions"]
+  },
+  {
+    "id": "clean-indicator",
+    "select": "aligned-indicator",
+    "edit": [],
+    "expect": [],
+    "pass": ["fedramp.id-placement", "fedramp.unique-ids"]
+  },
+  {
+    "id": "indicator-inheritance",
+    "select": "indicator-force",
+    "edit": [{ "op": "set", "path": "/varies_by_class/a", "value": { "note": "Review." } }],
+    "expect": [
+      {
+        "checkId": "fedramp.completeness",
+        "code": "missing-content",
+        "severity": "error",
+        "path": "/varies_by_class/a",
+        "expected": ["force"],
+        "actual": { "class": "A", "missing": ["force"] }
+      }
+    ]
+  },
+  {
+    "id": "visible-name",
+    "select": "visible-citation",
+    "edit": [{ "op": "set", "path": "/note", "value": "$citation" }],
+    "expect": [],
+    "pass": ["fedramp.citations"]
+  },
+  {
+    "id": "visible-stale-name",
+    "select": "visible-citation",
+    "edit": [{ "op": "set", "path": "/note", "value": "{id} (Old Name)" }],
+    "expect": [
+      {
+        "checkId": "fedramp.citations",
+        "code": "citation-name",
+        "severity": "error",
+        "path": "/note",
+        "expected": "$citation"
+      }
+    ]
+  }
+]

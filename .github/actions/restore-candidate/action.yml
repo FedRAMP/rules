@@ -1,0 +1,36 @@
+name: Restore prepared release
+description: Check the exact candidate against the digest from the preparation job.
+inputs:
+  artifact-id:
+    required: true
+    description: Same-run artifact from preparation
+  digest:
+    required: true
+    description: Candidate and input SHA-256 from preparation
+runs:
+  using: composite
+  steps:
+    - name: Require a single artifact ID and digest
+      shell: bash
+      env:
+        ARTIFACT_ID: ${{ inputs.artifact-id }}
+        DIGEST: ${{ inputs.digest }}
+      run: |
+        [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ && "$DIGEST" =~ ^[a-f0-9]{64}$ ]] || {
+          echo "Missing or malformed candidate handoff." >&2
+          exit 2
+        }
+        mkdir "$RUNNER_TEMP/candidate"
+    - name: Download this run's candidate outside the checkout
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      with:
+        artifact-ids: ${{ inputs.artifact-id }}
+        merge-multiple: true
+        path: ${{ runner.temp }}/candidate
+    - name: Check candidate identity
+      shell: bash
+      env:
+        CANDIDATE_DIGEST: ${{ inputs.digest }}
+      run: |
+        python3 -I -B tools/release/candidate.py check "$RUNNER_TEMP/candidate" \
+          --commit "$GITHUB_SHA" --digest "$CANDIDATE_DIGEST"

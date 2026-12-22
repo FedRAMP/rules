@@ -1,0 +1,122 @@
+import { child } from "../core/json";
+import type { Diagnostic } from "../core/types";
+import { covers, framework, wrongScope } from "../fedramp/applicability";
+import type { Declaration, RecordCheck } from "../fedramp/records";
+
+type Field = "id" | "name" | "description";
+
+function value(declaration: Declaration, field: Field) {
+  return field === "id" ? declaration.id : declaration.fields[field];
+}
+
+// Index each direction of the identity constraint. The frequency of a
+// spelling is evidence for the editor, never an automatic choice of winner.
+export const subsetIdentity: RecordCheck = ({ declarations, source }) => {
+  const issues: Diagnostic[] = [];
+  const reported = new Set<string>();
+  for (const field of ["id", "name", "description"] as const) {
+    // 7C exempts only IAS descriptions, in both directions.
+    const candidates = declarations.filter((d) => field !== "description" || d.id !== "IAS");
+    for (const [shared, group] of Map.groupBy(candidates, (d) => value(d, field))) {
+      if (typeof shared !== "string" || group.length < 2) continue;
+      const compare: Field[] =
+        field !== "id" ? ["id"] : shared === "IAS" ? ["name"] : ["name", "description"];
+      const conflicts: Record<string, unknown> = {};
+      for (const key of compare) {
+        const variants = Map.groupBy(
+          group.filter((d) => typeof value(d, key) === "string"),
+          (d) => value(d, key),
+        );
+        if (variants.size < 2) continue;
+        conflicts[key] = [...variants]
+          .map(([text, items]) => ({
+            value: text,
+            count: items.length,
+            paths: items.map((d) => d.pointer),
+          }))
+          .sort((a, b) => b.count - a.count);
+      }
+      if (!Object.keys(conflicts).length) continue;
+      const identity = JSON.stringify(group.map((d) => d.pointer));
+      if (reported.has(identity)) continue;
+      reported.add(identity);
+      const sites = group.map((d) =>
+        field === "id" ? source.at(d.pointer, true) : source.at(child(d.pointer, field)),
+      );
+      issues.push({
+        code: "subset-identity",
+        severity: "error",
+        at: sites[0]!,
+        related: sites.slice(1),
+        message: `${group.length} declarations share subset ${field} ${JSON.stringify(shared)} but disagree on ${Object.keys(conflicts).join(" and ")}.`,
+        actual: conflicts,
+        expected: "one consistent subset identity",
+        correction: "Reconcile the declarations or give distinct subsets distinct identities.",
+      });
+    }
+  }
+  return issues;
+};
+
+export const declarations: RecordCheck = ({ declarations, groups, source }) => {
+  const used = new Set<Declaration>();
+  const issues: Diagnostic[] = [];
+  for (const group of groups) {
+    const { process, bucket, subset, pointer, members } = group;
+    if (!group.declarations.length) {
+      const info = child("/FRR", process) + "/info";
+      const expected = [child(info + "/subsets", subset)];
+      if (bucket !== "all") expected.push(child(child(info, bucket) + "/subsets", subset));
+      issues.push({
+        code: "undeclared-subset",
+        severity: "error",
+        at: source.at(pointer, true),
+        expected,
+        actual: "missing",
+        message: `No local declaration covers ${subset} in ${process} data.${bucket}.`,
+        correction:
+          "Declare this subset at a listed location or move its rules to a declared group.",
+      });
+    } else if (members.length) {
+      for (const declaration of group.declarations)
+        if (covers(declaration, bucket)) used.add(declaration);
+      if (
+        bucket !== "all" &&
+        group.declarations.every((d) => d.scope === "all" && !covers(d, bucket))
+      ) {
+        issues.push({
+          code: "uncovered-bucket",
+          severity: "error",
+          at: source.at(pointer, true),
+          related: group.declarations.map((d) => source.at(d.pointer + "/applicability/types")),
+          message: "The common declaration does not cover the data framework.",
+          expected: framework(bucket),
+          actual: group.declarations.map((d) => d.dimensions.types),
+          correction: "Check the data bucket or supply a compatible declaration in this process.",
+        });
+      }
+    }
+  }
+  for (const declaration of declarations) {
+    const { id, pointer, scope } = declaration;
+    if (wrongScope(declaration))
+      issues.push({
+        code: "framework-mismatch",
+        severity: "error",
+        at: source.at(pointer + "/applicability/types"),
+        expected: framework(scope),
+        actual: declaration.dimensions.types,
+        message: `Subset ${id} declares a type outside its ${scope} scope.`,
+        correction: "Correct the type or move the declaration to its matching scope.",
+      });
+    if (!wrongScope(declaration) && !used.has(declaration))
+      issues.push({
+        code: "unused-subset",
+        severity: "warning",
+        at: source.at(pointer, true),
+        message: `Subset ${id} has no rules in its declared scope.`,
+        correction: "Check whether the declaration is still needed or a rule was filed elsewhere.",
+      });
+  }
+  return issues;
+};

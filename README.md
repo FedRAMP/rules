@@ -126,11 +126,13 @@ Entries appear newest first. Historical versions retain their original spelling,
 such as `"2026.06.24.01"`. Current entries use the dataset's two-digit
 `info.version`, such as `"34"`.
 
-To find a version's date, look up its exact identifier in the
+For the legacy migration record, look up a version's date by its exact identifier in the
 [version history](tools/version-history.json). Use the `consolidated` list for
 the consolidated rules and their exports, and the independent `overlay` list for
 the Phase 4 pilot. The recorded date is the dataset's `info.last_updated` for
-that version. An individual change may have been made earlier.
+that version. An individual change may have been made earlier. The shared
+validator orders two-digit versions numerically, then dated history by date
+and sequence. It reports ambiguous chronology and requires no register.
 
 ### Compatibility And Validation
 
@@ -146,6 +148,11 @@ validation also requires resolving FRR applicability, checking effective
 content and timeframe dependencies after inheritance, and comparing CTL
 metadata with its source rules. The maintenance tools perform these additional
 checks; schema validity alone does not prove source agreement or compliance.
+
+For local [setup](tools/README.md#setup) and [validation](tools/README.md#checks),
+start with `bun run check:rules` in `tools/`. Use `bun run test:all` for the
+shared push workload. The legacy default remains in place pending
+[Actions verification and resolution of findings](TEST-INTEGRATION.md).
 
 ## Related resources
 

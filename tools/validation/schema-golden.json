@@ -1,0 +1,2903 @@
+{
+  "sha256": "d2d405f8ac407cb977a633d041f337d5925c5b52dc96dde4bddd1305b329d9ff",
+  "constraints": {
+    "/$schema": "https://json-schema.org/draft/2020-12/schema",
+    "/$id": "https://fedramp.gov/schema/documentation.json",
+    "/title": "FedRAMP Consolidated Rules Schema",
+    "/type": "object",
+    "/required": [
+      "info",
+      "FRD",
+      "FRR",
+      "KSI"
+    ],
+    "/properties": [
+      "info",
+      "FRD",
+      "FRR",
+      "KSI",
+      "CTL"
+    ],
+    "/properties/info/type": "object",
+    "/properties/info/required": [
+      "title",
+      "description",
+      "version",
+      "last_updated",
+      "meta"
+    ],
+    "/properties/info/properties": [
+      "title",
+      "description",
+      "version",
+      "last_updated",
+      "meta",
+      "default_artifacts"
+    ],
+    "/properties/info/properties/title/type": "string",
+    "/properties/info/properties/description/type": "string",
+    "/properties/info/properties/version/$ref": "#/$defs/rules_version",
+    "/properties/info/properties/last_updated/type": "string",
+    "/properties/info/properties/last_updated/format": "date",
+    "/properties/info/properties/meta/type": "object",
+    "/properties/info/properties/meta/required": [
+      "generated",
+      "baseline",
+      "source",
+      "profiles"
+    ],
+    "/properties/info/properties/meta/properties": [
+      "generated",
+      "baseline",
+      "overlay",
+      "overlay_name",
+      "source",
+      "profiles"
+    ],
+    "/properties/info/properties/meta/properties/generated/type": "boolean",
+    "/properties/info/properties/meta/properties/baseline/type": "string",
+    "/properties/info/properties/meta/properties/baseline/minLength": 1,
+    "/properties/info/properties/meta/properties/overlay/type": "boolean",
+    "/properties/info/properties/meta/properties/overlay_name/type": "string",
+    "/properties/info/properties/meta/properties/overlay_name/minLength": 1,
+    "/properties/info/properties/meta/properties/source/type": "string",
+    "/properties/info/properties/meta/properties/source/minLength": 1,
+    "/properties/info/properties/meta/properties/profiles/type": "object",
+    "/properties/info/properties/meta/properties/profiles/properties": [
+      "20x",
+      "rev5",
+      "A-130"
+    ],
+    "/properties/info/properties/meta/properties/profiles/properties/20x/$ref": "#/$defs/profile_classes",
+    "/properties/info/properties/meta/properties/profiles/properties/rev5/$ref": "#/$defs/profile_classes",
+    "/properties/info/properties/meta/properties/profiles/properties/A-130/$ref": "#/$defs/profile_classes",
+    "/properties/info/properties/meta/properties/profiles/additionalProperties": false,
+    "/properties/info/properties/meta/additionalProperties": false,
+    "/properties/info/properties/default_artifacts/$ref": "#/$defs/default_artifacts",
+    "/properties/info/additionalProperties": false,
+    "/properties/FRD/type": "object",
+    "/properties/FRD/required": [
+      "info",
+      "data"
+    ],
+    "/properties/FRD/properties": [
+      "info",
+      "data"
+    ],
+    "/properties/FRD/properties/info/$ref": "#/$defs/frd_document_info",
+    "/properties/FRD/properties/data/$ref": "#/$defs/data_container_frd",
+    "/properties/FRD/additionalProperties": false,
+    "/properties/FRR/type": "object",
+    "/properties/FRR/propertyNames/$ref": "#/$defs/frr_document_key",
+    "/properties/FRR/additionalProperties/$ref": "#/$defs/frr_document",
+    "/properties/KSI/type": "object",
+    "/properties/KSI/propertyNames/$ref": "#/$defs/ksi_theme_key",
+    "/properties/KSI/additionalProperties/type": "object",
+    "/properties/KSI/additionalProperties/required": [
+      "id",
+      "name",
+      "web_name",
+      "short_name",
+      "status",
+      "indicators"
+    ],
+    "/properties/KSI/additionalProperties/properties": [
+      "id",
+      "name",
+      "web_name",
+      "short_name",
+      "status",
+      "indicators"
+    ],
+    "/properties/KSI/additionalProperties/properties/id/$ref": "#/$defs/ksi_theme_id",
+    "/properties/KSI/additionalProperties/properties/name/type": "string",
+    "/properties/KSI/additionalProperties/properties/web_name/type": "string",
+    "/properties/KSI/additionalProperties/properties/short_name/$ref": "#/$defs/ksi_theme_key",
+    "/properties/KSI/additionalProperties/properties/status/$ref": "#/$defs/document_status",
+    "/properties/KSI/additionalProperties/properties/indicators/type": "object",
+    "/properties/KSI/additionalProperties/properties/indicators/propertyNames/$ref": "#/$defs/ksi_indicator_id",
+    "/properties/KSI/additionalProperties/properties/indicators/additionalProperties/$ref": "#/$defs/ksi_indicator",
+    "/properties/KSI/additionalProperties/additionalProperties": false,
+    "/properties/CTL/type": "object",
+    "/properties/CTL/description": "Control families, keyed by 2 letter family code (e.g. AC, AU, CA)",
+    "/properties/CTL/propertyNames/pattern": "^[A-Z]{2}$",
+    "/properties/CTL/additionalProperties/type": "object",
+    "/properties/CTL/additionalProperties/description": "Controls within a family, keyed by control ID (e.g. AC-02, AC-02-01)",
+    "/properties/CTL/additionalProperties/propertyNames/pattern": "^[A-Z]{2}-\\d{2}(-\\d{2})?$",
+    "/properties/CTL/additionalProperties/additionalProperties/type": "object",
+    "/properties/CTL/additionalProperties/additionalProperties/description": "Guidance and parameters for a single control",
+    "/properties/CTL/additionalProperties/additionalProperties/additionalProperties": false,
+    "/properties/CTL/additionalProperties/additionalProperties/minProperties": 1,
+    "/properties/CTL/additionalProperties/additionalProperties/properties": [
+      "guidance",
+      "parameters",
+      "varies_by_class",
+      "assess_yearly_by_class",
+      "updated"
+    ],
+    "/properties/CTL/additionalProperties/additionalProperties/properties/guidance/type": "array",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/guidance/description": "Guidance strings that apply uniformly across all classes",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/guidance/items/type": "string",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/guidance/items/minLength": 1,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/guidance/minItems": 1,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/type": "array",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/description": "Parameters that apply uniformly across all classes",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/type": "object",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/required": [
+      "parameterId",
+      "value"
+    ],
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/additionalProperties": false,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/properties": [
+      "parameterId",
+      "value"
+    ],
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/properties/parameterId/type": "string",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/properties/parameterId/minLength": 1,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/properties/value/type": "string",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/items/properties/value/minLength": 1,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/parameters/minItems": 1,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/type": "object",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/description": "Class-specific baseline force, parameters, and guidance",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/additionalProperties": false,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/properties": [
+      "b",
+      "c",
+      "d"
+    ],
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/properties/b/$ref": "#/$defs/classData",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/properties/c/$ref": "#/$defs/classData",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/properties/d/$ref": "#/$defs/classData",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/required": [
+      "b",
+      "c",
+      "d"
+    ],
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/type": "object",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/description": "Annual assessment membership from IVV-CSF-AIA",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/required": [
+      "b",
+      "c",
+      "d"
+    ],
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/properties": [
+      "b",
+      "c",
+      "d"
+    ],
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/properties/b/type": "boolean",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/properties/c/type": "boolean",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/properties/d/type": "boolean",
+    "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/additionalProperties": false,
+    "/properties/CTL/additionalProperties/additionalProperties/properties/updated/$ref": "#/$defs/updated_list",
+    "/properties/CTL/additionalProperties/additionalProperties/required": [
+      "varies_by_class",
+      "assess_yearly_by_class"
+    ],
+    "/additionalProperties": false,
+    "/$defs/classData/type": "object",
+    "/$defs/classData/description": "Class-specific baseline force, parameters, and guidance",
+    "/$defs/classData/additionalProperties": false,
+    "/$defs/classData/properties": [
+      "force",
+      "guidance",
+      "parameters"
+    ],
+    "/$defs/classData/properties/force/type": "string",
+    "/$defs/classData/properties/force/enum": [
+      "MUST",
+      "MAY"
+    ],
+    "/$defs/classData/properties/guidance/type": "array",
+    "/$defs/classData/properties/guidance/items/type": "string",
+    "/$defs/classData/properties/guidance/items/minLength": 1,
+    "/$defs/classData/properties/guidance/minItems": 1,
+    "/$defs/classData/properties/parameters/type": "array",
+    "/$defs/classData/properties/parameters/items/type": "object",
+    "/$defs/classData/properties/parameters/items/required": [
+      "parameterId",
+      "value"
+    ],
+    "/$defs/classData/properties/parameters/items/additionalProperties": false,
+    "/$defs/classData/properties/parameters/items/properties": [
+      "parameterId",
+      "value"
+    ],
+    "/$defs/classData/properties/parameters/items/properties/parameterId/type": "string",
+    "/$defs/classData/properties/parameters/items/properties/parameterId/minLength": 1,
+    "/$defs/classData/properties/parameters/items/properties/value/type": "string",
+    "/$defs/classData/properties/parameters/items/properties/value/minLength": 1,
+    "/$defs/classData/properties/parameters/minItems": 1,
+    "/$defs/classData/required": [
+      "force"
+    ],
+    "/$defs/frd_document_info/type": "object",
+    "/$defs/frd_document_info/required": [
+      "name",
+      "short_name",
+      "web_name",
+      "purpose",
+      "status"
+    ],
+    "/$defs/frd_document_info/properties": [
+      "name",
+      "short_name",
+      "web_name",
+      "purpose",
+      "status",
+      "effective",
+      "20x",
+      "rev5"
+    ],
+    "/$defs/frd_document_info/properties/name/type": "string",
+    "/$defs/frd_document_info/properties/short_name/type": "string",
+    "/$defs/frd_document_info/properties/short_name/pattern": "^[A-Z]{3}$",
+    "/$defs/frd_document_info/properties/web_name/type": "string",
+    "/$defs/frd_document_info/properties/purpose/type": "string",
+    "/$defs/frd_document_info/properties/status/$ref": "#/$defs/document_status",
+    "/$defs/frd_document_info/properties/effective/$ref": "#/$defs/effective_entry",
+    "/$defs/frd_document_info/properties/20x/$ref": "#/$defs/frd_document_info_certification",
+    "/$defs/frd_document_info/properties/rev5/$ref": "#/$defs/frd_document_info_certification",
+    "/$defs/frd_document_info/allOf/0/$ref": "#/$defs/document_info_effective_rules",
+    "/$defs/frd_document_info/additionalProperties": false,
+    "/$defs/frd_document_info_certification/type": "object",
+    "/$defs/frd_document_info_certification/properties": [
+      "effective"
+    ],
+    "/$defs/frd_document_info_certification/properties/effective/$ref": "#/$defs/effective_entry",
+    "/$defs/frd_document_info_certification/additionalProperties": false,
+    "/$defs/frr_document/type": "object",
+    "/$defs/frr_document/required": [
+      "info",
+      "data"
+    ],
+    "/$defs/frr_document/properties": [
+      "info",
+      "data"
+    ],
+    "/$defs/frr_document/properties/info/$ref": "#/$defs/frr_document_info",
+    "/$defs/frr_document/properties/data/$ref": "#/$defs/data_container_frr",
+    "/$defs/frr_document/additionalProperties": false,
+    "/$defs/frr_document_info/type": "object",
+    "/$defs/frr_document_info/required": [
+      "name",
+      "short_name",
+      "web_name",
+      "purpose",
+      "status"
+    ],
+    "/$defs/frr_document_info/properties": [
+      "name",
+      "short_name",
+      "web_name",
+      "purpose",
+      "status",
+      "tag",
+      "effective",
+      "subsets",
+      "flows",
+      "20x",
+      "rev5",
+      "A-130"
+    ],
+    "/$defs/frr_document_info/properties/name/type": "string",
+    "/$defs/frr_document_info/properties/short_name/type": "string",
+    "/$defs/frr_document_info/properties/short_name/pattern": "^[A-Z]{3}$",
+    "/$defs/frr_document_info/properties/web_name/type": "string",
+    "/$defs/frr_document_info/properties/purpose/type": "string",
+    "/$defs/frr_document_info/properties/status/$ref": "#/$defs/document_status",
+    "/$defs/frr_document_info/properties/tag/type": "string",
+    "/$defs/frr_document_info/properties/effective/$ref": "#/$defs/effective_entry",
+    "/$defs/frr_document_info/properties/subsets/$ref": "#/$defs/frr_info_subsets",
+    "/$defs/frr_document_info/properties/flows/$ref": "#/$defs/info_flows",
+    "/$defs/frr_document_info/properties/20x/$ref": "#/$defs/frr_document_info_certification",
+    "/$defs/frr_document_info/properties/rev5/$ref": "#/$defs/frr_document_info_certification",
+    "/$defs/frr_document_info/properties/A-130/$ref": "#/$defs/frr_document_info_certification",
+    "/$defs/frr_document_info/allOf/0/$ref": "#/$defs/document_info_effective_rules",
+    "/$defs/frr_document_info/additionalProperties": false,
+    "/$defs/frr_document_info_certification/type": "object",
+    "/$defs/frr_document_info_certification/properties": [
+      "effective",
+      "subsets",
+      "flows"
+    ],
+    "/$defs/frr_document_info_certification/properties/effective/$ref": "#/$defs/effective_entry",
+    "/$defs/frr_document_info_certification/properties/subsets/$ref": "#/$defs/frr_info_subsets",
+    "/$defs/frr_document_info_certification/properties/flows/$ref": "#/$defs/info_flows",
+    "/$defs/frr_document_info_certification/additionalProperties": false,
+    "/$defs/document_status/type": "string",
+    "/$defs/document_status/enum": [
+      "stable",
+      "placeholder",
+      "empty",
+      "pilot"
+    ],
+    "/$defs/frr_data_subset_name/type": "string",
+    "/$defs/frr_data_subset_name/pattern": "^[A-Z]{3}$",
+    "/$defs/frr_subset_definition/type": "object",
+    "/$defs/frr_subset_definition/required": [
+      "name",
+      "description",
+      "applicability"
+    ],
+    "/$defs/frr_subset_definition/properties": [
+      "name",
+      "description",
+      "applicability"
+    ],
+    "/$defs/frr_subset_definition/properties/name/type": "string",
+    "/$defs/frr_subset_definition/properties/description/type": "string",
+    "/$defs/frr_subset_definition/properties/applicability/$ref": "#/$defs/frr_subset_applicability",
+    "/$defs/frr_subset_definition/additionalProperties": false,
+    "/$defs/frr_subset_applicability/type": "object",
+    "/$defs/frr_subset_applicability/required": [
+      "types",
+      "paths",
+      "classes",
+      "affects"
+    ],
+    "/$defs/frr_subset_applicability/properties": [
+      "types",
+      "paths",
+      "classes",
+      "affects"
+    ],
+    "/$defs/frr_subset_applicability/properties/types/type": "array",
+    "/$defs/frr_subset_applicability/properties/types/items/$ref": "#/$defs/certification_type",
+    "/$defs/frr_subset_applicability/properties/types/uniqueItems": true,
+    "/$defs/frr_subset_applicability/properties/paths/type": "array",
+    "/$defs/frr_subset_applicability/properties/paths/items/$ref": "#/$defs/certification_path",
+    "/$defs/frr_subset_applicability/properties/paths/uniqueItems": true,
+    "/$defs/frr_subset_applicability/properties/classes/type": "array",
+    "/$defs/frr_subset_applicability/properties/classes/items/$ref": "#/$defs/class_name",
+    "/$defs/frr_subset_applicability/properties/classes/uniqueItems": true,
+    "/$defs/frr_subset_applicability/properties/affects/type": "array",
+    "/$defs/frr_subset_applicability/properties/affects/items/$ref": "#/$defs/affected_party",
+    "/$defs/frr_subset_applicability/properties/affects/minItems": 1,
+    "/$defs/frr_subset_applicability/properties/affects/uniqueItems": true,
+    "/$defs/frr_subset_applicability/additionalProperties": false,
+    "/$defs/frr_info_subsets/type": "object",
+    "/$defs/frr_info_subsets/propertyNames/$ref": "#/$defs/frr_data_subset_name",
+    "/$defs/frr_info_subsets/patternProperties/X$/allOf/0/$ref": "#/$defs/frr_subset_definition",
+    "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/type": "object",
+    "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/properties": [
+      "applicability"
+    ],
+    "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/type": "object",
+    "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/properties": [
+      "types",
+      "paths"
+    ],
+    "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/properties/types/const": [
+      "20x"
+    ],
+    "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/properties/paths/const": [
+      "Program"
+    ],
+    "/$defs/frr_info_subsets/additionalProperties/$ref": "#/$defs/frr_subset_definition",
+    "/$defs/info_flows/type": "array",
+    "/$defs/document_info_effective_rules/type": "object",
+    "/$defs/document_info_effective_rules/anyOf/0/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/anyOf/0/properties/effective": true,
+    "/$defs/document_info_effective_rules/anyOf/0/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/anyOf/1/properties": [
+      "20x",
+      "rev5"
+    ],
+    "/$defs/document_info_effective_rules/anyOf/1/properties/20x/type": "object",
+    "/$defs/document_info_effective_rules/anyOf/1/properties/20x/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/anyOf/1/properties/20x/properties/effective": true,
+    "/$defs/document_info_effective_rules/anyOf/1/properties/20x/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/anyOf/1/properties/rev5/type": "object",
+    "/$defs/document_info_effective_rules/anyOf/1/properties/rev5/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/anyOf/1/properties/rev5/properties/effective": true,
+    "/$defs/document_info_effective_rules/anyOf/1/properties/rev5/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/anyOf/1/required": [
+      "20x",
+      "rev5"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/if/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/if/properties/effective": true,
+    "/$defs/document_info_effective_rules/allOf/0/if/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/then/properties": [
+      "A-130",
+      "20x",
+      "rev5"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/A-130/type": "object",
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/A-130/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/A-130/properties/effective": false,
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/20x/not/type": "object",
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/20x/not/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/20x/not/properties/effective": true,
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/20x/not/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/rev5/not/type": "object",
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/rev5/not/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/rev5/not/properties/effective": true,
+    "/$defs/document_info_effective_rules/allOf/0/then/properties/rev5/not/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/if/properties": [
+      "20x"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/if/properties/20x/type": "object",
+    "/$defs/document_info_effective_rules/allOf/1/if/properties/20x/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/if/properties/20x/properties/effective": true,
+    "/$defs/document_info_effective_rules/allOf/1/if/properties/20x/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/if/required": [
+      "20x"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/then/properties": [
+      "rev5"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/then/properties/rev5/type": "object",
+    "/$defs/document_info_effective_rules/allOf/1/then/properties/rev5/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/then/properties/rev5/properties/effective": true,
+    "/$defs/document_info_effective_rules/allOf/1/then/properties/rev5/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/1/then/required": [
+      "rev5"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/if/properties": [
+      "rev5"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/if/properties/rev5/type": "object",
+    "/$defs/document_info_effective_rules/allOf/2/if/properties/rev5/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/if/properties/rev5/properties/effective": true,
+    "/$defs/document_info_effective_rules/allOf/2/if/properties/rev5/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/if/required": [
+      "rev5"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/then/properties": [
+      "20x"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/then/properties/20x/type": "object",
+    "/$defs/document_info_effective_rules/allOf/2/then/properties/20x/properties": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/then/properties/20x/properties/effective": true,
+    "/$defs/document_info_effective_rules/allOf/2/then/properties/20x/required": [
+      "effective"
+    ],
+    "/$defs/document_info_effective_rules/allOf/2/then/required": [
+      "20x"
+    ],
+    "/$defs/effective_entry/type": "object",
+    "/$defs/effective_entry/required": [
+      "is"
+    ],
+    "/$defs/effective_entry/properties": [
+      "is",
+      "current_status",
+      "date",
+      "comments",
+      "warnings",
+      "signup_url"
+    ],
+    "/$defs/effective_entry/properties/is/type": "string",
+    "/$defs/effective_entry/properties/is/enum": [
+      "required",
+      "optional",
+      "no",
+      "pilot"
+    ],
+    "/$defs/effective_entry/properties/current_status/type": "string",
+    "/$defs/effective_entry/properties/date/$ref": "#/$defs/effective_dates",
+    "/$defs/effective_entry/properties/comments/type": "array",
+    "/$defs/effective_entry/properties/comments/items/type": "string",
+    "/$defs/effective_entry/properties/warnings/type": "array",
+    "/$defs/effective_entry/properties/warnings/items/type": "string",
+    "/$defs/effective_entry/properties/signup_url/type": "string",
+    "/$defs/effective_entry/additionalProperties": false,
+    "/$defs/effective_dates/type": "object",
+    "/$defs/effective_dates/required": [
+      "obtain",
+      "maintain",
+      "grace"
+    ],
+    "/$defs/effective_dates/properties": [
+      "obtain",
+      "maintain",
+      "optional_adoption",
+      "grace"
+    ],
+    "/$defs/effective_dates/properties/obtain/type": "string",
+    "/$defs/effective_dates/properties/obtain/format": "date",
+    "/$defs/effective_dates/properties/maintain/type": "string",
+    "/$defs/effective_dates/properties/maintain/format": "date",
+    "/$defs/effective_dates/properties/optional_adoption/type": "string",
+    "/$defs/effective_dates/properties/optional_adoption/format": "date",
+    "/$defs/effective_dates/properties/grace/type": "object",
+    "/$defs/effective_dates/properties/grace/required": [
+      "default",
+      "until_next_assessment"
+    ],
+    "/$defs/effective_dates/properties/grace/properties": [
+      "default",
+      "until_next_assessment",
+      "expires"
+    ],
+    "/$defs/effective_dates/properties/grace/properties/default/type": "string",
+    "/$defs/effective_dates/properties/grace/properties/default/format": "date",
+    "/$defs/effective_dates/properties/grace/properties/until_next_assessment/type": "boolean",
+    "/$defs/effective_dates/properties/grace/properties/expires/type": "string",
+    "/$defs/effective_dates/properties/grace/properties/expires/format": "date",
+    "/$defs/effective_dates/properties/grace/additionalProperties": false,
+    "/$defs/effective_dates/additionalProperties": false,
+    "/$defs/data_container_frd/type": "object",
+    "/$defs/data_container_frd/required": [
+      "all"
+    ],
+    "/$defs/data_container_frd/properties": [
+      "all",
+      "20x",
+      "rev5"
+    ],
+    "/$defs/data_container_frd/properties/all/$ref": "#/$defs/frd_definitions_map",
+    "/$defs/data_container_frd/properties/20x/$ref": "#/$defs/frd_definitions_map",
+    "/$defs/data_container_frd/properties/rev5/$ref": "#/$defs/frd_definitions_map",
+    "/$defs/data_container_frd/additionalProperties": false,
+    "/$defs/frd_definitions_map/type": "object",
+    "/$defs/frd_definitions_map/propertyNames/$ref": "#/$defs/frd_definition_id",
+    "/$defs/frd_definitions_map/additionalProperties/$ref": "#/$defs/frd_definition",
+    "/$defs/frd_definition/type": "object",
+    "/$defs/frd_definition/required": [
+      "term",
+      "definition",
+      "alts",
+      "updated"
+    ],
+    "/$defs/frd_definition/properties": [
+      "term",
+      "definition",
+      "note",
+      "notes",
+      "tag",
+      "alts",
+      "do_not_link",
+      "ignore_in_terms",
+      "reference",
+      "reference_url",
+      "referenceurl",
+      "updated"
+    ],
+    "/$defs/frd_definition/properties/term/type": "string",
+    "/$defs/frd_definition/properties/definition/type": "string",
+    "/$defs/frd_definition/properties/note/type": "string",
+    "/$defs/frd_definition/properties/notes/type": "array",
+    "/$defs/frd_definition/properties/notes/items/type": "string",
+    "/$defs/frd_definition/properties/notes/minItems": 2,
+    "/$defs/frd_definition/properties/tag/type": "string",
+    "/$defs/frd_definition/properties/alts/type": "array",
+    "/$defs/frd_definition/properties/alts/items/type": "string",
+    "/$defs/frd_definition/properties/do_not_link/type": "boolean",
+    "/$defs/frd_definition/properties/ignore_in_terms/type": "boolean",
+    "/$defs/frd_definition/properties/reference/type": "string",
+    "/$defs/frd_definition/properties/reference_url/type": "string",
+    "/$defs/frd_definition/properties/reference_url/format": "uri",
+    "/$defs/frd_definition/properties/referenceurl/type": "string",
+    "/$defs/frd_definition/properties/referenceurl/format": "uri",
+    "/$defs/frd_definition/properties/updated/$ref": "#/$defs/updated_list",
+    "/$defs/frd_definition/additionalProperties": false,
+    "/$defs/data_container_frr/type": "object",
+    "/$defs/data_container_frr/properties": [
+      "all",
+      "20x",
+      "rev5"
+    ],
+    "/$defs/data_container_frr/properties/all/$ref": "#/$defs/frr_requirements_map",
+    "/$defs/data_container_frr/properties/20x/$ref": "#/$defs/frr_requirements_map",
+    "/$defs/data_container_frr/properties/rev5/$ref": "#/$defs/frr_requirements_map",
+    "/$defs/data_container_frr/additionalProperties": false,
+    "/$defs/frr_requirements_map/type": "object",
+    "/$defs/frr_requirements_map/propertyNames/$ref": "#/$defs/frr_data_subset_name",
+    "/$defs/frr_requirements_map/additionalProperties/$ref": "#/$defs/frr_requirements_subset_group",
+    "/$defs/frr_requirements_subset_group/type": "object",
+    "/$defs/frr_requirements_subset_group/propertyNames/$ref": "#/$defs/frr_requirement_id",
+    "/$defs/frr_requirements_subset_group/additionalProperties/$ref": "#/$defs/frr_requirement",
+    "/$defs/frr_requirement/type": "object",
+    "/$defs/frr_requirement/required": [
+      "name",
+      "affects",
+      "updated"
+    ],
+    "/$defs/frr_requirement/properties": [
+      "name",
+      "statement",
+      "varies_by_class",
+      "following_information",
+      "following_information_bullets",
+      "danger",
+      "note",
+      "notes",
+      "related",
+      "reference",
+      "reference_url",
+      "reference_url_web_name",
+      "effective_date",
+      "administrative_actions",
+      "force",
+      "affects",
+      "artifacts",
+      "schema",
+      "examples",
+      "timeframe_type",
+      "timeframe_num",
+      "timeframe_num_min",
+      "timeframe_num_max",
+      "notification",
+      "controls",
+      "terms",
+      "updated",
+      "rev5_controls_list",
+      "pain_timeframes"
+    ],
+    "/$defs/frr_requirement/properties/name/type": "string",
+    "/$defs/frr_requirement/properties/statement/type": "string",
+    "/$defs/frr_requirement/properties/varies_by_class/type": "object",
+    "/$defs/frr_requirement/properties/varies_by_class/minProperties": 1,
+    "/$defs/frr_requirement/properties/varies_by_class/properties": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "/$defs/frr_requirement/properties/varies_by_class/properties/a/$ref": "#/$defs/frr_requirement_level",
+    "/$defs/frr_requirement/properties/varies_by_class/properties/b/$ref": "#/$defs/frr_requirement_level",
+    "/$defs/frr_requirement/properties/varies_by_class/properties/c/$ref": "#/$defs/frr_requirement_level",
+    "/$defs/frr_requirement/properties/varies_by_class/properties/d/$ref": "#/$defs/frr_requirement_level",
+    "/$defs/frr_requirement/properties/varies_by_class/additionalProperties": false,
+    "/$defs/frr_requirement/properties/following_information/type": "array",
+    "/$defs/frr_requirement/properties/following_information/items/type": "string",
+    "/$defs/frr_requirement/properties/following_information_bullets/type": "array",
+    "/$defs/frr_requirement/properties/following_information_bullets/items/type": "string",
+    "/$defs/frr_requirement/properties/danger/type": "string",
+    "/$defs/frr_requirement/properties/note/type": "string",
+    "/$defs/frr_requirement/properties/notes/type": "array",
+    "/$defs/frr_requirement/properties/notes/items/type": "string",
+    "/$defs/frr_requirement/properties/notes/minItems": 2,
+    "/$defs/frr_requirement/properties/related/type": "array",
+    "/$defs/frr_requirement/properties/related/items/type": "string",
+    "/$defs/frr_requirement/properties/reference/type": "string",
+    "/$defs/frr_requirement/properties/reference_url/type": "string",
+    "/$defs/frr_requirement/properties/reference_url/format": "uri",
+    "/$defs/frr_requirement/properties/reference_url_web_name/type": "string",
+    "/$defs/frr_requirement/properties/effective_date/$ref": "#/$defs/effective_dates",
+    "/$defs/frr_requirement/properties/administrative_actions/type": "array",
+    "/$defs/frr_requirement/properties/administrative_actions/items/type": "string",
+    "/$defs/frr_requirement/properties/force/$ref": "#/$defs/force_enum",
+    "/$defs/frr_requirement/properties/affects/type": "array",
+    "/$defs/frr_requirement/properties/affects/items/$ref": "#/$defs/affected_party",
+    "/$defs/frr_requirement/properties/affects/minItems": 1,
+    "/$defs/frr_requirement/properties/affects/uniqueItems": true,
+    "/$defs/frr_requirement/properties/artifacts/$ref": "#/$defs/artifacts",
+    "/$defs/frr_requirement/properties/schema/$ref": "#/$defs/rule_schema",
+    "/$defs/frr_requirement/properties/examples/type": "array",
+    "/$defs/frr_requirement/properties/examples/items/type": "object",
+    "/$defs/frr_requirement/properties/examples/items/required": [
+      "id",
+      "key_tests",
+      "examples"
+    ],
+    "/$defs/frr_requirement/properties/examples/items/properties": [
+      "id",
+      "key_tests",
+      "examples"
+    ],
+    "/$defs/frr_requirement/properties/examples/items/properties/id/type": "string",
+    "/$defs/frr_requirement/properties/examples/items/properties/key_tests/type": "array",
+    "/$defs/frr_requirement/properties/examples/items/properties/key_tests/items/type": "string",
+    "/$defs/frr_requirement/properties/examples/items/properties/examples/type": "array",
+    "/$defs/frr_requirement/properties/examples/items/properties/examples/items/type": "string",
+    "/$defs/frr_requirement/properties/examples/items/additionalProperties": false,
+    "/$defs/frr_requirement/properties/timeframe_type/$ref": "#/$defs/timeframe_type",
+    "/$defs/frr_requirement/properties/timeframe_num/$ref": "#/$defs/positive_number",
+    "/$defs/frr_requirement/properties/timeframe_num_min/$ref": "#/$defs/positive_number",
+    "/$defs/frr_requirement/properties/timeframe_num_max/$ref": "#/$defs/positive_number",
+    "/$defs/frr_requirement/properties/notification/type": "array",
+    "/$defs/frr_requirement/properties/notification/items/type": "object",
+    "/$defs/frr_requirement/properties/notification/items/required": [
+      "party",
+      "method",
+      "target",
+      "name"
+    ],
+    "/$defs/frr_requirement/properties/notification/items/properties": [
+      "party",
+      "method",
+      "target",
+      "name",
+      "note",
+      "url",
+      "optional"
+    ],
+    "/$defs/frr_requirement/properties/notification/items/properties/party/$ref": "#/$defs/notification_party",
+    "/$defs/frr_requirement/properties/notification/items/properties/method/$ref": "#/$defs/notification_method",
+    "/$defs/frr_requirement/properties/notification/items/properties/target/type": "string",
+    "/$defs/frr_requirement/properties/notification/items/properties/name/type": "string",
+    "/$defs/frr_requirement/properties/notification/items/properties/note/type": "string",
+    "/$defs/frr_requirement/properties/notification/items/properties/url/type": "string",
+    "/$defs/frr_requirement/properties/notification/items/properties/url/format": "uri",
+    "/$defs/frr_requirement/properties/notification/items/properties/optional/type": "boolean",
+    "/$defs/frr_requirement/properties/notification/items/additionalProperties": false,
+    "/$defs/frr_requirement/properties/controls/type": "array",
+    "/$defs/frr_requirement/properties/controls/items/$ref": "#/$defs/control_id",
+    "/$defs/frr_requirement/properties/controls/uniqueItems": true,
+    "/$defs/frr_requirement/properties/terms/type": "array",
+    "/$defs/frr_requirement/properties/terms/items/type": "string",
+    "/$defs/frr_requirement/properties/updated/$ref": "#/$defs/updated_list",
+    "/$defs/frr_requirement/properties/rev5_controls_list/$ref": "#/$defs/rev5_controls_list",
+    "/$defs/frr_requirement/properties/pain_timeframes/$ref": "#/$defs/pain_timeframes",
+    "/$defs/frr_requirement/additionalProperties": false,
+    "/$defs/frr_requirement/anyOf/0/required": [
+      "statement",
+      "force"
+    ],
+    "/$defs/frr_requirement/anyOf/0/properties": [
+      "statement",
+      "force"
+    ],
+    "/$defs/frr_requirement/anyOf/0/properties/statement": {},
+    "/$defs/frr_requirement/anyOf/0/properties/force": {},
+    "/$defs/frr_requirement/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/frr_requirement/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/frr_requirement/anyOf/1/properties/varies_by_class": {},
+    "/$defs/frr_requirement_level/type": "object",
+    "/$defs/frr_requirement_level/minProperties": 1,
+    "/$defs/frr_requirement_level/properties": [
+      "statement",
+      "following_information",
+      "following_information_bullets",
+      "force",
+      "notes",
+      "schema",
+      "note",
+      "artifacts",
+      "timeframe_type",
+      "timeframe_num",
+      "timeframe_num_min",
+      "timeframe_num_max",
+      "rev5_controls_list",
+      "pain_timeframes",
+      "effective_date",
+      "applicable"
+    ],
+    "/$defs/frr_requirement_level/properties/statement/type": "string",
+    "/$defs/frr_requirement_level/properties/following_information/type": "array",
+    "/$defs/frr_requirement_level/properties/following_information/items/type": "string",
+    "/$defs/frr_requirement_level/properties/following_information_bullets/type": "array",
+    "/$defs/frr_requirement_level/properties/following_information_bullets/items/type": "string",
+    "/$defs/frr_requirement_level/properties/force/$ref": "#/$defs/force_enum",
+    "/$defs/frr_requirement_level/properties/notes/type": "array",
+    "/$defs/frr_requirement_level/properties/notes/items/type": "string",
+    "/$defs/frr_requirement_level/properties/notes/minItems": 2,
+    "/$defs/frr_requirement_level/properties/schema/$ref": "#/$defs/rule_schema",
+    "/$defs/frr_requirement_level/properties/note/type": "string",
+    "/$defs/frr_requirement_level/properties/artifacts/$ref": "#/$defs/artifacts",
+    "/$defs/frr_requirement_level/properties/timeframe_type/$ref": "#/$defs/timeframe_type",
+    "/$defs/frr_requirement_level/properties/timeframe_num/$ref": "#/$defs/positive_number",
+    "/$defs/frr_requirement_level/properties/timeframe_num_min/$ref": "#/$defs/positive_number",
+    "/$defs/frr_requirement_level/properties/timeframe_num_max/$ref": "#/$defs/positive_number",
+    "/$defs/frr_requirement_level/properties/rev5_controls_list/$ref": "#/$defs/rev5_controls_list",
+    "/$defs/frr_requirement_level/properties/pain_timeframes/$ref": "#/$defs/pain_timeframes",
+    "/$defs/frr_requirement_level/properties/effective_date/$ref": "#/$defs/effective_dates",
+    "/$defs/frr_requirement_level/properties/applicable/type": "boolean",
+    "/$defs/frr_requirement_level/additionalProperties": false,
+    "/$defs/rev5_controls_list/type": "object",
+    "/$defs/rev5_controls_list/minProperties": 1,
+    "/$defs/rev5_controls_list/propertyNames/pattern": "^[A-Z]{2}$",
+    "/$defs/rev5_controls_list/additionalProperties/type": "array",
+    "/$defs/rev5_controls_list/additionalProperties/items/$ref": "#/$defs/rev5_control_id",
+    "/$defs/rev5_controls_list/additionalProperties/minItems": 1,
+    "/$defs/rev5_controls_list/additionalProperties/uniqueItems": true,
+    "/$defs/pain_timeframes/type": "object",
+    "/$defs/pain_timeframes/required": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "/$defs/pain_timeframes/properties": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "/$defs/pain_timeframes/properties/1/$ref": "#/$defs/pain_timeframe_group",
+    "/$defs/pain_timeframes/properties/2/$ref": "#/$defs/pain_timeframe_group",
+    "/$defs/pain_timeframes/properties/3/$ref": "#/$defs/pain_timeframe_group",
+    "/$defs/pain_timeframes/properties/4/$ref": "#/$defs/pain_timeframe_group",
+    "/$defs/pain_timeframes/properties/5/$ref": "#/$defs/pain_timeframe_group",
+    "/$defs/pain_timeframes/propertyNames/pattern": "^[1-5]$",
+    "/$defs/pain_timeframes/additionalProperties/$ref": "#/$defs/pain_timeframe_group",
+    "/$defs/pain_timeframe_group/type": "object",
+    "/$defs/pain_timeframe_group/additionalProperties/$ref": "#/$defs/pain_timeframe_entry",
+    "/$defs/pain_timeframe_entry/type": "object",
+    "/$defs/pain_timeframe_entry/required": [
+      "timeframe_type",
+      "timeframe_num",
+      "description"
+    ],
+    "/$defs/pain_timeframe_entry/properties": [
+      "timeframe_type",
+      "timeframe_num",
+      "description"
+    ],
+    "/$defs/pain_timeframe_entry/properties/timeframe_type/$ref": "#/$defs/timeframe_type",
+    "/$defs/pain_timeframe_entry/properties/timeframe_num/$ref": "#/$defs/positive_number",
+    "/$defs/pain_timeframe_entry/properties/description/type": "string",
+    "/$defs/pain_timeframe_entry/additionalProperties": false,
+    "/$defs/ksi_indicator/type": "object",
+    "/$defs/ksi_indicator/required": [
+      "name",
+      "controls",
+      "updated"
+    ],
+    "/$defs/ksi_indicator/properties": [
+      "name",
+      "statement",
+      "controls",
+      "reference",
+      "reference_url",
+      "updated",
+      "artifacts",
+      "terms",
+      "following_information",
+      "following_information_bullets",
+      "force",
+      "notes",
+      "schema",
+      "note",
+      "timeframe_type",
+      "timeframe_num",
+      "timeframe_num_min",
+      "timeframe_num_max",
+      "rev5_controls_list",
+      "pain_timeframes",
+      "effective_date",
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/properties/name/type": "string",
+    "/$defs/ksi_indicator/properties/statement/type": "string",
+    "/$defs/ksi_indicator/properties/controls/type": "array",
+    "/$defs/ksi_indicator/properties/controls/items/$ref": "#/$defs/control_id",
+    "/$defs/ksi_indicator/properties/controls/uniqueItems": true,
+    "/$defs/ksi_indicator/properties/reference/type": "string",
+    "/$defs/ksi_indicator/properties/reference_url/type": "string",
+    "/$defs/ksi_indicator/properties/reference_url/format": "uri",
+    "/$defs/ksi_indicator/properties/updated/$ref": "#/$defs/updated_list",
+    "/$defs/ksi_indicator/properties/artifacts/$ref": "#/$defs/artifacts",
+    "/$defs/ksi_indicator/properties/terms/type": "array",
+    "/$defs/ksi_indicator/properties/terms/items/type": "string",
+    "/$defs/ksi_indicator/properties/following_information/type": "array",
+    "/$defs/ksi_indicator/properties/following_information/items/type": "string",
+    "/$defs/ksi_indicator/properties/following_information_bullets/type": "array",
+    "/$defs/ksi_indicator/properties/following_information_bullets/items/type": "string",
+    "/$defs/ksi_indicator/properties/force/$ref": "#/$defs/force_enum",
+    "/$defs/ksi_indicator/properties/notes/type": "array",
+    "/$defs/ksi_indicator/properties/notes/items/type": "string",
+    "/$defs/ksi_indicator/properties/notes/minItems": 2,
+    "/$defs/ksi_indicator/properties/schema/$ref": "#/$defs/rule_schema",
+    "/$defs/ksi_indicator/properties/note/type": "string",
+    "/$defs/ksi_indicator/properties/timeframe_type/$ref": "#/$defs/timeframe_type",
+    "/$defs/ksi_indicator/properties/timeframe_num/$ref": "#/$defs/positive_number",
+    "/$defs/ksi_indicator/properties/timeframe_num_min/$ref": "#/$defs/positive_number",
+    "/$defs/ksi_indicator/properties/timeframe_num_max/$ref": "#/$defs/positive_number",
+    "/$defs/ksi_indicator/properties/rev5_controls_list/$ref": "#/$defs/rev5_controls_list",
+    "/$defs/ksi_indicator/properties/pain_timeframes/$ref": "#/$defs/pain_timeframes",
+    "/$defs/ksi_indicator/properties/effective_date/$ref": "#/$defs/effective_dates",
+    "/$defs/ksi_indicator/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/properties/varies_by_class/minProperties": 1,
+    "/$defs/ksi_indicator/properties/varies_by_class/properties": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "/$defs/ksi_indicator/properties/varies_by_class/properties/a/$ref": "#/$defs/class_content",
+    "/$defs/ksi_indicator/properties/varies_by_class/properties/b/$ref": "#/$defs/class_content",
+    "/$defs/ksi_indicator/properties/varies_by_class/properties/c/$ref": "#/$defs/class_content",
+    "/$defs/ksi_indicator/properties/varies_by_class/properties/d/$ref": "#/$defs/class_content",
+    "/$defs/ksi_indicator/properties/varies_by_class/additionalProperties": false,
+    "/$defs/ksi_indicator/additionalProperties": false,
+    "/$defs/ksi_indicator/allOf/0/anyOf/0/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/0/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/0/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties/varies_by_class/required": [
+      "a"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties/varies_by_class/properties": [
+      "a"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties/varies_by_class/properties/a/type": "object",
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties/varies_by_class/properties/a/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties/varies_by_class/properties/a/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/0/anyOf/1/properties/varies_by_class/properties/a/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/1/anyOf/0/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/0/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/0/properties/force": {},
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties/varies_by_class/required": [
+      "a"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties/varies_by_class/properties": [
+      "a"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties/varies_by_class/properties/a/type": "object",
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties/varies_by_class/properties/a/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties/varies_by_class/properties/a/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/1/anyOf/1/properties/varies_by_class/properties/a/properties/force": {},
+    "/$defs/ksi_indicator/allOf/2/anyOf/0/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/0/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/0/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties/varies_by_class/required": [
+      "b"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties/varies_by_class/properties": [
+      "b"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties/varies_by_class/properties/b/type": "object",
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties/varies_by_class/properties/b/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties/varies_by_class/properties/b/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/2/anyOf/1/properties/varies_by_class/properties/b/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/3/anyOf/0/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/0/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/0/properties/force": {},
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties/varies_by_class/required": [
+      "b"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties/varies_by_class/properties": [
+      "b"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties/varies_by_class/properties/b/type": "object",
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties/varies_by_class/properties/b/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties/varies_by_class/properties/b/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/3/anyOf/1/properties/varies_by_class/properties/b/properties/force": {},
+    "/$defs/ksi_indicator/allOf/4/anyOf/0/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/0/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/0/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties/varies_by_class/required": [
+      "c"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties/varies_by_class/properties": [
+      "c"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties/varies_by_class/properties/c/type": "object",
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties/varies_by_class/properties/c/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties/varies_by_class/properties/c/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/4/anyOf/1/properties/varies_by_class/properties/c/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/5/anyOf/0/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/0/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/0/properties/force": {},
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties/varies_by_class/required": [
+      "c"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties/varies_by_class/properties": [
+      "c"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties/varies_by_class/properties/c/type": "object",
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties/varies_by_class/properties/c/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties/varies_by_class/properties/c/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/5/anyOf/1/properties/varies_by_class/properties/c/properties/force": {},
+    "/$defs/ksi_indicator/allOf/6/anyOf/0/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/0/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/0/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties/varies_by_class/required": [
+      "d"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties/varies_by_class/properties": [
+      "d"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties/varies_by_class/properties/d/type": "object",
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties/varies_by_class/properties/d/required": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties/varies_by_class/properties/d/properties": [
+      "statement"
+    ],
+    "/$defs/ksi_indicator/allOf/6/anyOf/1/properties/varies_by_class/properties/d/properties/statement": {},
+    "/$defs/ksi_indicator/allOf/7/anyOf/0/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/0/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/0/properties/force": {},
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/required": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties": [
+      "varies_by_class"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties/varies_by_class/type": "object",
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties/varies_by_class/required": [
+      "d"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties/varies_by_class/properties": [
+      "d"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties/varies_by_class/properties/d/type": "object",
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties/varies_by_class/properties/d/required": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties/varies_by_class/properties/d/properties": [
+      "force"
+    ],
+    "/$defs/ksi_indicator/allOf/7/anyOf/1/properties/varies_by_class/properties/d/properties/force": {},
+    "/$defs/default_artifacts/type": "object",
+    "/$defs/default_artifacts/required": [
+      "FRR",
+      "KSI"
+    ],
+    "/$defs/default_artifacts/properties": [
+      "FRR",
+      "KSI"
+    ],
+    "/$defs/default_artifacts/properties/FRR/$ref": "#/$defs/artifact_list",
+    "/$defs/default_artifacts/properties/KSI/$ref": "#/$defs/artifact_list",
+    "/$defs/default_artifacts/additionalProperties": false,
+    "/$defs/artifacts/type": "object",
+    "/$defs/artifacts/properties": [
+      "all",
+      "20x",
+      "rev5"
+    ],
+    "/$defs/artifacts/properties/all/$ref": "#/$defs/artifact_list",
+    "/$defs/artifacts/properties/20x/$ref": "#/$defs/artifact_list",
+    "/$defs/artifacts/properties/rev5/$ref": "#/$defs/artifact_list",
+    "/$defs/artifacts/minProperties": 1,
+    "/$defs/artifacts/additionalProperties": false,
+    "/$defs/artifact_list/type": "array",
+    "/$defs/artifact_list/items/type": "string",
+    "/$defs/rule_schema/type": "object",
+    "/$defs/rule_schema/required": [
+      "name",
+      "url"
+    ],
+    "/$defs/rule_schema/properties": [
+      "name",
+      "url"
+    ],
+    "/$defs/rule_schema/properties/name/type": "string",
+    "/$defs/rule_schema/properties/url/type": "string",
+    "/$defs/rule_schema/properties/url/format": "uri",
+    "/$defs/rule_schema/additionalProperties": false,
+    "/$defs/force_enum/type": "string",
+    "/$defs/force_enum/description": "Defines the force of a requirement.",
+    "/$defs/force_enum/enum": [
+      "MUST",
+      "MUST NOT",
+      "SHOULD",
+      "SHOULD NOT",
+      "MAY"
+    ],
+    "/$defs/applicability_key/type": "string",
+    "/$defs/applicability_key/enum": [
+      "all",
+      "20x",
+      "rev5"
+    ],
+    "/$defs/profile_classes/type": "array",
+    "/$defs/profile_classes/items/$ref": "#/$defs/class_key",
+    "/$defs/profile_classes/minItems": 1,
+    "/$defs/profile_classes/uniqueItems": true,
+    "/$defs/class_key/type": "string",
+    "/$defs/class_key/enum": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "g",
+      "A",
+      "B",
+      "C",
+      "D",
+      "G"
+    ],
+    "/$defs/class_name/type": "string",
+    "/$defs/class_name/enum": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G"
+    ],
+    "/$defs/certification_type/type": "string",
+    "/$defs/certification_type/enum": [
+      "20x",
+      "Rev5",
+      "A-130"
+    ],
+    "/$defs/certification_path/type": "string",
+    "/$defs/certification_path/enum": [
+      "Program",
+      "Agency"
+    ],
+    "/$defs/affected_party/type": "string",
+    "/$defs/affected_party/enum": [
+      "Advisors",
+      "Agencies",
+      "Assessors",
+      "FedRAMP",
+      "Providers",
+      "Agency Providers",
+      "Everyone"
+    ],
+    "/$defs/notification_method/type": "string",
+    "/$defs/notification_method/enum": [
+      "email",
+      "form",
+      "update",
+      "varies",
+      "web"
+    ],
+    "/$defs/notification_party/type": "string",
+    "/$defs/notification_party/enum": [
+      "FedRAMP",
+      "Provider",
+      "Agency Customers",
+      "Everyone",
+      "All Necessary Parties",
+      "All Affected Parties"
+    ],
+    "/$defs/timeframe_type/type": "string",
+    "/$defs/timeframe_type/enum": [
+      "bizdays",
+      "days",
+      "hours",
+      "weeks",
+      "months",
+      "years"
+    ],
+    "/$defs/positive_number/type": "number",
+    "/$defs/positive_number/exclusiveMinimum": 0,
+    "/$defs/control_id/type": "string",
+    "/$defs/control_id/pattern": "^[a-z]{2}-\\d+(?:\\.\\d+)?$",
+    "/$defs/rev5_control_id/type": "string",
+    "/$defs/rev5_control_id/pattern": "^[A-Z]{2}-\\d{2}(?: \\(\\d{2}\\))?$",
+    "/$defs/frd_definition_id/type": "string",
+    "/$defs/frd_definition_id/pattern": "^FRD-[A-Z]{3}$",
+    "/$defs/frr_document_key/type": "string",
+    "/$defs/frr_document_key/pattern": "^[A-Z]{3}$",
+    "/$defs/frr_requirement_id/type": "string",
+    "/$defs/frr_requirement_id/pattern": "^(?!KSI-)[A-Z]{3}-[A-Z]{3}-[A-Z0-9]{3}$",
+    "/$defs/ksi_theme_key/type": "string",
+    "/$defs/ksi_theme_key/pattern": "^[A-Z]{3}$",
+    "/$defs/ksi_theme_id/type": "string",
+    "/$defs/ksi_theme_id/pattern": "^KSI-[A-Z]{3}$",
+    "/$defs/ksi_indicator_id/type": "string",
+    "/$defs/ksi_indicator_id/pattern": "^KSI-[A-Z]{3}-[A-Z0-9]{3}$",
+    "/$defs/rules_version/type": "string",
+    "/$defs/rules_version/minLength": 2,
+    "/$defs/rules_version/maxLength": 2,
+    "/$defs/rules_version/pattern": "^[0-9]{2}$",
+    "/$defs/history_version/anyOf/0/$ref": "#/$defs/rules_version",
+    "/$defs/history_version/anyOf/1/type": "string",
+    "/$defs/history_version/anyOf/1/enum": [
+      "2026.0.1.1-wip-preview",
+      "2026.0.2.1-wip",
+      "2026.0.4.1-wip",
+      "2026.05.04.01-preview",
+      "2026.05.08.01-preview",
+      "2026.05.17.01-preview",
+      "2026.05.22.01-preview",
+      "2026.05.25.01-preview",
+      "2026.05.31.01-preview",
+      "2026.06.03.01-preview",
+      "2026.06.04.01-preview",
+      "2026.06.07.01-preview",
+      "2026.06.08.01-preview",
+      "2026.06.09.01-preview",
+      "2026.06.10.01-preview",
+      "2026.06.14.01-preview",
+      "2026.06.15.01-preview",
+      "2026.06.19.01-preview",
+      "2026.06.19.02-preview",
+      "2026.06.21.01-preview",
+      "2026.06.24.01",
+      "2026.06.25.01",
+      "2026.07.01.01",
+      "2026.07.02.02",
+      "2026.07.06.01",
+      "2026.07.14.01",
+      "2026.09.13.01",
+      "2026.09.13.02",
+      "2026.10.05.01",
+      "2026.10.08.01",
+      "2026.10.13.01",
+      "2026.11.02.01"
+    ],
+    "/$defs/updated_list/type": "array",
+    "/$defs/updated_list/minItems": 1,
+    "/$defs/updated_list/items/type": "object",
+    "/$defs/updated_list/items/required": [
+      "version",
+      "comment"
+    ],
+    "/$defs/updated_list/items/properties": [
+      "version",
+      "comment",
+      "issue"
+    ],
+    "/$defs/updated_list/items/properties/version/$ref": "#/$defs/history_version",
+    "/$defs/updated_list/items/properties/comment/type": "string",
+    "/$defs/updated_list/items/properties/issue/type": "string",
+    "/$defs/updated_list/items/properties/issue/format": "uri",
+    "/$defs/updated_list/items/additionalProperties": false,
+    "/$defs/effective_rule_content/type": "object",
+    "/$defs/effective_rule_content/required": [
+      "statement",
+      "force"
+    ],
+    "/$defs/effective_rule_content/properties": [
+      "statement",
+      "following_information",
+      "following_information_bullets",
+      "force",
+      "notes",
+      "schema",
+      "note",
+      "artifacts",
+      "timeframe_type",
+      "timeframe_num",
+      "timeframe_num_min",
+      "timeframe_num_max",
+      "rev5_controls_list",
+      "pain_timeframes",
+      "effective_date"
+    ],
+    "/$defs/effective_rule_content/properties/statement/type": "string",
+    "/$defs/effective_rule_content/properties/following_information/type": "array",
+    "/$defs/effective_rule_content/properties/following_information/items/type": "string",
+    "/$defs/effective_rule_content/properties/following_information_bullets/type": "array",
+    "/$defs/effective_rule_content/properties/following_information_bullets/items/type": "string",
+    "/$defs/effective_rule_content/properties/force/$ref": "#/$defs/force_enum",
+    "/$defs/effective_rule_content/properties/notes/type": "array",
+    "/$defs/effective_rule_content/properties/notes/items/type": "string",
+    "/$defs/effective_rule_content/properties/notes/minItems": 2,
+    "/$defs/effective_rule_content/properties/schema/$ref": "#/$defs/rule_schema",
+    "/$defs/effective_rule_content/properties/note/type": "string",
+    "/$defs/effective_rule_content/properties/artifacts/$ref": "#/$defs/artifacts",
+    "/$defs/effective_rule_content/properties/timeframe_type/$ref": "#/$defs/timeframe_type",
+    "/$defs/effective_rule_content/properties/timeframe_num/$ref": "#/$defs/positive_number",
+    "/$defs/effective_rule_content/properties/timeframe_num_min/$ref": "#/$defs/positive_number",
+    "/$defs/effective_rule_content/properties/timeframe_num_max/$ref": "#/$defs/positive_number",
+    "/$defs/effective_rule_content/properties/rev5_controls_list/$ref": "#/$defs/rev5_controls_list",
+    "/$defs/effective_rule_content/properties/pain_timeframes/$ref": "#/$defs/pain_timeframes",
+    "/$defs/effective_rule_content/properties/effective_date/$ref": "#/$defs/effective_dates",
+    "/$defs/effective_rule_content/dependentRequired/timeframe_num/0": "timeframe_type",
+    "/$defs/effective_rule_content/dependentRequired/timeframe_num_min/0": "timeframe_type",
+    "/$defs/effective_rule_content/dependentRequired/timeframe_num_min/1": "timeframe_num_max",
+    "/$defs/effective_rule_content/dependentRequired/timeframe_num_max/0": "timeframe_type",
+    "/$defs/effective_rule_content/dependentRequired/timeframe_num_max/1": "timeframe_num_min",
+    "/$defs/effective_rule_content/dependentSchemas/timeframe_type/oneOf/0/properties": [
+      "timeframe_num"
+    ],
+    "/$defs/effective_rule_content/dependentSchemas/timeframe_type/oneOf/0/properties/timeframe_num": {},
+    "/$defs/effective_rule_content/dependentSchemas/timeframe_type/oneOf/0/required": [
+      "timeframe_num"
+    ],
+    "/$defs/effective_rule_content/dependentSchemas/timeframe_type/oneOf/1/properties": [
+      "timeframe_num_min",
+      "timeframe_num_max"
+    ],
+    "/$defs/effective_rule_content/dependentSchemas/timeframe_type/oneOf/1/properties/timeframe_num_min": {},
+    "/$defs/effective_rule_content/dependentSchemas/timeframe_type/oneOf/1/properties/timeframe_num_max": {},
+    "/$defs/effective_rule_content/dependentSchemas/timeframe_type/oneOf/1/required": [
+      "timeframe_num_min",
+      "timeframe_num_max"
+    ],
+    "/$defs/class_content/type": "object",
+    "/$defs/class_content/minProperties": 1,
+    "/$defs/class_content/properties": [
+      "statement",
+      "following_information",
+      "following_information_bullets",
+      "force",
+      "notes",
+      "schema",
+      "note",
+      "artifacts",
+      "timeframe_type",
+      "timeframe_num",
+      "timeframe_num_min",
+      "timeframe_num_max",
+      "rev5_controls_list",
+      "pain_timeframes",
+      "effective_date"
+    ],
+    "/$defs/class_content/properties/statement/type": "string",
+    "/$defs/class_content/properties/following_information/type": "array",
+    "/$defs/class_content/properties/following_information/items/type": "string",
+    "/$defs/class_content/properties/following_information_bullets/type": "array",
+    "/$defs/class_content/properties/following_information_bullets/items/type": "string",
+    "/$defs/class_content/properties/force/$ref": "#/$defs/force_enum",
+    "/$defs/class_content/properties/notes/type": "array",
+    "/$defs/class_content/properties/notes/items/type": "string",
+    "/$defs/class_content/properties/notes/minItems": 2,
+    "/$defs/class_content/properties/schema/$ref": "#/$defs/rule_schema",
+    "/$defs/class_content/properties/note/type": "string",
+    "/$defs/class_content/properties/artifacts/$ref": "#/$defs/artifacts",
+    "/$defs/class_content/properties/timeframe_type/$ref": "#/$defs/timeframe_type",
+    "/$defs/class_content/properties/timeframe_num/$ref": "#/$defs/positive_number",
+    "/$defs/class_content/properties/timeframe_num_min/$ref": "#/$defs/positive_number",
+    "/$defs/class_content/properties/timeframe_num_max/$ref": "#/$defs/positive_number",
+    "/$defs/class_content/properties/rev5_controls_list/$ref": "#/$defs/rev5_controls_list",
+    "/$defs/class_content/properties/pain_timeframes/$ref": "#/$defs/pain_timeframes",
+    "/$defs/class_content/properties/effective_date/$ref": "#/$defs/effective_dates",
+    "/$defs/class_content/additionalProperties": false
+  },
+  "cases": [
+    {
+      "id": "schema-required-document-info",
+      "select": "document",
+      "constraint": "/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/info"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "info"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-document-frd",
+      "select": "document",
+      "constraint": "/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/FRD"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "FRD"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-document-frr",
+      "select": "document",
+      "constraint": "/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/FRR"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "FRR"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-document-ksi",
+      "select": "document",
+      "constraint": "/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/KSI"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "KSI"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-title",
+      "select": "metadata",
+      "constraint": "/properties/info/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/title"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "title"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-description",
+      "select": "metadata",
+      "constraint": "/properties/info/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/description"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "description"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-version",
+      "select": "metadata",
+      "constraint": "/properties/info/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/version"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "version"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-last-updated",
+      "select": "metadata",
+      "constraint": "/properties/info/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/last_updated"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "last_updated"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-meta",
+      "select": "metadata",
+      "constraint": "/properties/info/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/meta"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "meta"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-meta-generated",
+      "select": "metadata",
+      "constraint": "/properties/info/properties/meta/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/meta/generated"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/meta",
+          "expected": "generated"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-meta-baseline",
+      "select": "metadata",
+      "constraint": "/properties/info/properties/meta/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/meta/baseline"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/meta",
+          "expected": "baseline"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-meta-source",
+      "select": "metadata",
+      "constraint": "/properties/info/properties/meta/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/meta/source"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/meta",
+          "expected": "source"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-metadata-meta-profiles",
+      "select": "metadata",
+      "constraint": "/properties/info/properties/meta/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/meta/profiles"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/meta",
+          "expected": "profiles"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-history-updated-0-version",
+      "select": "history",
+      "constraint": "/$defs/updated_list/items/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/updated/0/version"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/updated/0",
+          "expected": "version"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-history-updated-0-comment",
+      "select": "history",
+      "constraint": "/$defs/updated_list/items/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/updated/0/comment"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/updated/0",
+          "expected": "comment"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-rule-name",
+      "select": "rule",
+      "constraint": "/$defs/frr_requirement/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/name"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "name"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-rule-affects",
+      "select": "rule",
+      "constraint": "/$defs/frr_requirement/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/affects"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "affects"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-rule-updated",
+      "select": "rule",
+      "constraint": "/$defs/frr_requirement/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/updated"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "updated"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-indicator-name",
+      "select": "indicator",
+      "constraint": "/$defs/ksi_indicator/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/name"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "name"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-indicator-controls",
+      "select": "indicator",
+      "constraint": "/$defs/ksi_indicator/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/controls"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "controls"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-indicator-updated",
+      "select": "indicator",
+      "constraint": "/$defs/ksi_indicator/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/updated"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "updated"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-subset-name",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_definition/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/name"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "name"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-subset-description",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_definition/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/description"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "description"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-subset-applicability",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_definition/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/applicability"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "applicability"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-subset-applicability-types",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_applicability/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/applicability/types"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/applicability",
+          "expected": "types"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-subset-applicability-paths",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_applicability/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/applicability/paths"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/applicability",
+          "expected": "paths"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-subset-applicability-classes",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_applicability/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/applicability/classes"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/applicability",
+          "expected": "classes"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-subset-applicability-affects",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_applicability/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/applicability/affects"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/applicability",
+          "expected": "affects"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-notification-party",
+      "select": "notification",
+      "constraint": "/$defs/frr_requirement/properties/notification/items/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/party"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "party"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-notification-method",
+      "select": "notification",
+      "constraint": "/$defs/frr_requirement/properties/notification/items/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/method"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "method"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-notification-target",
+      "select": "notification",
+      "constraint": "/$defs/frr_requirement/properties/notification/items/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/target"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "target"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-notification-name",
+      "select": "notification",
+      "constraint": "/$defs/frr_requirement/properties/notification/items/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/name"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "name"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-varies-by-class",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/varies_by_class"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "varies_by_class"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-assess-yearly-by-class",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/assess_yearly_by_class"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "",
+          "expected": "assess_yearly_by_class"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-varies-by-class-b-force",
+      "select": "control",
+      "constraint": "/$defs/classData/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/varies_by_class/b/force"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/varies_by_class/b",
+          "expected": "force"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-assess-yearly-by-class-b",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/assess_yearly_by_class/b"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/assess_yearly_by_class",
+          "expected": "b"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-assess-yearly-by-class-c",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/assess_yearly_by_class/c"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/assess_yearly_by_class",
+          "expected": "c"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-assess-yearly-by-class-d",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/assess_yearly_by_class/d"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/assess_yearly_by_class",
+          "expected": "d"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-varies-by-class-b",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/varies_by_class/b"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/varies_by_class",
+          "expected": "b"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-varies-by-class-c",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/varies_by_class/c"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/varies_by_class",
+          "expected": "c"
+        }
+      ]
+    },
+    {
+      "id": "schema-required-control-varies-by-class-d",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/properties/varies_by_class/required",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/varies_by_class/d"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "required",
+          "path": "/varies_by_class",
+          "expected": "d"
+        }
+      ]
+    },
+    {
+      "id": "schema-enum-affected-party",
+      "select": "rule",
+      "constraint": "/$defs/affected_party/enum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/affects/0",
+          "value": "outside vocabulary"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "enum",
+          "path": "/affects/0",
+          "expected": [
+            "Advisors",
+            "Agencies",
+            "Assessors",
+            "FedRAMP",
+            "Providers",
+            "Agency Providers",
+            "Everyone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schema-enum-certification-type",
+      "select": "provider",
+      "constraint": "/$defs/certification_type/enum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/types/0",
+          "value": "outside vocabulary"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "enum",
+          "path": "/types/0",
+          "expected": [
+            "20x",
+            "Rev5",
+            "A-130"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schema-enum-notification-method",
+      "select": "notification",
+      "constraint": "/$defs/notification_method/enum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/method",
+          "value": "outside vocabulary"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "enum",
+          "path": "/method",
+          "expected": [
+            "email",
+            "form",
+            "update",
+            "varies",
+            "web"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schema-enum-notification-party",
+      "select": "notification",
+      "constraint": "/$defs/notification_party/enum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/party",
+          "value": "outside vocabulary"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "enum",
+          "path": "/party",
+          "expected": [
+            "FedRAMP",
+            "Provider",
+            "Agency Customers",
+            "Everyone",
+            "All Necessary Parties",
+            "All Affected Parties"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schema-enum-force-enum",
+      "select": "common",
+      "constraint": "/$defs/force_enum/enum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/force",
+          "value": "outside vocabulary"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "enum",
+          "path": "/force",
+          "expected": [
+            "MUST",
+            "MUST NOT",
+            "SHOULD",
+            "SHOULD NOT",
+            "MAY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schema-enum-timeframe-type",
+      "select": "range",
+      "constraint": "/$defs/timeframe_type/enum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/timeframe_type",
+          "value": "outside vocabulary"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "enum",
+          "path": "/timeframe_type",
+          "expected": [
+            "bizdays",
+            "days",
+            "hours",
+            "weeks",
+            "months",
+            "years"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schema-pattern-subset",
+      "select": "subset-map",
+      "constraint": "/$defs/frr_data_subset_name/pattern",
+      "edit": [
+        {
+          "op": "rename",
+          "path": "/{key}",
+          "value": "/xx"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "pattern",
+          "path": "/xx",
+          "expected": {
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schema-pattern-data-subset",
+      "select": "data-map",
+      "constraint": "/$defs/frr_data_subset_name/pattern",
+      "edit": [
+        {
+          "op": "rename",
+          "path": "/{key}",
+          "value": "/xx"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "pattern",
+          "path": "/xx",
+          "expected": {
+            "pattern": "^[A-Z]{3}$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schema-pattern-list",
+      "select": "list",
+      "constraint": "/$defs/rev5_control_id/pattern",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/{family}/0",
+          "value": "xx"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "pattern",
+          "path": "/{family}/0",
+          "expected": {
+            "pattern": "^[A-Z]{2}-\\d{2}(?: \\(\\d{2}\\))?$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schema-pattern-control",
+      "select": "control-pair",
+      "constraint": "/properties/CTL/additionalProperties/propertyNames/pattern",
+      "edit": [
+        {
+          "op": "rename",
+          "path": "$key",
+          "value": "/{family}/xx"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "pattern",
+          "path": "/{family}/xx",
+          "expected": {
+            "pattern": "^[A-Z]{2}-\\d{2}(-\\d{2})?$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schema-pattern-version",
+      "select": "metadata",
+      "constraint": "/$defs/rules_version/pattern",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/version",
+          "value": "xx"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "pattern",
+          "path": "/version",
+          "expected": {
+            "pattern": "^[0-9]{2}$"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schema-suffix-types",
+      "select": "x-subset",
+      "constraint": "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/properties/types/const",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/applicability/types",
+          "value": [
+            "Rev5"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "const",
+          "path": "/applicability/types"
+        }
+      ]
+    },
+    {
+      "id": "schema-suffix-paths",
+      "select": "x-subset",
+      "constraint": "/$defs/frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/properties/paths/const",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/applicability/paths",
+          "value": [
+            "Agency"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "const",
+          "path": "/applicability/paths"
+        }
+      ]
+    },
+    {
+      "id": "schema-extra-rule",
+      "select": "rule",
+      "constraint": "/$defs/frr_requirement/additionalProperties",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/unknown_field",
+          "value": true
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "additionalProperties",
+          "path": "/unknown_field"
+        }
+      ]
+    },
+    {
+      "id": "schema-extra-indicator-force",
+      "select": "indicator-force",
+      "constraint": "/$defs/class_content/additionalProperties",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/varies_by_class/a/applicable",
+          "value": true
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "additionalProperties",
+          "path": "/varies_by_class/a/applicable"
+        }
+      ]
+    },
+    {
+      "id": "schema-extra-control",
+      "select": "control",
+      "constraint": "/$defs/classData/additionalProperties",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/varies_by_class/b/applicable",
+          "value": true
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "additionalProperties",
+          "path": "/varies_by_class/b/applicable"
+        }
+      ]
+    },
+    {
+      "id": "schema-inherited-indicator-force",
+      "select": "indicator-force",
+      "constraint": "/$defs/ksi_indicator/allOf/1/anyOf",
+      "edit": [
+        {
+          "op": "remove",
+          "path": "/varies_by_class/a"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "anyOf",
+          "path": ""
+        }
+      ]
+    },
+    {
+      "id": "schema-control-force",
+      "select": "control",
+      "constraint": "/$defs/classData/properties/force/enum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/varies_by_class/b/force",
+          "value": "outside vocabulary"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "enum",
+          "path": "/varies_by_class/b/force",
+          "expected": [
+            "MUST",
+            "MAY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schema-boolean",
+      "select": "control",
+      "constraint": "/properties/CTL/additionalProperties/additionalProperties/properties/assess_yearly_by_class/properties/b/type",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/assess_yearly_by_class/b",
+          "value": 1
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "type",
+          "path": "/assess_yearly_by_class/b"
+        }
+      ]
+    },
+    {
+      "id": "schema-membership",
+      "select": "includes-a",
+      "constraint": "/$defs/frr_requirement_level/properties/applicable/type",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/varies_by_class",
+          "value": {
+            "a": {
+              "applicable": 1
+            }
+          }
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "type",
+          "path": "/varies_by_class/a/applicable"
+        }
+      ]
+    },
+    {
+      "id": "schema-positive",
+      "select": "range",
+      "constraint": "/$defs/positive_number/exclusiveMinimum",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/timeframe_num_min",
+          "value": 0
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "exclusiveMinimum",
+          "path": "/timeframe_num_min"
+        }
+      ]
+    },
+    {
+      "id": "schema-empty-audience",
+      "select": "subset",
+      "constraint": "/$defs/frr_subset_applicability/properties/affects/minItems",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/applicability/affects",
+          "value": []
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "minItems",
+          "path": "/applicability/affects"
+        }
+      ]
+    },
+    {
+      "id": "schema-duplicate-control",
+      "select": "list",
+      "constraint": "/$defs/rev5_controls_list/additionalProperties/uniqueItems",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/{family}/{end}",
+          "value": "$first"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "uniqueItems",
+          "path": "/{family}"
+        }
+      ]
+    },
+    {
+      "id": "schema-format-metadata",
+      "select": "metadata",
+      "constraint": "/properties/info/properties/last_updated/format",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/last_updated",
+          "value": "2027-02-29"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "format",
+          "path": "/last_updated"
+        }
+      ]
+    },
+    {
+      "id": "schema-format-schema-link",
+      "select": "schema-link",
+      "constraint": "/$defs/rule_schema/properties/url/format",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/url",
+          "value": "not a URI"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "format",
+          "path": "/url"
+        }
+      ]
+    },
+    {
+      "id": "schema-format-link",
+      "select": "link",
+      "constraint": "/$defs/frd_definition/properties/reference_url/format",
+      "edit": [
+        {
+          "op": "set",
+          "path": "/reference_url",
+          "value": "not a URI"
+        }
+      ],
+      "expect": [
+        {
+          "checkId": "schema.validate",
+          "severity": "error",
+          "code": "format",
+          "path": "/reference_url"
+        }
+      ]
+    }
+  ]
+}
