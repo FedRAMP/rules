@@ -1,6 +1,7 @@
+import { recordUpdate } from "./version-history";
 import { loadSchemaDocument } from "./rules";
 import { getSchemaPattern } from "./schema-metadata";
-import type { IdAlignmentIssue, RulesDocument, UpdatedEntry } from "./types";
+import type { IdAlignmentIssue, RulesDocument } from "./types";
 
 const REQUIREMENT_ID_PATTERN = getSchemaPattern(
   loadSchemaDocument(),
@@ -14,30 +15,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
-function ensureUpdatedEntry(
-  target: Record<string, unknown>,
-  comment: string,
-  entryDate: string,
-): void {
-  const entry: UpdatedEntry = { date: entryDate, comment };
-  const updated = target.updated;
-
-  if (updated === undefined) {
-    target.updated = [entry];
-    return;
-  }
-
-  if (Array.isArray(updated)) {
-    updated.push(entry);
-    return;
-  }
-
-  target.updated = [updated, entry];
-}
-
 function processDataBlock(
   dataBlock: Record<string, unknown>,
-  entryDate: string,
+  version: string,
   issues: IdAlignmentIssue[],
   shouldFix: boolean,
   basePath: string,
@@ -90,10 +70,10 @@ function processDataBlock(
           delete node[oldKey];
 
           if (isRecord(item)) {
-            ensureUpdatedEntry(
+            recordUpdate(
               item,
+              version,
               `Auto-fix: key "${oldKey}" middle segment did not match parent "${parentKey}". Renamed to "${newKey}".`,
-              entryDate,
             );
             node[newKey] = item;
           } else {
@@ -143,7 +123,7 @@ export function fixIdAlignment(
     if (isRecord(node.data)) {
       processDataBlock(
         node.data,
-        options.entryDate,
+        document.info.version,
         issues,
         options.updateDocument,
         nodePath ? `${nodePath}.data` : "data",

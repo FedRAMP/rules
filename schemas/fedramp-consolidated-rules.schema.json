@@ -1131,17 +1131,58 @@
       "maxLength": 2,
       "pattern": "^[0-9]{2}$"
     },
+    "history_version": {
+      "anyOf": [
+        { "$ref": "#/$defs/rules_version" },
+        {
+          "type": "string",
+          "enum": [
+            "2026.0.1.1-wip-preview",
+            "2026.0.2.1-wip",
+            "2026.0.4.1-wip",
+            "2026.05.04.01-preview",
+            "2026.05.08.01-preview",
+            "2026.05.17.01-preview",
+            "2026.05.22.01-preview",
+            "2026.05.25.01-preview",
+            "2026.05.31.01-preview",
+            "2026.06.03.01-preview",
+            "2026.06.04.01-preview",
+            "2026.06.07.01-preview",
+            "2026.06.08.01-preview",
+            "2026.06.09.01-preview",
+            "2026.06.10.01-preview",
+            "2026.06.14.01-preview",
+            "2026.06.15.01-preview",
+            "2026.06.19.01-preview",
+            "2026.06.19.02-preview",
+            "2026.06.21.01-preview",
+            "2026.06.24.01",
+            "2026.06.25.01",
+            "2026.07.01.01",
+            "2026.07.02.02",
+            "2026.07.06.01",
+            "2026.07.14.01",
+            "2026.09.13.01",
+            "2026.09.13.02",
+            "2026.10.05.01",
+            "2026.10.08.01",
+            "2026.10.13.01",
+            "2026.11.02.01"
+          ]
+        }
+      ]
+    },
     "updated_list": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["date", "comment"],
+        "required": ["version", "comment"],
         "properties": {
-          "date": { "type": "string", "format": "date" },
+          "version": { "$ref": "#/$defs/history_version" },
           "comment": { "type": "string" },
-          "issue": { "type": "string", "format": "uri" },
-          "version": { "$ref": "#/$defs/rules_version" }
+          "issue": { "type": "string", "format": "uri" }
         },
         "additionalProperties": false
       }

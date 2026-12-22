@@ -29,7 +29,7 @@ type TypeContracts = [
 test("typed definitions, class variants, artifacts, metadata, and controls satisfy the local schema", () => {
   const updated = [
     {
-      date: "2026-10-31",
+      version: "01",
       comment: "Fixture",
       issue: "https://example.com/issues/1",
     },

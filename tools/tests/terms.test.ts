@@ -24,7 +24,7 @@ function fixtureInfo(): FrdDocumentInfo {
 }
 
 function fixtureHistory() {
-  return [{ date: "2026-02-04", comment: "Existing note." }];
+  return [{ version: "33", comment: "Existing note." }];
 }
 
 function createTermSyncDocument(ignoreInTerms?: boolean): RulesDocument {
@@ -32,7 +32,7 @@ function createTermSyncDocument(ignoreInTerms?: boolean): RulesDocument {
     info: {
       title: "Test",
       description: "Test",
-      version: "01",
+      version: "34",
       meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-09-13",
     },
@@ -196,7 +196,7 @@ test("definition title fixes update the term without appending to updated histor
     info: {
       title: "Test",
       description: "Test",
-      version: "01",
+      version: "34",
       meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
@@ -210,7 +210,7 @@ test("definition title fixes update the term without appending to updated histor
             alts: [],
             updated: [
               {
-                date: "2026-02-04",
+                version: "33",
                 comment: "Existing note.",
               },
             ],
@@ -237,7 +237,7 @@ test("definition title fixes update the term without appending to updated histor
   );
   expect(document.FRD.data.all!["FRD-TLA"]!.updated).toEqual([
     {
-      date: "2026-02-04",
+      version: "33",
       comment: "Existing note.",
     },
   ]);
@@ -248,7 +248,7 @@ test("term sync updates terms without appending to updated history by default", 
     info: {
       title: "Test",
       description: "Test",
-      version: "01",
+      version: "34",
       meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
@@ -279,7 +279,7 @@ test("term sync updates terms without appending to updated history by default", 
                 terms: [],
                 updated: [
                   {
-                    date: "2026-02-04",
+                    version: "33",
                     comment: "Existing note.",
                   },
                 ],
@@ -292,7 +292,7 @@ test("term sync updates terms without appending to updated history by default", 
     KSI: {},
   };
 
-  const changes = applyTermSync(document, { entryDate: "2026-04-12" });
+  const changes = applyTermSync(document);
 
   expect(changes).toHaveLength(1);
   expect(document.FRR.MAS!.data.all!.CSO!["MAS-CSO-TST"]!.terms).toEqual([
@@ -300,7 +300,7 @@ test("term sync updates terms without appending to updated history by default", 
   ]);
   expect(document.FRR.MAS!.data.all!.CSO!["MAS-CSO-TST"]!.updated).toEqual([
     {
-      date: "2026-02-04",
+      version: "33",
       comment: "Existing note.",
     },
   ]);
@@ -311,7 +311,7 @@ test("term sync prepends an updated entry when comment mode is enabled", () => {
     info: {
       title: "Test",
       description: "Test",
-      version: "01",
+      version: "34",
       meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
@@ -342,7 +342,7 @@ test("term sync prepends an updated entry when comment mode is enabled", () => {
                 terms: [],
                 updated: [
                   {
-                    date: "2026-02-04",
+                    version: "33",
                     comment: "Existing note.",
                   },
                 ],
@@ -357,28 +357,27 @@ test("term sync prepends an updated entry when comment mode is enabled", () => {
 
   const changes = applyTermSync(document, {
     addComment: true,
-    entryDate: "2026-04-12",
   });
 
   expect(changes).toHaveLength(1);
   expect(document.FRR.MAS!.data.all!.CSO!["MAS-CSO-TST"]!.updated).toEqual([
     {
-      date: "2026-04-12",
+      version: "34",
       comment: TERM_UPDATE_COMMENT,
     },
     {
-      date: "2026-02-04",
+      version: "33",
       comment: "Existing note.",
     },
   ]);
 });
 
-test("term sync appends to an existing comment when comment mode is enabled and the same date is already present", () => {
+test("term sync appends to an existing comment when comment mode is enabled and the same version is already present", () => {
   const document: RulesDocument = {
     info: {
       title: "Test",
       description: "Test",
-      version: "01",
+      version: "34",
       meta: { baseline: "CR26", generated: false, source: "test", profiles: {} },
       last_updated: "2026-04-12",
     },
@@ -409,7 +408,7 @@ test("term sync appends to an existing comment when comment mode is enabled and 
                 terms: [],
                 updated: [
                   {
-                    date: "2026-04-12",
+                    version: "34",
                     comment: "Reviewed wording.",
                   },
                 ],
@@ -424,13 +423,12 @@ test("term sync appends to an existing comment when comment mode is enabled and 
 
   const changes = applyTermSync(document, {
     addComment: true,
-    entryDate: "2026-04-12",
   });
 
   expect(changes).toHaveLength(1);
   expect(document.FRR.MAS!.data.all!.CSO!["MAS-CSO-TST"]!.updated).toEqual([
     {
-      date: "2026-04-12",
+      version: "34",
       comment: `Reviewed wording. ${TERM_UPDATE_COMMENT}`,
     },
   ]);

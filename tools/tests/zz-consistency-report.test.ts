@@ -123,8 +123,8 @@ test("updated histories use the order defined outside the schema", () => {
             term: "Test",
             definition: "Test definition.",
             updated: [
-              { date: "2025-01-01", comment: "Older change." },
-              { date: "2026-01-01", comment: "Newer change." },
+              { version: "2026.11.02.01", comment: "Older change." },
+              { version: "33", comment: "Newer change." },
             ],
           },
         },
@@ -138,7 +138,7 @@ test("updated histories use the order defined outside the schema", () => {
     {
       location: "FRD.data.all.FRD-TST.updated",
       message:
-        "updated history must be sorted newest-first; found 2025-01-01, 2026-01-01.",
+        "updated history must be sorted newest-first; found 2026.11.02.01, 33.",
     },
   ]);
 });

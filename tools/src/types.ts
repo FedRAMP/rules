@@ -29,10 +29,9 @@ export type TimeframeType =
 export type Artifacts = Partial<Record<ApplicabilityKey, string[]>>;
 
 export interface UpdatedEntry {
-  date: string;
+  version: string;
   comment: string;
   issue?: string;
-  version?: string;
 }
 
 export interface DefinitionEntry {
@@ -234,6 +233,8 @@ export interface ControlData extends ControlClassData {
 
 export interface DatasetMeta {
   generated: boolean;
+  overlay?: boolean;
+  overlay_name?: string;
   baseline: string;
   source: string;
   profiles: Partial<Record<"20x" | "rev5", ClassKey[]>>;

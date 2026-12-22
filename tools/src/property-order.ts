@@ -1,3 +1,4 @@
+import { compareVersions, versionOrder } from "./version-history";
 import type { PropertyOrderIssue, RulesDocument } from "./types";
 import {
   findArrayItemOrderRule,
@@ -16,10 +17,11 @@ const isRecord = isJsonObject;
 const ORDER_CONFIG = loadOrderConfig();
 
 // Sort a copy and keep ties stable, preserving the source document and the
-// relative order of entries with equal values (including duplicate dates).
+// relative order of entries with equal values (including duplicate versions).
 function orderArray(
   value: unknown[],
   path: string,
+  versions: ReadonlyMap<string, number>,
 ): {
   values: unknown[];
   issue?: PropertyOrderIssue;
@@ -45,6 +47,9 @@ function orderArray(
       return rank(left.key) - rank(right.key);
     }
     const direction = rule.direction === "descending" ? -1 : 1;
+    if (rule.by === "property" && rule.property === "version") {
+      return direction * compareVersions(versions, left.key, right.key);
+    }
     return direction * left.key.localeCompare(right.key);
   });
   return {
@@ -242,11 +247,12 @@ function collectIssuesForValue(
   rootSchema: JsonSchema,
   path: string,
   issues: PropertyOrderIssue[],
+  versions: ReadonlyMap<string, number>,
 ): void {
   const resolvedSchema = dereferenceSchema(rootSchema, schema);
 
   if (Array.isArray(value)) {
-    const ordered = orderArray(value, path);
+    const ordered = orderArray(value, path, versions);
     if (ordered.issue) issues.push(ordered.issue);
     const itemsSchema = getItemsSchema(resolvedSchema);
     if (!itemsSchema) {
@@ -260,6 +266,7 @@ function collectIssuesForValue(
         rootSchema,
         `${path}[${index}]`,
         issues,
+        versions,
       );
     });
     return;
@@ -296,6 +303,7 @@ function collectIssuesForValue(
       rootSchema,
       childPath,
       issues,
+      versions,
     );
   }
 }
@@ -306,11 +314,12 @@ function reorderValue(
   rootSchema: JsonSchema,
   path: string,
   issues: PropertyOrderIssue[],
+  versions: ReadonlyMap<string, number>,
 ): unknown {
   const resolvedSchema = dereferenceSchema(rootSchema, schema);
 
   if (Array.isArray(value)) {
-    const ordered = orderArray(value, path);
+    const ordered = orderArray(value, path, versions);
     if (ordered.issue) issues.push(ordered.issue);
     const itemsSchema = getItemsSchema(resolvedSchema);
     if (!itemsSchema) {
@@ -318,7 +327,14 @@ function reorderValue(
     }
 
     return ordered.values.map((item, index) =>
-      reorderValue(item, itemsSchema, rootSchema, `${path}[${index}]`, issues),
+      reorderValue(
+        item,
+        itemsSchema,
+        rootSchema,
+        `${path}[${index}]`,
+        issues,
+        versions,
+      ),
     );
   }
 
@@ -337,6 +353,7 @@ function reorderValue(
           rootSchema,
           path ? `${path}.${key}` : key,
           issues,
+          versions,
         )
       : childValue;
   }
@@ -380,7 +397,14 @@ export function collectPropertyOrderIssues(
   }
 
   const issues: PropertyOrderIssue[] = [];
-  collectIssuesForValue(document, rootSchema, rootSchema, "", issues);
+  collectIssuesForValue(
+    document,
+    rootSchema,
+    rootSchema,
+    "",
+    issues,
+    versionOrder(document),
+  );
   return issues;
 }
 
@@ -411,6 +435,7 @@ export function fixPropertyOrder(
     rootSchema,
     "",
     issues,
+    versionOrder(document),
   ) as RulesDocument;
 
   return {

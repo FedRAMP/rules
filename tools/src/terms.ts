@@ -1,5 +1,6 @@
+import { recordUpdate } from "./version-history";
 import { withInheritedEntries, getDefinitionEntries, getSearchableTextParts, visitIndicators, visitRequirements } from "./traversal";
-import type { KsiIndicator, Requirement, RequirementLike, RulesDocument } from "./types";
+import type { KsiIndicator, Requirement, RulesDocument } from "./types";
 
 export interface TermSyncChange {
   id: string;
@@ -164,59 +165,22 @@ export function applyDefinitionTermTitleChanges(document: RulesDocument): Defini
   return changes;
 }
 
-function getTodayDate(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function appendTermUpdateComment(existingComment: string): string {
-  if (!existingComment) {
-    return TERM_UPDATE_COMMENT;
-  }
-
-  if (existingComment.includes(TERM_UPDATE_COMMENT)) {
-    return existingComment;
-  }
-
-  return `${existingComment} ${TERM_UPDATE_COMMENT}`;
-}
-
-function recordTermUpdate(entity: RequirementLike, entryDate: string): void {
-  const updated = entity.updated ?? [];
-  const existingEntry = updated.find((entry) => entry.date === entryDate);
-
-  if (existingEntry) {
-    existingEntry.comment = appendTermUpdateComment(existingEntry.comment);
-    entity.updated = updated;
-    return;
-  }
-
-  entity.updated = [
-    {
-      date: entryDate,
-      comment: TERM_UPDATE_COMMENT,
-    },
-    ...updated,
-  ];
-}
-
 export function applyTermSync(
   document: RulesDocument,
   options?: {
     addComment?: boolean;
-    entryDate?: string;
   },
   base?: RulesDocument,
 ): TermSyncChange[] {
   const changes = collectTermSyncChanges(document, base);
   const addComment = options?.addComment ?? false;
-  const entryDate = options?.entryDate ?? getTodayDate();
 
   visitRequirements(document, ({ location, requirement }) => {
     const match = changes.find((change) => change.location === location);
     if (match) {
       requirement.terms = match.nextTerms;
       if (addComment) {
-        recordTermUpdate(requirement, entryDate);
+        recordUpdate(requirement, document.info.version, TERM_UPDATE_COMMENT);
       }
     }
   });
@@ -226,7 +190,7 @@ export function applyTermSync(
     if (match) {
       indicator.terms = match.nextTerms;
       if (addComment) {
-        recordTermUpdate(indicator, entryDate);
+        recordUpdate(indicator, document.info.version, TERM_UPDATE_COMMENT);
       }
     }
   });

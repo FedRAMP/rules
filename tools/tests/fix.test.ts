@@ -233,7 +233,10 @@ test("auto-fix applies ID, term, related, subset-affects, and property-order fix
     needsOrderFix: true,
   });
 
-  const result = applyAutoFixes(document, schema, { entryDate: "2026-04-19" });
+  const result = applyAutoFixes(document, schema, {
+    entryDate: "2026-04-19",
+    addTermComments: true,
+  });
 
   expect(result.definitionTermFixedCount).toBe(1);
   expect(result.termSyncFixedCount).toBe(1);
@@ -245,6 +248,12 @@ test("auto-fix applies ID, term, related, subset-affects, and property-order fix
   expect(result.propertyOrderFixedCount).toBe(1);
   expect(result.document.info.version).toBe("09");
   expect(result.document.info.last_updated).toBe("2026-04-19");
+  const updates = result.document.FRR.MAS!.data.all!.CSO!["MAS-CSO-TST"]!.updated;
+  expect(updates).toHaveLength(1);
+  expect(updates[0]!.version).toBe("09");
+  expect(updates[0]!.comment).toContain('Renamed to "MAS-CSO-TST".');
+  expect(updates[0]!.comment).toContain("Updated the related terms.");
+  expect(updates[0]).not.toHaveProperty("date");
   expect(result.document.FRD.data.all!["FRD-AGY"]!.term).toBe("Agency");
   expect(result.document.FRR.MAS!.data.all!.CSO!["MAS-CSO-TST"]!.terms).toEqual(
     ["Agency"],
@@ -276,7 +285,7 @@ test("auto-fix applies ID, term, related, subset-affects, and property-order fix
 test("rule ID checks and fixes preserve historical references in updated", () => {
   const updated = [
     {
-      date: "2026-04-12",
+      version: "33",
       comment: "Replaced ABC-CSO-OLD with ABC-CSO-NEW and retired KSI-TST-OLD.",
     },
   ];

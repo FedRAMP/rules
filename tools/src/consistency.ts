@@ -1,3 +1,4 @@
+import { compareVersions, versionOrder } from "./version-history";
 import { collectControlMetadataIssues } from "./control-metadata";
 import {
   getApplicableClasses,
@@ -1043,47 +1044,48 @@ export function applyFrrSubsetApplicabilityAffectsFixes(
 
 function collectUpdatedHistoryIssues(
   location: string,
-  updated: UpdatedEntry[] | undefined,
+  updated: UpdatedEntry[],
+  order: ReadonlyMap<string, number>,
 ): ConsistencyIssue[] {
   const issues: ConsistencyIssue[] = [];
-
-  if (!Array.isArray(updated) || updated.length === 0) {
-    return issues;
+  const versions = updated.map((entry) => entry.version);
+  for (const [index, version] of versions.entries()) {
+    if (!order.has(version)) {
+      issues.push(
+        issue(
+          `${location}[${index}].version`,
+          `Unknown update version ${JSON.stringify(version)} for this dataset.`,
+        ),
+      );
+    }
   }
 
-  const dates = updated.map((entry) => entry.date);
-  const duplicateDates = collectDuplicateValues(dates);
-  if (duplicateDates.length > 0) {
+  const duplicates = collectDuplicateValues(versions);
+  if (duplicates.length > 0) {
     issues.push(
       issue(
-        `${location}.updated`,
-        `updated history contains duplicate date entries: ${duplicateDates.join(", ")}.`,
+        location,
+        `updated history contains duplicate versions: ${duplicates.join(", ")}.`,
       ),
     );
   }
 
-  const itemOrder = findArrayItemOrderRule(ORDER_CONFIG, `${location}.updated`);
-  if (
-    !itemOrder ||
-    itemOrder.by !== "property" ||
-    itemOrder.property !== "date"
-  ) {
-    throw new Error(
-      "Order config must define **.updated ordering by the date property.",
-    );
+  const itemOrder = findArrayItemOrderRule(ORDER_CONFIG, location);
+  if (itemOrder?.by !== "property" || itemOrder.property !== "version") {
+    throw new Error("Order config must define **.updated ordering by version.");
   }
 
   const descending = itemOrder.direction === "descending";
-  const expectedOrder = [...dates].sort((left, right) =>
-    descending ? right.localeCompare(left) : left.localeCompare(right),
+  const expectedOrder = versions.toSorted((left, right) =>
+    (descending ? -1 : 1) * compareVersions(order, left, right),
   );
-  if (dates.some((date, index) => date !== expectedOrder[index])) {
+  if (versions.some((version, index) => version !== expectedOrder[index])) {
     issues.push(
       issue(
-        `${location}.updated`,
+        location,
         `updated history must be sorted ${
           descending ? "newest-first" : "oldest-first"
-        }; found ${dates.join(", ")}.`,
+        }; found ${versions.join(", ")}.`,
       ),
     );
   }
@@ -1094,17 +1096,14 @@ function collectUpdatedHistoryIssues(
 export function collectAuditHistoryIssues(
   document: RulesDocument,
 ): ConsistencyIssue[] {
-  return [
-    ...collectDefinitionEntries(document).flatMap((entry) =>
-      collectUpdatedHistoryIssues(entry.location, entry.definition.updated),
-    ),
-    ...collectRequirementEntries(document).flatMap((entry) =>
-      collectUpdatedHistoryIssues(entry.location, entry.requirement.updated),
-    ),
-    ...collectIndicatorEntries(document).flatMap((entry) =>
-      collectUpdatedHistoryIssues(entry.location, entry.indicator.updated),
-    ),
-  ];
+  const order = versionOrder(document);
+  const issues: ConsistencyIssue[] = [];
+  walkJson(document, [], (value, path) => {
+    if (path.at(-1) === "updated" && Array.isArray(value)) {
+      issues.push(...collectUpdatedHistoryIssues(path.join("."), value, order));
+    }
+  });
+  return issues;
 }
 
 export function collectTextHygieneIssues(

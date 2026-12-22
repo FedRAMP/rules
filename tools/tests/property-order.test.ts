@@ -66,8 +66,8 @@ test("order fixes detect and repair histories across FRD, FRR, KSI, and CTL with
         },
         assess_yearly_by_class: { b: false, c: false, d: false },
         updated: [
-          { date: "2026-01-01", comment: "Older" },
-          { date: "2026-02-01", comment: "Newer" },
+          { version: "2026.11.02.01", comment: "Older" },
+          { version: "33", comment: "Newer" },
         ],
       },
     },
@@ -80,8 +80,8 @@ test("order fixes detect and repair histories across FRD, FRR, KSI, and CTL with
   ).toHaveLength(count + 1);
   expect(issues).toContainEqual({
     path: "CTL.AC.AC-01.updated",
-    actualOrder: ["2026-01-01", "2026-02-01"],
-    expectedOrder: ["2026-02-01", "2026-01-01"],
+    actualOrder: ["2026.11.02.01", "33"],
+    expectedOrder: ["33", "2026.11.02.01"],
   });
   expect(collectAutoFixPlan(document, schema).needsOrderFix).toBe(true);
   const result = fixPropertyOrder(document, schema);
@@ -93,20 +93,20 @@ test("order fixes detect and repair histories across FRD, FRR, KSI, and CTL with
   expect(collectAutoFixPlan(auto.document, schema).needsOrderFix).toBe(false);
 });
 
-test("history sorting preserves equal-date entries and leaves unconfigured arrays in place", () => {
+test("history sorting preserves equal-version entries and leaves unconfigured arrays in place", () => {
   const document = loadRulesDocument();
   const entry = document.FRD.data.all["FRD-ACV"]!;
   entry.alts = ["z", "a"];
   entry.updated = [
-    { date: "2026-01-01", comment: "Older" },
-    { date: "2026-02-01", comment: "First at this date" },
-    { date: "2026-02-01", comment: "Second at this date" },
+    { version: "2026.11.02.01", comment: "Older" },
+    { version: "33", comment: "First at this version" },
+    { version: "33", comment: "Second at this version" },
   ];
   const fixed = fixPropertyOrder(document, loadSchemaDocument()).document.FRD
     .data.all["FRD-ACV"]!;
   expect(fixed.updated.map((entry) => entry.comment)).toEqual([
-    "First at this date",
-    "Second at this date",
+    "First at this version",
+    "Second at this version",
     "Older",
   ]);
   expect(fixed.alts).toEqual(["z", "a"]);

@@ -123,7 +123,6 @@ export function applyTermsFix(
   document: RulesDocument,
   options?: {
     addComment?: boolean;
-    entryDate?: string;
   },
   base?: RulesDocument,
 ): TermsFixResult {
@@ -131,7 +130,6 @@ export function applyTermsFix(
     applyDefinitionTermTitleChanges(document).length;
   const termSyncFixedCount = applyTermSync(document, {
     addComment: options?.addComment,
-    entryDate: options?.entryDate,
   }, base).length;
 
   return {
@@ -343,7 +341,6 @@ export function applyAutoFixes(
   if (plan.needsTermsFix || inlineRuleDisplayNameFixedCount > 0) {
     const termsResult = applyTermsFix(working, {
       addComment: addTermComments,
-      entryDate,
     }, base);
     definitionTermFixedCount = termsResult.definitionTermFixedCount;
     termSyncFixedCount = termsResult.termSyncFixedCount;

@@ -123,7 +123,7 @@ test("the dataset requires a baseline and an exactly two-digit version string", 
   const validate = (input: unknown) => validateSchema(input as RulesDocument).valid;
   const document = minimalRulesDocument();
   expect(validate(document)).toBe(true);
-  for (const version of ["1", "100", "CR26.v01", 1]) {
+  for (const version of ["1", "100", "CR26.v01", "2026.11.02.01", 1]) {
     expect(validate({ ...document, info: { ...document.info, version } })).toBe(false);
   }
   const { meta, ...info } = document.info;
@@ -131,9 +131,9 @@ test("the dataset requires a baseline and an exactly two-digit version string", 
   expect(validate({ ...document, info: { ...info, meta: { ...meta, baseline: "" } } })).toBe(false);
 });
 
-test("updated entries optionally accept a two-digit version string", () => {
+test("updated entries require a current or historical version and reject dates", () => {
   const document = minimalRulesDocument();
-  const entry = { date: "2026-01-01", comment: "Added definition." };
+  const entry = { version: "34", comment: "Added definition." };
   document.FRD.data.all["FRD-ABC"] = {
     term: "Example",
     definition: "An example.",
@@ -141,9 +141,13 @@ test("updated entries optionally accept a two-digit version string", () => {
     updated: [entry],
   };
   expect(validateSchema(document).valid).toBe(true);
-  Object.assign(entry, { version: "34" });
-  expect(validateSchema(document).valid).toBe(true);
-  for (const version of ["1", "100", "CR26.v34", "ab", 34]) {
+  Object.assign(entry, { date: "2026-01-01" });
+  expect(validateSchema(document).valid).toBe(false);
+  Reflect.deleteProperty(entry, "version");
+  expect(validateSchema(document).valid).toBe(false);
+  Reflect.deleteProperty(entry, "date");
+  expect(validateSchema(document).valid).toBe(false);
+  for (const version of ["1", "100", "CR26.v34", "ab", "2026-06-24", "2026.10.31.01", 34]) {
     Object.assign(entry, { version });
     expect(validateSchema(document).valid).toBe(false);
   }
@@ -312,7 +316,7 @@ test("the schema requires notification names", () => {
           ],
           updated: [
             {
-              date: "2026-01-01",
+              version: "34",
               comment: "Added example notification.",
             },
           ],
@@ -361,7 +365,7 @@ for (const [hasType, hasNum, hasMin, hasMax, valid] of [
             ...(hasNum ? { timeframe_num: 5 } : {}),
             ...(hasMin ? { timeframe_num_min: 1 } : {}),
             ...(hasMax ? { timeframe_num_max: 10 } : {}),
-            updated: [{ date: "2026-01-01", comment: "Added timeframe." }],
+            updated: [{ version: "34", comment: "Added timeframe." }],
           },
         },
       },
@@ -398,7 +402,7 @@ test("the schema owns requirement vocabularies and scalar constraints", () => {
     ],
     updated: [
       {
-        date: "2026-01-01",
+        version: "34",
         comment: "Added example requirement.",
       },
     ],
@@ -606,7 +610,7 @@ test("KSI requires effective statements and forces for A-D", () => {
     statement: "Capability",
     force: "MUST",
     controls: [],
-    updated: [{ date: "2026-11-15", comment: "Fixture" }],
+    updated: [{ version: "33", comment: "Fixture" }],
   };
   expect(validate(common)).toBe(true);
   expect(

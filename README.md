@@ -119,6 +119,19 @@ remain valid alongside class-specific guidance and parameters. The FRR/KSI
 whole-field replacement contract does not define how to combine CTL guidance
 and parameters.
 
+### Update history
+
+Each `updated` entry records a `version`, a `comment`, and an optional `issue` URL.
+Entries appear newest first. Historical versions retain their original spelling,
+such as `"2026.06.24.01"`. Current entries use the dataset's two-digit
+`info.version`, such as `"34"`.
+
+To find a version's date, look up its exact identifier in the
+[version history](tools/version-history.json). Use the `consolidated` list for
+the consolidated rules and their exports, and the independent `overlay` list for
+the Phase 4 pilot. The recorded date is the dataset's `info.last_updated` for
+that version. An individual change may have been made earlier.
+
 ### Compatibility And Validation
 
 The current schema rejects `force_by_class`, rule-level `applicability`, and

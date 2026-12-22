@@ -240,7 +240,6 @@ function fixDocument(
       cloneDocument(source),
       {
         addComment: commentMode,
-        entryDate,
       },
       base,
     );

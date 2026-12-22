@@ -62,7 +62,7 @@
     {
       "path": "**.updated",
       "by": "property",
-      "property": "date",
+      "property": "version",
       "direction": "descending"
     }
   ]

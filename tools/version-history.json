@@ -1,0 +1,181 @@
+{
+  "consolidated": [
+    {
+      "version": "2026.0.1.1-wip-preview",
+      "last_updated": "2026-06-01",
+      "commit": "d2cc9288c3e1f6909d336e7af0eae2846ab5e375"
+    },
+    {
+      "version": "2026.0.2.1-wip",
+      "last_updated": "2026-06-01",
+      "commit": "bff6b8cfd262c9736091d346e95c071c4138b7f9"
+    },
+    {
+      "version": "2026.0.4.1-wip",
+      "last_updated": "2026-06-01",
+      "commit": "46d34d260784a7f5421a47161ec2f21dfc1f8d3a"
+    },
+    {
+      "version": "2026.05.04.01-preview",
+      "last_updated": "2026-05-04",
+      "commit": "cdd6a19cb551196fee425b2c656c94aa07a0e01a"
+    },
+    {
+      "version": "2026.05.08.01-preview",
+      "last_updated": "2026-05-08",
+      "commit": "d0e92522e9f645338fea9fd5663a4672059462b1"
+    },
+    {
+      "version": "2026.05.17.01-preview",
+      "last_updated": "2026-05-17",
+      "commit": "848732eaf5bcebb68cbb42a6f03df9b22ea81d47"
+    },
+    {
+      "version": "2026.05.22.01-preview",
+      "last_updated": "2026-05-22",
+      "commit": "19f0a924217acac94f597597657715d957a77545"
+    },
+    {
+      "version": "2026.05.25.01-preview",
+      "last_updated": "2026-05-25",
+      "commit": "30e18fae82df0920440198ca06764fc8bdc3f7e7"
+    },
+    {
+      "version": "2026.05.31.01-preview",
+      "last_updated": "2026-05-31",
+      "commit": "3d906ecb9dc6751cf17756b9a0c9e6ea8518e124"
+    },
+    {
+      "version": "2026.06.03.01-preview",
+      "last_updated": "2026-06-03",
+      "commit": "7ada24c20fda009c270579600696609f9ee84204"
+    },
+    {
+      "version": "2026.06.04.01-preview",
+      "last_updated": "2026-06-04",
+      "commit": "c40b7d7f2e17961d0aef2c92390c5991ddbef366"
+    },
+    {
+      "version": "2026.06.07.01-preview",
+      "last_updated": "2026-06-07",
+      "commit": "a96b29d27e919209a6ce9ef64c0367bafbcaa797"
+    },
+    {
+      "version": "2026.06.08.01-preview",
+      "last_updated": "2026-06-08",
+      "commit": "1fe3778b05fad42b1a211dad3e29425c60d42bdc"
+    },
+    {
+      "version": "2026.06.09.01-preview",
+      "last_updated": "2026-06-09",
+      "commit": "d88fd26e4f554794b150fd0210cd84b465cc3d7b"
+    },
+    {
+      "version": "2026.06.10.01-preview",
+      "last_updated": "2026-06-10",
+      "commit": "d40f13016896573a22531aa1a10d8edfe3f71453"
+    },
+    {
+      "version": "2026.06.14.01-preview",
+      "last_updated": "2026-06-14",
+      "commit": "624aa52112862b9c990fb1ef3bf581639eb34f73"
+    },
+    {
+      "version": "2026.06.15.01-preview",
+      "last_updated": "2026-06-15",
+      "commit": "ccad848e88b08a06341db76a1da833dc558a5bac"
+    },
+    {
+      "version": "2026.06.19.01-preview",
+      "last_updated": "2026-06-19",
+      "commit": "747eb96cfa869568e334bf442ab6ac7384630575"
+    },
+    {
+      "version": "2026.06.19.02-preview",
+      "last_updated": "2026-06-19",
+      "commit": "f85114d1b09162489726a6a99a86e05dd9c2e2d7"
+    },
+    {
+      "version": "2026.06.21.01-preview",
+      "last_updated": "2026-06-21",
+      "commit": "c1219bb0065d2cafd5484101247227e4b41b675b"
+    },
+    {
+      "version": "2026.06.24.01",
+      "last_updated": "2026-06-24",
+      "commit": "60c4ca4a0d8a76c877f2587eafb82f6f0d1d0258"
+    },
+    {
+      "version": "2026.06.25.01",
+      "last_updated": "2026-06-25",
+      "commit": "79a9da0e1f2ae444f0ec4e77431923aa4e1b227d"
+    },
+    {
+      "version": "2026.07.01.01",
+      "last_updated": "2026-07-01",
+      "commit": "81d16a42eb829a8b0f4550f0f92f10e03b5d5b15"
+    },
+    {
+      "version": "2026.07.02.02",
+      "last_updated": "2026-07-02",
+      "commit": "a27eac89e9d54d1e9211ca2e5be86af7540da59e"
+    },
+    {
+      "version": "2026.07.06.01",
+      "last_updated": "2026-07-06",
+      "commit": "e3105d233ec88133d119a0c1c823a0a9b6de87ee"
+    },
+    {
+      "version": "2026.07.14.01",
+      "last_updated": "2026-07-14",
+      "commit": "083137da3b3cbd88eb55575fa2f153fb9a7b0e4c"
+    },
+    {
+      "version": "2026.09.13.01",
+      "last_updated": "2026-09-13",
+      "commit": "bb56153a245297952f7361279eac48d6939cb0fe"
+    },
+    {
+      "version": "2026.09.13.02",
+      "last_updated": "2026-09-13",
+      "commit": "58487bda77d76d9ce334304ec2e779ece7cc7d54"
+    },
+    {
+      "version": "2026.10.05.01",
+      "last_updated": "2026-10-05",
+      "commit": "1c33385a06acf4faf50da2b9b4dc31cd826e5b91"
+    },
+    {
+      "version": "2026.10.08.01",
+      "last_updated": "2026-10-08",
+      "commit": "6eb376782a7ca9950d2f852b68fa05e8cdeb6e12"
+    },
+    {
+      "version": "2026.10.13.01",
+      "last_updated": "2026-10-13",
+      "commit": "0735135dbfe5d97ab00716c80a9306438ceeb6fe"
+    },
+    {
+      "version": "2026.11.02.01",
+      "last_updated": "2026-11-02",
+      "commit": "64fa769510416fa75fd00a4689466094265b8083"
+    },
+    {
+      "version": "33",
+      "last_updated": "2026-12-03",
+      "commit": "43e916b3ad2c2a82b1bc682df894ec10de25f195"
+    },
+    {
+      "version": "34",
+      "last_updated": "2027-01-05",
+      "commit": "2bb5038bd3abcbc5028b3eaa6d4dcf0bc2040de4"
+    }
+  ],
+  "overlay": [
+    {
+      "version": "01",
+      "last_updated": "2026-12-08",
+      "commit": "e6a9e7cdd28c3118b4ac5d2f68dd2d3975edd62c"
+    }
+  ]
+}

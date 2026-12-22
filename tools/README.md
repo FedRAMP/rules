@@ -134,6 +134,28 @@ Use focused aliases while working:
 Focused aliases run the selected tests directly.
 Artifact-applicability and metadata-warning tests are included in the full suite and can also be run directly with `bun test` and their test paths.
 
+## Update history
+
+Use the current file's `info.version` for each new `updated` entry. Keep one entry
+per version, newest first. Append additional changes to the existing comment
+and preserve any issue link. ID fixes and term synchronization with `--comment`
+follow this convention.
+
+[version-history.json](version-history.json) records the first appearance of each
+version in the current branch's full ancestry, including merged commits. Entries
+are grouped by dataset and listed in first-appearance order. After committing a
+new version, append its exact `version`, `last_updated` and first full commit hash
+to the corresponding list. Use the metadata in that snapshot. Git commit dates
+can differ. Checks also accept a new working version from `info.version` before
+its first commit is available.
+
+To look up a release date, match the entry's version in the appropriate list.
+For the original migration, `versionForDate` selected the earliest `last_updated`
+on or after each change date. For ties, it used the first snapshot containing
+that item's update. History checks and fixes order entries by `last_updated`,
+then by position in the list for same-day versions. Sorting version strings
+alphabetically can put legacy versions in the wrong order.
+
 ## Fixes
 
 **Fix commands process the consolidated rules first, then the Phase 4 overlay.**
@@ -169,7 +191,7 @@ Pass flags after `--`:
 | `--output <path>`         | Writes changed rules to that path and skips in-place formatting. Use a separate path to leave the source untouched. If no fixes are needed, no output file is created. |
 | `--report <path>`         | Writes the ID fix report when ID fixes are needed; supported only with the `ids` scope. It does not prevent rules edits.                                               |
 | `-comment` or `--comment` | Adds the standard term-sync history comment when term synchronization changes are written; supported only with `auto` or `terms`.                                      |
-| `--date <YYYY-MM-DD>`     | Overrides dates used in generated fix metadata; defaults to the source dataset's `info.last_updated`, not today's date.                                                |
+| `--date <YYYY-MM-DD>`     | Overrides `info.last_updated` when an ID fix renames a key. History entries always use `info.version`.                                                                  |
 
 For example, generate a separate candidate and an ID report:
 
@@ -180,7 +202,7 @@ bun run fix:ids -- --output ./fedramp-consolidated-rules.fixed.json --report ./i
 For an authorized in-place term update with history comments:
 
 ```bash
-bun run fix:terms -- -comment --date 2026-09-13
+bun run fix:terms -- -comment
 ```
 
 Review the output and diff. Fixers normalize supported issues; they do not
@@ -190,8 +212,7 @@ Checks still read the canonical paths in the configuration, even when a fixer
 has written a separate candidate.
 
 When the ID fixer renames one or more keys, it records each rename in entry history
-and sets `info.last_updated` to the entry date. The entry date defaults to the existing
-`info.last_updated` and can be overridden with `--date`.
+using the current version. It preserves `info.last_updated` unless you pass `--date`.
 The fixer does not rewrite references to renamed IDs; inspect references when reviewing
 an ID change.
 
