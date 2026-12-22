@@ -338,7 +338,7 @@
         },
         "FRD-FCR": {
           "term": "FedRAMP Certification Report",
-          "definition": "A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as corrective action). Cloud service offerings must include these reports in their FedRAMP Certification Package.",
+          "definition": "A report that is produced by FedRAMP documenting the results of a FedRAMP Certification assessment. This report is typically produced after the initial FedRAMP Certification assessment on the Program Certification Path and updated as necessary during ongoing FedRAMP Certification, but may be produced at any time by FedRAMP as part of ongoing FedRAMP Certification activities for any cloud service offering (such as administrative action). Cloud service offerings must include these reports in their FedRAMP Certification Package.",
           "tag": "Certification",
           "alts": [
             "FedRAMP Certification Report",
@@ -1262,9 +1262,9 @@
               "name": "Criticality Designators",
               "statement": "FedRAMP MUST convey the criticality of the message in the subject line, IF the message requires an elevated reaction, using one of the following designators:",
               "following_information": [
-                "**Emergency:** There is a potential incident or crisis such that FedRAMP requires an extremely urgent reaction; emergency messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in corrective action.",
-                "**Emergency Test:** FedRAMP requires an extremely urgent reaction to confirm the functionality and effectiveness of the FedRAMP Security Inbox; emergency test messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in corrective action.",
-                "**Important:** There is an important issue that FedRAMP requires the cloud service provider to address; important messages will contain reasonable timeframes for reaction and failure to meet these timeframes may result in corrective action."
+                "**Emergency:** There is a potential incident or crisis such that FedRAMP requires an extremely urgent reaction; emergency messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in administrative action.",
+                "**Emergency Test:** FedRAMP requires an extremely urgent reaction to confirm the functionality and effectiveness of the FedRAMP Security Inbox; emergency test messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in administrative action.",
+                "**Important:** There is an important issue that FedRAMP requires the cloud service provider to address; important messages will contain reasonable timeframes for reaction and failure to meet these timeframes may result in administrative action."
               ],
               "note": "Messages sent by FedRAMP without one of these designators are considered general communications and do not require an elevated reaction; these may be resolved in the normal course of business by the cloud service provider.",
               "force": "MUST",
@@ -1348,12 +1348,17 @@
                 }
               ]
             },
-            "AFC-FRP-COR": {
-              "name": "Explain Corrective Actions",
-              "statement": "FedRAMP MUST clearly specify the corrective actions that will result from failure to complete the required actions in the body of messages that require an elevated reaction; such actions may vary from negative ratings in the FedRAMP Marketplace to suspension of FedRAMP Certification depending on the severity of the event.",
+            "AFC-FRP-AOR": {
+              "name": "Explain Administrative Actions",
+              "statement": "FedRAMP MUST clearly specify the administrative actions that will result from failure to complete the required actions in the body of messages that require an elevated reaction; such actions may vary from negative ratings in the FedRAMP Marketplace to suspension of FedRAMP Certification depending on the severity of the event.",
               "force": "MUST",
               "affects": ["FedRAMP"],
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Renamed from AFC-FRP-COR (Explain Corrective Actions) to AFC-FRP-AOR (Explain Administrative Actions) and reworded to clarify that FedRAMP takes administrative action.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/76"
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -5306,7 +5311,7 @@
             "IEC-FRP-ORV": {
               "name": "Ongoing Review",
               "statement": "FedRAMP MUST periodically review FedRAMP Incident Evaluation and Communication implementation with providers based on lack of reporting or other information.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "FedRAMP will request a Corrective Action Plan when a provider is unaware of the rules or has failed to implement proper procedures.",
                 "FedRAMP will grant a 3 month grace period to implement proper procedures pending remediation and possible revocation of FedRAMP Certification."
               ],
@@ -7506,7 +7511,7 @@
             "MKT-CAS-RFR": {
               "name": "Advisor Responses to FedRAMP",
               "statement": "Advisors MUST reply to all requests from @fedramp.gov or @gsa.gov email addresses sent to the contact information provided in their advisor listing within 5 business days.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "If an advisor fails to respond to a request within 5 business days, FedRAMP will send a follow-up email.",
                 "If an advisor fails to respond to the follow-up email within 5 business days, FedRAMP will remove their listing from the Marketplace.",
                 "Advisors removed from the Marketplace for failure to respond to FedRAMP will not be eligible for listing for at least 6 months unless there are extenuating circumstances."
@@ -7569,7 +7574,7 @@
               "name": "Deadline for Assessment",
               "statement": "Providers MUST advance from the Initial Implementation Phase within 2 years of initial listing, either by applying for a FedRAMP Certification or scheduling an Initial FedRAMP Assessment.",
               "note": "Implementation for this rule only requires an acknowledgement that the provider is aware of the 2-year limit on Initial Implementation Phase listing.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "If a provider fails to apply for FedRAMP Certification or schedule an assessment for a FedRAMP Certification Class B, C, or D within 2 years of initial listing in the Initial Implementation Phase, FedRAMP will remove their listing from the Marketplace until they apply or provide evidence of a scheduled assessment."
               ],
               "force": "MUST",
@@ -7704,7 +7709,7 @@
               "name": "Actually Do Assessments",
               "statement": "Assessors MUST complete at least 2 initial or ongoing assessments for Class B, C, or D FedRAMP Certifications every 2 years to maintain FedRAMP Recognition.",
               "note": "For a newly FedRAMP Recognized Assessor, this rule applies beginning on the initial date of FedRAMP Recognition if that date is later than 2026-06-01.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "FedRAMP will notify assessors when they are within 6 months of losing FedRAMP Recognition under this rule and request a corrective action plan.",
                 "Assessors whose corrective action plan is not accepted will lose FedRAMP Recognition and must supply an alternative corrective action plan to move toward renewed FedRAMP Recognition."
               ],
@@ -7738,7 +7743,7 @@
             "REC-IAS-ANR": {
               "name": "Annual Surveillance Assessment",
               "statement": "Assessors MUST achieve a favorable annual surveillance assessment by the American Association for Laboratory Accreditation (A2LA) to maintain FedRAMP Recognition.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "Assessors have 75 days to complete corrective actions for nonconformances identified by the American Association for Laboratory Accreditation (A2LA)during a surveillance assessment. If an assessor exceeds the 75 day resolution timeframe, A2LA will supply FedRAMP with a narrative of the assessor's current status, the assessor will be designated as in Remediation in the FedRAMP Marketplace, and the assessor must supply a corrective action plan to FedRAMP."
               ],
               "force": "MUST",
@@ -7756,7 +7761,7 @@
             "REC-IAS-RAS": {
               "name": "Full A2LA Reassessment",
               "statement": "Assessors MUST achieve a favorable full reassessment by the American Association for Laboratory Accreditation (A2LA) at least once every 2 years to maintain FedRAMP Recognition.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "Assessors have 75 days to complete corrective actions for nonconformances identified by the American Association for Laboratory Accreditation during a reassessment. If an assessor exceeds the 75 day resolution timeframe, the American Association for Laboratory Accreditation will supply FedRAMP with a narrative of the assessor's current status, the assessor will be designated as In Remediation in the FedRAMP Marketplace, and the assessor must supply a corrective action plan to FedRAMP."
               ],
               "force": "MUST",
@@ -7788,7 +7793,7 @@
             "REC-IAS-RQU": {
               "name": "Roles and Qualifications",
               "statement": "Assessors MUST staff FedRAMP assessments with all roles required by the American Association for Laboratory Accreditation (A2LA) R311, including personnel who meet the qualifications for each role, unless FedRAMP publishes a specific exception for a limited pilot or other explicitly scoped process.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "FedRAMP may require a consultation meeting, corrective action plan, or revocation for failure to comply."
               ],
               "force": "MUST",
@@ -7898,7 +7903,7 @@
             "REC-IAS-SEP": {
               "name": "Advisory Separation",
               "statement": "Assessors MUST NOT perform a FedRAMP independent assessment of the same cloud service offering within 2 years after supplying advisory or consulting services for that offering, unless FedRAMP publishes a specific exception for a limited pilot or other explicitly scoped process.",
-              "corrective_actions": [
+              "administrative_actions": [
                 "FedRAMP may require a consultation meeting, corrective action plan, or revocation for failure to comply."
               ],
               "force": "MUST NOT",

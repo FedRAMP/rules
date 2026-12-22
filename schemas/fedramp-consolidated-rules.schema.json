@@ -632,7 +632,7 @@
         "reference_url": { "type": "string", "format": "uri" },
         "reference_url_web_name": { "type": "string" },
         "effective_date": { "$ref": "#/$defs/effective_dates" },
-        "corrective_actions": {
+        "administrative_actions": {
           "type": "array",
           "items": { "type": "string" }
         },
