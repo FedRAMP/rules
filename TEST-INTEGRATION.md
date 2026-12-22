@@ -4,9 +4,66 @@
 
 [Framework](TEST-FRAMEWORK.md) · [Audit decisions](TEST-AUDIT.md#decision-record) · [7A reconciliation](TEST-RECONCILIATION.md#retirement-and-integration) · [Traceability](TEST-TRACEABILITY.md) · [Reproduction](#local-reproduction) · [Actions verification](#actions-verification)
 
-Keep `bun run check` in `tools/` and **Basic Integration Check** as the legacy authority. The new push job reports a real failure. The release workflow now requires verification of its actual candidate. **Do not publish or retire anything on this evidence.** No GitHub run, service request, push, credentialed preview, publication, staging, commit or hook invocation was performed. All work remains uncommitted.
+Legacy authority remains in place during Stage 1. [Current evidence](#stage-1-verification-at-the-committed-revision) supersedes the original uncommitted results.
 
-## Integrity and outstanding findings
+## Stage 1 verification at the committed revision
+
+**2026-12-22 · Local evidence only.** The maintainer declined a review push and dry-run dispatch. Read-only inspection found no GitHub push run for `dc577ea969ece8639bd67304e588134f21e203d4`. Remote `pwx-1206` was at `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`. No hosted log, event, runner, job summary, uploaded report, candidate transfer, required-check setting or service preview was verified. See [Actions verification](#actions-verification) for the outstanding work. No push, dispatch, tag, publication or settings change was made.
+
+**Acceptance.** Correctness, audit coverage, actionable diagnostics, failure propagation and integration parity govern replacement. Existing source and exporter defects must still fail. They no longer have to be corrected before changing authority. Counts below describe specific runs and never grant exceptions. The earlier clean-result condition in the historical evidence is superseded.
+
+### Integrity and findings
+
+The clean starting checkout included the framework commit `d964f521a9da7cb2b7b100474bfa8e7877c67ce2` and the maintainer's `dc577ea` reorder and hook deletion. Git still pointed to the empty `.githooks` directory. Writers, failure injection, fuzzing and repairs ran only in memory or on independent copies, including for reviewers. No hook ran.
+
+| Protected file | Release | SHA-256 before and after Stage 1 |
+| --- | --- | --- |
+| [Consolidated](fedramp-consolidated-rules.json) | CR26.v34 · 2027-01-05 | `4a47ca6283941af77ef4cb211f0a8a63a76629eaf5f48d7e27d97878c4f2187a` |
+| [Pilot-specific overlay](20x-phase4-pilot-rules.json) | 20xP4.v01 · 2026-12-08 | `32ae620c8b4e22bd26a9a936ce7140d1ef02ef470ffd120f994302095ef06ca6` |
+| [Schema](schemas/fedramp-consolidated-rules.schema.json) | Draft 2020-12 | `d2d405f8ac407cb977a633d041f337d5925c5b52dc96dde4bddd1305b329d9ff` |
+| [Exporter](tools/export-profile.ts) | Production entry point | `e7477caf0ad2d42bafd6c280f4c7ce14e41c9be2b465ca20d588676ea3ca5fa0` |
+
+Running the committed framework against the prior consolidated bytes reproduced the original routine report SHA-256 `851792800566641e0c4a5b182b12a7c8e2866806fc57bf35d76121fc1a477719`. Both revisions completed all 24 source checks per file including `schema.validate` without schema findings. A recursive comparison found identical values and array sequences. Exactly the 55 previously reported consolidated maps changed key order. Comparing every retained diagnostic except line numbers gave equality. The current routine report SHA-256 is `ed7f3fb442185789251fe8666990e918dae9dc960b5a08f01dd3a049a0e6f6c8`.
+
+- **Eight consolidated errors** remain. The two [name pairs and two spacing locations](TEST-RECONCILIATION.md#differences-on-real-inputs) and four [missing timeframes](TEST-FRAMEWORK.md#phase-3-evidence) still require editing. Ten timing warnings need review.
+- **Nine pilot-specific errors** remain. One spacing error and four missing timeframes are joined by ID ordering at `/FRR/APO/data/all/AGP`, `/FRR/FRC/info/20x/subsets`, `/FRR/FRC/data/20x` and `/FRR/FRC/data/20x/CLD`. Two timing warnings need review.
+- **Seven exporter errors** remain at `/info/meta/source` (10:17) in definitions and every supported profile. The stored value names `profile-export.ts` instead of `tools/export-profile.ts`. The [controlled 20A and 20C examples and text report gaps](TEST-RECONCILIATION.md#independent-output-comparison) remain separate production work.
+- **Preparation fails** at [CHANGELOG.yml line 83](CHANGELOG.yml#L83). Pilot-specific `20x-phase4-pilot-rules[0].rules` is null. Its owner must supply a list. The consolidated-only release checks do not cover this field.
+
+### Local parity and failure propagation
+
+Used [local reproduction](#local-reproduction) and [independent installation](#independent-consumer) with clean archives, empty NODE_PATH, disposable writable dependency caches, Bun 1.4.4, package 0.7.0, TypeScript 5.9.3 and Python 3.13.16. Frozen offline setup installed 22 host and 13 validator packages in 0.069 s. A fresh venv installed all seven exact pins offline and passed `uv pip check`. Times are individual macOS samples. Some checks overlapped.
+
+| Workload | Status and time | Evidence |
+| --- | --- | --- |
+| Source, installed source | 1 · 0.267 / 0.261 s | Byte-identical JSON. 17 errors and 12 warnings. Five reads and parses, two schema compiles. |
+| Full, local Actions shell | 1 · 41.530 / 44.734 s | Identical structured results excluding raw child logs. Three passing jobs including 145 tests and 2,323 assertions. The committed rendering module has five tests. The earlier follow-up recorded four. |
+| Packed full replay | 1 · 38.686 s | Same results after accounting for raw logs and zero builds versus one. The separate host had no validator tree. |
+| Host compiler fault, packed replay | 2 · 44.626 / 38.031 s | Disposable local branch commit `47edd36305e910191f54188e6ce6a4062c14f8a2` added only the documented type fault. TS2322 at `tools/report.ts(10,7)`. Jobs 0, 2, 0. Same evidence after normalizing the host prefix, child logs and build count. |
+| Export, release, combined replay | 1 / 0 / 1 · 0.177 / 0.215 / 0.240 s | No rebuilds. All eight checks completed, nine pairs matched, only CR26.v34 pending before CR26.v33. |
+| Tools, schema preview, stale-name replay, extended fuzz | 0 each · 38.295 / 2.719 / 0.292 / 6.135 s | No schema drift. Seed 314159 and budget 256 exercised 397 cases with 323 detections, 78 valid controls and no failed cases. |
+| Legacy on independent copy with history, live module excluded | 1 · 5.852 s | 171 passed and one failed. The old term and subset priority policy objected to 13 maps under [16B and 16D](TEST-AUDIT.md#16-property-order-and-editorial-conventions). Its 28 warnings include the retired force grouping and Git reminders. All 32 isolated Python mocks passed. |
+
+The full run read and parsed each of the five source inputs and 21 output inputs once, with two source and one changelog schema compiles. Seed `20261222`, budget 16, all 157 cases completed, 143 detections and 18 valid controls, no misses, unexpected results, false positives, gaps or tooling failures. The installed API and CLI test covered clean, original and edited inputs. The controlled subset change now reports `/FRR/AGU/data/all/SPN/AGU-AAA-MRC` at 1780:13 with expected SPN and observed AAA. No production source was edited.
+
+**Release trial.** Actual offline preparation at the starting SHA exited 1 on the null list. Changing only that list to `[]` on a disposable copy let preparation and identity checks complete. Digest `06c667c25fad6ae89f15f5622fab4325001124cb2e0102426d4a894759a6d282` and ZIP SHA-256 `a91114cdf18a4c11699c56ab1934b0ec47730627961601c3c9dc32eafad10ad5` identify the trial alone. The ZIP matched the local build. Altered notes, evidence, manifest, ZIP, generator copy, revision or digest failed identity. Direct and action-shell verification returned identical JSON and exit 1 with ten prerequisites, eight output checks, seven provenance errors and zero builds. Production candidate upload, restore, preview and publication remain unproven. Keep preparation, identity, verification, privilege separation and Python discovery pending the hosted handoff.
+
+**Independent reviews.** Read-only `gpt-6.3-astra` reviewers at medium reasoning independently reproduced the install, source, full shell, candidate failure, disposable handoff and tamper checks. One reviewer demonstrated that changing only the three status fields to zero in a real failing report fooled the [success guard](.github/actions/run-check/check-report.py). The guard now checks the configured sources, fingerprints, findings, tools exits, logs and case evidence before accepting success. It leaves nonzero process statuses intact. The lead ran 76 disposable capture and summary probes. The first reviewer rechecked 47 probes. A fresh reviewer independently reproduced the reports, flagged missing output evidence and inconsistent artifact hashes, and verified both fixes in 20 shell probes across both suites. Synthetic clean and warning-only envelopes passed, contradictory or incomplete success failed with 2, and process statuses 1, 2 and 7 survived. The post-fix local shell run took 40.713 s, exited 1 and reproduced the complete human report and normalized JSON. The source, compiler failure and candidate summaries retained every reported primary and related location. A 1,044,732-byte truncated multibyte summary kept its beginning, literal diagnostic text and both links. A real successful full report still requires maintainer corrections. Actionlint 1.7.12 reports only the inherited `ubuntu-26.04` runner label as unknown.
+
+To replay the observed transport defect, use the local failing full report from this revision. A fabricated success must be refused. Run from the repository root on a disposable copy.
+
+```sh
+jq '.status = 0 | .baseline.status = 0 | .outputs.status = 0' "$work/all.json" > "$work/contradiction.json"
+python3 -I -B .github/actions/run-check/check-report.py "$work/contradiction.json" all
+```
+
+For a local rollback of Stage 1, revert only its commit on a clean branch. This restores the earlier, less strict report guard. Keep release dispatch suspended if the success guard is withdrawn.
+
+## Original integration record
+
+The following original results describe the earlier working tree and its pre-reorder inputs. Current findings and the revised acceptance criteria are above.
+
+### Integrity and outstanding findings
 
 Branch `pwx-1206`, HEAD `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`, plus the uncommitted Phase 1–7A work and this integration. The starting tracked diff had SHA-256 `40e18b7f987cff4c3f4d2ecd93a9b46c7a13b367e99267c798c8923bed811bca`. The local comparison included the untracked package, actions, pins, configuration and evidence. A checkout of HEAD alone lacks that work.
 
@@ -26,7 +83,7 @@ The consolidated file stayed strictly read-only. Every reviewer had the same con
 
 Preserve the [remaining 7A decisions](TEST-RECONCILIATION.md#retirement-and-integration), including the report profile issues in 21A–C, type gaps, schema-dependent 3D, 5A and 19B, deferred version and merge work, and the version-register dependencies. No migration, schema acceptance, report fix or new production policy is included.
 
-## Integration changes
+### Integration changes
 
 1. **Install and dispatch.** [Host scripts](tools/package.json) call the [same CLI](tools/validation/src/cli.ts) with [explicit configuration](tools/validation.config.json). [Setup](tools/setup-validation.sh) installs both frozen Bun locks with lifecycle scripts disabled. A clean parent-only install failed legacy compilation with TS2307 for YAML because its project includes the validator. [Actions setup](.github/actions/setup-tools/action.yml) keeps the mise pin, installs both trees for both push jobs and uses a Python 3.13+ venv with the [seven exact pins](tools/release/requirements.txt), no dependency resolution and a consistency check for build jobs. The legacy job skips the venv. Publication needs Python alone.
 2. **Portability.** [Package 0.7.0](tools/validation/package.json) includes the explicit suite, fixtures, compiler project, catalogs and policy. [Packing](tools/pack-validation.sh) supplies the development lock beside the tarball because Bun omits its own lock. The [test child](tools/validation/src/testing/jobs.ts) receives the absolute caller configuration. [Fixtures](tools/validation/tests/project.ts), case, catalog, integration and [portability tests](tools/validation/tests/portability.test.ts) resolve the caller's sources and schema, order by role and use the packaged policy by default. The optional [host compiler project](tools/validation.host.json) keeps the host and package jobs separate.
@@ -37,7 +94,7 @@ Preserve the [remaining 7A decisions](TEST-RECONCILIATION.md#retirement-and-inte
 
 The [agent guide](AGENTS.md), [maintenance instructions](tools/AGENTS-TOOLS.md), [repository guide](README.md), [tools guide](tools/README.md#checks) and [release guide](tools/release/README.md#local-checks) distinguish routine validation, candidate-only repair, actual dispatch and legacy authority.
 
-## Local results
+### Local results
 
 Bun 1.4.4, TypeScript 5.9.3, Ajv 8.20.0 with ajv-formats 3.0.1, Prettier 3.8.4, yaml 2.8.3, Python 3.13.16 on macOS. Started with ordinary copies of the working files, no Git metadata or installed modules for the shared checks, an empty NODE_PATH and an isolated writable copy of the populated dependency caches. A fresh venv installed all seven pinned dependencies with offline uv and passed `uv pip check`. The two Bun installs added 22 and 13 packages in 0.049 s combined. These trials cover clean installs from cached dependencies. Hosted setup, pip downloads and registry availability remain untested.
 
@@ -59,7 +116,7 @@ The short pass used seed `20261222`, 74 independent cases, 67 schema recipes and
 
 Five inputs (config, schema, ordering and two sources) were each read and parsed once per shared session with two schema compiles. Full adds 21 output inputs read and parsed once each and one changelog schema compile. Test fixtures and child processes have independent counters. The [audit](TEST-AUDIT.md#performance-observations-for-a-future-framework) measured 42 reads for 14 legacy wrapper checks, about 33 ms median schema setup and 0.70 ms median base read/parse. The 172 legacy local tests took 3.93 s median excluding typechecking and live checks. The full suite now includes two compilers, a packed consumer, controlled cases and real output generation. Timings are individual samples and some work overlapped. No speedup claim follows.
 
-### Release and failure trials
+#### Release and failure trials
 
 - The real helper stopped at the null pilot list, exit 1. On a separate copy only, setting that single value to `[]` allowed actual production preparation and identity checking to exit 0. The candidate digest was `973a442ef7f941ac4bb2d520f98195ca1d29ca176f84d775a893451b6e3c1bcf`. The versioned ZIP SHA-256 was `863b732fa70dbf08b521efc981b8b378ed22121c3a8eb9f05e1b71ab3700fda4`. These identify the trial only. Its seven supported requests succeeded and nine unsupported requests failed with no download. All ten consolidated prerequisites and all eight output checks completed with zero builds. The resulting **exit 1** reports exactly the seven export defects. The copy was never promoted.
 - Independent changes to the ZIP, notes, manifest, evidence, generator, commit, digest, exporter implementation or config, local module, either Bun lock and Python requirements all failed the handoff. A mid-preparation input change also failed. Empty, zero or multiple artifact IDs and missing digest failed before download. No service client ran.
@@ -157,7 +214,7 @@ The final local full run took 39.032 s. Both compilers, 144 tests with 2,301 ass
 
 **Pending, for a later authorized remote session.** Local shell execution cannot establish hosted event delivery, runner availability, action resolution, job permissions, artifact transport, service behavior or required-check settings.
 
-1. Preserve the current legacy authority. In a separate review branch include the untracked package, both lockfiles, configs, actions, scripts, mise pin, workflow and documentation changes. Verify the tracked data diff and hashes. This checkout has `core.hooksPath=.githooks`. The [legacy hook](.githooks/pre-commit) formats and stages the consolidated file and schema and omits the overlay. Use a clean independent checkout without the hook for this verification. Do not run the installer.
+1. Obtain explicit authorization for each exact push or dispatch. Use a clean independent checkout of the committed revision and verify the input hashes. The maintainer removed the pre-commit hook in `dc577ea`. Do not install or run hooks.
 2. After authorization push the reviewed revision, then a documentation-only revision. Record each exact SHA, run URL, attempt, trigger and job conclusions. Verify both jobs start on each push. Inspect the runner label, action pins, Bun version, both frozen installs, Python version and pinned dependency check. Verify read access, no persisted checkout credentials, full legacy history and the shallow shared checkout. Confirm legacy discovery including live work on the runner. Distinguish remote link failure from local results.
 3. Inspect the start of each job summary, links and the full `checks-check-<attempt>` and `checks-shared-<attempt>` artifacts, even on failure. Compare `status`, `check.log` and shared `result.json` with [local reproduction](#local-reproduction) and the [independent consumer](#independent-consumer) on the **same SHA** and seed. Use the comparison above with the downloaded report. For unchanged data expect shared exit 1 and a failed job, all findings visible and no unavailable work. Check the installed-consumer controlled replay in the `tools.tests` log. Record job timings, counters and any unaccounted difference.
 4. For hosted failure propagation use an isolated disposable branch copy with only the host type fault described above. Compare with that revision locally. Expect shared status 2, a failed job, the compiler diagnostic, completed independent work, report upload and summary. Discard the trial branch changes. Never carry test damage into the intended branch.
@@ -169,12 +226,12 @@ The final local full run took 39.032 s. Both compilers, 144 tests with 2,301 ass
    (cd tools && bun run --silent test:outputs --build "$candidate" --format both)
    ```
 
-7. After separate source and production corrections repeat the local and hosted checks with no allowances. Require a real successful full push result, parity on the controlled failure and a successful read-only dispatch with service preview. Verify the publish job skipped throughout. Review the dependency graph, permissions, main restriction, release flag and force defaults. Do not trigger a real publication to test this stage. Actual writes, tag protection, remote recovery and successful publication remain unverified.
+7. After separate source and production corrections repeat the local and hosted checks with no allowances. Verify the corrected full push, parity on the controlled failure and a successful read-only dispatch with service preview. These follow-ups do not make clean source or export results a condition for switching authority. Verify the publish job skipped throughout. Review the dependency graph, permissions, main restriction, release flag and force defaults. Do not trigger a real publication to test this stage. Actual writes, tag protection, remote recovery and successful publication remain unverified.
 
 ## Retirement and rollback
 
-No legacy component was removed. The [matrix](TEST-TRACEABILITY.md) and [retirement decisions](TEST-RECONCILIATION.md#retirement-and-integration) govern the subsequent removal review. Keep the legacy runner, wrapper, preload, automatic discovery, summaries, old ordering and fixes, version register, live tests and aliases, Python suite, hook, installer and dependencies. The stale `test:schema-urls` alias still names a missing file. An intentional retirement decision alone does not prove integration.
+Stage 1 removed no legacy component. The maintainer already removed the tracked hook in `dc577ea`. The [matrix](TEST-TRACEABILITY.md) and [retirement decisions](TEST-RECONCILIATION.md#retirement-and-integration) govern the subsequent removal review. Keep the legacy runner, wrapper, preload, automatic discovery, summaries, old ordering and fixes, version register, live tests and aliases, Python suite, installer and dependencies. The stale `test:schema-urls` alias still names a missing file. An intentional retirement decision alone does not prove integration.
 
 - Keep the additive scripts and the parallel push job separable from the release handoff. To back out push integration, retain the legacy job and both Bun installs while the nested package remains in its compiler scope. Keep the shared capture action while release verification uses it. To withdraw the release integration, suspend dispatch and revert the preparation, restore, verification and consumption changes together against the saved pre-7B state. Do not publish via an unchecked fallback. Preserve the earlier working-tree changes and avoid a repository-wide reset.
-- Only after the hosted evidence and a clean required result, change the default `check` to the shared rules suite, move required push authority to the shared full suite and update setup, guides and aliases together in a reversible change. Verify the required status names and behavior. Keep the previous runner available for rollback.
-- Retire superseded components in a separate reviewed change after checking each retained matrix row, remaining consumers and outstanding migrations. Remove the hook and installer together and account for already-configured local hook paths. Preserve production reports, release safeguards and the deferred decisions. No later phase is part of this handoff.
+- After independent integration review including hosted push parity or an explicit maintainer decision to accept local evidence, change the default `check` to the shared rules suite, move required push authority to the shared full suite and update setup, guides and aliases together in a reversible change. Verify the required status names and behavior. Keep the previous runner available for rollback.
+- Retire superseded components in a separate reviewed change after checking each retained matrix row, remaining consumers and outstanding migrations. Remove the unused installer and account for already-configured local hook paths. Leave local Git configuration to its owner. Preserve production reports, release safeguards and the deferred decisions. No later phase is part of this handoff.
