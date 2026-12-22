@@ -22,7 +22,9 @@ Use `bun tools/export-profile.ts` from the repository root with `definitions`, `
 
 By default, return a branch changelog in chat as separate Markdown and YAML blocks. An explicit request to edit `CHANGELOG.yml` authorizes updating the file. When editing it, review the existing entries, combine duplicates or superseded changes, and preserve existing release boundaries unless the request changes them.
 
-1. Compare the merge base with the committed tip using `git diff main...HEAD` and inspect `git log main..HEAD` for issue references. Refresh a missing or stale base when possible. State which ref you used if a refresh is unavailable. Treat working-tree changes separately unless the user includes them.
+1. Capture the full tip with `git rev-parse HEAD`. Look up each version separately in `CHANGELOG.yml`. Use `fedramp-consolidated-rules` for the consolidated JSON (`info.meta.baseline` + `.v` + `info.version`) and `20x-phase4-pilot-rules` for the pilot JSON (`info.meta.overlay_name` + `.v` + `info.version`). Use that version's `commit` as the last reviewed revision. Check it with `git merge-base --is-ancestor "$commit" "$tip"`, then review `git diff "$commit" "$tip"` and `git log "$commit..$tip"`. If the checkpoint equals the tip, there are no new commits. Keep working-tree changes separate unless requested.
+   - For a first entry without a checkpoint, compare `git diff main...HEAD` and inspect `git log main..HEAD`. Refresh a missing or stale base when possible. State which ref you used if a refresh is unavailable. If a saved checkpoint becomes unavailable or is no longer an ancestor after a rebase, explain the issue and reconcile the existing entry against the branch diff before replacing it.
+   - Merge new findings into that version's existing summaries and credits. Revise superseded bullets and remove reverted changes. Keep pilot requirements and credits out of consolidated notes. Record the full reviewed tip in each updated entry's `commit`, even when the last change to that file was earlier. Leave historical versions and the first-appearance commits in `tools/version-history.json` alone.
 2. Parse both revisions of the JSON and schema. Summarize the final effect of the branch. For an individual record, begin with its ID and name and use the latest relevant `updated` comment. Find the update’s date by matching its exact version in the appropriate list in [version-history.json](version-history.json). Use the dataset’s `info.last_updated` for a new working version and the stored `date` for older revisions with dated entries. If the history is over a week old or misses the change, summarize from the diff and append “(the `updated` array was not updated for this change)” when that is accurate.
 3. Read issues referenced in commits and follow source or credit links to the originating discussion. Link the issue and credit the identifiable reporter with their handle and a link to their comment. Omit uncertain attribution.
 4. Group shared wording, schema-wide changes, and minor corrections. If more than five records change their `controls` arrays, give the number of records and summarize the mapping changes. Omit mechanical term additions, related-ID additions, reference changes, and routine version/date bumps.
@@ -33,11 +35,13 @@ Use a fenced `markdown` block with exactly these sections, in order: `Rules Chan
 
 ### YAML output
 
-Use a separate fenced `yaml` block with one entry for the existing `fedramp-consolidated-rules` sequence. Use the combined release name and the dataset's `info.last_updated`. A new interim entry has `release: false`. Use the same rules and schema bullets as the Markdown, without bullet markers, and deduplicate handles credited in those summaries. The paste-ready entry omits tooling. Example layout:
+Use a separate fenced `yaml` block with one entry per affected dataset under its own key. Use the combined release name and the dataset's `info.last_updated`. A new interim entry has `release: false`. Use the same rules and schema bullets as the Markdown, without bullet markers, and deduplicate handles credited in those summaries. The paste-ready entry omits tooling. Example layout:
 
 ```yaml
+fedramp-consolidated-rules:
   - version: "CR26.v33"
     last_updated: "2026-12-03"
+    commit: "43e916b3ad2c2a82b1bc682df894ec10de25f195"
     release: false
     rules: []
     schema: []

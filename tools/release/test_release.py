@@ -111,6 +111,29 @@ class ReleaseTests(unittest.TestCase):
     def set_entries(self, entries):
         (self.root / 'CHANGELOG.yml').write_text(yaml.safe_dump({r.BASE: entries}))
 
+    def test_pilot_and_checkpoints_are_separate_from_consolidated_release(self):
+        pilot = dict(entry(), version='20xP4.v01', release=False, commit=OLD_SHA,
+                     rules=['Pilot rule'], contributors=['@Pilot'])
+        log = {r.BASE: [dict(entry(), commit=OLD_SHA)], r.PILOT: [pilot]}
+        (self.root / 'CHANGELOG.yml').write_text(yaml.safe_dump(log))
+        manifest = self.prepare(publish=True)
+        self.assertEqual(manifest['included_versions'], [V])
+        self.assertEqual(manifest['commit'], SHA)
+        notes = (self.output / 'release-notes.md').read_text()
+        for hidden in ('20xP4', 'Pilot rule', '@Pilot', SHA, OLD_SHA):
+            self.assertNotIn(hidden, notes)
+
+    def test_invalid_dataset_sections(self):
+        pilot = dict(entry(), version='20xP4.v01')
+        for log in ({r.BASE: [entry()], 'unknown': [pilot]},
+                    {r.BASE: [entry()], r.PILOT: [dict(entry(), version=V)]},
+                    {r.BASE: [entry(), pilot]},
+                    {r.BASE: [entry()], r.PILOT: [pilot, pilot]},
+                    {r.BASE: [entry()], r.PILOT: [dict(pilot, commit='')]}):
+            with self.subTest(log=log), self.assertRaises(ValueError):
+                (self.root / 'CHANGELOG.yml').write_text(yaml.safe_dump(log))
+                self.prepare()
+
     def prepare(self, publish=False, ref='refs/heads/main'):
         return r.prepare(self.root, self.output, SHA, publish, ref)
 
@@ -167,7 +190,8 @@ class ReleaseTests(unittest.TestCase):
 
     def test_invalid_changelogs(self):
         invalid = []
-        for key, value in [('release', 'false'), ('rules', 'text'), ('last_updated', '2026-11-01'),
+        for key, value in [('commit', 'abc1234'), ('commit', 123), ('release', 'false'),
+                           ('rules', 'text'), ('last_updated', '2026-11-01'),
                            ('version', '2026.02.30.01'), ('contributors', ['not-a-handle'])]:
             item = entry()
             item[key] = value

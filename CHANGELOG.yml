@@ -1,4 +1,26 @@
 fedramp-consolidated-rules:
+  - version: "CR26.v34"
+    last_updated: "2027-01-05"
+    commit: "39a888ae42ce8f82a5fdc12dfca805f07f607758"
+    release: true
+    rules:
+      - "MKT-CSO-PMI (Public Marketplace Information) replaces CDS-CSO-PUB and MKT-CSO-MLR. Providers must publish current offering information in human-readable and JSON formats for customers, FedRAMP and agency GRC tools. Providers must follow the Marketplace deadlines even if they have yet to adopt Certification Data Sharing. [#79](https://github.com/FedRAMP/rules/issues/79)."
+      - "MKT-CSO-PMI incorporates the public service list (CDS-CSO-SVC) and target dates for the next Ongoing Certification Report (CCM-OCR-NRD) and Quarterly Review (CCM-QTR-NRD), where applicable. The service list must identify the services in scope using recognizable names. The rule drops the per-service security categories and makes the UEI optional. [#79](https://github.com/FedRAMP/rules/issues/79)."
+      - "CPO-CSO-OVR (Overview of the Cloud Service Offering) now points to the combined Marketplace information for all classes. CCM-OCR-AVL is now named Ongoing Certification Report Availability. [#79](https://github.com/FedRAMP/rules/issues/79)."
+      - "CPO-CSO-MTD (Certification Package Overview Metadata) and SDR-CSO-MTD (Security Decision Record Metadata) require the Consolidated Rules baseline (`info.meta.baseline`) and version (`info.version`) used for each document. Each document also identifies its own version, last update time and update source. [#78](https://github.com/FedRAMP/rules/issues/78)."
+      - "MKT-IIP-DLA (Deadline for Assessment) clarifies when FedRAMP removes an Initial Implementation Phase listing. Within two years of initial listing, the provider must apply for certification or schedule a Class B, C or D assessment. If the provider misses the deadline, FedRAMP removes the listing until the provider applies or provides evidence of a scheduled assessment. [#75](https://github.com/FedRAMP/rules/issues/75) (flagged by @cclements05 in [community/147](https://github.com/FedRAMP/community/discussions/147#discussioncomment-20142253))."
+      - "AFC-FRP-AOR (Explain Administrative Actions) replaces AFC-FRP-COR. FedRAMP must explain what administrative action it will take if a recipient fails to act on a message requiring an elevated reaction. AFC-FRP-CDS and FRD-FCR use the same terminology to distinguish FedRAMP actions from provider corrective actions (the `updated` array was not updated for this change). [#76](https://github.com/FedRAMP/rules/issues/76)."
+      - "VER-RPT-PER (Persistent Reporting) removes the reference to Certification Data Sharing rules. Providers must still report vulnerability detection and response activity to all necessary parties and summarize all activity since the previous report. [#74](https://github.com/FedRAMP/rules/issues/74) (flagged by @caspiras in [community/146](https://github.com/FedRAMP/community/discussions/146#discussioncomment-20115078))."
+    schema:
+      - "The `administrative_actions` field replaces `corrective_actions` in eight rules covering incident review, Marketplace listings and assessor recognition. [#76](https://github.com/FedRAMP/rules/issues/76)."
+      - "Each `updated` entry now records a version instead of a date. Current versions use two digits. Historical versions retain their original identifiers. Look up dates in the `consolidated` list in `tools/version-history.json`. [#80](https://github.com/FedRAMP/rules/issues/80)."
+      - "The shared schema now accepts uppercase and lowercase class letters in `info.meta.profiles`. Class overrides in `varies_by_class` still use lowercase keys."
+    tooling:
+      - "History checks flag unknown, duplicate and out-of-order versions for each dataset. Fixes combine comments for the same version and preserve issue links. ID checks and fixes skip historical references to retired or renamed rules. [#80](https://github.com/FedRAMP/rules/issues/80)."
+      - "Checks report findings by filename and include schema formatting. Consolidated checks resolve terms and references using only the consolidated rules."
+    contributors:
+      - "@caspiras"
+      - "@cclements05"
   - version: "CR26.v33"
     last_updated: "2026-12-03"
     release: true
@@ -53,3 +75,15 @@ fedramp-consolidated-rules:
       - "@tnnrjmsn-eit"
       - "@VSQ22022"
       - "@zeesharfcspab"
+20x-phase4-pilot-rules:
+  - version: "20xP4.v01"
+    last_updated: "2026-12-08"
+    commit: "39a888ae42ce8f82a5fdc12dfca805f07f607758"
+    release: false
+    rules:
+    schema:
+      - "The overlay identifies CR26 as its baseline and 20xP4 as its overlay name. Its profiles are 20x Class D and A-130 Class G. The shared schema adds `info.meta.overlay` and `info.meta.overlay_name`, the A-130 certification type, the Agency Providers audience, AGP, FRA and CLD subsets, and pilot status for documents and effective metadata."
+    tooling:
+      - "Pilot checks resolve terms and references against the overlay first, then the consolidated rules. The fixer processes both datasets by default for in-place edits. Use `--target overlay` to limit edits to the pilot file."
+      - "The `overlay` list in `tools/version-history.json` tracks pilot versions, dates and first commits independently of consolidated history. [#80](https://github.com/FedRAMP/rules/issues/80)."
+    contributors: []

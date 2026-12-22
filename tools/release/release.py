@@ -16,6 +16,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry
 
 BASE = "fedramp-consolidated-rules"
+PILOT = "20x-phase4-pilot-rules"
 RULES = f"{BASE}.json"
 SCHEMA = f"{BASE}.schema.json"
 MIN_RULES = f"{BASE}.min.json"
@@ -117,10 +118,7 @@ def validate(rules, schema, version, *, historical=False):
     return document
 
 
-def changelog_entries(path, info, publish):
-    data = yaml.load(path.read_text(), Loader=UniqueLoader)
-    require(isinstance(data, dict) and set(data) == {BASE}, "Invalid changelog root")
-    entries = data[BASE]
+def validate_changelog_sequence(entries, baseline):
     require(isinstance(entries, list) and entries, "Changelog must contain entries")
     previous = None
     for entry in entries:
@@ -128,10 +126,13 @@ def changelog_entries(path, info, publish):
         require({'version', 'last_updated', 'release', 'rules', 'schema'} <= entry.keys(),
                 "Missing required changelog fields")
         require(set(entry) <= {'version', 'last_updated', 'release', 'rules', 'schema',
-                               'tooling', 'contributors'}, "Unknown changelog fields")
+                               'tooling', 'contributors', 'commit'}, "Unknown changelog fields")
+        if 'commit' in entry:
+            require(isinstance(entry['commit'], str) and re.fullmatch('[0-9a-f]{40}', entry['commit']),
+                    "Expected full changelog commit SHA")
         # Bare two-digit entries belong to the active dataset baseline.
         if isinstance(entry['version'], str) and MINOR.fullmatch(entry['version']):
-            entry['version'] = release_name({**info, 'version': entry['version']})
+            entry['version'] = f"{baseline}.v{entry['version']}"
         key = version_key(entry['version'])
         require(previous is None or previous > key, "Versions must be unique and newest first")
         previous = key
@@ -143,6 +144,20 @@ def changelog_entries(path, info, publish):
                     f"{field} must be an array of nonempty strings")
         require(all(re.fullmatch(r'@[A-Za-z0-9][A-Za-z0-9-]*', x)
                     for x in entry.get('contributors', [])), "Invalid contributor handle")
+
+
+def changelog_entries(path, info, publish):
+    data = yaml.load(path.read_text(), Loader=UniqueLoader)
+    require(isinstance(data, dict) and BASE in data and set(data) <= {BASE, PILOT},
+            "Invalid changelog root")
+    entries = data[BASE]
+    validate_changelog_sequence(entries, info['meta']['baseline'])
+    require(all(not e['version'].startswith('20xP4.v') for e in entries),
+            "Pilot entries belong in the Phase 4 changelog")
+    if PILOT in data:
+        validate_changelog_sequence(data[PILOT], '20xP4')
+        require(all(e['version'].startswith('20xP4.v') for e in data[PILOT]),
+                "Expected Phase 4 pilot versions")
     current = entries[0]
     require(current['version'] == release_name(info) and current['last_updated'] == info['last_updated'],
             "Newest changelog metadata must match rules JSON")

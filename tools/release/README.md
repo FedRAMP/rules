@@ -13,9 +13,14 @@ string in `info.version`. For example, `"CR26"` and `"03"` produce the release
 name `CR26.v03`. Use that name for changelog entries, Git tags, release notes,
 and ZIP filenames. The exported JSON preserves both source fields.
 
-The changelog is newest first. Its latest entry must match the dataset release name and
-quoted `last_updated`. A bare two-digit changelog version uses the current
-dataset baseline. Use qualified names to keep history unambiguous across baselines. Record the update date separately as `YYYY-MM-DD`.
+Keep separate newest-first sequences under `fedramp-consolidated-rules` and
+`20x-phase4-pilot-rules`. Match the newest entry in each to its JSON file's
+release name and quoted `last_updated`. Use the overlay name for the pilot,
+such as `20xP4.v01`. The helper validates both sequences when present. Only
+the consolidated sequence determines publication eligibility, release notes
+and contributor credits. A bare two-digit changelog version uses the current
+dataset baseline or overlay name. Use qualified names to keep history unambiguous
+across baselines. Record the update date separately as `YYYY-MM-DD`.
 Historical dated versions retain their original tags, filenames, and date
 checks. All CR26 versions sort after those historical releases.
 
@@ -23,6 +28,12 @@ Each entry requires `version`, `last_updated`, boolean `release`, and string
 arrays `rules` and `schema`. Optional `tooling` and `contributors` are string
 arrays; contributors use `@handle` syntax. Empty categories use `[]`. Unknown
 fields, duplicate YAML keys, duplicate versions, and incorrect ordering fail.
+
+The optional `commit` field stores the full 40-character lowercase Git SHA
+through which the entry has been reviewed. On the next update to that version,
+review changes since that commit and advance the checkpoint as described in
+[Changelog generation](../AGENTS-TOOLS.md#changelog-generation). Publication
+still uses the commit selected by the workflow.
 
 Use `release: false` for interim changes. For the version being formally
 published, use `release: true`. Release notes include this entry and consecutive
