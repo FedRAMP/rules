@@ -109,12 +109,8 @@ test("auto-fix applies ID, term, related, subset-affects, and property-order fix
           updated: { type: "array" },
         },
       },
-      frr_data_subset_name: {
-        enum: ["CSO"],
-      },
       frr_requirements_map: {
         type: "object",
-        propertyNames: { $ref: "#/$defs/frr_data_subset_name" },
         additionalProperties: { $ref: "#/$defs/frr_requirements_subset_group" },
       },
       frr_requirements_subset_group: {

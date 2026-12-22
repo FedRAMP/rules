@@ -72,44 +72,44 @@ test("root schema errors still identify the full document", () => {
 test("property name errors identify the invalid keys and allowed names", () => {
   const errors: ErrorObject[] = [
     {
-      instancePath: "/FRR/FRC/info/subsets",
-      schemaPath: "#/$defs/frr_data_subset_name/enum",
+      instancePath: "/example",
+      schemaPath: "#/$defs/example_key/enum",
       keyword: "enum",
-      params: { allowedValues: ["FRP", "CSO", "TRF"] },
+      params: { allowedValues: ["first", "second"] },
       message: "must be equal to one of the allowed values",
     },
     {
-      instancePath: "/FRR/FRC/info/subsets",
+      instancePath: "/example",
       schemaPath: "#/anyOf",
       keyword: "anyOf",
       params: {},
       message: "must match a schema in anyOf",
     },
     {
-      instancePath: "/FRR/FRC/info/subsets",
-      schemaPath: "#/properties/subsets/propertyNames",
+      instancePath: "/example",
+      schemaPath: "#/properties/example/propertyNames",
       keyword: "propertyNames",
-      params: { propertyName: "CLA" },
+      params: { propertyName: "third" },
       message: "property name must be valid",
     },
     {
-      instancePath: "/FRR/FRC/info/subsets",
-      schemaPath: "#/$defs/frr_data_subset_name/enum",
+      instancePath: "/example",
+      schemaPath: "#/$defs/example_key/enum",
       keyword: "enum",
-      params: { allowedValues: ["FRP", "CSO", "TRF"] },
+      params: { allowedValues: ["first", "second"] },
       message: "must be equal to one of the allowed values",
     },
     {
-      instancePath: "/FRR/FRC/info/subsets",
-      schemaPath: "#/properties/subsets/propertyNames",
+      instancePath: "/example",
+      schemaPath: "#/properties/example/propertyNames",
       keyword: "propertyNames",
-      params: { propertyName: "APP" },
+      params: { propertyName: "fourth" },
       message: "property name must be valid",
     },
   ];
 
   expect(formatSchemaErrors(errors, {})).toEqual([
-    "FRR.FRC.info.subsets has invalid property names: CLA, APP. Allowed names are: FRP, CSO, TRF.",
+    "example has invalid property names: third, fourth. Allowed names are: first, second.",
   ]);
 });
 

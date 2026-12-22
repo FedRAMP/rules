@@ -1,4 +1,4 @@
-import { rulesTest } from "./rules-test";
+import { rulesTest, RulesFailure } from "./rules-test";
 import { expect, test } from "bun:test";
 import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
@@ -10,7 +10,7 @@ import {
   loadSchemaDocument,
 } from "../src/rules";
 import { visitIndicators, visitRequirements } from "../src/traversal";
-import type { RulesDocument } from "../src/types";
+import type { FrrSubsetDefinition, RulesDocument } from "../src/types";
 
 type MutableRuleEntity = Record<string, unknown> & {
   statement?: string;
@@ -33,7 +33,9 @@ function effectiveEntry() {
   };
 }
 
-function subsetDefinition(overrides: Record<string, unknown> = {}) {
+function subsetDefinition(
+  overrides: Record<string, unknown> = {},
+): FrrSubsetDefinition {
   return {
     name: "Common",
     description: "Common subset.",
@@ -157,12 +159,7 @@ rulesTest("each rules document matches the configured schema", (document) => {
   const result = validateSchema(document);
 
   if (!result.valid) {
-    throw new Error(
-      [
-        `Schema validation failed with ${result.humanReadableErrors.length} issues:`,
-        ...result.humanReadableErrors.map((error) => `- ${error}`),
-      ].join("\n"),
-    );
+    throw new RulesFailure(result.humanReadableErrors);
   }
 
   expect(result.valid).toBe(true);
@@ -263,6 +260,23 @@ test("the schema accepts common FRR info with certification-specific subsets and
     "FRR certification-specific subsets and flows overlay common info",
     document,
   );
+});
+
+test("FRR accepts new three-letter subset IDs in declarations and data", () => {
+  const document = minimalRulesDocument();
+  const section = document.FRR.ABC!;
+  section.info.subsets = { QYZ: subsetDefinition() };
+  section.data.all = { QYZ: {} };
+  expectSchemaAccepts("new subset ID", document);
+
+  for (const id of ["AB", "ABCD", "aBC", "AB1"]) {
+    section.info.subsets = {};
+    section.data.all = { [id]: {} };
+    expectSchemaRejects(`invalid data subset ID ${id}`, document);
+    section.data.all = {};
+    section.info.subsets = { [id]: subsetDefinition() };
+    expectSchemaRejects(`invalid declaration subset ID ${id}`, document);
+  }
 });
 
 test("the schema requires FRR subset applicability fields", () => {
@@ -522,6 +536,18 @@ test("the schema requires FRR subset applicability affects to be populated", () 
   };
 
   expectSchemaRejects("FRR subset applicability without affects", document);
+});
+
+test("grace.expires is optional and must be a valid date when present", () => {
+  const document = minimalRulesDocument();
+  const grace = document.FRD.info.effective!.date!.grace;
+  expect(validateSchema(document).valid).toBe(true);
+
+  grace.expires = "2028-02-01";
+  expect(validateSchema(document).valid).toBe(true);
+
+  grace.expires = "2028-02-30";
+  expectSchemaRejects("invalid grace expiration date", document);
 });
 
 test("the schema requires certification-specific effective entries to be paired", () => {

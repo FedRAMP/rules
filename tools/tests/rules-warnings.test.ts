@@ -8,7 +8,7 @@ import {
   collectVersionIncrementWarnings,
   latestCommitMetadata,
 } from "../src/metadata-freshness";
-import { labelFindings, rulesTest } from "./rules-test";
+import { rulesTest, warn } from "./rules-test";
 
 const commit = latestCommitMetadata();
 rulesTest("report metadata and subset warnings", (document, rulesPath) => {
@@ -19,15 +19,18 @@ rulesTest("report metadata and subset warnings", (document, rulesPath) => {
       rulesPath,
     }),
   ];
-  const warnings = [
-    ...metadata.map((w) => `${w.field}: ${w.message}`),
-    ...collectFrrSubsetForceOrderWarnings(document).map(
-      (w) => `${w.location}: ${w.message}`,
-    ),
-    ...collectFrrUnusedSubsetWarnings(document).map(
-      (w) => `${w.location}: ${w.message}`,
-    ),
-  ];
-  if (warnings.length)
-    console.warn(labelFindings(rulesPath, warnings.join("\n")));
+  for (const { message } of metadata) warn(rulesPath, message);
+  for (const { location, message } of collectFrrSubsetForceOrderWarnings(
+    document,
+  )) {
+    warn(rulesPath, `${location} — Reorder the rule groups. ${message}`);
+  }
+  for (const { location, message } of collectFrrUnusedSubsetWarnings(
+    document,
+  )) {
+    warn(
+      rulesPath,
+      `${location} — ${message} Add rules or remove the unused declaration.`,
+    );
+  }
 });

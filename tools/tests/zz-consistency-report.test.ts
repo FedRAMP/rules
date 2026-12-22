@@ -1,4 +1,4 @@
-import { rulesTest } from "./rules-test";
+import { rulesTest, RulesFailure } from "./rules-test";
 import { expect, test } from "bun:test";
 
 import {
@@ -8,6 +8,7 @@ import {
   collectAuditHistoryIssues,
   collectFrrSubsetApplicabilityAffectsIssues,
   collectFrrSubsetDeclarationIssues,
+  collectFrrSubsetIdentityIssues,
   collectFrrSubsetForceOrderWarnings,
   collectFrrUnusedSubsetWarnings,
   collectInlineRuleDisplayNameIssues,
@@ -22,7 +23,12 @@ rulesTest("consistency validation report", (document, _path, base) => {
 
   const failures = checks.filter(check => check.issues.length);
   if (failures.length) {
-    throw new Error(failures.map(check => formatConsistencyIssues(check.title, check.issues)).join("\n"));
+    throw new RulesFailure(
+      failures.flatMap(({ issues }) =>
+        issues.map((i) => i.summary ?? `${i.location} — ${i.message}`),
+      ),
+      failures.map(check => formatConsistencyIssues(check.title, check.issues)).join("\n"),
+    );
   }
 });
 
@@ -141,6 +147,134 @@ test("updated histories use the order defined outside the schema", () => {
         "updated history must be sorted newest-first; found 2026.11.02.01, 33.",
     },
   ]);
+});
+
+function subsetDocument(
+  id: string,
+  name: string,
+  description: string,
+  firstId = "NEW",
+) {
+  return {
+    FRR: {
+      ABC: {
+        info: {
+          subsets: {
+            [firstId]: {
+              name: "Review",
+              description: "Review records.",
+              applicability: { classes: ["B"] },
+            },
+          },
+        },
+        data: {},
+      },
+      DEF: {
+        info: {
+          "20x": {
+            subsets: {
+              [id]: { name, description, applicability: { classes: ["C"] } },
+            },
+          },
+        },
+        data: {},
+      },
+    },
+  } as unknown as RulesDocument;
+}
+
+test("FRR subset identities allow new triples and reuse with different applicability", () => {
+  for (const document of [
+    subsetDocument("NEW", "Review", "Review records."),
+    subsetDocument("OTH", "Audit", "Audit records."),
+  ]) {
+    expect(collectFrrSubsetIdentityIssues(document)).toEqual([]);
+  }
+});
+
+test("FRR subset IAS allows different descriptions but still requires a consistent name", () => {
+  const document = subsetDocument("IAS", "Review", "Audit records.", "IAS");
+  expect(collectFrrSubsetIdentityIssues(document)).toEqual([]);
+
+  document.FRR.ABC!.info.subsets!.IAS!.name = "Audit";
+  const issues = collectFrrSubsetIdentityIssues(document);
+  expect(issues).toHaveLength(1);
+  expect(issues[0]!.summary).toContain("Use the same name for IAS");
+  expect(issues[0]!.summary).toContain('Name (1/2) — "Audit"');
+  expect(issues[0]!.summary).toContain('Name (1/2) — "Review"');
+  expect(issues[0]!.summary).not.toContain("Description");
+  expect(issues[0]!.message).not.toContain("description");
+});
+
+test("FRR subset IAS can share a description with another ID but cannot share its name", () => {
+  const document = subsetDocument("IAS", "Audit", "Review records.");
+  expect(collectFrrSubsetIdentityIssues(document)).toEqual([]);
+
+  document.FRR.ABC!.info.subsets!.NEW!.name = "Audit";
+  const issues = collectFrrSubsetIdentityIssues(document);
+  expect(issues).toHaveLength(1);
+  expect(issues[0]!.message).toContain('subset name "Audit"');
+});
+
+test("FRR subset conflicts identify both declarations and the shared field", () => {
+  for (const [id, name, description, field] of [
+    ["NEW", "Audit", "Audit records.", "ID"],
+    ["NEW", "Audit", "Review records.", "ID"],
+    ["NEW", "Review", "Audit records.", "ID"],
+    ["OTH", "Review", "Audit records.", "name"],
+    ["OTH", "Audit", "Review records.", "description"],
+    ["OTH", "Review", "Review records.", "name"],
+  ] as const) {
+    const document = subsetDocument(id, name, description);
+    const issues = collectFrrSubsetIdentityIssues(document);
+    const conflict = issues.find((i) => i.message.includes(`subset ${field} `));
+    expect(conflict?.location).toBe("FRR.ABC.info.subsets.NEW");
+    expect(conflict?.message).toContain(`FRR.DEF.info.20x.subsets.${id}`);
+    expect(conflict?.summary).toContain("FRR.*.info.subsets.NEW (ABC)");
+    expect(conflict?.summary).toContain(`FRR.*.info.20x.subsets.${id} (DEF)`);
+  }
+});
+
+test("FRR subset summaries rank names and descriptions independently by frequency", () => {
+  const document = subsetDocument("NEW", "Audit", "Audit records.");
+  document.FRR.GHI = structuredClone(document.FRR.ABC!);
+  const subset = document.FRR.GHI.info.subsets!.NEW!;
+  subset.name = "Audit";
+
+  const issues = collectFrrSubsetIdentityIssues(document);
+  expect(issues).toHaveLength(1);
+  expect(issues[0]!.summary).toBe(
+    `Use the same name and description for NEW or assign distinct IDs.
+Name (2/3) — "Audit"
+  FRR.*.info.20x.subsets.NEW (DEF)
+  FRR.*.info.subsets.NEW (GHI)
+Name (1/3) — "Review"
+  FRR.*.info.subsets.NEW (ABC)
+Description (2/3) — "Review records."
+  FRR.*.info.subsets.NEW (ABC, GHI)
+Description (1/3) — "Audit records."
+  FRR.*.info.20x.subsets.NEW (DEF)`,
+  );
+});
+
+test("FRR subset lookups include all declarations and respect local data scope", () => {
+  const document = subsetDocument("OTH", "Audit", "Audit records.");
+  const section = document.FRR.DEF!;
+  const subsets = { XYZ: { name: "Audit", description: "Different." } };
+  Object.assign(section.info, { rev5: { subsets }, "A-130": { subsets } });
+  section.data.all = { NEW: {} };
+  const issues = collectFrrSubsetIdentityIssues(document);
+  expect(issues).toHaveLength(1);
+  expect(issues[0]!.message).toContain("FRR.DEF.info.rev5.subsets.XYZ");
+  expect(issues[0]!.message).toContain("FRR.DEF.info.A-130.subsets.XYZ");
+  expect(issues[0]!.summary).toContain(
+    `ID (2/3) — "XYZ"
+  FRR.*.info.rev5.subsets.XYZ (DEF)
+  FRR.*.info.A-130.subsets.XYZ (DEF)`,
+  );
+  expect(collectFrrSubsetDeclarationIssues(document)[0]?.location).toBe(
+    "FRR.DEF.data.all.NEW",
+  );
 });
 
 test("FRR subset declarations include certification-specific info subsets", () => {

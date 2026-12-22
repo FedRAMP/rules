@@ -53,7 +53,7 @@ export interface EffectiveDates {
   obtain: string;
   maintain: string;
   optional_adoption?: string;
-  grace: { default: string; until_next_assessment: boolean };
+  grace: { default: string; until_next_assessment: boolean; expires?: string };
 }
 
 export interface EffectiveEntry {

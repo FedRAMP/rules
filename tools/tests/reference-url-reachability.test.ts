@@ -11,7 +11,7 @@ import {
 } from "../src/reference-urls";
 import { loadRulesDocument } from "../src/rules";
 
-import { rulesFiles } from "./rules-test";
+import { rulesFiles, warn } from "./rules-test";
 
 // Inspect one combined tree so identical URLs share one request and cache.
 const readErrors: string[] = [];
@@ -48,14 +48,14 @@ const requestTimeoutMs = 10_000;
     const issues = await collectReferenceUrlIssues(rulesDocument, {
       timeoutMs: requestTimeoutMs,
     });
-    if (issues.length > 0) {
-      console.warn(
-        issues
-          .map((issue) => {
-            const location = issue.location.replace(".json.", ".json: ");
-            return `${location}: ${issue.message.replace(/\n\s*/g, " ")}`;
-          })
-          .join("\n"),
+    for (const { location, message } of issues) {
+      const file = rulesFiles
+        .map((path) => basename(path))
+        .find((name) => location.startsWith(name + "."));
+      const field = file ? location.slice(file.length + 1) : location;
+      warn(
+        file ?? "References",
+        `${field} — Verify ${message.replace(/\n\s*/g, " ")}`,
       );
     }
     if (readErrors.length) throw new Error(readErrors.join("\n"));

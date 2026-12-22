@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "bun run --silent typecheck && bun run --silent test",
+    "check": "bun run --silent test.ts --check",
     "test": "bun run --silent test.ts",
     "typecheck": "tsc --noEmit",
     "fix": "bun run fix.ts",

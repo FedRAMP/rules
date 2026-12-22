@@ -1,4 +1,4 @@
-import { rulesTest } from "./rules-test";
+import { rulesTest, RulesFailure } from "./rules-test";
 import { expect, test } from "bun:test";
 
 import {
@@ -153,7 +153,9 @@ rulesTest("current artifact applicability keys match their containing data scope
   const expectedIssues = collectExpectedArtifactApplicabilityIssues(document);
 
   expect(sortIssues(issues)).toEqual(sortIssues(expectedIssues));
-  expect(issues).toEqual([]);
+  if (issues.length) throw new RulesFailure(
+    issues.map(({ location, message }) => `${location} — ${message}`),
+  );
 });
 
 test("artifact applicability permits keys based on every FRR data scope in the rules", () => {

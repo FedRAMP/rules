@@ -7,7 +7,7 @@ import { rulesTest } from "./rules-test";
 
 async function checkFormatting(path: string) {
   if (!(await check(await readFile(path, "utf8"), { filepath: path }))) {
-    throw new Error("File is not formatted with Prettier.");
+    throw new Error(`Format ${basename(path)} with Prettier.`);
   }
 }
 

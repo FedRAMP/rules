@@ -28,6 +28,7 @@ import type {
 export interface ConsistencyIssue {
   location: string;
   message: string;
+  summary?: string;
 }
 
 export interface ConsistencyCheck {
@@ -115,6 +116,10 @@ export function collectConsistencyChecks(
   base?: RulesDocument,
 ): ConsistencyCheck[] {
   return [
+    {
+      title: "FRR subset identities",
+      issues: collectFrrSubsetIdentityIssues(document),
+    },
     {
       title: "Rev5 control metadata",
       issues: collectControlMetadataIssues(document),
@@ -627,7 +632,7 @@ function collectFrrInfoSubsetEntries(
       }
     }
 
-    for (const certificationKey of ["20x", "rev5"] as const) {
+    for (const certificationKey of ["20x", "rev5", "A-130"] as const) {
       const certificationInfo = getRecordProperty(
         section.info,
         certificationKey,
@@ -646,7 +651,8 @@ function collectFrrInfoSubsetEntries(
           subsetKey,
           subset: subset as FrrSubsetDefinition,
           location: `FRR.${sectionKey}.info.${certificationKey}.subsets.${subsetKey}`,
-          dataScopeKeys: [certificationKey],
+          // A-130 has an info block but no corresponding data bucket.
+          dataScopeKeys: certificationKey === "A-130" ? [] : [certificationKey],
           section,
         });
       }
@@ -654,6 +660,74 @@ function collectFrrInfoSubsetEntries(
   }
 
   return entries;
+}
+
+export function collectFrrSubsetIdentityIssues(
+  document: RulesDocument,
+): ConsistencyIssue[] {
+  const entries = collectFrrInfoSubsetEntries(document).map(
+    ({ sectionKey, subsetKey, subset, location }) => ({
+      sectionKey,
+      id: subsetKey,
+      name: subset.name,
+      description: subset.description,
+      location,
+    }),
+  );
+  const issues: ConsistencyIssue[] = [];
+
+  const fields = ["id", "name", "description"] as const;
+  // IAS descriptions are specific to each ruleset and do not identify the subset.
+  const usesDescription = (entry: (typeof entries)[number]) => entry.id !== "IAS";
+  for (const field of fields) {
+    const candidates = field === "description" ? entries.filter(usesDescription) : entries;
+    const index = Map.groupBy(candidates, (entry) => entry[field]);
+    for (const [value, matches] of index) {
+      if (matches.length < 2) continue;
+      const first = matches[0]!;
+      const differences = fields.filter((key) => {
+        if (key === "description" && !matches.every(usesDescription)) return false;
+        return matches.some((entry) => entry[key] !== first[key]);
+      });
+      if (!differences.length) continue;
+      // The ID check already covers any differences within a single ID.
+      if (field !== "id" && !differences.includes("id")) continue;
+
+      const variants = Map.groupBy(matches, (entry) =>
+        differences.map((key) => `${key} ${JSON.stringify(entry[key])}`).join(", "),
+      );
+      const details = Array.from(variants, ([variant, declarations]) =>
+        `  - ${variant} at ${declarations.map((d) => d.location).join(", ")}`,
+      );
+      const fix = field === "id"
+        ? `Use the same ${differences.join(" and ")} for ${value} or assign distinct IDs.`
+        : `Use one ID or distinct ${field}s for ${[...new Set(matches.map((m) => m.id))].join(", ")}.\nShared ${field} — ${value}`;
+      const summary = [fix];
+      // Count each field separately so differing descriptions don't split a shared name.
+      for (const key of differences) {
+        const groups = Map.groupBy(matches, (entry) => entry[key]);
+        const label = { id: "ID", name: "Name", description: "Description" }[key];
+        for (const [text, declarations] of [...groups].sort(
+          ([, a], [, b]) => b.length - a.length,
+        )) {
+          summary.push(`${label} (${declarations.length}/${matches.length}) — ${JSON.stringify(text)}`);
+          const paths = Map.groupBy(declarations, (entry) =>
+            entry.location.replace(/^FRR\.[^.]+\./, "FRR.*."),
+          );
+          for (const [path, group] of paths) {
+            summary.push(`  ${path} (${group.map((m) => m.sectionKey).join(", ")})`);
+          }
+        }
+      }
+      issues.push({
+        location: first.location,
+        message: `Conflicting definitions for subset ${field === "id" ? "ID" : field} ${JSON.stringify(value)}.\n${details.join("\n")}`,
+        summary: summary.join("\n"),
+      });
+    }
+  }
+
+  return issues;
 }
 
 export function collectFrrClassVariantApplicabilityIssues(

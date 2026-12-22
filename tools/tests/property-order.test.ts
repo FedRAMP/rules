@@ -6,9 +6,7 @@ import {
   fixPropertyOrder,
   formatPropertyOrderReport,
 } from "../src/property-order";
-import { loadOrderConfig } from "../src/order-config";
 import { loadRulesDocument, loadSchemaDocument } from "../src/rules";
-import { requireStringEnum } from "../src/schema-metadata";
 import type { RulesDocument } from "../src/types";
 import { collectAutoFixPlan, applyAutoFixes } from "../src/fix";
 import { collectAuditHistoryIssues } from "../src/consistency";
@@ -24,22 +22,6 @@ rulesTest("each rules document follows the configured property order", (document
   }
 
   expect(issues).toEqual([]);
-});
-
-test("configured FRR subset order covers every schema-allowed subset", () => {
-  const subsetOrder = loadOrderConfig().objectKeys.find(
-    (rule) => rule.by === "explicit" && rule.paths.includes("FRR.*.data.*"),
-  );
-  if (!subsetOrder || subsetOrder.by !== "explicit") {
-    throw new Error("Order config is missing the explicit FRR subset order.");
-  }
-
-  const allowedSubsets = requireStringEnum(
-    loadSchemaDocument(),
-    "#/$defs/frr_data_subset_name",
-  );
-
-  expect([...subsetOrder.keys].sort()).toEqual([...allowedSubsets].sort());
 });
 
 test("order fixes detect and repair histories across FRD, FRR, KSI, and CTL without mutating the source", () => {
@@ -288,127 +270,31 @@ test("property order fixes alphabetize FRR and KSI primary objects", () => {
   expect(Object.keys(fixed.document.KSI)).toEqual(["CMT", "CNA", "MLA"]);
 });
 
-test("property order fixes use configured explicit order for FRR subsets and subset groups", () => {
-  const schema = {
-    type: "object",
-    properties: {
-      FRR: {
-        type: "object",
-        properties: {
-          ABC: {
-            type: "object",
-            properties: {
-              info: {
-                type: "object",
-                properties: {
-                  subsets: {
-                    type: "object",
-                    propertyNames: { $ref: "#/$defs/frr_info_subset_name" },
-                    additionalProperties: {
-                      $ref: "#/$defs/frr_subset_definition",
-                    },
-                  },
-                },
-              },
-              data: {
-                type: "object",
-                properties: {
-                  all: { $ref: "#/$defs/frr_requirements_map" },
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-    $defs: {
-      frr_data_subset_name: {
-        enum: ["FRP", "CSO", "CSX", "UTC"],
-      },
-      frr_info_subset_name: {
-        anyOf: [{ $ref: "#/$defs/frr_data_subset_name" }, { const: "IAL" }],
-      },
-      frr_subset_definition: {
-        type: "object",
-        properties: {
-          name: { type: "string" },
-          description: { type: "string" },
-        },
-      },
-      frr_requirements_map: {
-        type: "object",
-        propertyNames: { $ref: "#/$defs/frr_data_subset_name" },
-        additionalProperties: { $ref: "#/$defs/frr_requirements_subset_group" },
-      },
-      frr_requirements_subset_group: {
-        type: "object",
-        patternProperties: {
-          "^[A-Z]{3}-[A-Z]{3}-[A-Z0-9]{3}$": {
-            type: "object",
-            properties: {
-              name: { type: "string" },
-            },
-          },
-        },
-      },
-    },
-  };
-
+test("only FRP and CSO take priority over source order in FRR subsets", () => {
+  const schema = loadSchemaDocument();
   const document = {
     FRR: {
       ABC: {
         info: {
-          subsets: {
-            IAL: { name: "IAL", description: "Identity assurance level" },
-            CSX: { name: "CSX", description: "Customer experience" },
-            FRP: { name: "FRP", description: "FedRAMP prioritization" },
-            UTC: { name: "UTC", description: "Timing" },
-          },
+          subsets: { ZZZ: {}, CSO: {}, CSX: {}, FRP: {}, AAA: {} },
+          "20x": { subsets: { ZZZ: {}, CSX: {}, AAA: {} } },
         },
         data: {
-          all: {
-            UTC: {
-              "ABC-UTC-001": { name: "UTC rule" },
-            },
-            FRP: {
-              "ABC-FRP-001": { name: "FRP rule" },
-            },
-            CSX: {
-              "ABC-CSX-001": { name: "CSX rule" },
-            },
-          },
+          all: { AAA: {}, CSO: {}, ZZZ: {}, FRP: {}, AGP: {} },
+          "20x": { ZZZ: {}, CSO: {}, AAA: {} },
         },
       },
     },
   } as unknown as RulesDocument;
 
-  const checkIssues = collectPropertyOrderIssues(document, schema);
-  expect(checkIssues).toEqual([
-    {
-      path: "FRR.ABC.info.subsets",
-      actualOrder: ["IAL", "CSX", "FRP", "UTC"],
-      expectedOrder: ["FRP", "CSX", "IAL", "UTC"],
-    },
-    {
-      path: "FRR.ABC.data.all",
-      actualOrder: ["UTC", "FRP", "CSX"],
-      expectedOrder: ["FRP", "CSX", "UTC"],
-    },
-  ]);
-
   const fixed = fixPropertyOrder(document, schema);
-  expect(fixed.fixedCount).toBe(2);
-  expect(Object.keys(fixed.document.FRR.ABC!.info.subsets as object)).toEqual([
-    "FRP",
-    "CSX",
-    "IAL",
-    "UTC",
-  ]);
-  expect(Object.keys(fixed.document.FRR.ABC!.data.all!)).toEqual([
-    "FRP",
-    "CSX",
-    "UTC",
-  ]);
+  expect(fixed.fixedCount).toBe(3);
+  const { info, data } = fixed.document.FRR.ABC!;
+  expect(Object.keys(info.subsets!)).toEqual(["FRP", "CSO", "ZZZ", "CSX", "AAA"]);
+  expect(Object.keys(info["20x"]!.subsets!)).toEqual(["ZZZ", "CSX", "AAA"]);
+  expect(Object.keys(data.all!)).toEqual(["FRP", "CSO", "AAA", "ZZZ", "AGP"]);
+  expect(Object.keys(data["20x"]!)).toEqual(["CSO", "ZZZ", "AAA"]);
+  expect(collectPropertyOrderIssues(fixed.document, schema)).toEqual([]);
 });
 
 test("property order fixes follow schema order for referenced data containers", () => {

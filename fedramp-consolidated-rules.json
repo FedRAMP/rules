@@ -1221,7 +1221,7 @@
         "subsets": {
           "FRP": {
             "name": "FedRAMP Responsibilities",
-            "description": "These rules apply to FedRAMP when communicating with cloud service providers.",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -1231,7 +1231,7 @@
           },
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers with any type of FedRAMP Certification.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -2029,7 +2029,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           }
@@ -2472,7 +2473,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers for FedRAMP Certifications of any type.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -2511,7 +2512,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           }
@@ -3073,8 +3075,8 @@
         "tag": "boundary",
         "subsets": {
           "CSO": {
-            "name": "Cloud Service Provider Responsibilities",
-            "description": "These rules apply to providers for FedRAMP Certifications.",
+            "name": "General Provider Responsibilities",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -3093,7 +3095,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           }
@@ -3218,7 +3221,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers for FedRAMP Certifications of any type.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -3237,7 +3240,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -3264,7 +3268,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-07-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -3511,6 +3516,171 @@
         }
       }
     },
+    "ECR": {
+      "info": {
+        "name": "Enforcing Consolidated Rules",
+        "short_name": "ECR",
+        "web_name": "enforcing-consolidated-rules",
+        "purpose": "This ruleset establishes enforcement expectations and mechanisms for the FedRAMP Consolidated Rules.",
+        "status": "stable",
+        "tag": "core",
+        "subsets": {
+          "OFC": {
+            "name": "Obtaining FedRAMP Certification",
+            "description": "These rules apply to providers obtaining a new FedRAMP 20x or Rev5 Certification under the FedRAMP Consolidated Rules.",
+            "applicability": {
+              "types": ["20x", "Rev5"],
+              "paths": ["Program", "Agency"],
+              "classes": ["A", "B", "C", "D"],
+              "affects": ["Providers"]
+            }
+          },
+          "MFC": {
+            "name": "Maintaining FedRAMP Certification",
+            "description": "These rules apply to providers maintaining an existing FedRAMP 20x or Rev5 Certification under the FedRAMP Consolidated Rules.",
+            "applicability": {
+              "types": ["20x", "Rev5"],
+              "paths": ["Program", "Agency"],
+              "classes": ["A", "B", "C", "D"],
+              "affects": ["Providers"]
+            }
+          },
+          "ORF": {
+            "name": "Obtaining Rev5 FedRAMP Certification Before Closing",
+            "description": "These rules also apply to providers obtaining a new FedRAMP Rev5 Certification before applications close under the FedRAMP Consolidated Rules.",
+            "applicability": {
+              "types": ["Rev5"],
+              "paths": ["Program", "Agency"],
+              "classes": ["B", "C", "D"],
+              "affects": ["Providers"]
+            }
+          }
+        },
+        "20x": {
+          "effective": {
+            "is": "required",
+            "current_status": "Consolidated Rules for 2026",
+            "date": {
+              "obtain": "2026-07-04",
+              "maintain": "2027-01-01",
+              "optional_adoption": "2026-07-04",
+              "grace": {
+                "default": "2027-01-01",
+                "until_next_assessment": false
+              }
+            }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "is": "required",
+            "current_status": "Consolidated Rules for 2026",
+            "date": {
+              "obtain": "2027-01-01",
+              "maintain": "2027-01-01",
+              "optional_adoption": "2026-07-04",
+              "grace": {
+                "default": "2027-01-01",
+                "until_next_assessment": false
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "all": {
+          "OFC": {
+            "ECR-OFC-FRO": {
+              "name": "Follow Rules to Obtain FedRAMP Certification",
+              "statement": "Providers MUST follow applicable FedRAMP Rules to obtain a new FedRAMP Certification, based on the effective obtain dates for each rule.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "terms": [],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            }
+          },
+          "MFC": {
+            "ECR-MFC-FMO": {
+              "name": "Follow Rules to Maintain FedRAMP Certification",
+              "statement": "Providers MUST follow applicable FedRAMP Rules to maintain an existing FedRAMP Certification, based on the effective maintain dates for each rule.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "terms": [],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-MFC-PIG": {
+              "name": "Partial Implementation Grace Period",
+              "statement": "Providers MAY partially address applicable FedRAMP Rules during the grace period if they supply a corrective action plan to fully address the rules by the end of the grace period.",
+              "force": "MAY",
+              "affects": ["Providers"],
+              "terms": [],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            }
+          },
+          "ORF": {
+            "ECR-ORF-DED": {
+              "name": "Final Deadline for Rev5 Applications",
+              "statement": "Providers MUST apply to obtain a new FedRAMP Rev5 Certification by 2pm Eastern on June 11, 2027; applications after this deadline will not be accepted by FedRAMP without a Late Application Exemption.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "terms": [],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-ORF-PIG": {
+              "name": "Partial Implementation Grace Period for Rev5 Applications",
+              "statement": "Providers MAY partially address a small number of applicable FedRAMP Rules if they supply an assurance improvement plan to fully address the rules by August 27, 2027.",
+              "notes": [
+                "This grace period is intended for providers who were stuck in a change freeze during an agency-mandated review period and need additional time to comply with certain FedRAMP Rules.",
+                "Small is unspecified; be reasonable and FedRAMP will be reasonable."
+              ],
+              "force": "MAY",
+              "affects": ["Providers"],
+              "terms": [],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-ORF-LAR": {
+              "name": "Late Application Request for Rev5",
+              "statement": "Providers MAY request an exemption to apply for a FedRAMP Rev5 Certification after the final deadline by submitting a Late Application Request form before 2pm Eastern on May 21, 2027; FedRAMP will consider these requests on a case-by-case basis based on urgent agency need for the offering.",
+              "note": "Do not expect FedRAMP to grant a Late Application Exemption for Rev5 applications without a compelling agency need and minimal additional delay.",
+              "force": "MAY",
+              "affects": ["Providers"],
+              "terms": [],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
     "FRC": {
       "info": {
         "name": "FedRAMP Certification",
@@ -3522,7 +3692,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to cloud service providers obtaining and maintaining any FedRAMP Certification.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -3581,7 +3751,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -3608,7 +3779,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -5194,7 +5366,7 @@
         "subsets": {
           "FRP": {
             "name": "FedRAMP Responsibilities",
-            "description": "These rules apply to FedRAMP.",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -5204,7 +5376,7 @@
           },
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers with FedRAMP Certifications of any type.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -5284,7 +5456,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           }
@@ -6184,7 +6357,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to cloud service providers obtaining and maintaining any FedRAMP Certification.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -6193,8 +6366,8 @@
             }
           },
           "IAS": {
-            "name": "General Independent Assessor Responsibilities",
-            "description": "These rules apply to independent assessment services supporting all FedRAMP Certification types.",
+            "name": "General Assessor Responsibilities",
+            "description": "These rules apply to independent assessment services supporting FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -6213,7 +6386,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -6240,7 +6414,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -6911,7 +7086,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers for any type of FedRAMP Certification.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -6930,7 +7105,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           }
@@ -6945,7 +7121,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           }
@@ -7160,7 +7337,7 @@
         "subsets": {
           "FRP": {
             "name": "FedRAMP Responsibilities",
-            "description": "These rules apply to FedRAMP activities related to the FedRAMP Marketplace.",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -7170,7 +7347,7 @@
           },
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers seeking a listing in the FedRAMP Marketplace.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -7627,7 +7804,7 @@
         "subsets": {
           "FRP": {
             "name": "FedRAMP Responsibilities",
-            "description": "These rules apply to FedRAMP when evaluating independent assessment services for initial or ongoing FedRAMP Recognition.",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
             "applicability": {
               "types": [],
               "paths": [],
@@ -7636,7 +7813,7 @@
             }
           },
           "IAS": {
-            "name": "General Independent Assessor Responsibilities",
+            "name": "General Assessor Responsibilities",
             "description": "These rules apply to independent assessment services seeking to obtain or maintain FedRAMP Recognition.",
             "applicability": {
               "types": [],
@@ -7948,7 +8125,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers with FedRAMP Certifications of any type.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -8185,7 +8362,7 @@
         "subsets": {
           "FRP": {
             "name": "FedRAMP Responsibilities",
-            "description": "These rules apply to FedRAMP.",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -8195,7 +8372,7 @@
           },
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers with FedRAMP Certifications of any type.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -8244,7 +8421,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           }
@@ -8807,7 +8985,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to providers for FedRAMP Certifications of any type.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -8826,7 +9004,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -8853,7 +9032,8 @@
               "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-08-01",
-                "until_next_assessment": true
+                "until_next_assessment": true,
+                "expires": "2028-02-01"
               }
             }
           },
@@ -9106,7 +9286,7 @@
         "subsets": {
           "CSO": {
             "name": "General Provider Responsibilities",
-            "description": "These rules apply to all providers with FedRAMP Certifications of any type.",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],
@@ -9955,7 +10135,7 @@
         "subsets": {
           "FRP": {
             "name": "FedRAMP Responsibilities",
-            "description": "These rules apply to FedRAMP when setting expectations for specific cloud service providers.",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
             "applicability": {
               "types": ["20x", "Rev5"],
               "paths": ["Program", "Agency"],

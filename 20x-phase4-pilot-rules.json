@@ -552,7 +552,7 @@
             },
             "CLD": {
               "name": "20x Class D-Specific Provider Responsibilities",
-              "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
+              "description": "These rules apply to providers for FedRAMP 20x Class D Certifications in the Phase 4 Pilot.",
               "applicability": {
                 "types": ["20x"],
                 "paths": ["Program"],

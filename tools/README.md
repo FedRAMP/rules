@@ -31,7 +31,7 @@ dynamic object keys and array items.
 
 | Area                                       | Implementation                                                                                               |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Test runner and final reports              | [test.ts](test.ts)                                                                                           |
+| Test runner and final reports              | [test.ts](test.ts), [check-summary.ts](src/check-summary.ts)                                                 |
 | Fix CLI and shared planning/application    | [fix.ts](fix.ts), [src/fix.ts](src/fix.ts)                                                                   |
 | Paths and document loading/cloning/writing | [src/config.ts](src/config.ts), [src/rules.ts](src/rules.ts)                                                 |
 | FRR/KSI class resolution | [src/class-content.ts](src/class-content.ts) |
@@ -107,7 +107,26 @@ applicability, effective dates, normative force, terms, property and array
 ordering, artifact applicability, update history, text hygiene, class variants,
 controlled vocabulary, cross-references, CTL/source agreement, and fix behavior.
 
+After Bun prints the totals, `bun run check` and `bun run test` group findings
+by file under **Errors to fix** and **Warnings to review**. One failed test
+can report several findings. Warnings alone leave the exit code at zero.
+If typechecking fails, `bun run check` lists the compiler diagnostics by file
+and stops before the tests. A clean run ends with Bun's totals.
+
 Each data check reports one result across both rules files. The consolidated rules resolve references against their own entries. Phase 4 references and terms also resolve against consolidated entries, with Phase 4 taking precedence for the same ID. Schema, formatting, and ordering checks inspect the entries stored in each file. Each finding starts with the filename. Both files use the consolidated schema. CTL/source mismatches fail the check. Metadata freshness, unused subsets, subset force ordering, and URL reachability produce advisory warnings.
+
+Within each rules file, the consistency check indexes common and framework-specific
+FRR subset declarations by ID, name, and description. Reusing any one of these
+values requires an exact match on the other two, with one exception. The check
+ignores `IAS` descriptions so each ruleset can describe its own scope. The
+`IAS` name must still match across rulesets. Applicability can vary by ruleset.
+A data bucket still needs a declaration in the same ruleset and scope.
+
+To add a subset, choose a new three-letter uppercase ID, name, and description.
+IDs ending in `X` retain the 20x Program restriction. No schema or ordering
+configuration edit is needed. In declarations and data buckets, [ordering](order-config.json)
+places `FRP` first and `CSO` next when present. All other subsets keep their
+relative order in the source.
 
 Rule ID checks and fixes skip `updated` history so comments can cite renamed or retired FRR and KSI IDs. Schema and history checks still apply.
 

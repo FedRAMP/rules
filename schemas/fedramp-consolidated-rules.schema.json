@@ -277,46 +277,8 @@
       "enum": ["stable", "placeholder", "empty", "pilot"]
     },
     "frr_data_subset_name": {
-      "enum": [
-        "FRP",
-        "AGP",
-        "AGC",
-        "CSO",
-        "CSF",
-        "CSX",
-        "CSL",
-        "AFR",
-        "IAF",
-        "IAS",
-        "IAX",
-        "IAL",
-        "AGM",
-        "ADP",
-        "BST",
-        "CAS",
-        "ENH",
-        "EVA",
-        "OCR",
-        "IIP",
-        "QTR",
-        "RPT",
-        "RTR",
-        "TFR",
-        "TRC",
-        "TRF",
-        "UTC",
-        "CLA",
-        "FRA",
-        "CLD",
-        "APP",
-        "APS",
-        "USE",
-        "SPN",
-        "CCL"
-      ]
-    },
-    "frr_info_subset_name": {
-      "anyOf": [{ "$ref": "#/$defs/frr_data_subset_name" }]
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
     },
     "frr_subset_definition": {
       "type": "object",
@@ -358,7 +320,7 @@
     },
     "frr_info_subsets": {
       "type": "object",
-      "propertyNames": { "$ref": "#/$defs/frr_info_subset_name" },
+      "propertyNames": { "$ref": "#/$defs/frr_data_subset_name" },
       "patternProperties": {
         "X$": {
           "allOf": [
@@ -529,7 +491,8 @@
           "required": ["default", "until_next_assessment"],
           "properties": {
             "default": { "type": "string", "format": "date" },
-            "until_next_assessment": { "type": "boolean" }
+            "until_next_assessment": { "type": "boolean" },
+            "expires": { "type": "string", "format": "date" }
           },
           "additionalProperties": false
         }
