@@ -131,6 +131,24 @@ test("the dataset requires a baseline and an exactly two-digit version string", 
   expect(validate({ ...document, info: { ...info, meta: { ...meta, baseline: "" } } })).toBe(false);
 });
 
+test("updated entries optionally accept a two-digit version string", () => {
+  const document = minimalRulesDocument();
+  const entry = { date: "2026-01-01", comment: "Added definition." };
+  document.FRD.data.all["FRD-ABC"] = {
+    term: "Example",
+    definition: "An example.",
+    alts: [],
+    updated: [entry],
+  };
+  expect(validateSchema(document).valid).toBe(true);
+  Object.assign(entry, { version: "34" });
+  expect(validateSchema(document).valid).toBe(true);
+  for (const version of ["1", "100", "CR26.v34", "ab", 34]) {
+    Object.assign(entry, { version });
+    expect(validateSchema(document).valid).toBe(false);
+  }
+});
+
 rulesTest("each rules document matches the configured schema", (document) => {
   const result = validateSchema(document);
 

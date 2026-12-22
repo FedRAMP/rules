@@ -32,6 +32,7 @@ export interface UpdatedEntry {
   date: string;
   comment: string;
   issue?: string;
+  version?: string;
 }
 
 export interface DefinitionEntry {
