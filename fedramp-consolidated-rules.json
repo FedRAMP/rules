@@ -2145,7 +2145,8 @@
               "updated": [
                 {
                   "date": "2027-01-05",
-                  "comment": "Renamed from Report Availability to Ongoing Certification Report Availability for clarity."
+                  "comment": "Renamed from Report Availability to Ongoing Certification Report Availability for clarity.",
+                  "version": "34"
                 },
                 {
                   "date": "2026-10-13",
@@ -3338,6 +3339,12 @@
               ],
               "updated": [
                 {
+                  "date": "2027-01-05",
+                  "comment": "Updated to reflect rename of CDS-CSO-PUB (Public Information) to MKT-CSO-PMI (Public Marketplace Information) and removal of CDS-CSO-SVC (Detailed Service List).",
+                  "issue": "https://github.com/FedRAMP/rules/issues/79",
+                  "version": "34"
+                },
+                {
                   "date": "2026-06-24",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
                 }
@@ -3353,14 +3360,22 @@
               },
               "following_information": [
                 "Name, title, and contact information of official that is responsible and accountable for the FedRAMP Certification Package",
-                "Version",
-                "Date and time of last update",
-                "Source of update"
+                "Version (of the CPO)",
+                "Date and time of last update (of the CPO)",
+                "Source of update (of the CPO)",
+                "FedRAMP Consolidated Rules info.meta.baseline used",
+                "FedRAMP Consolidated Rules info.version used"
               ],
               "force": "MUST",
               "affects": ["Providers"],
               "terms": ["Certification Package"],
               "updated": [
+                {
+                  "date": "2027-01-05",
+                  "comment": "Added info.meta.baseline and info.version of the FedRAMP Consolidated Rules used as required metadata, clarified that other attributes are for the CPO specifically.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/78",
+                  "version": "34"
+                },
                 {
                   "date": "2026-06-24",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -7322,7 +7337,8 @@
                 {
                   "date": "2027-01-05",
                   "comment": "Moved from CDS-CSO-PUB to Marketplace rules to clarify that this requirement is for FedRAMP Marketplace listing information and GRC tool information and should not be deferred until the CDS rules are required. Added details from former CDS-CSO-SVC (Detailed Service List), CCM-OCR-NRD (Next Report Date), and CCM-QTR-NRD (Next Quarterly Review Date) into the requirements so that those rules could be eliminated.",
-                  "issue": "https://github.com/FedRAMP/rules/issues/79"
+                  "issue": "https://github.com/FedRAMP/rules/issues/79",
+                  "version": "34"
                 },
                 {
                   "date": "2026-12-01",
@@ -8924,14 +8940,22 @@
               "name": "Security Decision Record Metadata",
               "statement": "Providers MUST also include the following basic metadata in their Security Decision Record:",
               "following_information": [
-                "Version",
-                "Date and time of last update",
-                "Source of update"
+                "Version (of the SDR)",
+                "Date and time of last update (of the SDR)",
+                "Source of update (of the SDR)",
+                "FedRAMP Consolidated Rules info.meta.baseline used",
+                "FedRAMP Consolidated Rules info.version used"
               ],
               "force": "MUST",
               "affects": ["Providers"],
               "terms": ["Security Decision Record (SDR)"],
               "updated": [
+                {
+                  "date": "2027-01-05",
+                  "comment": "Added info.meta.baseline and info.version of the FedRAMP Consolidated Rules used as required metadata, clarified that other attributes are for the SDR specifically.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/78",
+                  "version": "34"
+                },
                 {
                   "date": "2026-06-24",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
