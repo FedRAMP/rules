@@ -2,8 +2,8 @@
   "info": {
     "title": "FedRAMP Consolidated Rules for 2026",
     "description": "This datafile contains the Consolidated Rules for FedRAMP in structured machine-readable text. It includes definitions, requirements, recommendations, key security indicators, and control guidance. For more information about how to use this data, please check https://www.fedramp.gov/2026/sources.",
-    "version": "33",
-    "last_updated": "2026-12-03",
+    "version": "34",
+    "last_updated": "2027-01-05",
     "meta": {
       "generated": false,
       "baseline": "CR26",
@@ -1416,23 +1416,23 @@
                 {
                   "party": "FedRAMP",
                   "method": "update",
-                  "target": "CDS-CSO-PUB (Public Information)",
-                  "name": "CDS-CSO-PUB (Public Information)",
-                  "note": "FedRAMP will automatically update the FedRAMP Security Inbox using the information in CDS-CSO-PUB (Public Information) without any additional action needed by the provider."
+                  "target": "MKT-CSO-PMI (Public Marketplace Information)",
+                  "name": "MKT-CSO-PMI (Public Marketplace Information)",
+                  "note": "FedRAMP will automatically update the FedRAMP Security Inbox using the information in MKT-CSO-PMI (Public Marketplace Information) without any additional action needed by the provider."
                 },
                 {
                   "party": "FedRAMP",
                   "method": "form",
                   "target": "https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51829466938011",
                   "name": "[CSPs] Security Inbox Email Change - Significant Change Notification",
-                  "note": "This only applies if the FedRAMP Security Inbox is not publicly listed in CDS-CSO-PUB (Public Information)! Otherwise updating CDS-CSO-PUB (Public Information) is sufficient."
+                  "note": "This only applies if the FedRAMP Security Inbox is not publicly listed in MKT-CSO-PMI (Public Marketplace Information)! Otherwise updating MKT-CSO-PMI (Public Marketplace Information) is sufficient."
                 }
               ],
               "terms": ["FedRAMP Security Inbox"],
               "updated": [
                 {
                   "date": "2026-12-03",
-                  "comment": "Added notification method to clarify that providers who use their public security email do not need to notify FedRAMP separately from updating CDS-CSO-PUB Public Information.",
+                  "comment": "Added notification method to clarify that providers who use their public security email do not need to notify FedRAMP separately from updating MKT-CSO-PMI Public Information.",
                   "issue": "https://github.com/FedRAMP/rules/issues/63"
                 },
                 {
@@ -2089,7 +2089,7 @@
           },
           "OCR": {
             "CCM-OCR-AVL": {
-              "name": "Report Availability",
+              "name": "Ongoing Certification Report Availability",
               "statement": "Providers MUST supply an Ongoing Certification Report to all necessary parties every 3 months, covering the entire period since the previous summary, in a consistent format that is human readable; this report MUST include high-level summaries of at least the following information (if applicable):",
               "varies_by_class": {
                 "a": {
@@ -2144,6 +2144,10 @@
               ],
               "updated": [
                 {
+                  "date": "2027-01-05",
+                  "comment": "Renamed from Report Availability to Ongoing Certification Report Availability for clarity."
+                },
+                {
                   "date": "2026-10-13",
                   "comment": "Updated control mappings: added ca-7."
                 },
@@ -2151,29 +2155,6 @@
                   "date": "2026-09-13",
                   "comment": "Added (if applicable) to clarify that some of these items are not always required depending on the FedRAMP Certification Type or Class."
                 },
-                {
-                  "date": "2026-06-24",
-                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
-                }
-              ]
-            },
-            "CCM-OCR-NRD": {
-              "name": "Next Report Date",
-              "statement": "Providers MUST supply the target date for their next Ongoing Certification Report with other public FedRAMP Certification Data.",
-              "varies_by_class": {
-                "a": {
-                  "applicable": true
-                }
-              },
-              "force": "MUST",
-              "affects": ["Providers"],
-              "terms": [
-                "Certification Data",
-                "FedRAMP Certification Report",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)"
-              ],
-              "updated": [
                 {
                   "date": "2026-06-24",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -2348,19 +2329,6 @@
                 "all": ["URL to the registration page or calendar file."]
               },
               "terms": ["All Necessary Parties", "Quarterly Review"],
-              "updated": [
-                {
-                  "date": "2026-06-24",
-                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
-                }
-              ]
-            },
-            "CCM-QTR-NRD": {
-              "name": "Next Review Date",
-              "statement": "Providers MUST publicly supply the target date for their next Quarterly Review with other public FedRAMP Certification Data.",
-              "force": "MUST",
-              "affects": ["Providers"],
-              "terms": ["Certification Data", "Quarterly Review"],
               "updated": [
                 {
                   "date": "2026-06-24",
@@ -2574,151 +2542,6 @@
       "data": {
         "all": {
           "CSO": {
-            "CDS-CSO-PUB": {
-              "name": "Public Information",
-              "statement": "Providers MUST publicly share up-to-date information about the cloud service offering in both human-readable and JSON formats, including at least the following information that is available and applicable:",
-              "varies_by_class": {
-                "a": {
-                  "following_information": [
-                    "FedRAMP ID",
-                    "Service Model",
-                    "Deployment Model",
-                    "Business Category",
-                    "UEI Number",
-                    "Sales Contact Information",
-                    "Security Contact Information",
-                    "Product Website Link",
-                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
-                    "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
-                    "Overview of documentation supplied by the provider for the cloud service offering",
-                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
-                    "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))"
-                  ]
-                },
-                "b": {
-                  "following_information": [
-                    "FedRAMP ID",
-                    "Service Model",
-                    "Deployment Model",
-                    "Business Category",
-                    "UEI Number",
-                    "Sales Contact Information",
-                    "Security Contact Information",
-                    "Product Website Link",
-                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
-                    "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
-                    "Overview of documentation supplied by the provider for the cloud service offering",
-                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
-                    "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))",
-                    "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service"
-                  ]
-                },
-                "c": {
-                  "following_information": [
-                    "FedRAMP ID",
-                    "Service Model",
-                    "Deployment Model",
-                    "Business Category",
-                    "UEI Number",
-                    "Sales Contact Information",
-                    "Security Contact Information",
-                    "Product Website Link",
-                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
-                    "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
-                    "Overview of documentation supplied by the provider for the cloud service offering",
-                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
-                    "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))",
-                    "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service"
-                  ]
-                },
-                "d": {
-                  "following_information": [
-                    "FedRAMP ID",
-                    "Service Model",
-                    "Deployment Model",
-                    "Business Category",
-                    "UEI Number",
-                    "Sales Contact Information",
-                    "Security Contact Information",
-                    "Product Website Link",
-                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
-                    "Overall Service Description",
-                    "Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))",
-                    "Overview of documentation supplied by the provider for the cloud service offering",
-                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
-                    "Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))",
-                    "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service"
-                  ]
-                }
-              },
-              "notes": [
-                "Generally, this information should be available on a public webpage or publicly shared in a FedRAMP-compatible trust center.",
-                "The JSON data for this rule will be consumed by FedRAMP and agency GRC tools using automation with web-based tools. Do not expect FedRAMP or your customers to download this data directly, it should be accessible for common web frameworks. FedRAMP strongly recommends that application engineering experts be involved in making public JSON data and the related information available in a way that can work with web-based applications."
-              ],
-              "related": ["CDS-CSO-SVC", "CCM-OCR-NRD"],
-              "force": "MUST",
-              "affects": ["Providers"],
-              "artifacts": {
-                "all": [
-                  "URL to the human-readable data.",
-                  "URL to the machine-readable data."
-                ]
-              },
-              "schema": {
-                "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
-                "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
-              },
-              "terms": ["Cloud Service Offering", "Trust Center"],
-              "updated": [
-                {
-                  "date": "2026-12-01",
-                  "comment": "Added a Class A variant.",
-                  "issue": "https://github.com/FedRAMP/rules/issues/59"
-                },
-                {
-                  "date": "2026-10-05",
-                  "comment": "Clarified that logo link must be a viewable web image. Added note recommending the involvement of web-based application engineers."
-                },
-                {
-                  "date": "2026-06-24",
-                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
-                }
-              ]
-            },
-            "CDS-CSO-SVC": {
-              "name": "Public Service List",
-              "statement": "Providers MUST publicly share a detailed list of specific services and their security categories that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials; this list MUST be complete enough for a potential customer to determine which services are and are not included in the FedRAMP Minimum Assessment Scope without requesting access to underlying FedRAMP Certification Data.",
-              "force": "MUST",
-              "affects": ["Providers"],
-              "artifacts": {
-                "all": [
-                  "URL to the human-readable data.",
-                  "URL to the machine-readable data (if applicable)."
-                ]
-              },
-              "schema": {
-                "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
-                "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
-              },
-              "terms": [
-                "Certification Data",
-                "Cloud Service Offering",
-                "Minimum Assessment Scope",
-                "Security Category"
-              ],
-              "updated": [
-                {
-                  "date": "2026-06-24",
-                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
-                }
-              ]
-            },
             "CDS-CSO-FID": {
               "name": "Always Include FedRAMP ID",
               "statement": "Providers MUST always include the FedRAMP ID of the related cloud service offering in all FedRAMP Certification Data once assigned, including all reports, notifications, and other communication that results from FedRAMP rules.",
@@ -3464,8 +3287,7 @@
                 "a": {
                   "following_information": [
                     "Certification Package Overview: CPO-CSO-MTD (Certification Package Overview Metadata)",
-                    "Certification Data Sharing: CDS-CSO-PUB (Public Information)",
-                    "Certification Data Sharing: CDS-CSO-SVC (Public Service List)",
+                    "Certification Data Sharing: MKT-CSO-PMI (Public Marketplace Information)",
                     "Certification Data Sharing: CDS-CSO-IRP (Include Relevant Policies)",
                     "Minimum Assessment Scope: MAS-CSO-IIR (Identify Information Resources)"
                   ],
@@ -3474,8 +3296,7 @@
               },
               "following_information": [
                 "Certification Package Overview: CPO-CSO-MTD (Certification Package Overview Metadata)",
-                "Certification Data Sharing: CDS-CSO-PUB (Public Information)",
-                "Certification Data Sharing: CDS-CSO-SVC (Public Service List)",
+                "Certification Data Sharing: MKT-CSO-PMI (Public Marketplace Information)",
                 "Certification Data Sharing: CDS-CSO-IRP (Include Relevant Policies)",
                 "Minimum Assessment Scope: MAS-CSO-IIR (Identify Information Resources)",
                 "Minimum Assessment Scope: MAS-CSO-FLO (Information Flows and Security Categories)",
@@ -3489,8 +3310,7 @@
               ],
               "related": [
                 "CPO-CSO-MTD",
-                "CDS-CSO-PUB",
-                "CDS-CSO-SVC",
+                "MKT-CSO-PMI",
                 "MAS-CSO-IIR",
                 "MAS-CSO-FLO",
                 "MAS-CSO-TPR",
@@ -3820,7 +3640,7 @@
               "following_information": [
                 "Information about the Cloud Service Offering following CPO-CSO-OVR (Overview of the Cloud Service Offering)",
                 "A Security Decision Record (SDR) that includes all required information for each applicable FedRAMP Practice, following the applicable rules in the SDR Ruleset",
-                "A real or example Ongoing Certification Report following CCM-OCR-AVL (Report Availability)"
+                "A real or example Ongoing Certification Report following CCM-OCR-AVL (Ongoing Certification Report Availability)"
               ],
               "related": ["CPO-CSO-OVR", "CCM-OCR-AVL"],
               "force": "MUST",
@@ -3966,13 +3786,13 @@
               "name": "Marketplace Listing First",
               "statement": "Providers MUST be listed in the FedRAMP Marketplace before applying for FedRAMP Certification, including:",
               "following_information": [
-                "FedRAMP Marketplace: MKT-CSO-MLR (Marketplace Listing Requirements),",
+                "FedRAMP Marketplace: MKT-CSO-PMI (Public Marketplace Information),",
                 "FedRAMP Marketplace: MKT-CSO-PML (Provider Marketplace Listing Requests)",
                 "FedRAMP Marketplace: MKT-IIP-AGU (Agency Use Cases)",
                 "FedRAMP Marketplace: MKT-IIP-DCP (Demonstrating Continuous Progress)"
               ],
               "related": [
-                "MKT-CSO-MLR",
+                "MKT-CSO-PMI",
                 "MKT-CSO-PML",
                 "MKT-IIP-AGU",
                 "MKT-IIP-DCP"
@@ -7393,17 +7213,126 @@
             }
           },
           "CSO": {
-            "MKT-CSO-MLR": {
-              "name": "Marketplace Listing Requirements",
-              "statement": "Providers MUST address at least these FedRAMP rules to apply for a new FedRAMP Marketplace listing OR to request updates to an existing listing:",
-              "following_information": [
-                "Certification Data Sharing: CDS-CSO-PUB (Public Information)"
+            "MKT-CSO-PMI": {
+              "name": "Public Marketplace Information",
+              "statement": "Providers MUST publicly share up-to-date information about the cloud service offering, in both human-readable and JSON formats, to ensure FedRAMP and GRC tools have to up-to-date information about the offering and that folks can find that information easily from the provider directly. The expected information includes at least the following information that is available and applicable:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "FedRAMP ID (this will be assigned by FedRAMP)",
+                    "Service Model",
+                    "Deployment Model",
+                    "Business Category",
+                    "UEI Number (optional)",
+                    "Sales Contact Information",
+                    "Security Contact Information",
+                    "Product Website Link",
+                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
+                    "Overall Service Description",
+                    "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
+                    "Overview of documentation supplied by the provider for the cloud service offering",
+                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
+                    "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
+                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)"
+                  ]
+                },
+                "b": {
+                  "following_information": [
+                    "FedRAMP ID (this will be assigned by FedRAMP)",
+                    "Service Model",
+                    "Deployment Model",
+                    "Business Category",
+                    "UEI Number (optional)",
+                    "Sales Contact Information",
+                    "Security Contact Information",
+                    "Product Website Link",
+                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
+                    "Overall Service Description",
+                    "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
+                    "Overview of documentation supplied by the provider for the cloud service offering",
+                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
+                    "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
+                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                    "Link to Secure Configuration Guidance",
+                    "Current FedRAMP Recognized independent assessment service"
+                  ]
+                },
+                "c": {
+                  "following_information": [
+                    "FedRAMP ID (this will be assigned by FedRAMP)",
+                    "Service Model",
+                    "Deployment Model",
+                    "Business Category",
+                    "UEI Number (optional)",
+                    "Sales Contact Information",
+                    "Security Contact Information",
+                    "Product Website Link",
+                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
+                    "Overall Service Description",
+                    "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
+                    "Overview of documentation supplied by the provider for the cloud service offering",
+                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
+                    "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
+                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                    "Link to Secure Configuration Guidance",
+                    "Current FedRAMP Recognized independent assessment service"
+                  ]
+                },
+                "d": {
+                  "following_information": [
+                    "FedRAMP ID (this will be assigned by FedRAMP)",
+                    "Service Model",
+                    "Deployment Model",
+                    "Business Category",
+                    "UEI Number (optional)",
+                    "Sales Contact Information",
+                    "Security Contact Information",
+                    "Product Website Link",
+                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
+                    "Overall Service Description",
+                    "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
+                    "Overview of documentation supplied by the provider for the cloud service offering",
+                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
+                    "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
+                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                    "Link to Secure Configuration Guidance",
+                    "Current FedRAMP Recognized independent assessment service"
+                  ]
+                }
+              },
+              "notes": [
+                "Generally, this information should be available on a public webpage or publicly shared in a FedRAMP-compatible trust center.",
+                "The JSON data for this rule will be consumed by FedRAMP and agency GRC tools using automation with web-based tools. Do not expect FedRAMP or your customers to download this data directly, it should be accessible for common web frameworks. FedRAMP strongly recommends that application engineering experts be involved in making public JSON data and the related information available in a way that can work with web-based applications."
               ],
-              "related": ["CDS-CSO-PUB"],
+              "related": ["CCM-OCR-AVL", "CCM-QTR-MTG"],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Certification Data"],
+              "artifacts": {
+                "all": [
+                  "URL to the human-readable data.",
+                  "URL to the machine-readable data."
+                ]
+              },
+              "schema": {
+                "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
+                "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
+              },
+              "terms": ["Cloud Service Offering", "Trust Center"],
               "updated": [
+                {
+                  "date": "2027-01-05",
+                  "comment": "Moved from CDS-CSO-PUB to Marketplace rules to clarify that this requirement is for FedRAMP Marketplace listing information and GRC tool information and should not be deferred until the CDS rules are required. Added details from former CDS-CSO-SVC (Detailed Service List), CCM-OCR-NRD (Next Report Date), and CCM-QTR-NRD (Next Quarterly Review Date) into the requirements so that those rules could be eliminated.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/79"
+                },
+                {
+                  "date": "2026-12-01",
+                  "comment": "Added a Class A variant.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/59"
+                },
+                {
+                  "date": "2026-10-05",
+                  "comment": "Clarified that logo link must be a viewable web image. Added note recommending the involvement of web-based application engineers."
+                },
                 {
                   "date": "2026-06-24",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."

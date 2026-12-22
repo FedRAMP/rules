@@ -103,6 +103,7 @@ function processDataBlock(
       }
 
       for (const [key, value] of Object.entries(node)) {
+        if (key === "updated") continue;
         walk(value, key, nodePath ? `${nodePath}.${key}` : key);
       }
     } else if (Array.isArray(node)) {
@@ -150,6 +151,7 @@ export function fixIdAlignment(
     }
 
     for (const [key, value] of Object.entries(node)) {
+      if (key === "updated") continue;
       walk(value, nodePath ? `${nodePath}.${key}` : key);
     }
   };

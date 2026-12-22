@@ -1299,6 +1299,9 @@ export function collectCrossReferenceIssues(
   ]);
 
   walkJson(document, [], (value, path) => {
+    // Rename history can cite IDs that no longer exist.
+    if (path.includes("updated")) return;
+
     const location = formatPath(path);
 
     if (isRecord(value) && typeof value.reference_url_web_name === "string") {

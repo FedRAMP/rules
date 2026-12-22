@@ -109,6 +109,8 @@ controlled vocabulary, cross-references, CTL/source agreement, and fix behavior.
 
 Each data check reports one result across both rules files. The consolidated rules resolve references against their own entries. Phase 4 references and terms also resolve against consolidated entries, with Phase 4 taking precedence for the same ID. Schema, formatting, and ordering checks inspect the entries stored in each file. Each finding starts with the filename. Both files use the consolidated schema. CTL/source mismatches fail the check. Metadata freshness, unused subsets, subset force ordering, and URL reachability produce advisory warnings.
 
+Rule ID checks and fixes skip `updated` history so comments can cite renamed or retired FRR and KSI IDs. Schema and history checks still apply.
+
 The live check follows links in `reference_url`, legacy `referenceurl`, and HTTP(S) notification targets. It skips email addresses, schema URLs, and links embedded in prose. It deduplicates URLs, follows redirects, and tries GET after an unsuccessful HEAD response. A failed connection leaves reachability unverified.
 
 The full suite reuses a completed check for one hour when the URL set is unchanged, including runs with warnings. Run `bun run test:reference-urls` for a fresh check. Unit tests in `tests/reference-urls.test.ts` use mocked responses.

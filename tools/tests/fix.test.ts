@@ -1,6 +1,7 @@
 import { rulesTest } from "./rules-test";
 import { expect, test } from "bun:test";
 
+import { collectCrossReferenceIssues } from "../src/consistency";
 import {
   applyAutoFixes,
   applyDisplayNamesFix,
@@ -270,6 +271,53 @@ test("auto-fix applies ID, term, related, subset-affects, and property-order fix
     "terms",
     "updated",
   ]);
+});
+
+test("rule ID checks and fixes preserve historical references in updated", () => {
+  const updated = [
+    {
+      date: "2026-04-12",
+      comment: "Replaced ABC-CSO-OLD with ABC-CSO-NEW and retired KSI-TST-OLD.",
+    },
+  ];
+  const document = {
+    info: { last_updated: "2026-04-12" },
+    FRD: { data: {} },
+    FRR: {
+      ABC: {
+        info: {},
+        data: {
+          all: {
+            CSO: {
+              "ABC-CSO-NEW": { name: "New rule" },
+              "ABC-CSO-TST": {
+                name: "Test rule",
+                statement: "See ABC-CSO-OLD.",
+                updated: structuredClone(updated),
+              },
+            },
+          },
+        },
+      },
+    },
+    KSI: {},
+  } as unknown as RulesDocument;
+
+  expect(collectCrossReferenceIssues(document)).toEqual([
+    {
+      location: "FRR.ABC.data.all.CSO.ABC-CSO-TST.statement",
+      message: "referenced FRR requirement ID ABC-CSO-OLD does not exist.",
+    },
+  ]);
+
+  const source = document.FRR.ABC!.data.all!.CSO!["ABC-CSO-TST"]!;
+  source.statement = "See ABC-CSO-NEW.";
+  const fixed = applyAutoFixes(document, loadSchemaDocument()).document;
+  const rule = fixed.FRR.ABC!.data.all!.CSO!["ABC-CSO-TST"]!;
+  expect(rule.statement).toBe("See ABC-CSO-NEW (New rule).");
+  expect(rule.related).toEqual(["ABC-CSO-NEW"]);
+  expect(rule.updated).toEqual(updated);
+  expect(collectCrossReferenceIssues(fixed)).toEqual([]);
 });
 
 test("subset-affects fix synchronizes FRR subset applicability affects", () => {
