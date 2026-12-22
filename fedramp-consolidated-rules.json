@@ -7570,7 +7570,7 @@
               "statement": "Providers MUST advance from the Initial Implementation Phase within 2 years of initial listing, either by applying for a FedRAMP Certification or scheduling an Initial FedRAMP Assessment.",
               "note": "Implementation for this rule only requires an acknowledgement that the provider is aware of the 2-year limit on Initial Implementation Phase listing.",
               "corrective_actions": [
-                "If a provider fails to schedule an assessment for a FedRAMP Certification Class B, C, or D within 2 years of initial listing in the Initial Implementation Phase, FedRAMP will remove their listing from the Marketplace until they provide evidence of a scheduled assessment."
+                "If a provider fails to apply for FedRAMP Certification or schedule an assessment for a FedRAMP Certification Class B, C, or D within 2 years of initial listing in the Initial Implementation Phase, FedRAMP will remove their listing from the Marketplace until they apply or provide evidence of a scheduled assessment."
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -7578,6 +7578,11 @@
               "timeframe_num": 2,
               "terms": ["Initial FedRAMP Assessment"],
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Clarified administrative action applies two years after FedRAMP Certification.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/75"
+                },
                 {
                   "version": "33",
                   "comment": "Reworded and added a note to clarify that the assessment doesn't have to be scheduled at the time of application.",
