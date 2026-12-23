@@ -224,7 +224,7 @@ function reconcile(findings: Finding[]) {
       )
       .map((f) => key(f)),
   );
-  const blank = new Set(findings.filter((f) => f.code === "blank-string").map((f) => key(f)));
+  const blank = new Map<string, Finding>();
   const malformed = new Set(
     findings
       .filter(
@@ -241,10 +241,14 @@ function reconcile(findings: Finding[]) {
         ),
       ),
   );
-  const missing = new Set<string>();
+  const missing = new Map<string, Finding>();
   const constants = new Map<string, Finding>();
   const audiences = new Map<string, Finding>();
-  const misplaced = new Set<string>();
+  const misplaced = new Map<string, Finding>();
+  function group(owner: Finding, schema: Finding) {
+    (owner.schemaErrors ??= []).push(schema);
+    return false;
+  }
   for (const f of findings) {
     if (
       f.checkId === "schema.validate" &&
@@ -252,11 +256,14 @@ function reconcile(findings: Finding[]) {
         (f.code === "minItems" && f.at.pointer.endsWith("/affects")))
     )
       audiences.set(key(f), f);
-    if (f.code === "missing-content")
-      missing.add(key(f, f.at.pointer.split("/varies_by_class/")[0]));
+    if (f.code === "blank-string") blank.set(key(f), f);
+    if (f.code === "missing-content") {
+      const record = key(f, f.at.pointer.split("/varies_by_class/")[0]);
+      if (!missing.has(record)) missing.set(record, f);
+    }
     if (f.checkId === "schema.validate" && f.code === "const") constants.set(key(f), f);
     if (f.checkId === "fedramp.id-placement" && f.at.pointer.startsWith("/KSI/") && f.recordId)
-      misplaced.add(key(f));
+      misplaced.set(key(f), f);
   }
   return findings.filter((f) => {
     if (f.code === "missing-audience") {
@@ -270,13 +277,14 @@ function reconcile(findings: Finding[]) {
     }
     if (f.code === "unorderable-version" && invalidVersions.has(key(f))) return false;
     if (f.code === "timeframe-mismatch" && malformed.has(key(f))) return false;
+    const empty = blank.get(key(f));
     if (
-      blank.has(key(f)) &&
+      empty &&
       ["minLength", "missing-keyword", "format", "pattern", "enum", "anyOf", "const"].includes(
         f.code,
       )
     )
-      return false;
+      return f.checkId === "schema.validate" ? group(empty, f) : false;
     if (
       f.code === "ambiguous-definition" &&
       duplicateTitles.has(JSON.stringify([f.at, ...(f.related ?? [])]))
@@ -284,16 +292,17 @@ function reconcile(findings: Finding[]) {
       return false;
     // 6D already reports a wrong KSI prefix, including any occupied target.
     // Keep the schema finding if correcting just the prefix still fails.
+    const placement = misplaced.get(key(f));
     if (
       f.checkId === "schema.validate" &&
       f.code === "pattern" &&
-      misplaced.has(key(f)) &&
+      placement &&
       typeof f.actual === "string" &&
       object(f.expected) &&
       typeof f.expected.pattern === "string" &&
       new RegExp(f.expected.pattern, "u").test(f.actual.replace(/^[^-]+-/, "KSI-"))
     )
-      return false;
+      return group(placement, f);
     // 7D's schema constraint can already require exactly the local type.
     if (f.code === "framework-mismatch") {
       const schema = constants.get(key(f));
@@ -309,10 +318,11 @@ function reconcile(findings: Finding[]) {
       }
     }
     // Prefer the exact missing classes to the common/override alternatives.
-    return !(
+    const content = missing.get(key(f));
+    if (
       f.checkId === "schema.validate" &&
       f.code === "anyOf" &&
-      missing.has(key(f)) &&
+      content &&
       Array.isArray(f.expected) &&
       f.expected.some((branch) =>
         ["/statement", "/force", "/statement and /force"].includes(branch),
@@ -320,7 +330,9 @@ function reconcile(findings: Finding[]) {
       f.expected.some(
         (branch) => typeof branch === "string" && branch.startsWith("/varies_by_class"),
       )
-    );
+    )
+      return group(content, f);
+    return true;
   });
 }
 

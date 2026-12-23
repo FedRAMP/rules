@@ -129,10 +129,26 @@ async function install(root: string) {
 
 // Independent oracle. Change just the quoted key, preserving all offsets and
 // values, including any occurrences of the same ID in prose or history.
-function edit(text: string, sourceId: string) {
+function edit(
+  text: string,
+  sourceId: string,
+  otherSources: unknown[],
+  findings: RunResult["findings"],
+) {
   type Groups = Record<string, Record<string, { name?: string }>>;
   const document: { FRR: Record<string, { data: Record<string, Groups> }> } = JSON.parse(text);
   const used = new Set<string>();
+  // A rename must not break a citation, resolve a dangling one or move an
+  // existing finding. Inspect decoded strings so JSON escapes cannot hide IDs.
+  const current = JSON.stringify([document, ...otherSources], (key, value) =>
+    ["updated", "terms", "related"].includes(key) ? undefined : value,
+  );
+  const occurrences = new Map<string, number>();
+  for (const [id, segment] of current.matchAll(/\b[A-Z]{3}-([A-Z]{3})-[A-Z0-9]{3}\b/g)) {
+    occurrences.set(id, (occurrences.get(id) ?? 0) + 1);
+    used.add(segment!);
+  }
+  const locations = findings.flatMap((f) => [f.at, ...(f.related ?? [])]);
   const candidates = [];
   for (const [process, info] of Object.entries(document.FRR)) {
     for (const [bucket, groups] of Object.entries(info.data)) {
@@ -154,10 +170,14 @@ function edit(text: string, sourceId: string) {
     }
   }
   const chosen = candidates.find(({ key }) => {
+    // These two named rules are themselves prerequisites for Rev5 checks.
+    if (key === "FRC-CSF-BSL" || key === "IVV-CSF-AIA" || occurrences.get(key) !== 1) return false;
+    if (locations.some((at) => at.sourceId === sourceId && at.pointer.split("/").includes(key)))
+      return false;
     const matches = text.match(new RegExp(`"${key}"\\s*:`, "g"));
     return matches?.length === 1;
   });
-  if (!chosen) throw new Error("Coverage gap: no unique, aligned process rule key.");
+  if (!chosen) throw new Error("Coverage gap: no clean, unreferenced single-member rule.");
   const { process, bucket, subset, key } = chosen;
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let unused: string | undefined;
@@ -193,6 +213,35 @@ function edit(text: string, sourceId: string) {
     },
   };
 }
+
+test("the isolated rename skips citations, affected records and occupied overlay IDs", () => {
+  const rule = { name: "Title" };
+  const all = {
+    DEF: { "ABC-DEF-ONE": rule },
+    GHI: { "ABC-GHI-TWO": rule },
+    JKL: { "ABC-JKL-SIX": rule },
+    MNO: { "ABC-MNO-TEN": rule },
+  };
+  const text = JSON.stringify({ FRR: { ABC: { data: { all } } }, note: "See ABC-DEF-ONE." });
+  const overlay = { note: "See ABC-GHI-TWO.", "ABC-AAA-TEN": rule };
+  const result = edit(
+    text,
+    "base",
+    [overlay],
+    [
+      {
+        checkId: "example",
+        code: "example",
+        message: "review",
+        correction: "review",
+        severity: "warning",
+        at: { sourceId: "base", pointer: "/FRR/ABC/data/all/JKL/ABC-JKL-SIX/name" },
+      },
+    ],
+  );
+  expect(result.finding.recordId).toBe("ABC-AAB-TEN");
+  expect(result.text).toBe(text.replace("ABC-MNO-TEN", "ABC-AAB-TEN"));
+});
 
 test("clean, real and edited inputs agree across repository and installed API and CLI", async () => {
   const inputs = [schemaPath, orderingPath, ...configured.map((s) => s.path)];
@@ -311,7 +360,15 @@ test("clean, real and edited inputs agree across repository and installed API an
     }
     const index = configured.findIndex((s) => s.role === "consolidated");
     const original = inputs[index + 2]!;
-    const modified = edit(readFileSync(original, "utf8"), configured[index]!.id);
+    const others = configured
+      .filter((_, i) => i !== index)
+      .map((s) => JSON.parse(readFileSync(s.path, "utf8")));
+    const modified = edit(
+      readFileSync(original, "utf8"),
+      configured[index]!.id,
+      others,
+      baseline.findings,
+    );
     const changed = join(root, "changed.json");
     const changedConfig = join(root, "changed-config.json");
     writeFileSync(changed, modified.text);

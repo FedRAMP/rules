@@ -158,6 +158,11 @@ export function renderText({ result, files }: Report, options: TextOptions = {})
       return;
     }
     line(6, safe(f.message));
+    for (const issue of f.schemaErrors ?? []) {
+      line(6, bold("Schema") + "  " + site(issue.at) + "  " + safe(issue.message));
+      if (issue.expected !== undefined)
+        line(8, action("Expected") + "  " + valueText(issue.expected));
+    }
     if (f.expected !== undefined) line(6, action("Expected") + "  " + valueText(f.expected));
     if (f.actual !== undefined) line(6, bold("Found") + "     " + valueText(f.actual));
   }

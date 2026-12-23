@@ -62,6 +62,25 @@ test("dual output preserves the exact structured and human reports and process s
   }
 });
 
+test("one blank field retains all schema constraints in the grouped result", async () => {
+  await write("contract", {
+    type: "object",
+    properties: { version: { type: "string", minLength: 2, pattern: "^[0-9]{2}$" } },
+  });
+  await write("pilot", { version: "" });
+  const report = await runRules(file);
+  expect(report.result.status).toBe(1);
+  expect(report.result.findings).toHaveLength(1);
+  const [blank] = report.result.findings;
+  expect(blank!.code).toBe("blank-string");
+  expect(blank!.schemaErrors?.map((issue) => issue.code)).toEqual(["minLength", "pattern"]);
+  for (const issue of blank!.schemaErrors!) {
+    expect(issue.checkId).toBe("schema.validate");
+    expect(issue.at).toEqual(blank!.at);
+  }
+  expect(renderText(report)).toContain("^[0-9]{2}$");
+});
+
 test("rejected property names show every key and the allowed alternatives in both files", async () => {
   const propertyNames = { anyOf: [{ enum: ["first"] }, { enum: ["second"] }] };
   await write("contract", {

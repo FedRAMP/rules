@@ -1,12 +1,12 @@
 # TypeScript test framework implementation handoff
 
-**[Phase 7B integration verified locally](TEST-INTEGRATION.md) · Actions and authority switch pending · 2026-12-22**
+**[Phase 7B Stage 2](TEST-INTEGRATION.md#stage-2-authority) · Shared authority active · Hosted verification deferred · 2026-12-22**
 
 **Keep [fedramp-consolidated-rules.json](fedramp-consolidated-rules.json) read-only throughout the remaining phases.** The maintainer will use the finished framework to fix source findings separately. Never write to the original, even temporarily. Run mutations, formatting, reordering and repair tests only in memory or on independent disposable copies. Give reviewers the same constraint. Record the file’s SHA-256 before and after each phase. If it changes, report the discrepancy and leave the file untouched.
 
 Build one portable TypeScript package that runs the same checks on the same inputs in this repository, in another project and in GitHub Actions. Keep [TEST-AUDIT.md](TEST-AUDIT.md) as the requirements and decision record. Use the existing implementation to understand data, consumers and known failure modes. A test's existence does not justify rebuilding it.
 
-**[Phase 7A evidence](TEST-RECONCILIATION.md) and [traceability matrix](TEST-TRACEABILITY.md)** cover all 205 legacy tests, the compiler assertions, checks outside the runner and 161 audit decisions. All 139 parallel tests and 157 validator cases passed. The [original 72 errors and 12 warnings](#phase-3-evidence) remain visible. Seven downloads report the incorrect generator path. The consolidated release checks pass, including nine readable and compact JSON pairs. The parallel source, export and full commands exit `1`. The existing `bun run check` in `tools/` remains authoritative. Repair commands preview by default and can write only independent candidates. That evidence describes 7A. [Phase 7B](TEST-INTEGRATION.md) adds the shared package commands, a parallel every-push job and verification of the actual release candidate. The production helper also blocks on a null pilot changelog field. No legacy component has been removed.
+The maintainer accepted independent local verification for switching authority and retiring superseded components. Existing validation and export failures still fail the commands. [Stage 2](TEST-INTEGRATION.md#stage-2-authority) supersedes earlier gate conditions. Follow the [fork checklist](TEST-HOSTED.md) separately. The [7A reconciliation](TEST-RECONCILIATION.md) and [case matrix](TEST-TRACEABILITY.md) preserve historical decisions and coverage. Earlier phase counts, commands and handoff conditions describe their own revisions.
 
 [Operating model](#operating-model) · [Portable package](#portable-package) · [Execution contract](#execution-contract) · [Independent review](#independent-review) · [Seven phases](#seven-delivery-phases) · [Transition checklist](#transition-checklist) · [First agent assignment](#first-agent-assignment)
 
@@ -29,7 +29,7 @@ The fast local command intentionally selects fewer suites. Its source checks mus
 
 ### Target commands
 
-The table describes the final interface in `tools/`. [Current commands](tools/README.md#checks) include `check:rules` for the fast source suite while [package.json](tools/package.json) still maps `check` to the legacy runner. Historical commands below describe each phase at its own revision.
+Use these [package commands](tools/README.md#checks) from `tools/`. Historical commands below describe each phase at its own revision.
 
 | Target script | Explicit selection | Inputs and side effects |
 | --- | --- | --- |
@@ -208,7 +208,7 @@ Work in reviewable increments alongside the existing runner. Each phase inherits
 | [5](#phase-5--isolate-authorized-repairs) | Explicit repair plans, application and preservation tests | 8E, 11C, 12C, 16E, 18 | [Verified locally](#phase-5-evidence) |
 | [6](#phase-6--verify-real-outputs) | Independent export and consolidated release checks | 9A, 20–21, 24C, 25–27 | [Verified locally](#phase-6-evidence) |
 | [7A](TEST-RECONCILIATION.md) | [Legacy and decision reconciliation](TEST-TRACEABILITY.md), independent verification and framework corrections | 1–27 | Verified locally with open findings |
-| [7B](#phase-7--switch-entry-points-and-retire-legacy-code) | Shared commands, Actions, documentation and removal of superseded code | 14–15, 19, 21, 23–24 | [Local integration complete, Actions and retirement pending](TEST-INTEGRATION.md) |
+| [7B](#phase-7--switch-entry-points-and-retire-legacy-code) | Shared commands, Actions, documentation and removal of superseded code | 14–15, 19, 21, 23–24 | [Shared authority active, retirement pending](TEST-INTEGRATION.md) |
 
 ### Phase 1 — Prove the portable runner
 
@@ -716,7 +716,7 @@ The [portability proof](tools/validation/tests/portability.test.ts) installs a l
 
 ### Phase 7 — Switch entry points and retire legacy code
 
-**7A is complete.** See the [reconciliation](TEST-RECONCILIATION.md), [case matrix](TEST-TRACEABILITY.md) and [remaining gates for 7B](TEST-RECONCILIATION.md#retirement-and-integration). The [7B handoff](TEST-INTEGRATION.md) records the integrated entry points, verification, findings, review and remaining Actions steps. The default switch and retirement are still gated.
+**7A is complete.** See the [reconciliation](TEST-RECONCILIATION.md), [case matrix](TEST-TRACEABILITY.md) and [remaining gates for 7B](TEST-RECONCILIATION.md#retirement-and-integration). The [7B handoff](TEST-INTEGRATION.md) records the integrated entry points, verification, findings, review and remaining Actions steps. Stage 2 made the shared framework authoritative. Python discovery remains gated by hosted candidate verification.
 
 Reconcile old and new results against audit decisions. Explain each changed outcome as retained, corrected, intentionally retired, new or blocked by a pending data migration. An old green result is insufficient evidence of correctness. Require all retained checks to have a documented owner in the registry, a reproducible invocation and appropriate evidence before removing old coverage.
 
@@ -751,7 +751,7 @@ Keep checkout, pinned runtime setup, locked install, and log presentation in the
 
 ### Evidence to leave after each phase
 
-Record the implemented checks and audit decisions, files changed, exact reproduction commands, observed results, existing data findings, intentionally deferred work and next phase. Update the phase table with actual evidence. Keep the audit as the historical record. During parallel development document both commands and which one is authoritative. Switch the default only after reconciled results and an Actions run. Keep the switch independently reversible until the old runner can be removed.
+Record the implemented checks and audit decisions, files changed, exact reproduction commands, observed results, existing data findings, intentionally deferred work and next phase. Update the phase table with actual evidence. Keep the audit as the historical record. During parallel development document both commands and which one is authoritative. The maintainer accepted independent local evidence for the switch. Preserve separate rollback commits and track outstanding hosted verification.
 
 ## First agent assignment
 

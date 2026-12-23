@@ -1,4 +1,4 @@
-name: (Test) Basic Integration Check
+name: Rules validation
 
 on:
   push:
@@ -7,24 +7,6 @@ permissions:
   contents: read
 
 jobs:
-  # Keep the existing required check independently reversible until Actions
-  # parity and the clean shared result have both been demonstrated.
-  check:
-    name: Basic Integration Check
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # Legacy Git metadata checks.
-          persist-credentials: false
-      - uses: ./.github/actions/setup-tools
-        with:
-          cache: "true"
-          bun-only: "true"
-      - uses: ./.github/actions/run-check
-        with:
-          command: check
-
   shared:
     name: Shared rules, tools and outputs
     runs-on: ubuntu-26.04

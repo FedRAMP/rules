@@ -1,13 +1,13 @@
 # Phase 7B verification on a fork
 
-**Pending.** Use this checklist for a later hosted session. Record results in [TEST-INTEGRATION.md](TEST-INTEGRATION.md#actions-verification). The [local evidence](TEST-INTEGRATION.md#stage-1-verification-at-the-committed-revision) covers failure propagation and independent installation. It cannot establish event delivery, runner availability, artifact transport or GitHub permissions.
+**Pending.** Use this checklist for a later hosted session. Record results in [TEST-INTEGRATION.md](TEST-INTEGRATION.md#actions-verification). The [local evidence](TEST-INTEGRATION.md#stage-2-authority) covers failure propagation and independent installation. It cannot establish event delivery, runner availability, artifact transport or GitHub permissions.
 
 Push verification and release verification have separate outcomes. A failed job can demonstrate correct propagation of a genuine defect. Never accept that failure as a passing validation, skip a check or change a severity.
 
 ## 1. Prepare the fork
 
 - [ ] Create the fork under the intended owner. Check that Actions can run there, including the pinned actions and `ubuntu-26.04`. If repository setup is needed, leave it to the fork owner. No upstream changes, secrets, branch protection edits, tags or publication are part of this test.
-- [ ] Use a clean, disposable clone of the **local repository containing the reviewed commits**. A new fork of upstream alone may lack them. The Stage 1 commit is `7d2d969dd75d5bb96935caa2e9a982a2ad7278b5`. Use the actual reviewed SHA if testing a later revision. Check for hooks and do not run the installer.
+- [ ] Use a clean, disposable clone of the **local repository containing the reviewed commits**. A new fork of upstream alone may lack them. Record the exact reviewed post-cutover SHA. Check for hooks and leave local Git settings alone.
 - [ ] Verify the fork owner, parent, default branch and exact push destination. In the original checkout `origin` points to **FedRAMP/rules**. Never assume a remote named `origin` is the fork. Use the fork's explicit URL for writes and an explicit repository for every GitHub CLI command. Stop if the target is upstream or ambiguous.
 - [ ] Before each push, identify the fork URL, source SHA and destination branch and get explicit authorization. Before each dispatch, identify the fork, workflow, branch tip and both inputs and get separate authorization. No force pushes, tag pushes or upstream PRs.
 
@@ -32,12 +32,12 @@ Make three individually authorized pushes to the fork. Start each branch from th
 | Branch example | Change | Expected evidence on the current inputs |
 | --- | --- | --- |
 | `phase7b/review` | Exact reviewed commit | Shared job fails with exit 1. Both schema checks complete. All 17 source errors, 12 warnings and seven generator-path errors remain visible. |
-| `phase7b/docs` | One documentation-only commit | The same jobs start on a `push` event. The shared result matches a local run at this new SHA. |
+| `phase7b/docs` | One documentation-only commit | The same job starts on a `push` event. The shared result matches a local run at this new SHA. |
 | `phase7b/fault` | Only append `const deliberateTypeFault: number = 'invalid';` to the copy's `tools/report.ts` | Shared job fails with exit 2 and TS2322 at the injected line. Both other jobs inside the tools suite succeed. Source findings, catalog and output evidence survive. |
 
-- [ ] Inspect [check.yml](.github/workflows/check.yml) at each SHA. Before cutover expect **Basic Integration Check** and **Shared rules, tools and outputs**. The legacy job uses full history, may contact live URLs and objects to the new consolidated ordering. Record that result separately. After cutover follow the actual job names and IDs in that revision.
-- [ ] Verify runner, pinned checkout without persisted credentials, read permissions, shallow shared checkout, Bun pin and both frozen installs. The shared job also requires Python 3.13+ and the seven pinned dependencies with `pip check`. The legacy push job skips Python. Distinguish setup failure from an executed validator.
-- [ ] Inspect the first lines of each job summary and follow both links. Download the reports even on failure. Current retention is 14 days. Expect `checks-shared-<attempt>` and, while active, `checks-check-<attempt>`. Each has `status` and `check.log`. Shared reports also have `result.json` with raw child logs.
+- [ ] Inspect [check.yml](.github/workflows/check.yml) at each SHA. Expect **Rules validation** on every push, with one job named **Shared rules, tools and outputs** (`shared`) invoking `bun run test:all`. The former **Basic Integration Check** job should be absent.
+- [ ] Verify runner, pinned checkout without persisted credentials, read permissions, shallow shared checkout, Bun pin and both frozen installs. The shared job also requires Python 3.13+ and the seven pinned dependencies with `pip check`. Distinguish setup failure from an executed validator.
+- [ ] Inspect the first lines of each job summary and follow both links. Download the reports even on failure. Current retention is 14 days. Expect `checks-shared-<attempt>` containing `status`, `check.log` and `result.json` with raw child logs.
 - [ ] Confirm the stored status, command exit and job conclusion agree. Inspect the installed API and CLI test for clean, real and edited inputs. Compare the full JSON with the same-SHA local run and packed consumer. Review the raw child logs separately. Allow only presentation, timing and checkout paths to differ, plus one build versus zero for supplied-output replay. Compare checks, input hashes, seed, counts, exact findings, unavailable work, compiler results and status. Counts in this guide are observations, never acceptance thresholds.
 
 For each run set `run` and `attempt` from its Actions page. Use a fresh directory per run. Check the repository, event, SHA, branch and attempt before using a [downloaded artifact](https://cli.github.com/manual/gh_run_download). Set `local_json` to the local full report for this same revision and build mode.
@@ -54,7 +54,7 @@ jq -S '.jobs |= map(del(.log))' "$proof/shared/result.json" > "$proof/hosted.sor
 diff -u "$proof/local.sorted" "$proof/hosted.sorted"
 ```
 
-Use the same download command with the legacy artifact name and a different destination while that job exists. Investigate every unexplained difference. An absent report, missing check or unexplained green result leaves verification open.
+Investigate every unexplained difference. An absent report, missing check or unexplained green result leaves verification open.
 
 ## 3. Verify release preparation and handoff separately
 

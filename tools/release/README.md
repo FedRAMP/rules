@@ -115,7 +115,8 @@ Use **Re-run all jobs** to retry the original commit and inputs. The helper acce
 
 Use [setup](../README.md#setup) with the [pinned Bun](../../mise.toml)
 and Python 3.13+ on `PATH`. No remote preflight or separate Python test
-command is needed for shared verification. From the repository root run
+command is needed for shared verification. The release workflow still runs
+Python discovery in preparation until the [hosted handoff](../../TEST-HOSTED.md#3-verify-release-preparation-and-handoff-separately) is proven. From the repository root run
 the commands individually to see their statuses.
 
 ```sh

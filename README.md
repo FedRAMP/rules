@@ -150,10 +150,10 @@ metadata with its source rules. The maintenance tools perform these additional
 checks; schema validity alone does not prove source agreement or compliance.
 
 For local [setup](tools/README.md#setup) and [validation](tools/README.md#checks),
-start with `bun run check:rules` in `tools/`. Use `bun run test:all` for the
-shared push workload. The legacy default remains in place pending the
-[authority decision](TEST-INTEGRATION.md#actions-verification). Existing findings
-still fail validation. See the [fork verification checklist](TEST-HOSTED.md).
+run `bun run check` in `tools/` for fast source feedback. Every push runs
+`bun run test:all`, which adds the tooling, export and consolidated release
+checks. [Existing findings](TEST-INTEGRATION.md) still fail validation.
+[Hosted verification](TEST-HOSTED.md) is pending on a fork.
 
 ## Related resources
 

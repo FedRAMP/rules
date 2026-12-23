@@ -32,7 +32,8 @@ def checked_inputs(result, version):
     require(result["version"] == version and zero(result["status"]) and result["failures"] == [],
             "inconsistent version or failed suite")
     findings = result["findings"]
-    require(isinstance(findings, list) and all(f["severity"] == "warning" for f in findings),
+    require(isinstance(findings, list) and
+            all(f["severity"] == "warning" and not f.get("schemaErrors") for f in findings),
             "missing findings or errors reported as success")
     inputs = result["inputs"]
     ids([item["sourceId"] for item in inputs])

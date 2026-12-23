@@ -7,6 +7,8 @@ export type Location = {
 
 export type Finding = {
   checkId: string;
+  // Structural evidence grouped under a more specific diagnostic (22A).
+  schemaErrors?: Finding[];
   code: string;
   severity: "error" | "warning";
   at: Location;

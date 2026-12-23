@@ -9,10 +9,6 @@ inputs:
     description: Skip Bun entirely in the publisher.
     required: false
     default: "false"
-  bun-only:
-    description: Skip Python for the legacy job. Its TypeScript project includes both Bun trees.
-    required: false
-    default: "false"
 runs:
   using: composite
   steps:
@@ -28,7 +24,6 @@ runs:
         bun --version
         bun run setup:validation
     - name: Install Python release dependencies
-      if: inputs.bun-only != 'true'
       shell: bash
       run: |
         python3 -c 'import sys; print(sys.version); sys.exit(sys.version_info < (3, 13))'
