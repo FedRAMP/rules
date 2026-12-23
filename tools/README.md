@@ -226,7 +226,7 @@ a version bump.
 
 ## Git Hooks And CI
 
-The [legacy hook](../.githooks/pre-commit) and installer await separate retirement. Inspect `git config --get core.hooksPath` before committing. When configured, this hook formats and stages the consolidated JSON and schema even on documentation commits. It omits overlay formatting and then runs the legacy check. Failure does not undo those writes. Do not install or invoke it during read-only work.
+The maintainer deleted the tracked pre-commit hook in `dc577ea`. The old installer still sets `core.hooksPath` to `.githooks`. Do not run it. Inspect `git config --show-origin --get core.hooksPath` for a previous installation. Leave local settings to the checkout owner.
 
 The [push workflow](../.github/workflows/check.yml) runs the existing full-history job alongside a separate `bun run test:all` job on every push, including documentation. The job summary starts at the beginning of the report. The complete logs and shared JSON are available in the run. See the [verification checklist](../TEST-INTEGRATION.md#actions-verification) before changing required checks.
 

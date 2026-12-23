@@ -2,6 +2,8 @@
 
 Run the manual [release workflow](../../.github/workflows/release.yml) to preview notes and downloads or publish a GitHub release. It operates in the repository where it is dispatched. Only publication updates releases and tags.
 
+For Phase 7B use the [fork verification checklist](../../TEST-HOSTED.md#3-verify-release-preparation-and-handoff-separately). Keep dry run enabled and force replacement disabled throughout that exercise.
+
 ## One-time repository setup
 
 Enable the workflow on the default branch. The preview uses read access. For publication, repository policy must allow the built-in `GITHUB_TOKEN` to write contents, create releases, and update the version tag and the moving `2026` tag. Tag rulesets still apply.

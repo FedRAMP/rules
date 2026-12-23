@@ -151,8 +151,9 @@ checks; schema validity alone does not prove source agreement or compliance.
 
 For local [setup](tools/README.md#setup) and [validation](tools/README.md#checks),
 start with `bun run check:rules` in `tools/`. Use `bun run test:all` for the
-shared push workload. The legacy default remains in place pending
-[Actions verification and resolution of findings](TEST-INTEGRATION.md).
+shared push workload. The legacy default remains in place pending the
+[authority decision](TEST-INTEGRATION.md#actions-verification). Existing findings
+still fail validation. See the [fork verification checklist](TEST-HOSTED.md).
 
 ## Related resources
 
