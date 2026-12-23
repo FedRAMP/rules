@@ -126,13 +126,13 @@ Entries appear newest first. Historical versions retain their original spelling,
 such as `"2026.06.24.01"`. Current entries use the dataset's two-digit
 `info.version`, such as `"34"`.
 
-For the legacy migration record, look up a version's date by its exact identifier in the
-[version history](tools/version-history.json). Use the `consolidated` list for
-the consolidated rules and their exports, and the independent `overlay` list for
-the Phase 4 pilot. The recorded date is the dataset's `info.last_updated` for
-that version. An individual change may have been made earlier. The shared
-validator orders two-digit versions numerically, then dated history by date
-and sequence. It reports ambiguous chronology and requires no register.
+For the working version, read the dataset's `info.last_updated`. For an older
+release, match its full name in the correct section of the
+[changelog](CHANGELOG.yml) or read the original dataset at that revision.
+Consolidated rules use the baseline, as in `CR26.v34`. The pilot-specific
+overlay uses its own name, as in `20xP4.v01`. A dataset date can be later
+than an individual change. [History validation](tools/README.md#update-history)
+orders numeric versions first, then dated history by date and sequence.
 
 ### Compatibility And Validation
 

@@ -1,13 +1,15 @@
 # Phase 7B verification on a fork
 
-**Pending.** Use this checklist for a later hosted session. Record results in [TEST-INTEGRATION.md](TEST-INTEGRATION.md#actions-verification). The [local evidence](TEST-INTEGRATION.md#stage-2-authority) covers failure propagation and independent installation. It cannot establish event delivery, runner availability, artifact transport or GitHub permissions.
+**Pending.** Use this checklist for a later hosted session. Record results in [TEST-INTEGRATION.md](TEST-INTEGRATION.md#actions-verification). The [local evidence](TEST-INTEGRATION.md#stage-3-retirement) covers failure propagation and independent installation. It cannot establish event delivery, runner availability, artifact transport or GitHub permissions.
 
 Push verification and release verification have separate outcomes. A failed job can demonstrate correct propagation of a genuine defect. Never accept that failure as a passing validation, skip a check or change a severity.
+
+The release steps below describe the current Python implementation and shared TypeScript output checks. The [planned Python replacement](TEST-INTEGRATION.md#coverage-and-consumers) is separate. If the release implementation changes before the fork trial, recheck the commands, workflow and artifact contract at the trial SHA.
 
 ## 1. Prepare the fork
 
 - [ ] Create the fork under the intended owner. Check that Actions can run there, including the pinned actions and `ubuntu-26.04`. If repository setup is needed, leave it to the fork owner. No upstream changes, secrets, branch protection edits, tags or publication are part of this test.
-- [ ] Use a clean, disposable clone of the **local repository containing the reviewed commits**. A new fork of upstream alone may lack them. Record the exact reviewed post-cutover SHA. Check for hooks and leave local Git settings alone.
+- [ ] Use a clean, disposable clone of the **local repository containing the reviewed commits**. A new fork of upstream alone may lack them. Record the exact reviewed SHA including the Stage 3 retirement. Generate fresh candidates at that revision. The bound host sources and lock changed in Stage 3. Check for hooks and leave local Git settings alone.
 - [ ] Verify the fork owner, parent, default branch and exact push destination. In the original checkout `origin` points to **FedRAMP/rules**. Never assume a remote named `origin` is the fork. Use the fork's explicit URL for writes and an explicit repository for every GitHub CLI command. Stop if the target is upstream or ambiguous.
 - [ ] Before each push, identify the fork URL, source SHA and destination branch and get explicit authorization. Before each dispatch, identify the fork, workflow, branch tip and both inputs and get separate authorization. No force pushes, tag pushes or upstream PRs.
 

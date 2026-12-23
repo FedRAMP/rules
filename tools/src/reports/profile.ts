@@ -1,7 +1,6 @@
 import { getApplicableClasses, resolveClassContent } from "../class-content";
 import { visitRequirements } from "../traversal";
 import type {
-  AffectedParty,
   CertificationType,
   ClassKey,
   ClassName,
@@ -9,11 +8,10 @@ import type {
   RulesDocument,
 } from "../types";
 
-export interface ProfileRule {
+interface ProfileRule {
   id: string;
   name: string;
   force: Force | "unspecified";
-  affects: AffectedParty[];
 }
 
 export function collectProfile(
@@ -52,7 +50,6 @@ export function collectProfile(
       id,
       name: requirement.name,
       force,
-      affects: [...requirement.affects],
     });
   });
   return results;

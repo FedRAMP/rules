@@ -14,10 +14,10 @@ import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import type { AnySchema, ErrorObject } from "ajv";
 
-import { loadRulesDocument, loadSchemaDocument } from "./rules";
+import { loadSchemaDocument } from "./rules";
 
 export function validateSchema(
-  document = loadRulesDocument(),
+  document: RulesDocument,
   schemaDocument = loadSchemaDocument(),
 ) {
   const ajv = new Ajv2020({
@@ -73,26 +73,11 @@ export function validateSchema(
 
   return {
     valid: errors.length === 0,
-    errors,
-    humanReadableErrors: formatSchemaErrors(errors, document),
+    humanReadableErrors: formatSchemaErrors(errors),
   };
 }
 
-export function formatSchemaFailureSummary(
-  result: ReturnType<typeof validateSchema>,
-): string | null {
-  if (result.valid) return null;
-  const count = result.humanReadableErrors.length;
-  return [
-    `Schema validation failed with ${count} ${count === 1 ? "issue" : "issues"}:`,
-    ...result.humanReadableErrors.map((message) => `  - ${message}`),
-  ].join("\n");
-}
-
-export function formatSchemaErrors(
-  errors: ErrorObject[],
-  _document: unknown,
-): string[] {
+function formatSchemaErrors(errors: ErrorObject[]): string[] {
   const messages: string[] = [];
   const errorsByPath = Map.groupBy(errors, (error) => error.instancePath);
 

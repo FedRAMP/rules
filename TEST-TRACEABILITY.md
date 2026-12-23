@@ -1,5 +1,7 @@
 # Phase 7A traceability matrix
 
+**Historical case dispositions.** Original Bun files link to the audit revision `c1f08b9`. The documentation and prerequisites below reflect Phase 7A. See [Phase 7B retirement](TEST-INTEGRATION.md#stage-3-retirement) for the final disposition of the execution gates and retained Python discovery.
+
 [Reconciliation, evidence and disposition gates](TEST-RECONCILIATION.md) · [Decision text and numbered inventory](TEST-AUDIT.md) · [Framework](TEST-FRAMEWORK.md)
 
 Each heading links the original implementation. Ordinals follow registration or Python definition order. The 173 Bun rows include one live check reviewed offline. The 32 Python rows use method names. Two additional tables expand the consistency aggregator and the nine compiler assertions. All 172 offline Bun cases and 32 isolated Python tests passed on copies. A pass on the left never establishes parity on the right.
@@ -10,7 +12,7 @@ Each check links directly to its implementation. The evidence column names the c
 
 ## Legacy cases
 
-### [schema](tools/tests/schema.test.ts)
+### [schema](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/schema.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -53,7 +55,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 37 · class overrides replace entire fields and inherit missing fields | 9A 20B | C | [`exports.providers`][impl-exp] | [exports][test-exports] Compare whole resolved fields in real downloads including cleared values. | — |
 | 38 · timeframe dependencies are validated after class inheritance | 3B | R | [`fedramp.content-dependencies`][impl-H] [`fedramp.timeframes`][impl-T] | [content][test-content] [timeframes][test-timeframes] Common unit completes a variant. Sibling unit cannot. | — |
 
-### [schema-validation](tools/tests/schema-validation.test.ts)
+### [schema-validation](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/schema-validation.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -65,25 +67,25 @@ Each check links directly to its implementation. The evidence column names the c
 | 6 · notes array with fewer than 2 entries in FRD definition fails validation | 10D | T | [`schema.validate`][impl-S] | [runner][test-runner] Count-specific regression retired. Current constraints remain. | Notes migration |
 | 7 · notes array with fewer than 2 entries in FRR requirement fails validation | 10D | T | [`schema.validate`][impl-S] | [runner][test-runner] Count-specific regression retired. Current constraints remain. | Notes migration |
 
-### [effective-dates](tools/tests/effective-dates.test.ts)
+### [effective-dates](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/effective-dates.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · certification-specific effective dates follow the timing rules | 4A 4B 4C 4D | C | [`schema.validate`][impl-S] | [content][test-content] [runner][test-runner] Keep calendar checks only. Reversed chronology and future dates pass. | — |
 
-### [force](tools/tests/force.test.ts)
+### [force](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/force.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · all force values match the first normative keyword in each statement | 2A 2B 2C 2D | C | [`fedramp.force`][impl-F] [`fedramp.completeness`][impl-C] | [content][test-content] [force][test-force] 22 class-free mutations and one inherited conditional failure. | — |
 
-### [id-alignment](tools/tests/id-alignment.test.ts)
+### [id-alignment](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/id-alignment.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · all requirement IDs align with their parent containers | 6D 18A | C | [`fedramp.id-placement`][impl-I] [`repair ids`][impl-id] | [repair-ids][test-repair-ids] [runner][test-runner] Free and occupied destinations distinguished. Full container checks shared. | — |
 
-### [artifact-applicability](tools/tests/artifact-applicability.test.ts)
+### [artifact-applicability](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/artifact-applicability.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -91,7 +93,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 2 · artifact applicability permits keys based on every FRR data scope in the rules | 9D | R | [`fedramp.evidence-scope`][impl-E] | [content][test-content] Real scopes and three by three scope matrix on common and variant fields. | — |
 | 3 · artifact applicability reports mismatches based on every restricted FRR data scope | 9D | R | [`fedramp.evidence-scope`][impl-E] | [content][test-content] Real scopes and three by three scope matrix on common and variant fields. | — |
 
-### [additional-applicability](tools/tests/additional-applicability.test.ts)
+### [additional-applicability](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/additional-applicability.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -100,7 +102,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 3 · additional applicability uses common and matching framework subsets only | 8A 8D | R | [`fedramp.applicability`][impl-M] [`fedramp.declarations`][impl-G] | [applicability][test-applicability] Common and matching scope only. | — |
 | 4 · redundant additional applicability reaches the standard consistency report | 8D 22A | R | [`fedramp.applicability`][impl-M] [`summary`][impl-render] | [applicability][test-applicability] [runner][test-runner] Redundant addition reaches the source result. | — |
 
-### [class-variant-applicability](tools/tests/class-variant-applicability.test.ts)
+### [class-variant-applicability](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/class-variant-applicability.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -110,20 +112,20 @@ Each check links directly to its implementation. The evidence column names the c
 | 4 · excluded and inapplicable content is retained without requiring a complete variant | 2D | R | [`fedramp.applicability`][impl-M] [`fedramp.completeness`][impl-C] [`fedramp.content-dependencies`][impl-H] | [applicability][test-applicability] [content][test-content] Exclusion-only and stored partial dependencies. | — |
 | 5 · effective content failures reach the consistency report | 1B 22A | R | [`fedramp.completeness`][impl-C] [`summary`][impl-render] | [content][test-content] [runner][test-runner] Missing fields reach the final summary alongside schema defects. | — |
 
-### [excluded-applicability](tools/tests/excluded-applicability.test.ts)
+### [excluded-applicability](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/excluded-applicability.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · exclusion-only variants require no effective statement or force | 2D | R | [`fedramp.completeness`][impl-C] | [content][test-content] Bare exclusion creates no content obligation. | — |
 
-### [rule-applicability](tools/tests/rule-applicability.test.ts)
+### [rule-applicability](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/rule-applicability.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · FRR class applicability accepts optional booleans and rejects malformed or legacy metadata | 9B 5D | C | [`schema.validate`][impl-S] [`schema:preview`][impl-derived] | [integration][test-integration] [runner][test-runner] Optional FRR boolean. Legacy spelling examples retired. | — |
 | 2 · KSI and CTL do not yet permit class applicability | 9B | R | [`schema.validate`][impl-S] [`schema:preview`][impl-derived] | [integration][test-integration] [runner][test-runner] KSI and CTL class objects reject extra membership flags. | — |
 
-### [control-metadata](tools/tests/control-metadata.test.ts)
+### [control-metadata](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/control-metadata.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -137,7 +139,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 8 · an annual control outside its class baseline fails even when CTL matches both lists | 13C | R | [`fedramp.rev5-controls`][impl-V] | [controls][test-controls] Annual outside baseline despite matching stored fields. | — |
 | 9 · CTL schema requires all three forces and annual booleans while retaining guidance | 13A 13B 13E 20G | C | [`schema.validate`][impl-S] [`schema:preview`][impl-derived] [`exports.providers`][impl-exp] | [exports][test-exports] [integration][test-integration] [runner][test-runner] Required B–D fields, invalid force, guidance and flags in actual controls. | — |
 
-### [zz-consistency-report](tools/tests/zz-consistency-report.test.ts)
+### [zz-consistency-report](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/zz-consistency-report.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -167,7 +169,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 24 · inline rule IDs are followed by their rule names in parentheses | 11A 11B | R | [`fedramp.citations`][impl-R] | [citations][test-citations] Exact current name after each FRR or KSI mention. | — |
 | 25 · inline KSI IDs are followed by their indicator names in parentheses | 11A 11B | R | [`fedramp.citations`][impl-R] | [citations][test-citations] Exact current name after each FRR or KSI mention. | — |
 
-### [consistency](tools/src/consistency.ts)
+### [consistency](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/src/consistency.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -189,7 +191,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 1.16 · Display names | 11B 11E | C | [`fedramp.citations`][impl-R] | [citations][test-citations] Exact prose and notification names. | — |
 | 1.17 · Related IDs | 11C 11D | T | — | Stale list accepted without link diagnostics. | Field removal |
 
-### [overlay-references](tools/tests/overlay-references.test.ts)
+### [overlay-references](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/overlay-references.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -197,7 +199,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 2 · overlay term lookup inherits definitions and replaces aliases by definition ID | 2E 12B 12C | C | [`fedramp.glossary`][impl-W] | [text][test-text] Replace aliases by ID for lookup only. | Stored terms |
 | 3 · automatic overlay fixes resolve inherited names before synchronizing terms | 2E 12C 18C | C | [`repair display-names`][impl-name] | [repair-names][test-repair-names] Repair inherited names only. No term synchronization. | Stored terms |
 
-### [terms](tools/tests/terms.test.ts)
+### [terms](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/terms.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -215,7 +217,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 12 · term sync prepends an updated entry when comment mode is enabled | 12C 12D 18G | T | — | No term edits or associated history updates. | Terms migration |
 | 13 · term sync appends to an existing comment when comment mode is enabled and the same version is already present | 12C 12D 18G | T | — | No term edits or associated history updates. | Terms migration |
 
-### [fix](tools/tests/fix.test.ts)
+### [fix](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/fix.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -228,7 +230,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 7 · display names fix adds parenthesized rule names and repairs unparenthesized names | 18C 11B 11E | C | [`repair display-names`][impl-name] | [repair-names][test-repair-names] Missing and conflicting names. Keep qualifiers and ambiguous prose. | — |
 | 8 · display names fix adds parenthesized KSI indicator names and repairs unparenthesized names | 18C 11B 11E | C | [`repair display-names`][impl-name] | [repair-names][test-repair-names] Missing and conflicting names. Keep qualifiers and ambiguous prose. | — |
 
-### [property-order](tools/tests/property-order.test.ts)
+### [property-order](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/property-order.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -241,14 +243,14 @@ Each check links directly to its implementation. The evidence column names the c
 | 7 · only FRP and CSO take priority over source order in FRR subsets | 16D | C | [`fedramp.layout`][impl-O] [`repair order`][impl-order] | [layout][test-layout] [repairs][test-repairs] Subset IDs alphabetical, no FRP or CSO priority. | Bulk reorder |
 | 8 · property order fixes follow schema order for referenced data containers | 16A 16E | R | [`fedramp.layout`][impl-O] [`repair order`][impl-order] | [layout][test-layout] [repairs][test-repairs] Resolve referenced containers without reordering unconfigured arrays. | — |
 
-### [formatting](tools/tests/formatting.test.ts)
+### [formatting](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/formatting.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · rules files are formatted with Prettier | 17C 18H | C | [`fedramp.formatting`][impl-Z] [`repair`][impl-plan] | [layout][test-layout] [repairs][test-repairs] Warning only. Candidate formatting only after formatting failure. | — |
 | 2 · fedramp-consolidated-rules.schema.json is formatted with Prettier | 17D | T | — | No schema style check. | — |
 
-### [version-history](tools/tests/version-history.test.ts)
+### [version-history](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/version-history.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -259,7 +261,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 5 · CTL histories detect duplicate versions and reject pilot-only versions | 14B 14C | C | [`fedramp.history`][impl-Y] | [layout][test-layout] Duplicate within record fails. Cross-series membership retired. | — |
 | 6 · adding the same fix twice preserves existing text and issue links | 18A 18G | C | [`repair ids`][impl-id] | [repair-ids][test-repair-ids] Exact event once. Prior text and links preserved. | — |
 
-### [metadata-update](tools/tests/metadata-update.test.ts)
+### [metadata-update](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/metadata-update.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -268,13 +270,13 @@ Each check links directly to its implementation. The evidence column names the c
 | 3 · a dated version warns even when its prefix matches the commit date | 15D | T | [`schema.validate`][impl-S] | [runner][test-runner] Working-version shape remains a schema error. | — |
 | 4 · rules updates warn until a maintainer increments the version | 15B 15C 15E 15F 15G 15H | B | — | Retire local reminder and rollover. No inferred increment or merge day. | Safeguard deferred |
 
-### [rules-warnings](tools/tests/rules-warnings.test.ts)
+### [rules-warnings](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/rules-warnings.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · report metadata and subset warnings | 8B 15A 15B 17B 22B | C | [`fedramp.declarations`][impl-G] [`summary`][impl-render] | [applicability][test-applicability] [runner][test-runner] Unused declarations remain warnings. Retire Git and force grouping reminders. | — |
 
-### [reference-urls](tools/tests/reference-urls.test.ts)
+### [reference-urls](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/reference-urls.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -286,26 +288,26 @@ Each check links directly to its implementation. The evidence column names the c
 | 6 · a stalled request is bounded by its timeout | 19G 19I | T | — | Timeout and concurrency have no local owner. | — |
 | 7 · reference checks bound concurrency to four requests | 19G 19I | T | — | Timeout and concurrency have no local owner. | — |
 
-### [reference-url-cache](tools/tests/reference-url-cache.test.ts)
+### [reference-url-cache](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/reference-url-cache.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · URL hash ignores order and duplicate locations but detects added, removed, and changed URLs | 19H 19I | T | — | Hash, age and retry policy removed from the new workload. | — |
 | 2 · cache skips only matching URLs checked less than one hour ago | 19H 19I | T | — | Hash, age and retry policy removed from the new workload. | — |
 
-### [reference-url-reachability](tools/tests/reference-url-reachability.test.ts)
+### [reference-url-reachability](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/reference-url-reachability.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · Combined real URL check, cache skip and refresh, per-location warnings and read errors | 19D 19E 19F 19G 19H 19I | T | — | Source inspection only. Excluded before Bun discovery. | Availability deliberately unknown |
 
-### [types](tools/tests/types.test.ts)
+### [types](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/types.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
 | 1 · typed definitions, class variants, artifacts, metadata, and controls satisfy the local schema | 23B | T | [`schema.validate`][impl-S] [`tools.project-typecheck`][impl-host] | [integration][test-integration] [runner][test-runner] Retire invented object. Validate real inputs and compile real consumers. | Type maintenance |
 
-### [types-contracts](tools/tests/types.test.ts#L13)
+### [types-contracts](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/types.test.ts#L13)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -319,7 +321,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 8 · Rule lacks applicability | 23B | T | [`tools.project-typecheck`][impl-host] | [integration][test-integration] No new hand-maintained schema mirror. Legacy assertions still compile until removal. | Type maintenance |
 | 9 · Rule variants exclude class G | 23B | T | [`tools.project-typecheck`][impl-host] | [integration][test-integration] No new hand-maintained schema mirror. Legacy assertions still compile until removal. | Type maintenance |
 
-### [check-summary](tools/tests/check-summary.test.ts)
+### [check-summary](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/check-summary.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |
@@ -330,7 +332,7 @@ Each check links directly to its implementation. The evidence column names the c
 | 5 · typecheck errors retain file and line, including continuation text | 22D 23A | C | [`tools.typecheck`][impl-ts] [`tools.project-typecheck`][impl-host] | [integration][test-integration] [jobs][test-jobs] Compiler file and line plus multiline output. Independent jobs continue. | — |
 | 6 · failure before a test starts still gives a diagnostic | 22D | R | [`tools.tests`][impl-job] | [jobs][test-jobs] Broken import and unexplained exit both fail. | — |
 
-### [reports](tools/tests/reports.test.ts)
+### [reports](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/reports.test.ts)
 
 | Original case or behavior | Audit | Decision | Replacement | Verification | Dependency or gap |
 | --- | --- | --- | --- | --- | --- |

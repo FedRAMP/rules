@@ -1,5 +1,9 @@
 import type { RulesDocument } from "./types";
-import type { ConsistencyIssue } from "./consistency";
+
+interface ControlMetadataIssue {
+  location: string;
+  message: string;
+}
 
 const CLASSES = ["b", "c", "d"] as const;
 const SOURCES = [
@@ -8,15 +12,15 @@ const SOURCES = [
 ] as const;
 
 /** Source lists use AC-02 (01); CTL keys use AC-02-01. */
-export function normalizeRev5ControlId(value: string): string | null {
+function normalizeRev5ControlId(value: string): string | null {
   const match = /^([A-Z]{2}-\d{2})(?: \((\d{2})\))?$/.exec(value);
   return match ? `${match[1]}${match[2] ? `-${match[2]}` : ""}` : null;
 }
 
 export function collectControlMetadataIssues(
   document: RulesDocument,
-): ConsistencyIssue[] {
-  const issues: ConsistencyIssue[] = [];
+): ControlMetadataIssue[] {
+  const issues: ControlMetadataIssue[] = [];
   // CTL is optional in small documents. Source-bearing documents must include
   // all referenced controls even if CTL was accidentally deleted.
   if (

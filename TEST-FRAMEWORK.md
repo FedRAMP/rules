@@ -1,8 +1,8 @@
 # TypeScript test framework implementation handoff
 
-**[Phase 7B Stage 2](TEST-INTEGRATION.md#stage-2-authority) · Shared authority active · Hosted verification deferred · 2026-12-22**
+**[Phase 7B complete locally](TEST-INTEGRATION.md#stage-3-retirement) · Shared framework authoritative · Hosted verification deferred · 2026-12-22**
 
-**Keep [fedramp-consolidated-rules.json](fedramp-consolidated-rules.json) read-only throughout the remaining phases.** The maintainer will use the finished framework to fix source findings separately. Never write to the original, even temporarily. Run mutations, formatting, reordering and repair tests only in memory or on independent disposable copies. Give reviewers the same constraint. Record the file’s SHA-256 before and after each phase. If it changes, report the discrepancy and leave the file untouched.
+**Keep both rules files and the schema read-only throughout framework verification.** The maintainer will fix source findings separately. Run mutations, formatting, reordering and repairs only in memory or on independent disposable copies. Give reviewers the same constraint and compare SHA-256 before and after each trial.
 
 Build one portable TypeScript package that runs the same checks on the same inputs in this repository, in another project and in GitHub Actions. Keep [TEST-AUDIT.md](TEST-AUDIT.md) as the requirements and decision record. Use the existing implementation to understand data, consumers and known failure modes. A test's existence does not justify rebuilding it.
 
@@ -12,7 +12,7 @@ The maintainer accepted independent local verification for switching authority a
 
 ## Operating model
 
-The [audit](TEST-AUDIT.md#findings-at-a-glance) covered 205 cases across 27 files at `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`. Its decisions replace several old assumptions. For example, the current class loop can miss 22 class-independent rules, a wrapper reads the two sources 42 times for 14 checks, and both an exporter and its test can agree on an incorrect profile. Treat those observations as evidence from that revision. Never encode those counts as required outcomes.
+The [audit](TEST-AUDIT.md#findings-at-a-glance) covered 205 cases across 27 files at `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`. Its decisions replace several old assumptions. For example, the audited class loop could miss 22 class-independent rules, a wrapper read the two sources 42 times for 14 checks, and both an exporter and its test can agree on an incorrect profile. Treat those observations as evidence from that revision. Never encode those counts as required outcomes.
 
 ### One implementation per check
 
@@ -44,7 +44,7 @@ Use one dispatcher with an explicit suite list. The full command expands the sam
 
 ## Portable package
 
-Start inside this repository so the implementation can be developed against real data. Give the package its own public entry point, declared dependencies and version. Keep modules small. The following paths are proposed.
+Start inside this repository so the implementation can be developed against real data. Give the package its own public entry point, declared dependencies and version. Keep modules small. The original design follows. See the [current package](tools/validation/) and [setup](tools/README.md#setup) for the installed layout.
 
 ```text
 tools/
@@ -98,7 +98,7 @@ For each new validator, implement the behavior once, assign a stable ID, registe
 
 ### Proposed source configuration
 
-Resolve all relative paths against the configuration file. This example matches the [parallel configuration](tools/validation.config.json). Consumers can omit `ordering` to use the packaged policy. The optional `toolsProject` adds a host TypeScript project to the tools and combined suites. Here [the host project](tools/validation.host.json) covers the rest of `tools/` while the package compiles separately. Consumers without that project can omit it. The existing checker still uses its [two-path configuration](tools/fedramp-rules.config.json) and [legacy ordering format](tools/order-config.json).
+Resolve all relative paths against the configuration file. This example matches the [shared configuration](tools/validation.config.json). Consumers can omit `ordering` to use the packaged policy. The optional `toolsProject` adds a host TypeScript project to the tools and combined suites. Here [the host project](tools/validation.host.json) covers the rest of `tools/` while the package compiles separately. Consumers without that project can omit it. The exporter and reports retain their [production configuration](tools/fedramp-rules.config.json).
 
 ```json
 {
@@ -197,7 +197,7 @@ If the requested model, reasoning setting or subagent support is unavailable, di
 
 ## Seven delivery phases
 
-Work in reviewable increments alongside the existing runner. Each phase inherits the previous acceptance criteria. Keep a small mapping from the [audit decisions](TEST-AUDIT.md#decision-record) to registered check IDs and their verification cases. Use the [test inventory](TEST-AUDIT.md#test-by-test-review) to identify what can be removed at cutover. Some old tests split into retained and retired behaviors.
+The phase records below describe the original work alongside the previous runner. Each phase inherits the previous acceptance criteria. Keep a small mapping from the [audit decisions](TEST-AUDIT.md#decision-record) to registered check IDs and their verification cases. Use the [test inventory](TEST-AUDIT.md#test-by-test-review) to identify what can be removed at cutover. Some old tests split into retained and retired behaviors.
 
 | Phase | Deliverable | Primary audit decisions | Status |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ Work in reviewable increments alongside the existing runner. Each phase inherits
 | [5](#phase-5--isolate-authorized-repairs) | Explicit repair plans, application and preservation tests | 8E, 11C, 12C, 16E, 18 | [Verified locally](#phase-5-evidence) |
 | [6](#phase-6--verify-real-outputs) | Independent export and consolidated release checks | 9A, 20–21, 24C, 25–27 | [Verified locally](#phase-6-evidence) |
 | [7A](TEST-RECONCILIATION.md) | [Legacy and decision reconciliation](TEST-TRACEABILITY.md), independent verification and framework corrections | 1–27 | Verified locally with open findings |
-| [7B](#phase-7--switch-entry-points-and-retire-legacy-code) | Shared commands, Actions, documentation and removal of superseded code | 14–15, 19, 21, 23–24 | [Shared authority active, retirement pending](TEST-INTEGRATION.md) |
+| [7B](#phase-7--switch-entry-points-and-retire-legacy-code) | Shared commands, Actions, documentation and removal of superseded code | 14–15, 19, 21, 23–24 | [Authority switched and superseded tooling retired](TEST-INTEGRATION.md#stage-3-retirement). [Fork verification pending](TEST-HOSTED.md) |
 
 ### Phase 1 — Prove the portable runner
 
@@ -216,7 +216,7 @@ Work in reviewable increments alongside the existing runner. Each phase inherits
 
 1. Read [repository instructions](AGENTS.md), [maintenance instructions](tools/AGENTS-TOOLS.md) and the [audit baseline](TEST-AUDIT.md#baseline-and-evidence). Record the actual revision, source and schema fingerprints, Bun version and existing findings. Preserve the maintainer's working changes.
 2. Set up an importable package and parallel CLI. Reuse the project's [Bun pin](mise.toml) and locked dependencies. [Local setup](tools/README.md#setup) and the [shared setup action](.github/actions/setup-tools/action.yml) already use that pin for checks and releases. Keep the existing check command in CI until Phase 7.
-3. Implement explicit configuration, duplicate-aware parsing, source locations, reusable schema validation, structured output, a plain-text summary and counters. Use the current schema unchanged. Replace assumptions in [the old loader](tools/src/config.ts), [two-file wrapper](tools/tests/rules-test.ts) and [per-call schema setup](tools/src/schema-validation.ts) within the new path.
+3. Implement explicit configuration, duplicate-aware parsing, source locations, reusable schema validation, structured output, a plain-text summary and counters. Use the current schema unchanged. Replace assumptions in [the old loader](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/src/config.ts), [two-file wrapper](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/rules-test.ts) and [per-call schema setup](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/src/schema-validation.ts) within the new path.
 4. Register only the initial checks. Proposed IDs are `json.parse`, `json.duplicate-key`, `schema.validate` and `fedramp.id-placement`. For placement, derive the expected process and subset from the containing keys. Identify both incorrect segments together. A misplaced rule might need to be moved. A collision requires evidence of another record.
 5. Add the first replayable failure case now. Select a real record by shape, copy it, change its middle segment, verify the precise finding and show where to fix it. Do not modify or rename a real record. A full catalog comes in Phase 4.
 
@@ -235,10 +235,10 @@ Verified on 2026-12-22 on `pwx-1206` at `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a0
 
 | Input | Release and stored date | SHA-256 of original bytes |
 | --- | --- | --- |
-| [Consolidated](fedramp-consolidated-rules.json) | CR26.v34 · 2027-01-05 | `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` |
+| [Consolidated](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json) | CR26.v34 · 2027-01-05 | `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` |
 | [Pilot-specific overlay](20x-phase4-pilot-rules.json) | 20xP4.v01 · 2026-12-08 | `32ae620c8b4e22bd26a9a936ce7140d1ef02ef470ffd120f994302095ef06ca6` |
 | [Schema](schemas/fedramp-consolidated-rules.schema.json) | Draft 2020-12 | `d2d405f8ac407cb977a633d041f337d5925c5b52dc96dde4bddd1305b329d9ff` |
-| [Ordering policy](tools/order-config.json) | Loaded and fingerprinted only | `7ad68262411dccd87f9330f5edb1b796eeacb345f07c5a3836ab3983a109c330` |
+| [Ordering policy](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/order-config.json) | Loaded and fingerprinted only | `7ad68262411dccd87f9330f5edb1b796eeacb345f07c5a3836ab3983a109c330` |
 
 **Reproduce locally or in a later Actions job.** Start at the repository root with the pinned Bun active. Otherwise prefix each Bun command with `mise exec --`. Installation and the disposable consumer install need a writable Bun cache and may need registry access. The source command itself only reads local inputs. No workflow uses the new command yet.
 
@@ -311,8 +311,8 @@ Verified locally on 2026-12-22 with Bun 1.4.4 on `pwx-1206` at `c1f08b9afe0aa24c
 
 | Consolidated display name | Definition and position | Rule and position |
 | --- | --- | --- |
-| Vulnerability Detection | [`FRD.data.all.FRD-VLD.term`](fedramp-consolidated-rules.json#L1160) · 1160:19 | [`FRR.VDR.data.all.CSO.VDR-CSO-DET.name`](fedramp-consolidated-rules.json#L9313) · 9313:23 |
-| Vulnerability Response | [`FRD.data.all.FRD-VLR.term`](fedramp-consolidated-rules.json#L1179) · 1179:19 | [`FRR.VDR.data.all.CSO.VDR-CSO-RES.name`](fedramp-consolidated-rules.json#L9363) · 9363:23 |
+| Vulnerability Detection | [`FRD.data.all.FRD-VLD.term`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L1160) · 1160:19 | [`FRR.VDR.data.all.CSO.VDR-CSO-DET.name`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L9313) · 9313:23 |
+| Vulnerability Response | [`FRD.data.all.FRD-VLR.term`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L1179) · 1179:19 | [`FRR.VDR.data.all.CSO.VDR-CSO-RES.name`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L9363) · 9363:23 |
 
 These are blocking `fedramp.unique-names` errors under 6C and 6G. An editor needs to resolve both pairs before a clean cutover. No exception or rename was applied. Use the complete unmodified result as the comparison point for further tests.
 
@@ -392,22 +392,22 @@ Verified locally on 2026-12-22 with Bun 1.4.4 on `pwx-1206` at `c1f08b9afe0aa24c
 | [`fedramp.rev5-controls`](tools/validation/src/checks/controls.ts), `fedramp.id-placement`, `fedramp.unique-ids`, `schema.validate` | 13A–I | [Control cases](tools/validation/tests/controls.test.ts) cover simultaneous absence of CTL and both rules, each B–D list, parent versus enhancement, wrong families, exact duplicates, grouped missing controls, force, annual flags, containment and malformed dependencies. Membership comes from the consolidated FRC-CSF-BSL and IVV-CSF-AIA lists only. |
 | [`fedramp.history`](tools/validation/src/checks/history.ts), [`fedramp.layout`](tools/validation/src/checks/layout.ts), [`fedramp.formatting`](tools/validation/src/checks/formatting.ts) | 14C–F, 16–17 | [Layout cases](tools/validation/tests/layout.test.ts) cover duplicates, number/date/sequence order, unranked legacy versions, schema references through maps and arrays, configured ID paths, untouched arrays and warning-only Prettier 3.8.4 on source text. No register, Git chronology, force grouping, schema formatting or repair runs. |
 
-The [parallel configuration](tools/validation.config.json) now points to the [packaged ordering policy](tools/validation/order-config.json), SHA-256 `b68dab81af64803ace5894a0aaa377362eb6930045ea14bdc50e9bd814fb940a`. The package uses this default when a consumer omits `ordering`. The `alphabetical` array holds dotted object paths, with `*` matching one segment. Schema properties govern the other objects. History is the sole ordered array. The [legacy policy](tools/order-config.json) is unchanged.
+The [parallel configuration](tools/validation.config.json) now points to the [packaged ordering policy](tools/validation/order-config.json), SHA-256 `b68dab81af64803ace5894a0aaa377362eb6930045ea14bdc50e9bd814fb940a`. The package uses this default when a consumer omits `ordering`. The `alphabetical` array holds dotted object paths, with `*` matching one segment. Schema properties govern the other objects. History is the sole ordered array. The [legacy policy](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/order-config.json) is unchanged.
 
-**Review of current findings.** The [Phase 2 name pairs](#phase-2-evidence) remain unresolved. The three extra spaces are in [`CTL.SI.SI-08.guidance[1]`](fedramp-consolidated-rules.json#L19082), [`FRR.SCN.data.all.CSO.SCN-CSO-EVA.following_information[1]`](fedramp-consolidated-rules.json#L8470) and pilot-specific [`FRR.APO.data.all.AGP.APO-AGP-POI.following_information[6]`](20x-phase4-pilot-rules.json#L157). Each needs one redundant space removed.
+**Review of current findings.** The [Phase 2 name pairs](#phase-2-evidence) remain unresolved. The three extra spaces are in [`CTL.SI.SI-08.guidance[1]`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L19082), [`FRR.SCN.data.all.CSO.SCN-CSO-EVA.following_information[1]`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L8470) and pilot-specific [`FRR.APO.data.all.AGP.APO-AGP-POI.following_information[6]`](20x-phase4-pilot-rules.json#L157). Each needs one redundant space removed.
 
 All [14 audit candidates](TEST-AUDIT.md#timeframe-candidates-for-editorial-review) were reviewed. Two quarterly schedules and a reference to the expiration of an annual assessment also surfaced. Each row below identifies a stored statement. The candidate list is absent from the validator.
 
 | Source and field | Review outcome |
 | --- | --- |
-| [`FRR.CCM.data.all.OCR.CCM-OCR-SOR.statement`](fedramp-consolidated-rules.json#L2239) and [`FRR.MKT.data.all.IIP.MKT-IIP-DCP.statement`](fedramp-consolidated-rules.json#L7738) | Missing recurring intervals of three months. The first specifies a regular cycle and the second requires at least quarterly updates. |
-| [`FRR.CDS.data.all.TRC.CDS-TRC-ACL.statement`](fedramp-consolidated-rules.json#L2914) and [`FRR.FRC.data.all.CCL.FRC-CCL-DNP.statement`](fedramp-consolidated-rules.json#L4183) | Missing minimum retention of six months and minimum notice of 120 days, respectively. |
+| [`FRR.CCM.data.all.OCR.CCM-OCR-SOR.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L2239) and [`FRR.MKT.data.all.IIP.MKT-IIP-DCP.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L7738) | Missing recurring intervals of three months. The first specifies a regular cycle and the second requires at least quarterly updates. |
+| [`FRR.CDS.data.all.TRC.CDS-TRC-ACL.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L2914) and [`FRR.FRC.data.all.CCL.FRC-CCL-DNP.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L4183) | Missing minimum retention of six months and minimum notice of 120 days, respectively. |
 | Pilot-specific [`FRR.APO.data.all.AGP.APO-AGP-CCR.statement`](20x-phase4-pilot-rules.json#L303) and [`FRR.APO.data.all.AGP.APO-AGP-TCN.statement`](20x-phase4-pilot-rules.json#L316) | Missing quarterly reporting interval and one-month notification deadline. |
 | Pilot-specific [`FRR.VDR.data.20x.TFR.VDR-TFR-MVX.statement`](20x-phase4-pilot-rules.json#L738) and [`FRR.VER.data.20x.TFR.VER-TFR-MRH.statement`](20x-phase4-pilot-rules.json#L825) | Missing recurring intervals of three and seven days. The seven-day interval belongs to the secondary SHOULD update obligation. |
-| [`FRR.AGU.data.all.USE.AGU-USE-CLA.statement`](fedramp-consolidated-rules.json#L1952) and [`FRR.FRC.data.all.APP.FRC-APP-USA.statement`](fedramp-consolidated-rules.json#L4092) | Review the 12-month exception and the nine-month age restriction on an option. |
-| [`FRR.CDS.data.all.CSO.CDS-CSO-AVR.varies_by_class.{a,b,c,d}.statement`](fedramp-consolidated-rules.json#L2593) | Four stored statements describe 30 days of historical coverage. Each location needs review. |
-| [`FRR.FRC.data.all.CLA.FRC-CLA-ASF.statement`](fedramp-consolidated-rules.json#L3924), [`FRR.FRC.data.all.APP.FRC-APP-FCP.statement`](fedramp-consolidated-rules.json#L4022) and [`FRR.SCN.data.all.CSO.SCN-CSO-HIS.statement`](fedramp-consolidated-rules.json#L8568) | Review prior work within 12 months, verification within seven days and 12 months of historical notifications. |
-| [`FRR.FRC.data.rev5.CSF.FRC-CSF-RDY.statement`](fedramp-consolidated-rules.json#L5335) | The annual assessment is one input to a choice of dates. Review whether an ordinary interval belongs here. |
+| [`FRR.AGU.data.all.USE.AGU-USE-CLA.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L1952) and [`FRR.FRC.data.all.APP.FRC-APP-USA.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L4092) | Review the 12-month exception and the nine-month age restriction on an option. |
+| [`FRR.CDS.data.all.CSO.CDS-CSO-AVR.varies_by_class.{a,b,c,d}.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L2593) | Four stored statements describe 30 days of historical coverage. Each location needs review. |
+| [`FRR.FRC.data.all.CLA.FRC-CLA-ASF.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L3924), [`FRR.FRC.data.all.APP.FRC-APP-FCP.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L4022) and [`FRR.SCN.data.all.CSO.SCN-CSO-HIS.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L8568) | Review prior work within 12 months, verification within seven days and 12 months of historical notifications. |
+| [`FRR.FRC.data.rev5.CSF.FRC-CSF-RDY.statement`](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json#L5335) | The annual assessment is one input to a choice of dates. Review whether an ordinary interval belongs here. |
 | Pilot-specific [`FRR.APO.data.all.AGP.APO-AGP-TCW.statement`](20x-phase4-pilot-rules.json#L350) and [`FRR.FRC.data.20x.CLD.FRC-CLD-PCD.statement`](20x-phase4-pilot-rules.json#L591) | Review the 31-day qualification on an optional action and the six-month alternative to an exemption. |
 
 **Ordering review.** Independently compared each reported group’s stored keys with ascending IDs. Consolidated `FRD.data.all` would move 60 definitions. The `FRR.<process>.info.subsets` and `FRR.<process>.data.all` maps disagree with the new order for AFC, AGU, ECR, FRC, IEC, MKT, SCN and VER. The pilot-specific maps are `FRR.FRC.info.20x.subsets` and `FRR.FRC.data.20x`. Under `FRR.<process>.data.<bucket>.<subset>`, 184 consolidated rule keys move across 38 groups and 20 pilot-specific keys across two groups. The JSON report supplies each exact pointer and both sequences. Sorting those maps in disposable copies preserved parsed values and array sequences and removed just the 59 order errors. Keep a future bulk reorder separate from editorial changes.
@@ -464,7 +464,7 @@ Preview schema-derived changes before explicit golden-schema acceptance. Regener
 
 Verified locally on 2026-12-22 with Bun 1.4.4 on `pwx-1206` at `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`. The [0.4.0 package](tools/validation/package.json) adds a tools suite and a combined command alongside the existing runner. All 24 source checks retain their previous behavior. Comparing the full Phase 3 and Phase 4 JSON results after changing only the package version gave identical results.
 
-**Integrity and existing findings.** The SHA-256 of [CR26.v34](fedramp-consolidated-rules.json), dated 2027-01-05, was `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` before implementation and `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` after verification. The original stayed read-only. The pilot-specific 20xP4.v01 dated 2026-12-08 and the schema still match the [Phase 1 fingerprints](#phase-1-evidence). The packaged ordering policy still matches Phase 3.
+**Integrity and existing findings.** The SHA-256 of [CR26.v34](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json), dated 2027-01-05, was `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` before implementation and `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` after verification. The original stayed read-only. The pilot-specific 20xP4.v01 dated 2026-12-08 and the schema still match the [Phase 1 fingerprints](#phase-1-evidence). The packaged ordering policy still matches Phase 3.
 
 Both documents pass the supplied schema. The [Phase 3 finding inventory](#phase-3-evidence) still applies in full. Consolidated data has 63 errors and 10 warnings. The pilot-specific overlay has nine errors and two warnings. The 72 errors comprise two name collisions, three spacing defects, eight missing timeframes and 59 ordering defects. The 12 timing warnings still need editorial review. No validator exceptions, source fixes or data migrations were made.
 
@@ -540,7 +540,7 @@ Maintain three explicit repairs and a combined operation under [decision 18](TES
 
 Verified locally on 2026-12-22 with Bun 1.4.4 on `pwx-1206` at `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`. The [0.5.0 package](tools/validation/package.json) adds explicit repairs alongside the existing suites. All repair tests, including previews and reviewer probes, used in-memory examples or independent disposable copies. Neither canonical file was edited.
 
-**Integrity and outstanding findings.** The SHA-256 of [CR26.v34](fedramp-consolidated-rules.json), dated 2027-01-05, was `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` before implementation and `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` after verification. The pilot-specific 20xP4.v01 dated 2026-12-08 and schema match the [Phase 1 hashes](#phase-1-evidence). The packaged policy matches Phase 3.
+**Integrity and outstanding findings.** The SHA-256 of [CR26.v34](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json), dated 2027-01-05, was `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` before implementation and `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` after verification. The pilot-specific 20xP4.v01 dated 2026-12-08 and schema match the [Phase 1 hashes](#phase-1-evidence). The packaged policy matches Phase 3.
 
 Both sources still pass the supplied schema. Comparing the complete 0.4.0 and 0.5.0 rules results after changing only the package version gave identical results. All 24 checks completed per source. The [Phase 3 inventory](#phase-3-evidence) still accounts for 63 errors and 10 warnings in consolidated data and nine errors and two warnings in pilot-specific data. The two name conflicts, three spacing defects, eight missing timeframes, 59 ordering defects and 12 timing warnings remain for the maintainer. No exceptions were introduced. The only change to citation diagnostics on controlled examples is more precise recognition of potential second titles and class qualifications.
 
@@ -633,7 +633,7 @@ Generate once in an isolated directory or accept an existing build tied to the s
 
 Verified locally on 2026-12-22 with [package 0.6.0](tools/validation/package.json), Bun 1.4.4 and Python 3.13.16 on `pwx-1206` at `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`. All eight output checks completed on a single local build. The same checks replayed the saved build without generation. No publication, service requests, credentials, GitHub preview or separate Python test run were involved.
 
-**Integrity.** The SHA-256 of [CR26.v34](fedramp-consolidated-rules.json) dated 2027-01-05 was `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` before implementation and `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` after verification. The pilot-specific 20xP4.v01 dated 2026-12-08 and the schema match the [Phase 1 hashes](#phase-1-evidence). All mutations, repairs, failure injection and instrumentation used memory or independent disposable copies. The original stayed read-only for the lead and every reviewer.
+**Integrity.** The SHA-256 of [CR26.v34](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json) dated 2027-01-05 was `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` before implementation and `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` after verification. The pilot-specific 20xP4.v01 dated 2026-12-08 and the schema match the [Phase 1 hashes](#phase-1-evidence). All mutations, repairs, failure injection and instrumentation used memory or independent disposable copies. The original stayed read-only for the lead and every reviewer.
 
 **Findings by owner**
 
@@ -716,21 +716,9 @@ The [portability proof](tools/validation/tests/portability.test.ts) installs a l
 
 ### Phase 7 — Switch entry points and retire legacy code
 
-**7A is complete.** See the [reconciliation](TEST-RECONCILIATION.md), [case matrix](TEST-TRACEABILITY.md) and [remaining gates for 7B](TEST-RECONCILIATION.md#retirement-and-integration). The [7B handoff](TEST-INTEGRATION.md) records the integrated entry points, verification, findings, review and remaining Actions steps. Stage 2 made the shared framework authoritative. Python discovery remains gated by hosted candidate verification.
+**7A and 7B are complete locally.** The [reconciliation](TEST-RECONCILIATION.md) and [case matrix](TEST-TRACEABILITY.md) map the audited cases to retained checks, corrections, explicit retirements and deferred changes. [Stage 2](TEST-INTEGRATION.md#stage-2-authority) switched the commands and push workflow. [Stage 3](TEST-INTEGRATION.md#stage-3-retirement) removed superseded code and verified production behavior, diagnostics, the packed consumer and local Actions capture again.
 
-Reconcile old and new results against audit decisions. Explain each changed outcome as retained, corrected, intentionally retired, new or blocked by a pending data migration. An old green result is insufficient evidence of correctness. Require all retained checks to have a documented owner in the registry, a reproducible invocation and appropriate evidence before removing old coverage.
-
-Wire the [push workflow](.github/workflows/check.yml) to the same full command used locally. The intended check step is deliberately small.
-
-```yaml
-- name: Run the shared test suites
-  working-directory: tools
-  run: bun run test:all
-```
-
-Keep checkout, pinned runtime setup, locked install, and log presentation in the workflow. Show as much of the report as fits from the beginning and link to the full log. Preserve the exit status when capturing output. Run on every push. The [release workflow](.github/workflows/release.yml) should invoke the shared checks against its actual build before publication. Only the workflow owns publication eligibility and writes.
-
-**Done when** a clean checkout and an independent consumer can reproduce the checks run in Actions, including a controlled failure, with no copied test logic. Record the package and runtime versions, source revision, selected checks, seed, outcomes, wall time, read and compile counts. Compare equivalent workloads with the [baseline](TEST-AUDIT.md#performance-observations-for-a-future-framework). Report routine and full runs separately. Do not claim a performance gain from dropping coverage.
+[Rules validation](.github/workflows/check.yml) invokes `bun run test:all` through the [capture action](.github/actions/run-check/action.yml) on every push. The [release workflow](.github/workflows/release.yml) invokes `test:outputs` against the actual candidate before preview or publication. Retain Python discovery and release controls through [hosted candidate verification](TEST-HOSTED.md#3-verify-release-preparation-and-handoff-separately). The [local evidence](TEST-INTEGRATION.md#stage-3-verification) includes the pins, failures, timings, counters and independent reviews. The [rollback procedure](TEST-INTEGRATION.md#retirement-and-rollback) keeps the two stages reversible.
 
 ## Transition checklist
 
@@ -738,16 +726,16 @@ Keep checkout, pinned runtime setup, locked install, and log presentation in the
 
 - [ ] Validate the schema in the checkout until the maintainer authorizes a schema migration. Track changes to effective blocks, optional dates, one-sided timeframes, notifications and the [schema findings](TEST-AUDIT.md#schema-improvement-notes-requested-in-5d) separately. Mark dependent expectations explicitly. Never silently relax Ajv to make a future format pass.
 - [ ] Coordinate obsolete status fields, the move from `note` to `notes`, removal of stored `related` and `terms`, the optional `common` flag, and retired URL spellings with the schema, consumers, types and exports. Continue to require per-rule audience agreement while `affects` is present.
-- [ ] Separate the bulk alphabetical reorder from semantic changes. Keep the current [ordering configuration](tools/order-config.json) available to the old checker while proving the replacement policy on copies. Report real conflicts and proposed corrections. Changing a validator never authorizes editing a source file.
-- [ ] Replace all dependencies on the one-time version register before removing it. Preserve the ability to append a rename event without rewriting history. Update the register references in agent instructions and guides as part of the authorized transition.
+- [x] Keep bulk ordering separate. The maintainer reordered consolidated IDs in `dc577ea`. Four pilot-specific maps still fail the [shared policy](tools/validation/order-config.json). Candidate-only proofs used copies.
+- [x] Detach migration, history, ordering, repair and guide consumers from the version register. Preserve existing versions and rename events. See [history lookup](tools/README.md#update-history).
+- [x] Keep the proposed version and merge-date safeguard [deferred](TEST-AUDIT.md#15-file-dates-and-version-reminders).
 
-### Remove only after the replacement is verified
+### Retirement after verification
 
-- [ ] Retire automatic discovery, timing rankings, obsolete package aliases, the pre-commit hook and its installer. Document the replacement commands in the [tools guide](tools/README.md) and maintenance instructions.
-- [ ] Retire link availability checks, caches and HTTP mocks, migration and obsolete field tests, handwritten schema permutations, the invented type example and nine assertions, force-based source ordering, schema formatting and text-report tests. Keep text reports available under [decision 21](TEST-AUDIT.md#21-text-reports-and-command-behavior).
-- [ ] Retire automatic changes to stakeholder lists, definition capitalization and stored relationship or term lists. Keep the approved validation errors and suggestions.
-- [ ] Replace the separate Python test suite with the retained local TypeScript checks. Leave branch eligibility, publishing, retries, archive inventory and layout to the release process. Do not recreate the retired simulations or rewrite the production publisher as part of this task.
-- [ ] Keep the proposed version and merge-date safeguard [deferred](TEST-AUDIT.md#15-file-dates-and-version-reminders). A successful local run cannot establish that remote links work, every ZIP member was included or a failed publication is recoverable.
+- [x] Retire Bun discovery, timing rankings, obsolete aliases, the pre-commit hook and its installer. Document [supported commands](tools/README.md#checks) and [maintenance](tools/AGENTS-TOOLS.md).
+- [x] Retire live checks, cache, mocks, obsolete field and migration tests, schema permutations, invented type examples and assertions, force ordering, schema formatting and text-report tests. Keep [reports](tools/README.md#reports).
+- [x] Retire automatic audience, title, relationship and term edits. Keep the approved errors, suggestions and [candidate-only repairs](tools/README.md#fixes).
+- [ ] After the separate fork trial demonstrates candidate handoff, reassess Python discovery and its 32 cases. [Replacing the Python release implementation with TypeScript and Bun](TEST-INTEGRATION.md#coverage-and-consumers) is separate from Phase 7B. Preserve eligibility, archive safeguards, retries and publication controls across that change.
 
 ### Evidence to leave after each phase
 

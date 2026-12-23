@@ -1,7 +1,7 @@
-export type JsonObject = Record<string, unknown>;
-export type JsonSchema = Record<string, unknown>;
+type JsonObject = Record<string, unknown>;
+type JsonSchema = Record<string, unknown>;
 
-export function isJsonObject(value: unknown): value is JsonObject {
+function isJsonObject(value: unknown): value is JsonObject {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
@@ -9,7 +9,7 @@ function decodeJsonPointerSegment(segment: string): string {
   return segment.replaceAll("~1", "/").replaceAll("~0", "~");
 }
 
-export function resolveSchemaPointer(
+function resolveSchemaPointer(
   rootSchema: JsonSchema,
   pointer: string,
 ): unknown {
@@ -34,7 +34,7 @@ export function resolveSchemaPointer(
   return current;
 }
 
-export function dereferenceSchema(
+function dereferenceSchema(
   rootSchema: JsonSchema,
   schema: unknown,
 ): JsonSchema | null {
@@ -59,7 +59,7 @@ export function dereferenceSchema(
   return current;
 }
 
-export function getSchemaAtPointer(
+function getSchemaAtPointer(
   schemaDocument: unknown,
   pointer: string,
 ): JsonSchema | null {
@@ -73,7 +73,7 @@ export function getSchemaAtPointer(
   );
 }
 
-export function getStringEnum(
+function getStringEnum(
   schemaDocument: unknown,
   pointer: string,
 ): string[] {
@@ -97,27 +97,4 @@ export function requireStringEnum(
   }
 
   return values;
-}
-
-export function getSchemaProperties(
-  schemaDocument: unknown,
-  pointer: string,
-): JsonObject | null {
-  const schema = getSchemaAtPointer(schemaDocument, pointer);
-  return schema && isJsonObject(schema.properties) ? schema.properties : null;
-}
-
-export function getSchemaPattern(
-  schemaDocument: unknown,
-  pointer: string,
-): string | null {
-  const schema = getSchemaAtPointer(schemaDocument, pointer);
-  return schema && typeof schema.pattern === "string" ? schema.pattern : null;
-}
-
-export function getSchemaPropertyOrder(
-  schemaDocument: unknown,
-  pointer: string,
-): string[] {
-  return Object.keys(getSchemaProperties(schemaDocument, pointer) ?? {});
 }

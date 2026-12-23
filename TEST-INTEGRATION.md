@@ -1,8 +1,71 @@
 # Phase 7B integration and cutover
 
-**2026-12-22 · Shared authority active · Retirement pending · Hosted verification deferred**
+**2026-12-22 · Phase 7B complete locally · Shared framework authoritative · Fork verification pending**
 
 [Framework](TEST-FRAMEWORK.md) · [Audit decisions](TEST-AUDIT.md#decision-record) · [7A reconciliation](TEST-RECONCILIATION.md#retirement-and-integration) · [Traceability](TEST-TRACEABILITY.md) · [Reproduction](#local-reproduction) · [Actions verification](#actions-verification)
+
+## Stage 3 retirement
+
+`bun run check` runs the TypeScript source checks on Bun. Every push runs the same checks inside `bun run test:all`. Both currently exit **1**. Both source documents pass schema validation. [Seventeen source errors, twelve warnings, seven exporter errors and a null pilot changelog list](#integrity-and-findings) remain open. No finding has an allowance. The maintainer accepted independently reviewed local evidence for both stages and deferred [hosted verification](TEST-HOSTED.md) to a separate fork session.
+
+Stage 3 starts at Stage 2 commit `15e7216e0efa52fa4fad547e4612054534a4e877` on `pwx-1206`. The [tools guide](tools/README.md#checks) lists the supported commands. See [rollback](#retirement-and-rollback) for both stages.
+
+### Coverage and consumers
+
+Matched the [audit](TEST-AUDIT.md#decision-record), [7A reconciliation](TEST-RECONCILIATION.md) and [matrix](TEST-TRACEABILITY.md) against the pre-deletion tree. The 26 Bun files account for all 173 cases, including the live case inspected offline. The matrix classifies 60 as retained, 39 corrected or narrowed, 72 intentionally retired and two deferred. The two deferred cases concern common and framework effective blocks under today’s schema and the proposed merge safeguard. The inventory includes the 17 constituent checks, nine compile-time assertions, all 32 Python method names in order and all 161 decision IDs. Checked replacement references and the 22 explicitly imported [test modules](tools/validation/tests/suite.test.ts).
+
+| Decisions | Disposition and remaining consumers |
+| --- | --- |
+| 1–13, 19, 22 | [Source registry](tools/validation/src/suites/rules.ts), [catalog](tools/validation/test-failures.json) and shared diagnostics own retained coverage. Removed the old aggregator, parallel schema examples, helper tests, URL requests, mocks and cache, term extraction and derived-list checks. Preserve the current schema and conditional obligations. [Separate schema, type and data work](TEST-RECONCILIATION.md#retirement-and-integration) remains open, including 3D, 5A, 5D and 19B. |
+| 14–18 | Removed migration, register, Git reminders, old order policy, in-place writer and repair helpers. [History](tools/validation/src/checks/history.ts) detects duplicate and out-of-order versions and flags uncertain chronology. [Candidate repairs](tools/README.md#fixes) preserve history. Consolidated history uses 11 dated IDs and `33` and `34`. Pilot-specific history uses `01`. [Date lookup](tools/AGENTS-TOOLS.md#changelog-generation) uses the correct dataset and release. The original first-appearance records remain available with `git show 15e7216:tools/version-history.json`. |
+| 20–21 | [Output checks](tools/validation/src/suites/outputs.ts) exercise the production downloads independently. Keep [reports](tools/README.md#reports) and the exporter, their paths, read-only loaders, types, class resolution, traversal, schema and enum helpers, release name and profile selector. The [control helper](tools/src/control-metadata.ts) still guards exports. It now owns its two-field issue type. Removed the test-only report loader argument and unused return fields. [Known production gaps](TEST-RECONCILIATION.md#independent-output-comparison) remain with their owners. |
+| 23–24 | Removed the discovery runner, preload, wrapper, timing and summary code and hook installer. None of the 20 retired aliases remains in the host scripts. The hook was removed in `dc577ea`. No local Git settings changed. Keep both compiler projects and the [Actions capture](.github/actions/run-check/action.yml) for complete reports and status propagation. |
+| 25–27 | TypeScript verifies consolidated history, source agreement, pending versions and JSON pairs. Keep the current release path and its separate gates through the [fork trial](TEST-HOSTED.md#3-verify-release-preparation-and-handoff-separately). |
+
+Tracing imports including type-only edges from the two production commands reaches exactly 12 modules under `tools/src`. The builder stages them and the candidate digest binds them, both manifests and both locks. The host needs Ajv and ajv-formats, including the latter's existing nested Ajv resolution. Pinned the installed versions and moved TypeScript beside Bun types in development dependencies. Dropped host Prettier, xlsx and eight spreadsheet dependencies. The independent package retains its own Ajv, formats, Prettier for source formatting, YAML for changelog verification, compiler and Bun types. Its lock, ordering policy, cases, schema snapshot and packed tests remain required.
+
+**Release transition.** The planned replacement of the Python release implementation with TypeScript and Bun is separate from Phase 7B. Today [packaging](tools/validation/src/outputs/package.py) calls the production rollup and ZIP writer and [archive reading](tools/validation/src/outputs/archive.py) supplies member bytes for verification. The [workflow](.github/workflows/release.yml) still runs Python discovery in preparation. Removing those 32 tests awaits evidence of hosted candidate handoff. The [candidate](tools/release/candidate.py), [production helper](tools/release/release.py), [consumer](tools/release/consume.py) and dependency pins still enforce preparation, identity, eligibility, preview and publication behavior. Preserve those safeguards across the replacement. The Actions report reader and summary also use Python independently of release generation.
+
+**Historical material.** Original implementation links in the audit and matrix use the audited revision. Release data is unchanged. [Consolidated notes](CHANGELOG.yml#L16) and [pilot notes](CHANGELOG.yml#L87) refer to the former register and fixers. [Earlier release notes](CHANGELOG.yml#L64) mention a live command. Use the current guides for instructions and review pending notes with the maintainer before release.
+
+### Stage 3 verification
+
+Fresh macOS copies used Bun 1.4.4, TypeScript 5.9.3, package 0.7.1, Python 3.13.16 and the same seven release pins. [Frozen setup](tools/README.md#setup) from populated writable caches installed 12 host and 13 validator dependencies in 0.066 s without changing either lock. The standalone typecheck and additional host unused-local and unused-parameter checks passed. Run the [local](#local-reproduction) and [independent](#independent-consumer) recipes separately. The following are individual wall times with some concurrent work.
+
+| Workload | Exit and wall time | Outcome |
+| --- | --- | --- |
+| `check`, `check:rules` | 1 · 0.293 / 0.273 s | Same JSON and text as Stage 2. All 24 checks completed per source. No direct or grouped schema errors. |
+| `test:tools`, `test:catalog` | 0 · 41.546 / 3.031 s | Both compiler jobs and 147 tests passed with 2,334 assertions. Seed 20261222, budget 16, 157 cases, 143 detections and 18 valid outcomes. |
+| `test:all --keep-build`, local Actions capture | 1 · 43.760 / 44.428 s | Identical text and matching structured results after separating raw child logs. All eight output checks completed. Both summary links and all diagnostic lines present. |
+| Packed source, packed full replay | 1 · 0.291 / 43.914 s | Separate host without validator, reversed sources, unrelated working directory. Byte-identical source JSON. Full parity after accounting for child logs and zero builds on replay. The host `bun run test` alias replay matched too. |
+| `test:exports`, `test:release`, `test:outputs` | 1 / 0 / 1 · 0.972 / 1.228 / 1.286 s | Generation and replay agreed for each retained build. Same seven download hashes in loose and ZIP form. All nine unsupported requests failed with empty stdout. All nine readable and minified pairs matched. Only CR26.v34 pending. |
+| Extended fuzz and single cases | 0 · 6.665 s extended | Seed 314159, budget 256, 397 cases, 323 detections, 78 valid outcomes. Replayed `stale-name` and seed 17 trial `fuzz-2`. No misses, unexpected findings, false positives, gaps or tool failures. |
+
+The [starting shared workloads](#stage-2-verification) took 0.273 s and 43.026 s. Stage 2 took 0.257 s and 38.639 s. Samples do not establish a speedup. In a separately instrumented copy the main process read and parsed each of five configured inputs once and compiled two schemas. Full added 21 output reads and parses, one changelog compile, 16 exporter requests, one build and one ZIP read. Two separate child CLI probes of the same config each recorded their own five reads, five parses and two compiles. These counts exclude production subprocess internals and independent fixtures. The [audited wrapper](TEST-AUDIT.md#performance-observations-for-a-future-framework) alone read and parsed its sources 42 times for 14 checks. Its scope differed.
+
+**Controlled failures.** Repeated the [Stage 2 source and transport probes](#stage-2-verification) on independent copies. Misplacement and grouped schema failures exited 1. Duplicate keys and a missing validator exited 2. The host type fault took 43.331 s and produced TS2322 at 10:7 in the summary, statuses 0/2/0 and exit 2 with unchanged source, case and output evidence. Packed replay of the same fault took 41.294 s and matched after accounting for compiler paths, child logs and the build count. All 22 transport probes across both capture commands passed.
+
+**Maintenance.** Exercised every host script and the package's development scripts. [Schema preview](tools/README.md#catalog-and-schema-review) reported no drift. On copies, the wrong digest exited 2 and the current digest made no change. All four repair modes previewed successfully. Only ordering changed four pilot-specific maps. Writing `all` created only `2-phase4.json`, preserving values and array order. A repeat on that candidate wrote nothing and reuse of an existing destination failed with exit 2. Original inputs, schema and catalog files stayed untouched.
+
+**Production parity.** Compared exit status, stdout and stderr byte for byte against `4496c7c` for 16 export requests, 11 report invocations and both commands on separate copies with a wrong annual flag or invalid version. All 31 matched. The full build ZIP matched the starting build and the disposable production trial, SHA-256 `a91114cdf18a4c11699c56ab1934b0ec47730627961601c3c9dc32eafad10ad5`.
+
+**Offline release.** All 32 Python cases passed with process launches and socket connections blocked. Real preparation stopped at [the null list](CHANGELOG.yml#L83). On a disposable copy only, changing it to `[]` allowed preparation and identity verification using `15e7216e0efa52fa4fad547e4612054534a4e877` as a local label. A wrong commit, wrong digest and 14 independent changes to the asset, notes, evidence, manifest, generator, host helpers, configurations, pins, manifests and locks all failed verification. Restoring the bytes passed. Direct replay and local Actions capture returned identical JSON and text, exit 1, zero builds, all eight checks and the same seven exporter failures. No service command ran.
+
+On a separate copy of the local build, changing only the compact definitions version added one `release.pairs` error at `/info/version` with both member locations. The seven export errors remained visible. An unreadable ZIP exited 2 with four completed and four unavailable output checks. Neither replay rebuilt the files.
+
+**Independent review.** Read-only `gpt-6.3-astra` reviewers at medium reasoning independently reconciled the matrix, traced dependencies and challenged the production changes. The coverage reviewer found three unused private fields in the profile, indicator visit and schema result. Removed them and rechecked the provider filter, indicator paths and formatted errors. Both reviewers repeated production comparisons against Stage 2 on fresh copies, with 24 and 30 matching probes respectively. Strict host typechecks, frozen installs, packed source parity and candidate tamper checks passed.
+
+Review also caught historical links pointing to reordered lines. Pinned those references to the audited bytes and checked all 456 historical targets against local Git objects. A fresh handoff reviewer independently reproduced setup, full Actions capture, packed replay, the compiler diagnostic, the pilot preparation failure and candidate digest rejection after editing a copied host helper. They confirmed the retained modules, removed aliases, hashes and both rollback trees. No review findings remained open.
+
+**Integrity and rollback.** The [source, schema and exporter hashes](#integrity-and-findings) matched before and after each stage. The following release inputs also matched. Checked historical links against local Git objects and confirmed the audit and 7A text were preserved apart from link destinations and historical notices. Reversing the two diffs in order on a disposable tree reproduced all 184 tracked files and executable bits at each starting revision. Actionlint 1.7.12 still flags only the existing `ubuntu-26.04` runner label. Confirm that runner on the fork.
+
+| Release input | SHA-256 before and after Stages 2 and 3 |
+| --- | --- |
+| [Candidate](tools/release/candidate.py) | `d38bea3c52fa7b874d47cd1f265557d4390234193b88983abdbbedee761bba95` |
+| [Release helper](tools/release/release.py) | `9162b71318ddedccd7efbb1d55036f3adcb2b9acc67330942ff4115bb0cad8c2` |
+| [Consumer](tools/release/consume.py) | `3f1c743d06c088e868debc63da686112b1499b05ac7cea05e6e1463aca8c74d2` |
+| [Release workflow](.github/workflows/release.yml) | `4c27638d0ca807f9873c1e9d37e111d08dc6bbc3c4fcfac6bb784061714e496b` |
+| [Changelog](CHANGELOG.yml) | `e368be66c0e83e493c744724f53c1d6ff6914764382da1fbcde10d8542281578` |
 
 ## Stage 2 authority
 
@@ -43,7 +106,7 @@ The following records describe Stage 1 and the original integration at their res
 
 The clean starting checkout included the framework commit `d964f521a9da7cb2b7b100474bfa8e7877c67ce2` and the maintainer's `dc577ea` reorder and hook deletion. Git still pointed to the empty `.githooks` directory. Writers, failure injection, fuzzing and repairs ran only in memory or on independent copies, including for reviewers. No hook ran.
 
-| Protected file | Release | SHA-256 before and after Stage 1 |
+| Protected file | Release | SHA-256 before and after Stages 1, 2 and 3 |
 | --- | --- | --- |
 | [Consolidated](fedramp-consolidated-rules.json) | CR26.v34 · 2027-01-05 | `4a47ca6283941af77ef4cb211f0a8a63a76629eaf5f48d7e27d97878c4f2187a` |
 | [Pilot-specific overlay](20x-phase4-pilot-rules.json) | 20xP4.v01 · 2026-12-08 | `32ae620c8b4e22bd26a9a936ce7140d1ef02ef470ffd120f994302095ef06ca6` |
@@ -96,7 +159,7 @@ Branch `pwx-1206`, HEAD `c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01`, plus the unc
 
 | Input | Stored release and date | SHA-256 before and after |
 | --- | --- | --- |
-| [Consolidated](fedramp-consolidated-rules.json) | CR26.v34 · 2027-01-05 | `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` |
+| [Consolidated](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/fedramp-consolidated-rules.json) | CR26.v34 · 2027-01-05 | `80a384abc2f1e1c65561bf1f0b0b85ee8c8bdb88460fa318a64d0406da6a0b02` |
 | [Pilot-specific overlay](20x-phase4-pilot-rules.json) | 20xP4.v01 · 2026-12-08 | `32ae620c8b4e22bd26a9a936ce7140d1ef02ef470ffd120f994302095ef06ca6` |
 | [Schema](schemas/fedramp-consolidated-rules.schema.json) | Draft 2020-12 | `d2d405f8ac407cb977a633d041f337d5925c5b52dc96dde4bddd1305b329d9ff` |
 
@@ -158,7 +221,7 @@ Use a fresh working copy containing the whole integration. Start at its root wit
 
 ```sh
 work=$(mktemp -d)
-shasum -a 256 fedramp-consolidated-rules.json
+shasum -a 256 fedramp-consolidated-rules.json 20x-phase4-pilot-rules.json schemas/fedramp-consolidated-rules.schema.json tools/export-profile.ts
 (cd tools && bun run setup:validation --offline)
 (cd tools && bun run --silent check --format both > "$work/rules.json" 2> "$work/rules.log")
 (cd tools && bun run --silent test:all --keep-build "$work/build" --format both > "$work/all.json" 2> "$work/all.log")
@@ -171,7 +234,7 @@ shasum -a 256 fedramp-consolidated-rules.json
 (cd tools && bun run test:fuzz --seed 314159 --budget 256)
 mkdir "$work/action"
 (cd tools && CI=true GITHUB_ACTIONS=true RUNNER_TEMP="$work/action" COMMAND=test:all bash ../.github/actions/run-check/run.sh)
-shasum -a 256 fedramp-consolidated-rules.json
+shasum -a 256 fedramp-consolidated-rules.json 20x-phase4-pilot-rules.json schemas/fedramp-consolidated-rules.schema.json tools/export-profile.ts
 ```
 
 Use the [offline dispatch recipe](tools/release/README.md#local-checks) for actual candidates. To reproduce the second trial, use a new independent project copy, install both projects and change **only the copy's** pilot-specific null list as described above. Pass the original full SHA as the commit label if the copy has no Git metadata. Run `candidate.py prepare`, then `check`, then `test:outputs --build`. A local commit label alone cannot authenticate the working tree. Repeat `check` against disposable damaged copies using the original digest. Never run the service-facing consumer as a test.
@@ -251,4 +314,4 @@ The final local full run took 39.032 s. Both compilers, 144 tests with 2,301 ass
 
 If **Basic Integration Check** (`check` in **(Test) Basic Integration Check**) is required, the maintainer should separately review replacing that context with **Shared rules, tools and outputs** (`shared` in **Rules validation**). Check the exact context and app in settings before updating a rule. A stale required context can leave a merge waiting. The new check will fail on the current inputs. No protection or repository setting was changed.
 
-Stage 2 preserves the legacy implementation for rollback. Revert the Stage 2 commit on a clean branch to restore the previous scripts, fixer filename and both push jobs. Repeat frozen setup. The old runner may contact live URLs. Do not install a hook or change Git configuration. Retire superseded code separately after reviewing consumers, then revert retirement first if both changes need rollback. Preserve the shared capture action and release handoff in either case. Never substitute an unchecked publication path.
+Use a clean branch and identify the retirement commit with `git log --oneline --grep='Phase 7B stage 3'`. First run `git revert <stage-3-sha>` to restore the rollback implementation while keeping shared authority. To restore the old scripts, fixer filename and both push jobs as well, next run `git revert 15e7216e0efa52fa4fad547e4612054534a4e877`. Repeat [frozen setup](tools/README.md#setup) at the selected revision. Review required contexts separately. The old runner may contact live URLs and its fixer writes in place. Neither revert restores the hook removed earlier by the maintainer. Leave local Git configuration and release safeguards intact. Prepare a fresh candidate for any restored revision.

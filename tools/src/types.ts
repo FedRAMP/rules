@@ -101,19 +101,6 @@ export type RequirementByClass = Partial<
   Record<ContentClassKey, RequirementLevel>
 >;
 
-// A deliberately partial view shared by text/history helpers; it is not a
-// declaration of the allowed fields on a KSI indicator or FRR requirement.
-export interface RequirementLike {
-  statement?: string;
-  note?: string;
-  notes?: string[];
-  following_information?: string[];
-  following_information_bullets?: string[];
-  terms?: string[];
-  updated?: UpdatedEntry[];
-  varies_by_class?: Partial<Record<ContentClassKey, ClassContent>>;
-}
-
 export interface RuleSchemaReference {
   name: string;
   url: string;
@@ -266,24 +253,4 @@ export interface RulesDocument {
   >;
   KSI: Record<string, KsiTheme>;
   CTL?: Record<string, Record<string, ControlData>>;
-}
-
-export interface ValidationIssue {
-  id: string;
-  location: string;
-  message: string;
-}
-
-export interface IdAlignmentIssue {
-  path: string;
-  parent: string;
-  oldKey: string;
-  newKey: string;
-  status: "fixed" | "skipped_collision";
-}
-
-export interface PropertyOrderIssue {
-  path: string;
-  actualOrder: string[];
-  expectedOrder: string[];
 }

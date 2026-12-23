@@ -26,46 +26,19 @@ python3 -m pip check
 bun run test:all
 ```
 
-The builder runs isolated Python via `PATH`. ZIP replay uses the standard library. Loose exports and routine source validation need only Bun. The [Phase 7B findings](../TEST-INTEGRATION.md) currently make both source and full checks exit `1`.
+The shared checks run in TypeScript on Bun. The current builder runs isolated Python via `PATH` and ZIP replay uses Python's standard library. Loose exports and routine source validation need only Bun. [Replacing the Python release tools](../TEST-INTEGRATION.md#coverage-and-consumers) is separate work. The [Phase 7B findings](../TEST-INTEGRATION.md) currently make both source and full checks exit `1`.
 
 ## Configuration And Implementation
 
 [validation.config.json](validation.config.json) registers each input with an ID, role, path and explicit overlay base. Resolve paths relative to the config. The [shared policy](validation/order-config.json) applies ascending IDs to configured maps. Other fields follow the schema. The package typechecks itself and the [host project](validation.host.json) independently. Keep the [source](validation/src/suites/rules.ts), [output](validation/src/suites/outputs.ts) and [tool](validation/src/suites/tools.ts) registrations explicit. Import new test modules in [suite.test.ts](validation/tests/suite.test.ts).
 
-### Production and legacy helpers
+### Production helpers
 
-The existing exporter, reports and legacy tools use separate helpers. [fedramp-rules.config.json](fedramp-rules.config.json) centralizes the canonical
-paths, resolved relative to that configuration file:
-
-| Setting      | Value                                               |
-| ------------ | --------------------------------------------------- |
-| `rulesFile`  | `../fedramp-consolidated-rules.json`                |
-| `schemaFile` | `../schemas/fedramp-consolidated-rules.schema.json` |
-
-Standard object property order follows each schema object's `properties` order.
-[order-config.json](order-config.json) owns repository-specific ordering for
-dynamic object keys and array items.
-
-| Area                                       | Implementation                                                                                               |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Test runner and final reports              | [test.ts](test.ts), [check-summary.ts](src/check-summary.ts)                                                 |
-| Fix CLI and shared planning/application    | [rollback-fix.ts](rollback-fix.ts), [src/fix.ts](src/fix.ts)                                                                   |
-| Paths and document loading/cloning/writing | [src/config.ts](src/config.ts), [src/rules.ts](src/rules.ts)                                                 |
-| FRR/KSI class resolution | [src/class-content.ts](src/class-content.ts) |
-| CTL source agreement | [src/control-metadata.ts](src/control-metadata.ts) |
-| FRD, FRR, and KSI traversal                | [src/traversal.ts](src/traversal.ts)                                                                         |
-| Schema constraints and validation          | [src/schema-metadata.ts](src/schema-metadata.ts), [src/schema-validation.ts](src/schema-validation.ts)       |
-| Consistency checks and metadata freshness  | [src/consistency.ts](src/consistency.ts), [src/metadata-freshness.ts](src/metadata-freshness.ts)             |
-| Property and dynamic ordering              | [src/property-order.ts](src/property-order.ts), [src/order-config.ts](src/order-config.ts)                   |
-| IDs, normative force, and terms            | [src/id-alignment.ts](src/id-alignment.ts), [src/keywords.ts](src/keywords.ts), [src/terms.ts](src/terms.ts) |
-| Reference URL reachability                 | [src/reference-urls.ts](src/reference-urls.ts)                                                               |
-| Types and CLI helpers                      | [src/types.ts](src/types.ts), [src/cli.ts](src/cli.ts)                                                       |
-
-See [package commands](package.json), [legacy tests](tests/) and the [explicit shared test suite](validation/tests/suite.test.ts).
+The [exporter](export-profile.ts) and [reports](src/reports/index.ts) read `rulesFile` and `schemaFile` relative to [fedramp-rules.config.json](fedramp-rules.config.json). The [loader](src/rules.ts) reads the consolidated document and schema. Both commands use [schema and effective content validation](src/schema-validation.ts) and [FRR and KSI traversal](src/traversal.ts). The [profile selector](src/reports/profile.ts) supplies both the report and the exporter. The [release candidate](release/candidate.py) binds the host sources, configuration and locks to the build. Keep the [output checks](validation/src/suites/outputs.ts) independent of the producer.
 
 ## Class Content
 
-For production commands use [the host resolver](src/class-content.ts) for FRR/KSI field inheritance and FRR class membership. The schema defines which fields can vary. Validation checks effective statements, forces, and timeframe dependencies after inheritance. Term extraction reads common supporting text and class-specific statements. When moving text, check the resulting term lists as well as effective rule content. [Class semantics and examples](../README.md#class-specific-metadata)
+For production commands use [the host resolver](src/class-content.ts) for FRR/KSI field inheritance and FRR class membership. The schema defines which fields can vary. Validation checks effective statements, forces, and timeframe dependencies after inheritance. Review citations and effective content when moving text. Term generation is separate from validation and repair. [Class semantics and examples](../README.md#class-specific-metadata)
 
 ### Rev5 Control Metadata
 
@@ -109,7 +82,7 @@ Output lists each matching ID and name under its effective primary force, with a
 
 ## Checks
 
-Use `bun run check` for fast, read-only source validation. The [push workflow](../.github/workflows/check.yml) runs `bun run test:all` on every push. Both use the same source checks without network access. Run package scripts with `bun run`. Bare `bun test` uses Bun discovery and skips parts of the integrated workload. During Stage 2 it can also discover the legacy live URL test. See [current findings and verification](../TEST-INTEGRATION.md).
+Use `bun run check` for fast, read-only source validation. The [push workflow](../.github/workflows/check.yml) runs `bun run test:all` on every push. Both use the same source checks without network access. Run package scripts with `bun run`. Bare `bun test` uses Bun discovery and skips parts of the integrated workload. See [current findings and verification](../TEST-INTEGRATION.md).
 
 | Command | Scope |
 | --- | --- |
@@ -145,7 +118,7 @@ After an authorized schema change run `bun run schema:preview --format json`. Re
 
 Use the current file's `info.version` for each new `updated` entry. Combine changes into one comment per version, preserve links and keep the newest entries first. Modern two-digit versions sort numerically, followed by dated history by date and sequence. Review identifiers whose order cannot be determined. Only the maintainer increments the version.
 
-The [migration register](version-history.json) remains for legacy history, ordering, fixes and historical lookups until those consumers are detached. The shared suite neither checks register membership nor compares Git dates. For legacy lookups use the exact identifier in the appropriate dataset list. The register records the first commit and stored update date in the branch's ancestry. The old checks also accept the current working version before its first commit. No register update is part of the framework transition.
+The [history check](validation/src/checks/history.ts) checks duplicate versions and ordering. The schema governs accepted identifiers. For dates, use the [dataset and release lookup](../README.md#update-history). A legacy identifier can establish ordering without establishing the date a particular change was made. Use the [changelog instructions](AGENTS-TOOLS.md#changelog-generation) when comparing revisions.
 
 ## Fixes
 
@@ -158,23 +131,15 @@ bun run repair all --config "$work/copies/config.json" --source consolidated --o
 
 Review unresolved cases, history and live citation impacts before adopting any edits. Citation IDs require manual review. The shared plan leaves titles, audiences and stored relationship and term lists alone. Validate candidates separately. See the [disposable proof](../TEST-FRAMEWORK.md#phase-5-evidence).
 
-### Stage 2 rollback only
-
-The previous runner remains at [test.ts](test.ts) and can contact external sites. Its [in-place fixer](rollback-fix.ts) can overwrite both datasets. Both are outside the supported commands. To restore the former scripts and job together use the [rollback procedure](../TEST-INTEGRATION.md#retirement-and-rollback).
-
 ## Git Hooks And CI
 
-The maintainer deleted the tracked pre-commit hook in `dc577ea`. The old installer still sets `core.hooksPath` to `.githooks`. Do not run it. Inspect `git config --show-origin --get core.hooksPath` for a previous installation. Leave local settings to the checkout owner.
+The pre-commit hook and its installer were removed. Existing local Git settings are unchanged. Use `git config --show-origin --get core.hooksPath` to inspect a previous installation. Leave any adjustment to the checkout owner. See the [rollback procedure](../TEST-INTEGRATION.md#retirement-and-rollback) for the two local commits.
 
 **Rules validation** runs one read-only job, **Shared rules, tools and outputs** (`shared`), on a shallow checkout. Summary links lead to the complete job log and the `checks-shared-<attempt>` artifact. It contains `status`, `check.log` and `result.json`, including child logs. Any required-check migration from **Basic Integration Check** needs [maintainer review](../TEST-INTEGRATION.md#retirement-and-rollback).
 
 ## Troubleshooting
 
-- **Warnings or data failures during tooling work:** Report the affected IDs
-  and paths. Keep existing rules issues separate from tooling regressions;
-  do not edit the dataset merely to clear a warning or make a new test pass.
-- **Skipped ID collisions or remaining fix issues:** Review the report and
-  source entries before deciding on a manual correction. A fixer is not
-  authorization to rename or merge rules.
-- **Documentation-only changes:** Check links, command references, and
-  `git diff --check`. Do not use fix commands to validate documentation.
+- **Warnings or data failures during tooling work** — Report affected IDs and paths separately from tooling regressions. Keep data corrections with the maintainer.
+- **Skipped ID collisions or unresolved repairs** — Review the report and source entries before deciding on a manual correction. A repair preview does not authorize a rename or merge.
+- **Documentation-only changes** — Check links, command references, and
+  `git diff --check`. Keep repairs separate from documentation checks.

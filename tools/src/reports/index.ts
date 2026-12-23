@@ -36,7 +36,7 @@ function enumArgument(
   return value;
 }
 
-export const reports: readonly ReportDefinition[] = [
+const reports: readonly ReportDefinition[] = [
   {
     name: "profile",
     usage: "bun report profile <type> <class>",
@@ -74,14 +74,7 @@ export const reports: readonly ReportDefinition[] = [
   },
 ];
 
-// Injectable loading keeps error handling testable without changing configured files.
-export function runReport(
-  args: string[],
-  load: () => ReportContext = () => ({
-    document: loadRulesDocument(),
-    schema: loadSchemaDocument(),
-  }),
-): string {
+export function runReport(args: string[]): string {
   if (!args.length || (args.length === 1 && args[0] === "--help")) {
     return reports
       .map((report) => `${report.usage}\n  ${report.description}`)
@@ -98,7 +91,10 @@ export function runReport(
     reportArgs.includes("--help")
   )
     throw new Error(`Usage: ${report.usage}`);
-  const context = load();
+  const context = {
+    document: loadRulesDocument(),
+    schema: loadSchemaDocument(),
+  };
   const validation = validateSchema(context.document, context.schema);
   if (!validation.valid)
     throw new Error(
