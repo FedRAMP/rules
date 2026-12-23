@@ -222,8 +222,8 @@ test("the isolated rename skips citations, affected records and occupied overlay
     JKL: { "ABC-JKL-SIX": rule },
     MNO: { "ABC-MNO-TEN": rule },
   };
-  const text = JSON.stringify({ FRR: { ABC: { data: { all } } }, note: "See ABC-DEF-ONE." });
-  const overlay = { note: "See ABC-GHI-TWO.", "ABC-AAA-TEN": rule };
+  const text = JSON.stringify({ FRR: { ABC: { data: { all } } }, notes: ["See ABC-DEF-ONE."] });
+  const overlay = { notes: ["See ABC-GHI-TWO."], "ABC-AAA-TEN": rule };
   const result = edit(
     text,
     "base",

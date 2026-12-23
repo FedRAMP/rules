@@ -124,7 +124,7 @@ test("inherit an actual unit, attribute its defect once even across different am
     timeframe_num: 10,
     varies_by_class: {
       a: { timeframe_num: 20, statement: "Providers MUST act every 20 days." },
-      b: { note: "Note." },
+      b: { notes: ["Note."] },
     },
   });
   expect(validate(d)).toEqual([]);

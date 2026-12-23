@@ -159,7 +159,7 @@ function targets(records: Records, schema: unknown, base?: Records) {
           const target = records.target(match[1]!) ?? base?.target(match[1]!);
           if (!target || target.fields.name !== match[2] || match[2] === "Old Name") continue;
           add("named-citation", p, {
-            note: "/notes/" + i,
+            notePath: "/notes/" + i,
             phrase: match[0],
             stale: text.replace(match[0], match[1] + " (Old Name)"),
             extra: text.replace(match[0], match[0] + " (Old Name)"),

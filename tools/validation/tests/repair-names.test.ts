@@ -7,11 +7,11 @@ const mentions = citationMentions(schema);
 function repair(note: string) {
   const data = document();
   const rule = data.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
-  Object.assign(rule, { note, updated: [{ version: "01", comment: note }] });
+  Object.assign(rule, { notes: [note], updated: [{ version: "01", comment: note }] });
   const local = index(data);
   const review: Review[] = [];
   const changes = planNames(local, [...mentions(local)], review, schema);
-  expect(local.rules[0]!.fields.note).toBe(note);
+  expect(local.rules[0]!.fields.notes).toEqual([note]);
   return { changes, review };
 }
 
@@ -91,7 +91,7 @@ test("never expand a target name containing another ID recursively", () => {
   for (const name of ["Use ABC-DEF-ONE", "Use KSI-ABC-ONE"]) {
     for (const note of ["ABC-DEF-ONE", `ABC-DEF-ONE (${name})`]) {
       const d = document();
-      Object.assign(d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"], { name, note });
+      Object.assign(d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"], { name, notes: [note] });
       const local = index(d);
       const review: Review[] = [];
       expect(planNames(local, [...mentions(local)], review, schema)).toEqual([]);

@@ -96,6 +96,31 @@ test("actual class inclusion, exclusion, replacement, dates and defaults survive
   });
 });
 
+test("downloads preserve ordered notes and replace the entire list for a class", () => {
+  const d = document();
+  Object.assign(d.FRD.data.all["FRD-ONE"], { notes: ["Meaning."] });
+  const notification = {
+    party: "FedRAMP",
+    method: "update",
+    target: "Portal",
+    name: "Report",
+    notes: ["Contact."],
+  };
+  const common = { notes: ["First.", "Second."], varies_by_class: { b: { notes: ["Local."] } } };
+  Object.assign(d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"], common, { notification: [notification] });
+  Object.assign(d.KSI.ABC.indicators["KSI-ABC-ONE"], common);
+  expect(projection(d).FRD.data.all["FRD-ONE"].notes).toEqual(["Meaning."]);
+  for (const key of ["a", "b"] as const) {
+    const out = projection(d, { ...a, key });
+    const rule = out.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
+    expect(rule.notification).toEqual([notification]);
+    for (const entry of [rule, out.KSI.ABC.indicators["KSI-ABC-ONE"]]) {
+      expect(entry.notes).toEqual(key === "a" ? ["First.", "Second."] : ["Local."]);
+      expect(entry).not.toHaveProperty("note");
+    }
+  }
+});
+
 test("controls follow the baseline even if a MUST filter disagrees", () => {
   const d = document();
   const ctl = d.CTL.AC;
@@ -129,12 +154,12 @@ test("wrong membership, KSI, defaults, supporting content and provenance give ex
   out.info.meta.source = "old";
   out.info.default_artifacts = {};
   out.FRR.ABC.info.subsets.DEF.description = "wrong";
-  out.FRR.ABC.data.all.DEF["ABC-DEF-ONE"].note = "extra";
+  out.FRR.ABC.data.all.DEF["ABC-DEF-ONE"].notes = ["extra"];
   expect(differences(wanted, index(out).source).map((i) => [i.code, i.at.pointer])).toEqual([
     ["generator-path", "/info/meta/source"],
     ["unexpected", "/info/default_artifacts"],
     ["changed", "/FRR/ABC/info/subsets/DEF/description"],
-    ["unexpected", "/FRR/ABC/data/all/DEF/ABC-DEF-ONE/note"],
+    ["unexpected", "/FRR/ABC/data/all/DEF/ABC-DEF-ONE/notes"],
     ["missing", "/KSI/ABC/indicators/KSI-ABC-ONE"],
     ["unexpected", "/CTL"],
   ]);

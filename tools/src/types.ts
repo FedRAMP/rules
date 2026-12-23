@@ -36,7 +36,6 @@ export interface UpdatedEntry {
 export interface DefinitionEntry {
   term: string;
   definition: string;
-  note?: string;
   notes?: string[];
   tag?: string;
   alts: string[];
@@ -77,7 +76,6 @@ export interface ClassContent {
   following_information?: string[];
   following_information_bullets?: string[];
   rev5_controls_list?: Record<string, string[]>;
-  note?: string;
   notes?: string[];
   force?: Force;
   effective_date?: EffectiveDates;
@@ -112,6 +110,7 @@ export interface RuleNotification {
   method: "email" | "form" | "update" | "varies" | "web";
   target: string;
   name: string;
+  notes?: string[];
   url?: string;
   optional?: boolean;
 }
@@ -121,8 +120,6 @@ export type Requirement = {
   following_information?: string[];
   following_information_bullets?: string[];
   danger?: string;
-  note?: string;
-  notes?: string[];
   reference?: string;
   reference_url?: string;
   reference_url_web_name?: string;

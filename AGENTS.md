@@ -26,6 +26,8 @@ IDs are object keys. Read the entire entry and its enclosing metadata.
 
 For example, `jq -e '.FRR.AFC.data.all.FRP["AFC-FRP-VRE"]' fedramp-consolidated-rules.json` retrieves the complete rule. Use the dataset's definition where a term is defined.
 
+Read [`notes`](README.md#notes) as an ordered array of one or more strings on definitions, rules, individual notifications, and indicators. The field is optional. A class-specific `notes` array replaces the common array in full. Keep notification notes with their own notification.
+
 ## Interpret a rule
 
 1. Identify the certification type, path, class, affected party, and date relevant to the question. For FRD and FRR, read shared `all` content and the matching `20x` or `rev5` bucket. The certification type value for Rev5 is `Rev5`.

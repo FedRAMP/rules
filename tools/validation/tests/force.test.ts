@@ -31,7 +31,9 @@ test("first complete FRR keyword preserves negation and conditional obligations"
 
 test("common errors occur once, variant conflicts point at the supplied side", () => {
   const d = document();
-  Object.assign(rule(d), { varies_by_class: { a: { note: "Local" }, b: { applicable: false } } });
+  Object.assign(rule(d), {
+    varies_by_class: { a: { notes: ["Local"] }, b: { applicable: false } },
+  });
   expect(validate(index(d))).toEqual([]);
   rule(d).force = "MAY";
   expect(validate(index(d)).map((f) => f.at.pointer)).toEqual([parent + "/force"]);

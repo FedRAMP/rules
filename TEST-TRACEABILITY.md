@@ -64,8 +64,8 @@ Each check links directly to its implementation. The evidence column names the c
 | 3 · schema errors include the full document location | 22B | R | [`schema.validate`][impl-S] [`summary`][impl-render] | [runner][test-runner] Escaped child pointer, source file and root diagnostics. | — |
 | 4 · root schema errors still identify the full document | 22B | R | [`schema.validate`][impl-S] [`summary`][impl-render] | [runner][test-runner] Escaped child pointer, source file and root diagnostics. | — |
 | 5 · property name errors identify the invalid keys and allowed names | 22B | R | [`schema.validate`][impl-S] [`summary`][impl-render] | [runner][test-runner] Two rejected names in both inputs with both allowed alternatives. | — |
-| 6 · notes array with fewer than 2 entries in FRD definition fails validation | 10D | T | [`schema.validate`][impl-S] | [runner][test-runner] Count-specific regression retired. Current constraints remain. | Notes migration |
-| 7 · notes array with fewer than 2 entries in FRR requirement fails validation | 10D | T | [`schema.validate`][impl-S] | [runner][test-runner] Count-specific regression retired. Current constraints remain. | Notes migration |
+| 6 · notes array with fewer than 2 entries in FRD definition fails validation | 10D | T | [`schema.validate`][impl-S] | [Content tests][test-content] accept one or more strings and reject empty arrays and the retired `note` field. | — |
+| 7 · notes array with fewer than 2 entries in FRR requirement fails validation | 10D | T | [`schema.validate`][impl-S] | [Content tests][test-content] cover the same contract for FRR, notifications, KSI and class overrides. [Export tests][test-exports] check resolved notes. | — |
 
 ### [effective-dates](https://github.com/FedRAMP/rules/blob/c1f08b9afe0aa24cd5085c3b9b42a67aa3e17a01/tools/tests/effective-dates.test.ts)
 

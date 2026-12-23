@@ -255,7 +255,7 @@
     "id": "inherited-override",
     "select": "includes-a",
     "edit": [
-      { "op": "set", "path": "/varies_by_class", "value": { "a": { "note": "Review evidence." } } }
+      { "op": "set", "path": "/varies_by_class", "value": { "a": { "notes": ["Review evidence."] } } }
     ],
     "expect": [],
     "pass": ["fedramp.applicability", "fedramp.completeness"]
@@ -502,85 +502,85 @@
   {
     "id": "blank-string",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": "" }],
+    "edit": [{ "op": "set", "path": "/notes", "value": [""] }],
     "expect": [
       {
         "checkId": "fedramp.text-quality",
         "code": "blank-string",
         "severity": "error",
-        "path": "/note"
+        "path": "/notes/0"
       }
     ]
   },
   {
     "id": "surrounding-whitespace",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": " Check." }],
+    "edit": [{ "op": "set", "path": "/notes", "value": [" Check."] }],
     "expect": [
       {
         "checkId": "fedramp.text-quality",
         "code": "surrounding-whitespace",
         "severity": "error",
-        "path": "/note"
+        "path": "/notes/0"
       }
     ]
   },
   {
     "id": "control-character",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": "New\tline." }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["New\tline."] }],
     "expect": [
       {
         "checkId": "fedramp.text-quality",
         "code": "control-character",
         "severity": "error",
-        "path": "/note"
+        "path": "/notes/0"
       }
     ]
   },
   {
     "id": "repeated-space",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": "One  space." }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["One  space."] }],
     "expect": [
       {
         "checkId": "fedramp.text-quality",
         "code": "repeated-space",
         "severity": "error",
-        "path": "/note"
+        "path": "/notes/0"
       }
     ]
   },
   {
     "id": "doubled-punctuation",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": "Extra.." }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["Extra.."] }],
     "expect": [
       {
         "checkId": "fedramp.text-quality",
         "code": "doubled-punctuation",
         "severity": "error",
-        "path": "/note"
+        "path": "/notes/0"
       }
     ]
   },
   {
     "id": "repeated-word",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": "Review review." }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["Review review."] }],
     "expect": [
       {
         "checkId": "fedramp.text-quality",
         "code": "repeated-word",
         "severity": "warning",
-        "path": "/note"
+        "path": "/notes/0"
       }
     ]
   },
   {
     "id": "ellipsis",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": "Text [...] omitted..." }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["Text [...] omitted..."] }],
     "expect": [],
     "pass": ["fedramp.text-quality"]
   },
@@ -589,7 +589,7 @@
     "select": "independent",
     "edit": [
       { "op": "set", "path": "/force", "value": "$otherForce" },
-      { "op": "set", "path": "/note", "value": "Review  this." }
+      { "op": "set", "path": "/notes", "value": ["Review  this."] }
     ],
     "expect": [
       {
@@ -604,7 +604,7 @@
         "checkId": "fedramp.text-quality",
         "code": "repeated-space",
         "severity": "error",
-        "path": "/note"
+        "path": "/notes/0"
       }
     ]
   },
@@ -658,13 +658,13 @@
   {
     "id": "stale-name",
     "select": "named-citation",
-    "edit": [{ "op": "set", "path": "$note", "value": "$stale" }],
+    "edit": [{ "op": "set", "path": "$notePath", "value": "$stale" }],
     "expect": [
       {
         "checkId": "fedramp.citations",
         "code": "citation-name",
         "severity": "error",
-        "path": "$note",
+        "path": "$notePath",
         "expected": "$phrase"
       }
     ]
@@ -672,13 +672,13 @@
   {
     "id": "second-name",
     "select": "named-citation",
-    "edit": [{ "op": "set", "path": "$note", "value": "$extra" }],
+    "edit": [{ "op": "set", "path": "$notePath", "value": "$extra" }],
     "expect": [
       {
         "checkId": "fedramp.citations",
         "code": "review-citation",
         "severity": "warning",
-        "path": "$note",
+        "path": "$notePath",
         "expected": "$phrase"
       }
     ]
@@ -686,13 +686,13 @@
   {
     "id": "unknown-reference",
     "select": "untimed",
-    "edit": [{ "op": "set", "path": "/note", "value": "See {unknown}." }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["See {unknown}."] }],
     "expect": [
       {
         "checkId": "fedramp.citations",
         "code": "unknown-citation",
         "severity": "error",
-        "path": "/note",
+        "path": "/notes/0",
         "actual": "$unknown"
       }
     ]
@@ -903,7 +903,7 @@
   {
     "id": "indicator-inheritance",
     "select": "indicator-force",
-    "edit": [{ "op": "set", "path": "/varies_by_class/a", "value": { "note": "Review." } }],
+    "edit": [{ "op": "set", "path": "/varies_by_class/a", "value": { "notes": ["Review."] } }],
     "expect": [
       {
         "checkId": "fedramp.completeness",
@@ -918,20 +918,20 @@
   {
     "id": "visible-name",
     "select": "visible-citation",
-    "edit": [{ "op": "set", "path": "/note", "value": "$citation" }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["$citation"] }],
     "expect": [],
     "pass": ["fedramp.citations"]
   },
   {
     "id": "visible-stale-name",
     "select": "visible-citation",
-    "edit": [{ "op": "set", "path": "/note", "value": "{id} (Old Name)" }],
+    "edit": [{ "op": "set", "path": "/notes", "value": ["{id} (Old Name)"] }],
     "expect": [
       {
         "checkId": "fedramp.citations",
         "code": "citation-name",
         "severity": "error",
-        "path": "/note",
+        "path": "/notes/0",
         "expected": "$citation"
       }
     ]

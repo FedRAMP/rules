@@ -22,7 +22,7 @@ export const rule = {
   name: "Delivery",
   statement: content.statement,
   varies_by_class: undefined,
-  note: undefined,
+  notes: undefined,
   force: content.force,
   affects: ["Providers"],
   artifacts: undefined,
@@ -30,6 +30,7 @@ export const rule = {
   timeframe_type: undefined,
   timeframe_num: undefined,
   timeframe_num_min: undefined,
+  notification: undefined,
   updated,
 };
 export const indicator = {
@@ -153,6 +154,7 @@ export function document() {
           "FRD-ONE": {
             term: "Term",
             definition: "Meaning.",
+            notes: undefined,
             alts: [],
             common: undefined,
             updated,

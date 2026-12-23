@@ -12,13 +12,13 @@ test("exact, nested and stale names, qualifications and repeated mentions in var
   r.name = "Delivery (New)";
   const phrase = "ABC-DEF-ONE (Delivery (New))";
   const fields = {
-    note: phrase + " (if applicable)",
+    notes: [phrase + " (if applicable)"],
     following_information: [phrase],
     following_information_bullets: [phrase],
   };
   Object.assign(r, { notes: [phrase, phrase], varies_by_class: { a: fields } });
   expect(validate(index(d))).toEqual([]);
-  fields.note = phrase + " (Old Name)";
+  fields.notes[0] = phrase + " (Old Name)";
   fields.following_information[0] = "ABC-DEF-ONE (Old Name)";
   fields.following_information_bullets[0] = "KSI-ABC-ONE and KSI-ABC-ONE (Old)";
   const issues = validate(index(d));
@@ -28,6 +28,7 @@ test("exact, nested and stale names, qualifications and repeated mentions in var
     "KSI-ABC-ONE (Timeliness)",
     "KSI-ABC-ONE (Timeliness)",
   ]);
+  expect(issues[0]!.at.pointer).toBe(parent + "/varies_by_class/a/notes/0");
   expect(issues[1]).toMatchObject({
     at: { pointer: parent + "/varies_by_class/a/following_information/0" },
     related: [{ pointer: parent + "/name" }],
@@ -39,17 +40,21 @@ test("notification names, targets and notes need names, address strings are lite
   const id = "ABC-DEF-ONE",
     phrase = id + " (Delivery)";
   const notification = [
-    { name: phrase, target: phrase, note: phrase },
-    { name: "Update", target: "https://example.org/ABC-DEF-ONE", note: "KSI-ABC-ONE@example.org" },
+    { name: phrase, target: phrase, notes: [phrase] },
+    {
+      name: "Update",
+      target: "https://example.org/ABC-DEF-ONE",
+      notes: ["KSI-ABC-ONE@example.org"],
+    },
   ];
   Object.assign(rule(d), { notification });
   expect(validate(index(d))).toEqual([]);
   notification[1]!.target = "https://example.org/XYZ-UVW-DEF";
   expect(validate(index(d))).toMatchObject([{ code: "unknown-citation", actual: "XYZ-UVW-DEF" }]);
   notification[1]!.target = "https://example.org/ABC-DEF-ONE";
-  notification[0] = { name: id, target: id, note: id };
+  notification[0] = { name: id, target: id, notes: [id] };
   expect(validate(index(d)).map((i) => i.at.pointer)).toEqual(
-    ["name", "target", "note"].map((k) => parent + "/notification/0/" + k),
+    ["name", "target", "notes/0"].map((k) => parent + "/notification/0/" + k),
   );
   Object.assign(rule(d), { varies_by_class: { b: { notification } } });
   expect(validate(index(d))).toHaveLength(6);
@@ -78,13 +83,13 @@ test("current FRR and KSI citations resolve locally, then in the configured base
   const extra = {
     ...rule(overlay),
     name: "Extra",
-    note: "ABC-DEF-ONE (Delivery) and KSI-ABC-ONE (Timeliness).",
+    notes: ["ABC-DEF-ONE (Delivery) and KSI-ABC-ONE (Timeliness)."],
   };
   Object.assign(group, { "ABC-DEF-TWO": extra });
   Reflect.deleteProperty(group, "ABC-DEF-ONE");
   Reflect.deleteProperty(overlay.KSI.ABC.indicators, "KSI-ABC-ONE");
   expect((await check(base, overlay)).result.findings).toEqual([]);
-  extra.note = "ABC-DEF-ONE (Old Name) and KSI-ABC-ONE Timeliness.";
+  extra.notes[0] = "ABC-DEF-ONE (Old Name) and KSI-ABC-ONE Timeliness.";
   expect((await check(base, overlay)).result.findings).toMatchObject([
     {
       code: "citation-name",
@@ -103,11 +108,11 @@ test("current FRR and KSI citations resolve locally, then in the configured base
   Object.assign(pilot.FRR.ABC.data.all.DEF, { "ABC-DEF-TWO": extra });
   const issues = validate(index(pilot), index(base));
   expect(issues.map((i) => i.expected)).toEqual(["ABC-DEF-ONE (Pilot)", "KSI-ABC-ONE (New)"]);
-  Object.assign(rule(base), { note: "ABC-DEF-TWO (Extra)" });
+  Object.assign(rule(base), { notes: ["ABC-DEF-TWO (Extra)"] });
   expect(validate(index(base))).toMatchObject([
     { code: "unknown-citation", actual: "ABC-DEF-TWO" },
   ]);
-  extra.note = "XYZ-XYZ-OLD and ABC-DEF-ONE (Wrong)";
+  extra.notes[0] = "XYZ-XYZ-OLD and ABC-DEF-ONE (Wrong)";
   expect(validate(index(pilot), undefined, true)).toMatchObject([
     { code: "citation-name", expected: "ABC-DEF-ONE (Pilot)" },
   ]);
@@ -135,11 +140,11 @@ test("prose qualifications survive after a name and distinct unknown mentions ar
     "(If Applicable)",
     "(Rev5 Only)",
   ]) {
-    Object.assign(rule(d), { note: "ABC-DEF-ONE (Delivery) " + suffix });
+    Object.assign(rule(d), { notes: ["ABC-DEF-ONE (Delivery) " + suffix] });
     expect(validate(index(d))).toEqual([]);
   }
-  Object.assign(rule(d), { note: "ABC-DEF-ONE (Delivery) (Notification of Changes)" });
+  Object.assign(rule(d), { notes: ["ABC-DEF-ONE (Delivery) (Notification of Changes)"] });
   expect(validate(index(d))).toMatchObject([{ code: "review-citation", severity: "warning" }]);
-  Object.assign(rule(d), { note: "XYZ-UVW-ABC and XYZ-UVW-ABC" });
+  Object.assign(rule(d), { notes: ["XYZ-UVW-ABC and XYZ-UVW-ABC"] });
   expect(new Set(validate(index(d)).map((f) => f.message)).size).toBe(2);
 });

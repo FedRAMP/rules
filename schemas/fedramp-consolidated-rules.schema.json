@@ -489,18 +489,18 @@
       "propertyNames": { "$ref": "#/$defs/frd_definition_id" },
       "additionalProperties": { "$ref": "#/$defs/frd_definition" }
     },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
     "frd_definition": {
       "type": "object",
       "required": ["term", "definition", "alts", "updated"],
       "properties": {
         "term": { "type": "string" },
         "definition": { "type": "string" },
-        "note": { "type": "string" },
-        "notes": {
-          "type": "array",
-          "items": { "type": "string" },
-          "minItems": 2
-        },
+        "notes": { "$ref": "#/$defs/notes" },
         "tag": { "type": "string" },
         "alts": { "type": "array", "items": { "type": "string" } },
         "common": { "type": "boolean" },
@@ -558,12 +558,7 @@
           "items": { "type": "string" }
         },
         "danger": { "type": "string" },
-        "note": { "type": "string" },
-        "notes": {
-          "type": "array",
-          "items": { "type": "string" },
-          "minItems": 2
-        },
+        "notes": { "$ref": "#/$defs/notes" },
         "reference": { "type": "string" },
         "reference_url": { "type": "string", "format": "uri" },
         "reference_url_web_name": { "type": "string" },
@@ -608,7 +603,7 @@
               "method": { "$ref": "#/$defs/notification_method" },
               "target": { "type": "string" },
               "name": { "type": "string" },
-              "note": { "type": "string" },
+              "notes": { "$ref": "#/$defs/notes" },
               "url": { "type": "string", "format": "uri" },
               "optional": { "type": "boolean" }
             },
@@ -650,13 +645,8 @@
           "items": { "type": "string" }
         },
         "force": { "$ref": "#/$defs/force_enum" },
-        "notes": {
-          "type": "array",
-          "items": { "type": "string" },
-          "minItems": 2
-        },
+        "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
-        "note": { "type": "string" },
         "artifacts": { "$ref": "#/$defs/artifacts" },
         "timeframe_type": { "$ref": "#/$defs/timeframe_type" },
         "timeframe_num": { "$ref": "#/$defs/positive_number" },
@@ -731,13 +721,8 @@
           "items": { "type": "string" }
         },
         "force": { "$ref": "#/$defs/force_enum" },
-        "notes": {
-          "type": "array",
-          "items": { "type": "string" },
-          "minItems": 2
-        },
+        "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
-        "note": { "type": "string" },
         "timeframe_type": { "$ref": "#/$defs/timeframe_type" },
         "timeframe_num": { "$ref": "#/$defs/positive_number" },
         "timeframe_num_min": { "$ref": "#/$defs/positive_number" },
@@ -1119,6 +1104,7 @@
     },
     "effective_rule_content": {
       "type": "object",
+      "propertyNames": { "not": { "const": "note" } },
       "required": ["statement", "force"],
       "properties": {
         "statement": { "type": "string" },
@@ -1131,13 +1117,8 @@
           "items": { "type": "string" }
         },
         "force": { "$ref": "#/$defs/force_enum" },
-        "notes": {
-          "type": "array",
-          "items": { "type": "string" },
-          "minItems": 2
-        },
+        "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
-        "note": { "type": "string" },
         "artifacts": { "$ref": "#/$defs/artifacts" },
         "timeframe_type": { "$ref": "#/$defs/timeframe_type" },
         "timeframe_num": { "$ref": "#/$defs/positive_number" },
@@ -1184,13 +1165,8 @@
           "items": { "type": "string" }
         },
         "force": { "$ref": "#/$defs/force_enum" },
-        "notes": {
-          "type": "array",
-          "items": { "type": "string" },
-          "minItems": 2
-        },
+        "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
-        "note": { "type": "string" },
         "artifacts": { "$ref": "#/$defs/artifacts" },
         "timeframe_type": { "$ref": "#/$defs/timeframe_type" },
         "timeframe_num": { "$ref": "#/$defs/positive_number" },

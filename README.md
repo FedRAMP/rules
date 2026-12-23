@@ -33,6 +33,26 @@ when interpreting the information.
 information. For maintenance tasks, also read
 [tools/AGENTS-TOOLS.md](tools/AGENTS-TOOLS.md).
 
+## Notes
+
+FRD definitions, FRR rules, individual FRR notifications, and KSI indicators
+use an optional `notes` array of strings. Omit the field when there are no
+notes. The schema rejects the old `note` field, empty arrays, and scalar values.
+The same format applies to the Phase 4 overlay and JSON exports.
+
+Read the notes in order. In FRR and KSI, a class inherits the common notes
+unless it supplies its own array. In this example, Class A gets one note and
+the other classes inherit both common notes.
+
+```json
+{
+  "notes": ["Keep the original report.", "Include the review date."],
+  "varies_by_class": {
+    "a": { "notes": ["Keep the summary."] }
+  }
+}
+```
+
 ## Class-Specific Metadata
 
 The meaning of `varies_by_class` depends on the section:

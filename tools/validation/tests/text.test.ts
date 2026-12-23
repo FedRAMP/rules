@@ -20,7 +20,7 @@ test("all stored strings get basic hygiene, punctuation and repeated words are p
   expect(
     textQuality(
       index({
-        note: "Use [...] or ... or …",
+        notes: ["Use [...] or ... or …"],
         url: "https://example.org/a..b",
         target: "a!!@example.org",
         statement: "Visit https://example.org/a..b now.",
@@ -28,10 +28,10 @@ test("all stored strings get basic hygiene, punctuation and repeated words are p
     ),
   ).toEqual([]);
   for (const mark of ["..", "....", "!!", ",,", ";;", "::", "??"])
-    expect(textQuality(index({ note: "Check" + mark }))).toMatchObject([
+    expect(textQuality(index({ notes: ["Check" + mark] }))).toMatchObject([
       { code: "doubled-punctuation", actual: "Check" + mark, severity: "error" },
     ]);
-  expect(textQuality(index({ note: "They had Had time." }))).toMatchObject([
+  expect(textQuality(index({ notes: ["They had Had time."] }))).toMatchObject([
     { code: "repeated-word", actual: "had Had", severity: "warning" },
   ]);
 });
@@ -52,7 +52,7 @@ test("only class-specific statements must refer exclusively to their own class",
   const rule = d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
   rule.statement = "Class A and Class B MUST act.";
   Object.assign(rule, {
-    varies_by_class: { b: { statement: "Class B MUST act.", note: "Class C" } },
+    varies_by_class: { b: { statement: "Class B MUST act.", notes: ["Class C"] } },
   });
   expect(check(index(d))).toEqual([]);
   Object.assign(rule, {
@@ -153,7 +153,7 @@ test("duplicate labels, blank constrained strings and distinct punctuation posit
     "blank-string",
   ]);
   const prose = textQuality(
-    index({ note: "End.. Go!!", other: "See https://example.org See the report." }),
+    index({ notes: ["End.. Go!!"], other: "See https://example.org See the report." }),
   );
   expect(new Set(prose.map((f) => f.message)).size).toBe(2);
   expect(prose.map((f) => f.code)).toEqual(["doubled-punctuation", "doubled-punctuation"]);

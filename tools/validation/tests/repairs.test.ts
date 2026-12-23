@@ -110,7 +110,7 @@ test("ID candidates preserve issue links, exact historical text and manual citat
   const { d, rule } = misplaced();
   const history = [{ version: "01", comment: `Retired XYZ-ABC-OLD, formerly ${old}.`, issue }];
   Object.assign(rule, {
-    note: `See ${old} (Delivery).`,
+    notes: [`See ${old} (Delivery).`],
     updated: history,
   });
   const pilot = document();
@@ -119,12 +119,12 @@ test("ID candidates preserve issue links, exact historical text and manual citat
     "ABC-DEF-TWO": {
       ...rule,
       name: "Pilot",
-      note: `${old} and ${old}.`,
+      notes: [`${old} and ${old}.`],
       schema: { name: old, url: "https://example.org" },
     },
   });
   const override = misplaced();
-  Object.assign(override.rule, { note: old });
+  Object.assign(override.rule, { notes: [old] });
   const { result, text } = await exercise([d, pilot, override.d], "ids", ["main"]);
   expect(result.status).toBe(0);
   expect(result.candidates).toMatchObject([
@@ -133,9 +133,9 @@ test("ID candidates preserve issue links, exact historical text and manual citat
   expect(
     result.citations.map((c) => [c.at.sourceId, c.at.pointer, c.character, c.suggestedId]),
   ).toEqual([
-    ["main", "/FRR/ABC/data/all/DEF/ABC-ZZZ-ONE/note", 5, aligned],
-    ["pilot", "/FRR/ABC/data/all/DEF/ABC-DEF-TWO/note", 1, aligned],
-    ["pilot", "/FRR/ABC/data/all/DEF/ABC-DEF-TWO/note", 17, aligned],
+    ["main", "/FRR/ABC/data/all/DEF/ABC-ZZZ-ONE/notes/0", 5, aligned],
+    ["pilot", "/FRR/ABC/data/all/DEF/ABC-DEF-TWO/notes/0", 1, aligned],
+    ["pilot", "/FRR/ABC/data/all/DEF/ABC-DEF-TWO/notes/0", 17, aligned],
     ["pilot", "/FRR/ABC/data/all/DEF/ABC-DEF-TWO/schema/name", 1, aligned],
   ]);
   Reflect.deleteProperty(group(d), old);
@@ -162,29 +162,30 @@ test("name repair selects local and inherited targets for full phrases and leave
       method: "update",
       target: "Use KSI-ABC-ONE",
       name: "ABC-DEF-ONE (Old)",
-      note: "ABC-DEF-ONE@example.com",
+      notes: ["ABC-DEF-ONE@example.com", "See KSI-ABC-ONE (Old)."],
     },
   ];
   Object.assign(record, {
-    note,
+    notes: [note],
     notification,
     schema: { name: note, url: "https://example.org/ABC-DEF-ONE" },
     varies_by_class: { b: { following_information: [note] } },
   });
-  Object.assign(group(d)[aligned], { note: "See ABC-DEF-ONE." });
+  Object.assign(group(d)[aligned], { notes: ["See ABC-DEF-ONE."] });
   const { result, text } = await exercise([d, pilot], "display-names");
   expect(result.status).toBe(0);
-  expect(result.candidates.map((c) => c.edits.length)).toEqual([1, 4]);
+  expect(result.candidates.map((c) => c.edits.length)).toEqual([1, 5]);
   const after = "See ABC-DEF-ONE (Local (New)), then KSI-ABC-ONE (Timeliness).";
   Object.assign(record, {
-    note: after,
+    notes: [after],
     varies_by_class: { b: { following_information: [after] } },
   });
   Object.assign(notification[0]!, {
     name: "ABC-DEF-ONE (Local (New))",
     target: "Use KSI-ABC-ONE (Timeliness)",
+    notes: ["ABC-DEF-ONE@example.com", "See KSI-ABC-ONE (Timeliness)."],
   });
-  Object.assign(group(d)[aligned], { note: "See ABC-DEF-ONE (Delivery)." });
+  Object.assign(group(d)[aligned], { notes: ["See ABC-DEF-ONE (Delivery)."] });
   expect(text.map((t) => JSON.parse(t))).toEqual(JSON.parse(JSON.stringify([d, pilot])));
 });
 
@@ -232,7 +233,7 @@ test("combined repair has independently specified keys, history, prose and exclu
   const prior = { version: "06", comment: "Keep.", issue };
   const extra = { ...rule, name: "A separate rule" };
   Object.assign(rule, {
-    note: "See KSI-ABC-ONE (Old Name).",
+    notes: ["See KSI-ABC-ONE (Old Name)."],
     updated: [past, prior],
     affects: ["FedRAMP"],
   });
@@ -256,7 +257,7 @@ test("combined repair has independently specified keys, history, prose and exclu
   Object.assign(group(d), {
     [aligned]: {
       ...rule,
-      note: "See KSI-ABC-ONE (Timeliness).",
+      notes: ["See KSI-ABC-ONE (Timeliness)."],
       updated: [{ version: "08", comment: event }, prior, past],
     },
   });
@@ -266,7 +267,7 @@ test("combined repair has independently specified keys, history, prose and exclu
   expect(Object.keys(group(actual)[aligned])).toEqual([
     "name",
     "statement",
-    "note",
+    "notes",
     "force",
     "affects",
     "updated",
@@ -309,7 +310,7 @@ test("collision and ambiguity are visible even when there are no safe edits", as
   const { d, rule } = misplaced();
   Reflect.deleteProperty(group(d), old);
   Object.assign(group(d), {
-    [aligned]: { ...rule, name: "Do not overwrite", note: "See KSI-ABC-ONE (Old) (Another)." },
+    [aligned]: { ...rule, name: "Do not overwrite", notes: ["See KSI-ABC-ONE (Old) (Another)."] },
     [old]: rule,
   });
   const { result, text } = await exercise([d], "all");
@@ -443,15 +444,15 @@ test("combined previews locate the original fields and histories before projecti
     { comment: "One.", version: "03" },
     { comment: "Two.", version: "03" },
   ];
-  Object.assign(rule, { note: "See KSI-ABC-ONE (Old Name).", updated: history });
-  Object.assign(d.FRR.FRC.data.rev5.CSF["FRC-CSF-BSL"], { note: "KSI-ABC-ONE (Old Name)" });
+  Object.assign(rule, { notes: ["See KSI-ABC-ONE (Old Name)."], updated: history });
+  Object.assign(d.FRR.FRC.data.rev5.CSF["FRC-CSF-BSL"], { notes: ["KSI-ABC-ONE (Old Name)"] });
   const original = await pretty(d);
   const { result } = await exercise([original], "all");
   const base = "/FRR/ABC/data/all/DEF/ABC-ZZZ-ONE";
   const names = result.candidates[0]!.edits.filter((e) => e.kind === "display-name");
   expect(names.map((e) => e.at.pointer)).toEqual([
-    base + "/note",
-    "/FRR/FRC/data/rev5/CSF/FRC-CSF-BSL/note",
+    base + "/notes/0",
+    "/FRR/FRC/data/rev5/CSF/FRC-CSF-BSL/notes/0",
   ]);
   const located = [...names.map((e) => e.at), result.review[0]!.at, ...result.review[0]!.related!];
   expect(located.slice(2).map((a) => a.pointer)).toEqual([

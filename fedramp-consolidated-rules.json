@@ -59,7 +59,9 @@
         "FRD-ADP": {
           "term": "Adaptive Change",
           "definition": "A type of significant change that does not routinely recur and does not introduce substantive potential security risks that need to be assessed in depth.",
-          "note": "Adaptive changes typically require careful planning that focuses on engineering execution instead of customer adoption, can be verified with minor changes to existing automated validation procedures, and do not require large changes to operational procedures, deployment plans, or documentation.",
+          "notes": [
+            "Adaptive changes typically require careful planning that focuses on engineering execution instead of customer adoption, can be verified with minor changes to existing automated validation procedures, and do not require large changes to operational procedures, deployment plans, or documentation."
+          ],
           "tag": "Significant Changes",
           "alts": ["adaptive", "adaptive change", "adaptive changes"],
           "updated": [
@@ -136,7 +138,9 @@
         "FRD-ASR": {
           "term": "Assessor",
           "definition": "An assessor that performs assessment, verification, or validation activities for a cloud service offering seeking to obtain or maintain FedRAMP Certification; FedRAMP is the final assessor for FedRAMP Certification, but FedRAMP Recognized independent assessment services are typically also utilized.",
-          "note": "FedRAMP has transitioned from using the historical term \"Third-Party Assessment Organization (3PAO)\" to align with the explicit terminology used in the FedRAMP Authorization Act and to avoid the confusion caused when the same organizations provide both assessment and advisory services to different customers while being referred to as a 3PAO.",
+          "notes": [
+            "FedRAMP has transitioned from using the historical term \"Third-Party Assessment Organization (3PAO)\" to align with the explicit terminology used in the FedRAMP Authorization Act and to avoid the confusion caused when the same organizations provide both assessment and advisory services to different customers while being referred to as a 3PAO."
+          ],
           "tag": "Stakeholder",
           "alts": ["assessor", "assessors"],
           "common": true,
@@ -198,7 +202,9 @@
         "FRD-CRD": {
           "term": "Certification Data",
           "definition": "The collective information required by FedRAMP for initial and ongoing FedRAMP Certification of a cloud service offering, including the FedRAMP Certification Package.",
-          "note": "In FedRAMP documentation, certification data always refers to FedRAMP Certification Data unless otherwise specified.",
+          "notes": [
+            "In FedRAMP documentation, certification data always refers to FedRAMP Certification Data unless otherwise specified."
+          ],
           "tag": "Certification",
           "alts": ["certification data"],
           "updated": [
@@ -211,7 +217,9 @@
         "FRD-CRP": {
           "term": "Certification Package",
           "definition": "Has meaning from 44 USC § 3607 (b)(8) given to \"authorization package\", which is \"the essential information that can be used by an agency to determine whether to authorize the operation of an information system or the use of a designated set of common controls for all cloud computing products and services [certified] by FedRAMP.\"",
-          "note": "In FedRAMP documentation, certification package always refers to a FedRAMP Certification Package unless otherwise specified.",
+          "notes": [
+            "In FedRAMP documentation, certification package always refers to a FedRAMP Certification Package unless otherwise specified."
+          ],
           "tag": "Certification",
           "alts": ["certification package", "certification packages"],
           "reference": "44 USC § 3607 (b)(8)",
@@ -226,7 +234,9 @@
         "FRD-CSO": {
           "term": "Cloud Service Offering",
           "definition": "A specific, packaged cloud computing product or service supplied by a cloud service provider for use by customers, that is the subject of a FedRAMP Certification.",
-          "note": "The FedRAMP Minimum Assessment Scope defines the full scope of the cloud service offering from the perspective of a FedRAMP Certification.",
+          "notes": [
+            "The FedRAMP Minimum Assessment Scope defines the full scope of the cloud service offering from the perspective of a FedRAMP Certification."
+          ],
           "alts": ["cloud service offering", "cloud service offerings"],
           "updated": [
             {
@@ -288,7 +298,9 @@
         "FRD-DTM": {
           "term": "Deterministic Telemetry",
           "definition": "Verifiable data collected directly from an authoritative source that represents a factual and reproducible observation of the attributes of a system such as the system's state, configuration, or behavior.",
-          "note": "Probabilistic inferences, generative outputs, or predictive assessments such as those produced using generative transformer models (commonly referred to as “Generative AI”) do not constitute a factual record of the system state and must not be used to generate deterministic telemetry.",
+          "notes": [
+            "Probabilistic inferences, generative outputs, or predictive assessments such as those produced using generative transformer models (commonly referred to as “Generative AI”) do not constitute a factual record of the system state and must not be used to generate deterministic telemetry."
+          ],
           "alts": ["deterministic telemetry"],
           "updated": [
             {
@@ -300,7 +312,9 @@
         "FRD-FCD": {
           "term": "Federal Customer Data",
           "definition": "All electronic information, content, and materials that an agency or its authorized users upload, store, or otherwise supply to a cloud service for processing or storage. This does NOT include account information, service metadata, analytics, telemetry, or other similar metadata generated by the cloud service provider.",
-          "note": "In the context of FedRAMP Certification, \"federal customer data\" ONLY ever refers to data owned by federal agency customers. Agreements and contracts with specific agencies may require providers to protect additional data or even transfer ownership of telemetry or usage data to the agency; always consult a lawyer that is familiar with company agreements and contracts when determining the scope of federal customer data.",
+          "notes": [
+            "In the context of FedRAMP Certification, \"federal customer data\" ONLY ever refers to data owned by federal agency customers. Agreements and contracts with specific agencies may require providers to protect additional data or even transfer ownership of telemetry or usage data to the agency; always consult a lawyer that is familiar with company agreements and contracts when determining the scope of federal customer data."
+          ],
           "alts": ["federal customer data"],
           "updated": [
             {
@@ -328,7 +342,9 @@
         "FRD-FCT": {
           "term": "FedRAMP Certified",
           "definition": "The status of a cloud service offering that has received FedRAMP Certification and meets the legal requirement to be FedRAMP authorized.",
-          "note": "FedRAMP uses \"FedRAMP Certified\" as the current program term for cloud service offerings that satisfy the statutory concept of FedRAMP authorization.",
+          "notes": [
+            "FedRAMP uses \"FedRAMP Certified\" as the current program term for cloud service offerings that satisfy the statutory concept of FedRAMP authorization."
+          ],
           "tag": "Certification",
           "alts": [
             "FedRAMP Certified",
@@ -536,7 +552,9 @@
         "FRD-IRS": {
           "term": "Information Resource",
           "definition": "Has the meaning from 44 USC § 3502 (6): \"information and related resources, such as personnel, equipment, funds, and information technology.\" This includes any aspect of the cloud service offering, both technical and managerial, including everything that makes up the business of the offering from non-machine-based information resources like organizational policies, procedures, employees, etc. to machine-based information resources like hardware, software, cloud services, code, etc.",
-          "note": "Information resources are either machine-based or non-machine-based; any requirement or recommendation that references information resources without specifying a type is inclusive of all information resources.",
+          "notes": [
+            "Information resources are either machine-based or non-machine-based; any requirement or recommendation that references information resources without specifying a type is inclusive of all information resources."
+          ],
           "tag": "Information Resource",
           "alts": ["information resource", "information resources"],
           "reference": "44 USC § 3502 (6)",
@@ -628,7 +646,9 @@
         "FRD-MAS": {
           "term": "Minimum Assessment Scope",
           "definition": "The boundary of the assessment and FedRAMP Certification for the cloud service offering, which effectively defines the cloud service offering itself for the purposes of a FedRAMP Certification Package; anything that is not entirely included in the Minimum Assessment Scope is a third-party information resource.",
-          "note": "The Minimum Assessment Scope ruleset explains how to determine the Minimum Assessment Scope for a cloud service offering.",
+          "notes": [
+            "The Minimum Assessment Scope ruleset explains how to determine the Minimum Assessment Scope for a cloud service offering."
+          ],
           "alts": ["minimum assessment scope", "MAS"],
           "updated": [
             {
@@ -641,7 +661,9 @@
         "FRD-MAY": {
           "term": "MAY",
           "definition": "The rule is truly optional. Parties SHOULD address such rules in their security documentation by explaining their decisions about how they handle such rules.",
-          "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
+          "notes": [
+            "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies."
+          ],
           "tag": "Force of the Rule",
           "alts": [],
           "common": true,
@@ -655,7 +677,9 @@
         "FRD-MBI": {
           "term": "Machine-Based (Information Resources)",
           "definition": "Any information technology information resource—including systems, processes, software, hardware, services, cloud-native capabilities, and any other such capability, component, or resource—that relies primarily on mechanical or electronic devices (i.e. computers) for operation.",
-          "note": "All other information resources that do not rely on computers are non-machine-based information resources.",
+          "notes": [
+            "All other information resources that do not rely on computers are non-machine-based information resources."
+          ],
           "tag": "Information Resource",
           "alts": ["machine-based", "machine based"],
           "updated": [
@@ -691,7 +715,9 @@
         "FRD-MNT": {
           "term": "MUST NOT",
           "definition": "The rule is an absolute prohibition. Parties MUST meet such rules and address them in their security documentation. Failure to follow the rule is a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification.",
-          "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
+          "notes": [
+            "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies."
+          ],
           "tag": "Force of the Rule",
           "alts": [],
           "common": true,
@@ -718,7 +744,9 @@
         "FRD-MST": {
           "term": "MUST",
           "definition": "The rule is an absolute requirement. Parties MUST meet such rules and address them in their security documentation. Failure to follow the rule is a vulnerability likely requiring corrective action and/or the denial of initial or ongoing FedRAMP Certification.",
-          "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
+          "notes": [
+            "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies."
+          ],
           "tag": "Force of the Rule",
           "alts": [],
           "common": true,
@@ -800,7 +828,9 @@
         "FRD-PAC": {
           "term": "Privileged Account",
           "definition": "An account with elevated privileges that enables administrative functions over some aspect of the cloud service offering that may affect the confidentiality, integrity, or availability of information beyond those given to normal users; levels of privilege may vary wildly.",
-          "note": "Any references to privileged accounts in FedRAMP materials should be presumed to apply to privileged roles or other similar capabilities that are used to assign privileges to privileged accounts.",
+          "notes": [
+            "Any references to privileged accounts in FedRAMP materials should be presumed to apply to privileged roles or other similar capabilities that are used to assign privileges to privileged accounts."
+          ],
           "tag": "Accounts",
           "alts": ["privileged account", "privileged accounts"],
           "updated": [
@@ -813,7 +843,9 @@
         "FRD-PAI": {
           "term": "Potential Agency Impact",
           "definition": "The estimated cumulative effect of unauthorized access, disruption, harm, or other adverse impacts to all agencies using the cloud service that are likely to result from security incidents or the exploitation of vulnerabilities in the cloud service offering; as estimated following appropriate FedRAMP rules to calculate the Potential Agency Impact N-rating (PAIN).",
-          "note": "Potential Agency Impact N-rating (PAIN) levels are defined in VER-EVA-EPA (Estimate Potential Agency Impact)",
+          "notes": [
+            "Potential Agency Impact N-rating (PAIN) levels are defined in VER-EVA-EPA (Estimate Potential Agency Impact)"
+          ],
           "alts": [
             "potential agency impact",
             "potential agency impacts",
@@ -830,7 +862,9 @@
         "FRD-PER": {
           "term": "Persistently",
           "definition": "Occurring in a firm, steady way that is repeated over a long period of time in spite of obstacles or difficulties. Persistent activities may vary between actors, may occur irregularly, and may include interruptions or waiting periods between cycles. These attributes of persistent activities should be intentional, understood, and documented; the status of persistent activities will always be known.",
-          "note": "The use of persistently indicates a process that may not always occur continuously (without interruption or gaps) or regularly (on a consistent, predictable basis) but will repeat frequently in cycles. It aligns generally with historical misuse of \"continuous\" in federal information security policies.",
+          "notes": [
+            "The use of persistently indicates a process that may not always occur continuously (without interruption or gaps) or regularly (on a consistent, predictable basis) but will repeat frequently in cycles. It aligns generally with historical misuse of \"continuous\" in federal information security policies."
+          ],
           "alts": ["persistently", "persistent"],
           "updated": [
             {
@@ -870,7 +904,9 @@
         "FRD-PRO": {
           "term": "Promptly",
           "definition": "Without unnecessary delay.",
-          "note": "The use of promptly in FedRAMP materials frames conveys a need for urgent action where the expected time frame will vary by circumstance but earlier action is more likely to improve security outcomes and increase the security posture of a cloud service offering.",
+          "notes": [
+            "The use of promptly in FedRAMP materials frames conveys a need for urgent action where the expected time frame will vary by circumstance but earlier action is more likely to improve security outcomes and increase the security posture of a cloud service offering."
+          ],
           "alts": ["promptly", "prompt"],
           "updated": [
             {
@@ -882,7 +918,9 @@
         "FRD-PRV": {
           "term": "Provider",
           "definition": "The cloud service provider responsible for a cloud service offering in the context of FedRAMP Certification.",
-          "note": "FedRAMP Consolidated Rules frequently refer to providers without using the full term \"cloud service provider\" or acronym \"CSP\".",
+          "notes": [
+            "FedRAMP Consolidated Rules frequently refer to providers without using the full term \"cloud service provider\" or acronym \"CSP\"."
+          ],
           "tag": "Stakeholder",
           "alts": [
             "provider",
@@ -940,7 +978,9 @@
         "FRD-RSP": {
           "term": "Responsibly",
           "definition": "In a way that shows that you have good judgment and the ability to act correctly and make decisions on your own.",
-          "note": "Refrain from broadcasting any details that might assist adversaries in their endeavors, disclosing vulnerabilities prior to full remediation, or providing overly specific technical information that could potentially facilitate further compromise.",
+          "notes": [
+            "Refrain from broadcasting any details that might assist adversaries in their endeavors, disclosing vulnerabilities prior to full remediation, or providing overly specific technical information that could potentially facilitate further compromise."
+          ],
           "alts": ["responsibly"],
           "updated": [
             {
@@ -1015,7 +1055,9 @@
         "FRD-SHD": {
           "term": "SHOULD",
           "definition": "There may exist valid reasons in particular circumstances to ignore this rule, but the full implications must be understood and carefully weighed. Parties MUST address such rules in their security documentation by explaining their decisions about how they handle such rules.",
-          "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
+          "notes": [
+            "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies."
+          ],
           "tag": "Force of the Rule",
           "alts": [],
           "common": true,
@@ -1029,7 +1071,9 @@
         "FRD-SNT": {
           "term": "SHOULD NOT",
           "definition": "There may exist valid reasons in particular circumstances when the particular action is acceptable or even useful, but the full implications must be understood and carefully weighed. Parties MUST address such rules in their security documentation by explaining their decisions about how they handle such rules.",
-          "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
+          "notes": [
+            "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies."
+          ],
           "tag": "Force of the Rule",
           "alts": [],
           "common": true,
@@ -1047,7 +1091,9 @@
         "FRD-TLA": {
           "term": "Top-Level Administrative Account",
           "definition": "The most privileged account with the highest level of access within a cloud service offering for a customer organization, typically with complete control over all aspects of the cloud service offering, including managing resources, users, access, privileges, and the account itself.",
-          "note": "Any references to top-level administrative accounts in FedRAMP materials should be presumed to apply to top-level administrative roles or other similar capabilities that are used to assign top-level administrative account privileges.",
+          "notes": [
+            "Any references to top-level administrative accounts in FedRAMP materials should be presumed to apply to top-level administrative roles or other similar capabilities that are used to assign top-level administrative account privileges."
+          ],
           "tag": "Accounts",
           "alts": [
             "top-level administrative account",
@@ -1078,7 +1124,9 @@
         "FRD-TRC": {
           "term": "Trust Center",
           "definition": "A secure repository or service used by cloud service providers to store and share FedRAMP Certification Data. Trust centers are the complete and definitive source for FedRAMP Certification Data and must follow the FedRAMP Certification Data Sharing rules to be FedRAMP-compatible.",
-          "note": "In FedRAMP documentation, all references to trust centers indicate FedRAMP-compatible trust centers unless otherwise specified.",
+          "notes": [
+            "In FedRAMP documentation, all references to trust centers indicate FedRAMP-compatible trust centers unless otherwise specified."
+          ],
           "alts": ["trust center", "trust centers"],
           "updated": [
             {
@@ -1090,7 +1138,9 @@
         "FRD-TRF": {
           "term": "Transformative Change",
           "definition": "The type of significant change that introduces substantive potential security risks that are likely to affect existing risk determinations and must be assessed in depth.",
-          "note": "Transformative changes typically introduce major features or capabilities that may change how a customer uses the service (in whole or in part) and require extensive updates to security assessments, operational procedures, deployment plans, and documentation.",
+          "notes": [
+            "Transformative changes typically introduce major features or capabilities that may change how a customer uses the service (in whole or in part) and require extensive updates to security assessments, operational procedures, deployment plans, and documentation."
+          ],
           "tag": "Significant Changes",
           "alts": [
             "transformative",
@@ -1107,7 +1157,9 @@
         "FRD-VLD": {
           "term": "Vulnerability Detection",
           "definition": "The systematic process of discovering and identifying security vulnerabilities in information resources through assessment, scanning, threat intelligence, vulnerability disclosure mechanisms, bug bounties, supply chain monitoring, and other capabilities. This process includes the initial discovery of a vulnerability's existence and the determination of affected information resources within a cloud service offering.",
-          "note": "This definition applies to other forms such as \"detect vulnerabilities\" or simply \"detection\" / \"detected\" used in FedRAMP materials.",
+          "notes": [
+            "This definition applies to other forms such as \"detect vulnerabilities\" or simply \"detection\" / \"detected\" used in FedRAMP materials."
+          ],
           "tag": "Vulnerability",
           "alts": [
             "vulnerability detection",
@@ -1126,7 +1178,9 @@
         "FRD-VLN": {
           "term": "Validation",
           "definition": "Confirmation through objective evidence that implemented security capabilities and related certification data are suitable for their intended FedRAMP Certification use and support the expected security outcomes for a cloud service offering.",
-          "note": "This adapts the ISO conformity assessment concept of validation to the FedRAMP Certification context.",
+          "notes": [
+            "This adapts the ISO conformity assessment concept of validation to the FedRAMP Certification context."
+          ],
           "alts": ["validation", "validate", "validated"],
           "updated": [
             {
@@ -1138,7 +1192,9 @@
         "FRD-VLR": {
           "term": "Vulnerability Response",
           "definition": "The systematic process of tracking, evaluating, mitigating, monitoring, remediating, assessing exploitation, reporting, and otherwise managing detected vulnerabilities.",
-          "note": "This definition applies to other forms such as \"respond to vulnerabilities\" or simply \"response\" / \"responded\" used in FedRAMP materials.",
+          "notes": [
+            "This definition applies to other forms such as \"respond to vulnerabilities\" or simply \"response\" / \"responded\" used in FedRAMP materials."
+          ],
           "tag": "Vulnerability",
           "alts": [
             "vulnerability response",
@@ -1157,7 +1213,9 @@
         "FRD-VRF": {
           "term": "Verification",
           "definition": "Confirmation through objective evidence that specified FedRAMP Practices have been fulfilled for a cloud service offering.",
-          "note": "This adapts the ISO conformity assessment concept of verification to the FedRAMP Certification context.",
+          "notes": [
+            "This adapts the ISO conformity assessment concept of verification to the FedRAMP Certification context."
+          ],
           "alts": ["verification", "verify", "verified"],
           "updated": [
             {
@@ -1241,7 +1299,7 @@
             "AFC-CSO-CRA": {
               "name": "Complete Required Actions",
               "statement": "Providers MUST complete the required actions in Emergency or Emergency Test designated messages sent by FedRAMP within the timeframe included in the message.",
-              "note": "Timeframes may vary by FedRAMP Certification class.",
+              "notes": ["Timeframes may vary by FedRAMP Certification class."],
               "force": "MUST",
               "affects": ["Providers"],
               "updated": [
@@ -1254,7 +1312,9 @@
             "AFC-CSO-EMR": {
               "name": "Emergency Message Routing",
               "statement": "Providers MUST route Emergency designated messages sent by FedRAMP to a senior security official for their awareness.",
-              "note": "Senior security officials are determined by the provider.",
+              "notes": [
+                "Senior security officials are determined by the provider."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "updated": [
@@ -1272,7 +1332,7 @@
             "AFC-CSO-IMA": {
               "name": "Important Message Actions",
               "statement": "Providers SHOULD complete the required actions in Important designated messages sent by FedRAMP within the timeframe specified in the message.",
-              "note": "Timeframes may vary by FedRAMP Certification class.",
+              "notes": ["Timeframes may vary by FedRAMP Certification class."],
               "force": "SHOULD",
               "affects": ["Providers"],
               "updated": [
@@ -1323,14 +1383,18 @@
                   "method": "update",
                   "target": "MKT-CSO-PMI (Public Marketplace Information)",
                   "name": "MKT-CSO-PMI (Public Marketplace Information)",
-                  "note": "FedRAMP will automatically update the FedRAMP Security Inbox using the information in MKT-CSO-PMI (Public Marketplace Information) without any additional action needed by the provider."
+                  "notes": [
+                    "FedRAMP will automatically update the FedRAMP Security Inbox using the information in MKT-CSO-PMI (Public Marketplace Information) without any additional action needed by the provider."
+                  ]
                 },
                 {
                   "party": "FedRAMP",
                   "method": "form",
                   "target": "https://help.fedramp.gov/hc/en-us/requests/new?ticket_form_id=51829466938011",
                   "name": "[CSPs] Security Inbox Email Change - Significant Change Notification",
-                  "note": "This only applies if the FedRAMP Security Inbox is not publicly listed in MKT-CSO-PMI (Public Marketplace Information)! Otherwise updating MKT-CSO-PMI (Public Marketplace Information) is sufficient."
+                  "notes": [
+                    "This only applies if the FedRAMP Security Inbox is not publicly listed in MKT-CSO-PMI (Public Marketplace Information)! Otherwise updating MKT-CSO-PMI (Public Marketplace Information) is sufficient."
+                  ]
                 }
               ],
               "updated": [
@@ -1348,7 +1412,9 @@
             "AFC-CSO-RCV": {
               "name": "Receive Email Without Disruption",
               "statement": "Providers MUST receive and react to email messages from FedRAMP without disruption and without requiring additional actions from FedRAMP.",
-              "note": "This requirement is intended to prevent cloud service providers from requiring FedRAMP to complete a CAPTCHA, log into a customer portal, or otherwise take service-specific actions that might prevent the security team from receiving the message.",
+              "notes": [
+                "This requirement is intended to prevent cloud service providers from requiring FedRAMP to complete a CAPTCHA, log into a customer portal, or otherwise take service-specific actions that might prevent the security team from receiving the message."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "updated": [
@@ -1402,7 +1468,9 @@
                 "**Emergency Test:** FedRAMP requires an extremely urgent reaction to confirm the functionality and effectiveness of the FedRAMP Security Inbox; emergency test messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in administrative action.",
                 "**Important:** There is an important issue that FedRAMP requires the cloud service provider to address; important messages will contain reasonable timeframes for reaction and failure to meet these timeframes may result in administrative action."
               ],
-              "note": "Messages sent by FedRAMP without one of these designators are considered general communications and do not require an elevated reaction; these may be resolved in the normal course of business by the cloud service provider.",
+              "notes": [
+                "Messages sent by FedRAMP without one of these designators are considered general communications and do not require an elevated reaction; these may be resolved in the normal course of business by the cloud service provider."
+              ],
               "force": "MUST",
               "affects": ["FedRAMP"],
               "updated": [
@@ -1421,7 +1489,9 @@
                 "**Class B:** by 3:00 p.m. Eastern Time on the 3rd business day",
                 "**Class A:** by 3:00 p.m. Eastern Time on the 5th business day"
               ],
-              "note": "FedRAMP Class D Certified cloud service providers are expected to address Emergency messages (including tests) from FedRAMP with a reaction time appropriate to operating a service where failure to react rapidly might have a severe or debilitating customer effect on the U.S. Government; some Emergency messages may require faster reaction and all such messages should be addressed as quickly as possible.",
+              "notes": [
+                "FedRAMP Class D Certified cloud service providers are expected to address Emergency messages (including tests) from FedRAMP with a reaction time appropriate to operating a service where failure to react rapidly might have a severe or debilitating customer effect on the U.S. Government; some Emergency messages may require faster reaction and all such messages should be addressed as quickly as possible."
+              ],
               "force": "MUST",
               "affects": ["FedRAMP"],
               "updated": [
@@ -1496,7 +1566,9 @@
             "AFC-FRP-VRE": {
               "name": "Verified Emails",
               "statement": "FedRAMP MUST send messages to cloud service providers using an official @fedramp.gov or @gsa.gov email address with properly configured Sender Policy Framework (SPF), DomainKeys Identified Mail (DKIM), and Domain-based Message Authentication Reporting and Conformance (DMARC) email authentication.",
-              "note": "Anyone at GSA can send email from @fedramp.gov or @gsa.gov - FedRAMP team members will typically have \"FedRAMP\" or \"F20B\" in their name but this is not universal or enforceable. The nature of government enterprise IT services makes it difficult for FedRAMP to isolate FedRAMP-specific team members with enforceable identifiers.",
+              "notes": [
+                "Anyone at GSA can send email from @fedramp.gov or @gsa.gov - FedRAMP team members will typically have \"FedRAMP\" or \"F20B\" in their name but this is not universal or enforceable. The nature of government enterprise IT services makes it difficult for FedRAMP to isolate FedRAMP-specific team members with enforceable identifiers."
+              ],
               "force": "MUST",
               "affects": ["FedRAMP"],
               "updated": [
@@ -1635,7 +1707,9 @@
             "AGU-AGC-NAI": {
               "name": "Notify Additional Information Requests",
               "statement": "Agencies MUST notify FedRAMP after requesting any additional information or materials from a FedRAMP Certified cloud service offering beyond those required by FedRAMP.",
-              "note": "Agencies are expected to notify FedRAMP under OMB Memorandum M-24-15 section IV (a).",
+              "notes": [
+                "Agencies are expected to notify FedRAMP under OMB Memorandum M-24-15 section IV (a)."
+              ],
               "force": "MUST",
               "affects": ["Agencies"],
               "notification": [
@@ -1656,7 +1730,9 @@
             "AGU-AGC-NAR": {
               "name": "No Additional Security Requirements",
               "statement": "Agencies MUST NOT require additional information or materials from FedRAMP Certified cloud service offerings beyond those required by FedRAMP UNLESS the head of the agency or an authorized delegate determines there is a demonstrable need and notifies FedRAMP; this does not apply to seeking clarification or asking general questions about FedRAMP Certification Data.",
-              "note": "This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a).",
+              "notes": [
+                "This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a)."
+              ],
               "force": "MUST NOT",
               "affects": ["Agencies"],
               "notification": [
@@ -1677,7 +1753,9 @@
             "AGU-AGC-SIN": {
               "name": "Shared FedRAMP Inbox",
               "statement": "Agencies SHOULD establish and maintain a dedicated shared FedRAMP agency inbox to serve as the official point of contact for communications between FedRAMP and the agency.",
-              "note": "A shared FedRAMP agency inbox may follow an agency-specific format such as agency-fedramp@agency.gov.",
+              "notes": [
+                "A shared FedRAMP agency inbox may follow an agency-specific format such as agency-fedramp@agency.gov."
+              ],
               "force": "SHOULD",
               "affects": ["Agencies"],
               "updated": [
@@ -1690,7 +1768,9 @@
             "AGU-AGC-TPP": {
               "name": "No Certification Type or Path Preferences",
               "statement": "Agencies MUST NOT require cloud service offerings to obtain or maintain a specific FedRAMP Certification Type or FedRAMP Certification Path, UNLESS the head of the agency or an authorized delegate determines there is a demonstrable need and notifies FedRAMP.",
-              "note": "This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a).",
+              "notes": [
+                "This is related to the Presumption of Adequacy for a FedRAMP Certification and notification is mandated by OMB Memorandum M-24-15 section IV (a)."
+              ],
               "force": "MUST NOT",
               "affects": ["Agencies"],
               "notification": [
@@ -1739,7 +1819,9 @@
             "AGU-USE-ABU": {
               "name": "Authorization Before Use",
               "statement": "Agencies MUST complete the Authorization to Operate process for federal information systems that use FedRAMP Certified cloud service offerings.",
-              "note": "FedRAMP provides technical assistance to help agencies navigate this process.",
+              "notes": [
+                "FedRAMP provides technical assistance to help agencies navigate this process."
+              ],
               "reference": "Using a FedRAMP Certified Cloud Service Offering",
               "reference_url": "https://www.fedramp.gov/2026/agencies/use",
               "force": "MUST",
@@ -1792,7 +1874,9 @@
             "AGU-USE-NFC": {
               "name": "Notify FedRAMP of Monitoring Concerns",
               "statement": "Agencies MUST notify FedRAMP if information presented in an Ongoing Certification Report, Quarterly Review, or other FedRAMP Certification Data causes significant concerns for the authorizing official that would likely result in rescission of their Authorization to Operate.",
-              "note": "Agencies are expected to notify FedRAMP under OMB Memorandum M-24-15 section IV (a).",
+              "notes": [
+                "Agencies are expected to notify FedRAMP under OMB Memorandum M-24-15 section IV (a)."
+              ],
               "force": "MUST",
               "affects": ["Agencies"],
               "notification": [
@@ -1857,7 +1941,9 @@
             "AGU-USE-ROR": {
               "name": "Review Ongoing Certification Reports",
               "statement": "Agencies SHOULD review each Ongoing Certification Report to understand how changes to the cloud service offering may impact the risk tolerance documented in the agency Authorization to Operate for the federal information system that includes the cloud service offering in its boundary.",
-              "note": "This agency review supports agency responsibilities under 44 USC § 35, OMB Circular A-130, FIPS-200, and OMB Memorandum M-24-15.",
+              "notes": [
+                "This agency review supports agency responsibilities under 44 USC § 35, OMB Circular A-130, FIPS-200, and OMB Memorandum M-24-15."
+              ],
               "force": "SHOULD",
               "affects": ["Agencies"],
               "updated": [
@@ -1970,7 +2056,9 @@
             "CCM-AGM-ROR": {
               "name": "Review Ongoing Reports",
               "statement": "Agencies MUST review each Ongoing Certification Report to understand how changes to the cloud service offering may impact the previously agreed-upon risk tolerance documented in the agency's Authorization to Operate of a federal information system that includes the cloud service offering in its boundary.",
-              "note": "This is required by 44 USC § 35, OMB A-130, FIPS-200, and M-24-15.",
+              "notes": [
+                "This is required by 44 USC § 35, OMB A-130, FIPS-200, and M-24-15."
+              ],
               "force": "MUST",
               "affects": ["Agencies"],
               "updated": [
@@ -1985,7 +2073,9 @@
             "CCM-OCR-AFS": {
               "name": "Anonymized Feedback Summary",
               "statement": "Providers MUST supply an anonymized and desensitized summary of the feedback, questions, and answers about each Ongoing Certification Report as an addendum to the Ongoing Certification Report OR in the next Ongoing Certification Report.",
-              "note": "This is intended to encourage sharing of information and decrease the burden on the cloud service provider - providing this summary will reduce duplicate questions from agencies and ensure FedRAMP has access to this information. It is generally in the provider's interest to update this addendum frequently throughout the quarter.",
+              "notes": [
+                "This is intended to encourage sharing of information and decrease the burden on the cloud service provider - providing this summary will reduce duplicate questions from agencies and ensure FedRAMP has access to this information. It is generally in the provider's interest to update this addendum frequently throughout the quarter."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -2061,7 +2151,9 @@
             "CCM-OCR-FBM": {
               "name": "Feedback Mechanism",
               "statement": "Providers MUST supply an asynchronous mechanism for all necessary parties to provide feedback or ask questions about each Ongoing Certification Report.",
-              "note": "This could be email by default but providers are encouraged to consider something more interactive as appropriate.",
+              "notes": [
+                "This could be email by default but providers are encouraged to consider something more interactive as appropriate."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -2111,7 +2203,9 @@
             "CCM-OCR-SOR": {
               "name": "Spread Out Reports",
               "statement": "Providers SHOULD establish a regular 3 month cycle for Ongoing Certification Reports that is spread out from the beginning, middle, or end of each quarter.",
-              "note": "This recommendation is intended to discourage hundreds of cloud service providers from releasing their Ongoing Certification Reports during the first or last week of each quarter because that is the easiest way for a single provider to track this deliverable; the result would overwhelm agencies with many cloud services. Widely used cloud service providers are encouraged to work with their customers to identify ideal timeframes for this cycle.",
+              "notes": [
+                "This recommendation is intended to discourage hundreds of cloud service providers from releasing their Ongoing Certification Reports during the first or last week of each quarter because that is the easiest way for a single provider to track this deliverable; the result would overwhelm agencies with many cloud services. Widely used cloud service providers are encouraged to work with their customers to identify ideal timeframes for this cycle."
+              ],
               "force": "SHOULD",
               "affects": ["Providers"],
               "timeframe_type": "months",
@@ -2218,7 +2312,9 @@
             "CCM-QTR-RTP": {
               "name": "Restrict Third Parties",
               "statement": "Providers SHOULD NOT invite third parties to attend Quarterly Reviews intended for agencies unless they have specific relevance.",
-              "note": "This is because agencies are less likely to actively participate in meetings with third parties; the cloud service provider's independent assessor should be considered relevant by default.",
+              "notes": [
+                "This is because agencies are less likely to actively participate in meetings with third parties; the cloud service provider's independent assessor should be considered relevant by default."
+              ],
               "force": "SHOULD NOT",
               "affects": ["Providers"],
               "updated": [
@@ -2368,28 +2464,36 @@
                 "a": {
                   "statement": "Providers SHOULD maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service SHOULD be available even if the primary cloud service offering is unavailable.",
                   "force": "SHOULD",
-                  "note": "This service may be separate from the trust center.",
+                  "notes": [
+                    "This service may be separate from the trust center."
+                  ],
                   "timeframe_type": "days",
                   "timeframe_num": 30
                 },
                 "b": {
                   "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
                   "force": "MUST",
-                  "note": "This service may be separate from the trust center.",
+                  "notes": [
+                    "This service may be separate from the trust center."
+                  ],
                   "timeframe_type": "days",
                   "timeframe_num": 30
                 },
                 "c": {
                   "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
                   "force": "MUST",
-                  "note": "This service may be separate from the trust center.",
+                  "notes": [
+                    "This service may be separate from the trust center."
+                  ],
                   "timeframe_type": "days",
                   "timeframe_num": 30
                 },
                 "d": {
                   "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
                   "force": "MUST",
-                  "note": "This service may be separate from the trust center.",
+                  "notes": [
+                    "This service may be separate from the trust center."
+                  ],
                   "timeframe_type": "days",
                   "timeframe_num": 30
                 }
@@ -2433,7 +2537,9 @@
             "CDS-CSO-FRC": {
               "name": "FedRAMP Certification Reports",
               "statement": "Providers MUST include FedRAMP Certification Reports with their FedRAMP Certification Data without inappropriate modifications, and make such reports available within 2 weeks of receiving the materials from FedRAMP.",
-              "note": "FedRAMP supplies Certification Reports for all cloud service offerings following the Program Certification path as part of the initial and ongoing FedRAMP Certification process, and may provide Certification Reports for cloud service offerings following the Agency Certification path.",
+              "notes": [
+                "FedRAMP supplies Certification Reports for all cloud service offerings following the Program Certification path as part of the initial and ongoing FedRAMP Certification process, and may provide Certification Reports for cloud service offerings following the Agency Certification path."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "timeframe_type": "weeks",
@@ -2548,7 +2654,9 @@
             "CDS-CSO-RIS": {
               "name": "Responsible Information Sharing",
               "statement": "Providers MUST provide sufficient information in FedRAMP Certification Data to support agency authorization decisions but SHOULD NOT include sensitive information that would likely enable a threat actor to gain unauthorized access, cause harm, disrupt operations, or otherwise have a negative adverse impact on the cloud service offering.",
-              "note": "This is not a license to exclude accurate risk information, but specifics that would likely lead to compromise should be abstracted. A breach of confidentiality with FedRAMP Certification Data should be anticipated by a secure cloud service provider.",
+              "notes": [
+                "This is not a license to exclude accurate risk information, but specifics that would likely lead to compromise should be abstracted. A breach of confidentiality with FedRAMP Certification Data should be anticipated by a secure cloud service provider."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "examples": [
@@ -2599,22 +2707,30 @@
                 "a": {
                   "statement": "Providers MAY use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
                   "force": "MAY",
-                  "note": "If a provider already uses a basic trust center service that isn't FedRAMP-compatible, it may continue to do so but should be aware of the limitations and plan to transition to a more advanced trust center that will support federal assurance requirements in the long run. Some sort of trust center is still necessary, please don't expect to just email security materials back and forth!"
+                  "notes": [
+                    "If a provider already uses a basic trust center service that isn't FedRAMP-compatible, it may continue to do so but should be aware of the limitations and plan to transition to a more advanced trust center that will support federal assurance requirements in the long run. Some sort of trust center is still necessary, please don't expect to just email security materials back and forth!"
+                  ]
                 },
                 "b": {
                   "statement": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
                   "force": "MUST",
-                  "note": "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+                  "notes": [
+                    "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+                  ]
                 },
                 "c": {
                   "statement": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
                   "force": "MUST",
-                  "note": "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+                  "notes": [
+                    "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+                  ]
                 },
                 "d": {
                   "statement": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
                   "force": "MUST",
-                  "note": "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+                  "notes": [
+                    "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+                  ]
                 }
               },
               "affects": ["Providers"],
@@ -2756,7 +2872,9 @@
             "CDS-TRC-USH": {
               "name": "Uninterrupted Sharing",
               "statement": "Trust centers MUST share FedRAMP Certification Data with all necessary parties without interruption.",
-              "note": "\"Without interruption\" means that parties should not have to request manual approval each time they need to access FedRAMP Certification Data or go through a complicated process. The preferred way of ensuring access without interruption is to use on-demand just-in-time access provisioning.",
+              "notes": [
+                "\"Without interruption\" means that parties should not have to request manual approval each time they need to access FedRAMP Certification Data or go through a complicated process. The preferred way of ensuring access without interruption is to use on-demand just-in-time access provisioning."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "updated": [
@@ -2927,7 +3045,9 @@
                   "force": "MUST"
                 }
               },
-              "note": "Cryptographic modules include specific algorithms by definition; if an update stream of a cryptographic module adds new algorithms that were not previously validated then those algorithms can not be considered within the scope of update stream usage under these rules as they are new algorithms within the module that have never been validated.",
+              "notes": [
+                "Cryptographic modules include specific algorithms by definition; if an update stream of a cryptographic module adds new algorithms that were not previously validated then those algorithms can not be considered within the scope of update stream usage under these rules as they are new algorithms within the module that have never been validated."
+              ],
               "affects": ["Providers"],
               "artifacts": {
                 "all": [
@@ -3338,7 +3458,9 @@
             "ECR-ORF-LAR": {
               "name": "Late Application Request for Rev5",
               "statement": "Providers MAY request an exemption to apply for a FedRAMP Rev5 Certification after the final deadline by submitting a Late Application Request form before 2pm Eastern on May 21, 2027; FedRAMP will consider these requests on a case-by-case basis based on urgent agency need for the offering.",
-              "note": "Do not expect FedRAMP to grant a Late Application Exemption for Rev5 applications without a compelling agency need and minimal additional delay.",
+              "notes": [
+                "Do not expect FedRAMP to grant a Late Application Exemption for Rev5 applications without a compelling agency need and minimal additional delay."
+              ],
               "force": "MAY",
               "affects": ["Providers"],
               "updated": [
@@ -3651,7 +3773,9 @@
                   "applicable": false
                 }
               },
-              "note": "Downgrading or canceling FedRAMP Certification will have severe negative consequences for the provider and their agency customers and should only be done after careful consideration and planning... but if it must be done, notify all necessary parties as soon as possible.",
+              "notes": [
+                "Downgrading or canceling FedRAMP Certification will have severe negative consequences for the provider and their agency customers and should only be done after careful consideration and planning... but if it must be done, notify all necessary parties as soon as possible."
+              ],
               "force": "SHOULD",
               "affects": ["Providers"],
               "timeframe_type": "days",
@@ -3741,7 +3865,9 @@
             "FRC-CSO-FCP": {
               "name": "FedRAMP Certification Profile",
               "statement": "Providers MUST identify a target FedRAMP Certification Profile and apply all relevant FedRAMP Practices to the cloud service offering.",
-              "note": "Information resources (including third-party information resources) MAY vary by security category as appropriate to the type of information handled by or impacted by the information resource.",
+              "notes": [
+                "Information resources (including third-party information resources) MAY vary by security category as appropriate to the type of information handled by or impacted by the information resource."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "updated": [
@@ -3821,7 +3947,9 @@
             "FRC-CSO-POP": {
               "name": "Pick One Program Certification Type",
               "statement": "Providers MUST NOT seek both FedRAMP Rev5 Program Certification and FedRAMP 20x Program Certification for the same cloud service offering; pick one type.",
-              "note": "This rule does not prevent a provider from seeking and maintaining a FedRAMP Rev5 Agency Certification and a FedRAMP 20x Program Certification for the same cloud service offering, however, doing so is strongly discouraged due to the increased complexity and risk of confusion for all parties.",
+              "notes": [
+                "This rule does not prevent a provider from seeking and maintaining a FedRAMP Rev5 Agency Certification and a FedRAMP 20x Program Certification for the same cloud service offering, however, doing so is strongly discouraged due to the increased complexity and risk of confusion for all parties."
+              ],
               "force": "MUST NOT",
               "affects": ["Providers"],
               "updated": [
@@ -3903,7 +4031,9 @@
                   "force": "SHOULD"
                 }
               },
-              "note": "Different rules will be easy to automate for different providers, depending on the implementation, so FedRAMP generally leaves this implementation up to providers based on what makes the most sense for their own business and approach.",
+              "notes": [
+                "Different rules will be easy to automate for different providers, depending on the implementation, so FedRAMP generally leaves this implementation up to providers based on what makes the most sense for their own business and approach."
+              ],
               "affects": ["Providers"],
               "controls": ["si-6"],
               "updated": [
@@ -5137,7 +5267,9 @@
                 "**N4** for a likely debilitating customer effect on 1 agency or a likely disruptive customer effect on more than 1 agency.",
                 "**N5** for a likely debilitating customer effect on more than 1 agency."
               ],
-              "note": "All incidents must be assigned a default PAIN-5 as required by IEC-CSO-DPR (Default PAIN Rating) if this step is not completed.",
+              "notes": [
+                "All incidents must be assigned a default PAIN-5 as required by IEC-CSO-DPR (Default PAIN Rating) if this step is not completed."
+              ],
               "force": "SHOULD",
               "affects": ["Providers"],
               "artifacts": {
@@ -6070,7 +6202,9 @@
             "IVV-CSO-SEE": {
               "name": "Supply Evidence of Effectiveness",
               "statement": "Providers MUST supply evidence to all necessary assessors of the effectiveness of the measures that have been implemented to meet FedRAMP Practices; this evidence is the result of validation.",
-              "note": "For example, after verifying that firewalls are configured to block traffic following IVV-CSO-SEI (Supply Evidence of Implementation), the provider would validate that traffic is actually being blocked and supply evidence of that validation to assessors (such as by allowing them to see metrics on the traffic that is blocked vs not).",
+              "notes": [
+                "For example, after verifying that firewalls are configured to block traffic following IVV-CSO-SEI (Supply Evidence of Implementation), the provider would validate that traffic is actually being blocked and supply evidence of that validation to assessors (such as by allowing them to see metrics on the traffic that is blocked vs not)."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "updated": [
@@ -6083,7 +6217,9 @@
             "IVV-CSO-SEI": {
               "name": "Supply Evidence of Implementation",
               "statement": "Providers MUST supply evidence to all necessary assessors of the implementation of the measures that have been documented to meet FedRAMP Practices; this evidence is the result of verification.",
-              "note": "For example, if the documentation says that firewall rules are used to block traffic then the cloud service provider would verify that firewall rules are in place to block traffic and supply that evidence to assessors (preferably by allowing them to see how firewall configurations are deployed from a source of truth).",
+              "notes": [
+                "For example, if the documentation says that firewall rules are used to block traffic then the cloud service provider would verify that firewall rules are in place to block traffic and supply that evidence to assessors (preferably by allowing them to see how firewall configurations are deployed from a source of truth)."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "updated": [
@@ -6108,7 +6244,9 @@
             "IVV-CSO-USR": {
               "name": "Use Representative Samples",
               "statement": "Providers MAY use representative samples as appropriate during verification and validation.",
-              "note": "Many modern cloud services using effective automation do not need to use representative sampling and are capable of persistently verifying and validating the majority of their security measures automatically.",
+              "notes": [
+                "Many modern cloud services using effective automation do not need to use representative sampling and are capable of persistently verifying and validating the majority of their security measures automatically."
+              ],
               "force": "MAY",
               "affects": ["Providers"],
               "updated": [
@@ -6135,7 +6273,9 @@
             "IVV-IAS-OSA": {
               "name": "Overall Summary of Assessment",
               "statement": "Assessors MUST supply the provider with an overall summary of the verification and validation assessment results, including any resulting failures or areas of dispute; this summary will be included by the provider in the FedRAMP Certification Package Overview for the cloud service offering.",
-              "note": "FedRAMP does not supply a template for this summary and encourages independent assessment services to optimize for the best customer experience in the creation of these materials.",
+              "notes": [
+                "FedRAMP does not supply a template for this summary and encourages independent assessment services to optimize for the best customer experience in the creation of these materials."
+              ],
               "force": "MUST",
               "affects": ["Assessors"],
               "updated": [
@@ -6160,7 +6300,9 @@
             "IVV-IAS-SUM": {
               "name": "Assessment Summary",
               "statement": "Assessors MUST supply the provider with a high-level summary of their assessment process and findings for each FedRAMP Practice; this summary will be included by the provider in the FedRAMP Security Decision Record for the cloud service offering.",
-              "note": "FedRAMP does not require a separate Security Assessment Plan or Security Assessment Report for FedRAMP 20x or FedRAMP Rev5 Certifications; this information is expected to be included in the Security Decision Record by the cloud service provider.",
+              "notes": [
+                "FedRAMP does not require a separate Security Assessment Plan or Security Assessment Report for FedRAMP 20x or FedRAMP Rev5 Certifications; this information is expected to be included in the Security Decision Record by the cloud service provider."
+              ],
               "force": "MUST",
               "affects": ["Assessors"],
               "updated": [
@@ -6173,7 +6315,9 @@
             "IVV-IAS-VEF": {
               "name": "Validate Effectiveness",
               "statement": "Assessors MUST validate the effectiveness of the implemented measures to ensure they have the intended outcome for meeting FedRAMP Practices.",
-              "note": "This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots.",
+              "notes": [
+                "This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots."
+              ],
               "force": "MUST",
               "affects": ["Assessors"],
               "controls": [],
@@ -6187,7 +6331,9 @@
             "IVV-IAS-VIM": {
               "name": "Verify Implementation",
               "statement": "Assessors MUST verify that the measures implemented by the cloud service offering matches the measures they documented to meet FedRAMP Practices.",
-              "note": "This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots.",
+              "notes": [
+                "This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots."
+              ],
               "force": "MUST",
               "affects": ["Assessors"],
               "updated": [
@@ -6200,7 +6346,9 @@
             "IVV-IAS-VIP": {
               "name": "Verify Inclusion in Certification Package",
               "statement": "Assessors MUST verify that information supplied during a FedRAMP independent assessment is included in the FedRAMP Certification Package by the provider without inappropriate modification.",
-              "note": "This rule is related to IVV-CSO-ICP (Inclusion in Certification Package).",
+              "notes": [
+                "This rule is related to IVV-CSO-ICP (Inclusion in Certification Package)."
+              ],
               "force": "MUST",
               "affects": ["Assessors"],
               "updated": [
@@ -6533,7 +6681,9 @@
             "IVV-CSF-MCA": {
               "name": "Mandatory Control Assessment",
               "statement": "Providers MUST have all applicable Rev5 Controls included in FedRAMP independent assessments every 3 years but are not required to have all Rev5 Controls included in the same FedRAMP independent assessment.",
-              "note": "Traditionally this has been done by reviewing a rotating selection of Rev5 Controls at each annual assessment, however this requirement is a ceiling and not a floor. See IVV-CSF-PCA (Preferred Control Assessment) for FedRAMP's recommended approach to Rev5 control assessments.",
+              "notes": [
+                "Traditionally this has been done by reviewing a rotating selection of Rev5 Controls at each annual assessment, however this requirement is a ceiling and not a floor. See IVV-CSF-PCA (Preferred Control Assessment) for FedRAMP's recommended approach to Rev5 control assessments."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "timeframe_type": "years",
@@ -6612,7 +6762,9 @@
             "MAS-CSO-FLO": {
               "name": "Information Flows and Security Categories",
               "statement": "Providers MUST clearly identify, document, and explain information flows and security categories for ALL information resources or sets of information resources in the cloud service offering.",
-              "note": "Information resources (including third-party information resources) MAY vary by security category as appropriate to the type of information handled by or impacted by the information resource.",
+              "notes": [
+                "Information resources (including third-party information resources) MAY vary by security category as appropriate to the type of information handled by or impacted by the information resource."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -6702,7 +6854,9 @@
             "MAS-CSO-SUP": {
               "name": "Supplemental Information",
               "statement": "Providers MAY include additional materials about other information resources that are not part of the cloud service offering in a FedRAMP Certification Package supplement; these resources will not be FedRAMP Certified and MUST be clearly marked and separated from the cloud service offering.",
-              "note": "This is intended to allow inclusion of things like security materials for apps, supplemental marketing collateral, and other information that is not part of the cloud service offering but may be useful to agencies.",
+              "notes": [
+                "This is intended to allow inclusion of things like security materials for apps, supplemental marketing collateral, and other information that is not part of the cloud service offering but may be useful to agencies."
+              ],
               "force": "MAY",
               "affects": ["Providers"],
               "updated": [
@@ -7026,7 +7180,9 @@
             "MKT-CSO-PML": {
               "name": "Provider Marketplace Listing Requests",
               "statement": "Providers MUST notify FedRAMP using the FedRAMP Marketplace Provider Listing Request Form to request a listing in the FedRAMP Marketplace.",
-              "note": "FedRAMP does not accept applications for a FedRAMP Marketplace Listing via email!",
+              "notes": [
+                "FedRAMP does not accept applications for a FedRAMP Marketplace Listing via email!"
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "notification": [
@@ -7156,7 +7312,9 @@
             "MKT-IIP-DCP": {
               "name": "Demonstrating Continuous Progress",
               "statement": "Providers MUST demonstrate continuous progress towards a FedRAMP Certification, documented in their Trust Center or website and updated at least quarterly; progress is measured by the provider against documented goals and milestones.",
-              "note": "This is an opportunity for a business to showcase its goals and progress, and should be seen as a marketing and customer experience challenge instead of a compliance challenge.",
+              "notes": [
+                "This is an opportunity for a business to showcase its goals and progress, and should be seen as a marketing and customer experience challenge instead of a compliance challenge."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "timeframe_type": "months",
@@ -7171,7 +7329,9 @@
             "MKT-IIP-DLA": {
               "name": "Deadline for Assessment",
               "statement": "Providers MUST advance from the Initial Implementation Phase within 2 years of initial listing, either by applying for a FedRAMP Certification or scheduling an Initial FedRAMP Assessment.",
-              "note": "Implementation for this rule only requires an acknowledgement that the provider is aware of the 2-year limit on Initial Implementation Phase listing.",
+              "notes": [
+                "Implementation for this rule only requires an acknowledgement that the provider is aware of the 2-year limit on Initial Implementation Phase listing."
+              ],
               "administrative_actions": [
                 "If a provider fails to apply for FedRAMP Certification or schedule an assessment for a FedRAMP Certification Class B, C, or D within 2 years of initial listing in the Initial Implementation Phase, FedRAMP will remove their listing from the Marketplace until they apply or provide evidence of a scheduled assessment."
               ],
@@ -7283,7 +7443,9 @@
             "REC-IAS-ACC": {
               "name": "A2LA Accreditation",
               "statement": "Assessors MUST obtain and maintain accreditation through the American Association for Laboratory Accreditation (A2LA) Cybersecurity Inspection Body Program to qualify for FedRAMP Recognition.",
-              "note": "FedRAMP will remove FedRAMP Recognition immediately after the American Association for Laboratory Accreditation notifies FedRAMP that an assessor's accreditation has lapsed.",
+              "notes": [
+                "FedRAMP will remove FedRAMP Recognition immediately after the American Association for Laboratory Accreditation notifies FedRAMP that an assessor's accreditation has lapsed."
+              ],
               "force": "MUST",
               "affects": ["Assessors"],
               "updated": [
@@ -7296,7 +7458,9 @@
             "REC-IAS-ADA": {
               "name": "Actually Do Assessments",
               "statement": "Assessors MUST complete at least 2 initial or ongoing assessments for Class B, C, or D FedRAMP Certifications every 2 years to maintain FedRAMP Recognition.",
-              "note": "For a newly FedRAMP Recognized Assessor, this rule applies beginning on the initial date of FedRAMP Recognition if that date is later than 2026-06-01.",
+              "notes": [
+                "For a newly FedRAMP Recognized Assessor, this rule applies beginning on the initial date of FedRAMP Recognition if that date is later than 2026-06-01."
+              ],
               "administrative_actions": [
                 "FedRAMP will notify assessors when they are within 6 months of losing FedRAMP Recognition under this rule and request a corrective action plan.",
                 "Assessors whose corrective action plan is not accepted will lose FedRAMP Recognition and must supply an alternative corrective action plan to move toward renewed FedRAMP Recognition."
@@ -7435,7 +7599,9 @@
             "REC-IAS-RAR": {
               "name": "Re-entry after Revocation",
               "statement": "Assessors MUST satisfy all American Association for Laboratory Accreditation (A2LA) re-entry conditions before regaining FedRAMP Recognition after revocation.",
-              "note": "A revocation may require extended time in revoked status while the assessor demonstrates acceptable performance in the A2LA Cybersecurity Inspection Body Program before seeking FedRAMP Recognition again.",
+              "notes": [
+                "A revocation may require extended time in revoked status while the assessor demonstrates acceptable performance in the A2LA Cybersecurity Inspection Body Program before seeking FedRAMP Recognition again."
+              ],
               "force": "MUST",
               "affects": ["Assessors"],
               "updated": [
@@ -7543,7 +7709,9 @@
             "SCG-CSO-AUP": {
               "name": "Use Instructions",
               "statement": "Providers MUST include instructions in the FedRAMP Certification Package that explain how to obtain and use the Secure Configuration Guide.",
-              "note": "These instructions may appear in a variety of ways; it is up to the provider to do so in the most appropriate and effective ways for their specific customer needs.",
+              "notes": [
+                "These instructions may appear in a variety of ways; it is up to the provider to do so in the most appropriate and effective ways for their specific customer needs."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -7864,7 +8032,9 @@
             "SCN-CSO-ARI": {
               "name": "Additional Relevant Information",
               "statement": "Providers MAY include additional relevant information in Significant Change Notifications.",
-              "note": "This allows providers to convey whatever additional information they think is relevant without worrying about negative consequences from not following an exact template.",
+              "notes": [
+                "This allows providers to convey whatever additional information they think is relevant without worrying about negative consequences from not following an exact template."
+              ],
               "force": "MAY",
               "affects": ["Providers"],
               "updated": [
@@ -7877,7 +8047,9 @@
             "SCN-CSO-EMG": {
               "name": "Emergency Changes",
               "statement": "Providers MAY execute significant changes (including transformative changes) during an emergency or incident without following the Significant Change Notification rules in advance. In such emergencies, providers MUST follow all relevant procedures, notify all necessary parties, retroactively provide all Significant Change Notification materials, and complete appropriate assessment after the incident.",
-              "note": "Procedures for emergency changes should be documented in the FedRAMP Certification Package.",
+              "notes": [
+                "Procedures for emergency changes should be documented in the FedRAMP Certification Package."
+              ],
               "force": "MAY",
               "affects": ["Providers"],
               "controls": ["ir-4.2"],
@@ -7986,7 +8158,9 @@
                 "Copy of the business or security impact analysis",
                 "Name and title of approver"
               ],
-              "note": "Structure of the information may vary depending on how the provider tracks this internally.",
+              "notes": [
+                "Structure of the information may vary depending on how the provider tracks this internally."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -8008,7 +8182,9 @@
             "SCN-CSO-MAR": {
               "name": "Maintain Audit Records",
               "statement": "Providers MUST maintain auditable records of the significant change evaluation activities required by SCN-CSO-EVA (Evaluate Changes) and make them available to FedRAMP as requested.",
-              "note": "These audit records must be available to FedRAMP on request; these records do not need to be included in the FedRAMP Certification Package by default and do not need to be emailed to FedRAMP continuously.",
+              "notes": [
+                "These audit records must be available to FedRAMP on request; these records do not need to be included in the FedRAMP Certification Package by default and do not need to be emailed to FedRAMP continuously."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -8047,7 +8223,9 @@
             "SCN-FRP-CAP": {
               "name": "Corrective Action Plan Conditions",
               "statement": "FedRAMP MAY require providers to delay significant changes beyond the standard Significant Change Notification period and/or submit significant changes for approval in advance as a condition of a formal FedRAMP Corrective Action Plan or other agreement.",
-              "note": "The circumstances and conditions of such a Corrective Action Plan will vary and be documented in the Corrective Action Plan.",
+              "notes": [
+                "The circumstances and conditions of such a Corrective Action Plan will vary and be documented in the Corrective Action Plan."
+              ],
               "force": "MAY",
               "affects": ["FedRAMP"],
               "updated": [
@@ -8224,7 +8402,9 @@
             "SCN-TRF-TPR": {
               "name": "Third-Party Review",
               "statement": "Providers SHOULD engage a third-party assessor to review the scope and impact of the planned change before starting transformative changes if human validation is necessary; such reviews SHOULD be limited to security decisions that require human validation.",
-              "note": "Activities that match the transformative significant change type are rare for a cloud service offering, adjusted for the size, scale, and complexity of the service. Small cloud service offerings may go years without transformative changes, while hyperscale providers may release multiple transformative changes per year.",
+              "notes": [
+                "Activities that match the transformative significant change type are rare for a cloud service offering, adjusted for the size, scale, and complexity of the service. Small cloud service offerings may go years without transformative changes, while hyperscale providers may release multiple transformative changes per year."
+              ],
               "force": "SHOULD",
               "affects": ["Providers"],
               "artifacts": {
@@ -8259,7 +8439,9 @@
             "SCN-TRF-UPD": {
               "name": "Update Documentation",
               "statement": "Providers MUST publish updated service documentation and other materials to reflect transformative changes within 30 business days after finishing transformative changes.",
-              "note": "This requirement is focused on service documentation like user guides, information listed in the marketplace, and other such materials; it does not require updating the system security plan or FedRAMP Certification Package.",
+              "notes": [
+                "This requirement is focused on service documentation like user guides, information listed in the marketplace, and other such materials; it does not require updating the system security plan or FedRAMP Certification Package."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -8476,7 +8658,9 @@
                   "force": "MUST"
                 }
               },
-              "note": "For initial FedRAMP Certification, providers will need to have mechanisms in place and agree to meet this requirement in the event the cloud service has not been operating with related metrics available for the required period prior to applying for initial certification.",
+              "notes": [
+                "For initial FedRAMP Certification, providers will need to have mechanisms in place and agree to meet this requirement in the event the cloud service has not been operating with related metrics available for the required period prior to applying for initial certification."
+              ],
               "affects": ["Providers"],
               "schema": {
                 "name": "FedRAMP Security Decision Record Schema",
@@ -9366,7 +9550,9 @@
             "VER-AGM-RVR": {
               "name": "Review Vulnerability Reports",
               "statement": "Agencies SHOULD review the information provided in vulnerability reports at appropriate and reasonable intervals commensurate with the expectations and risk posture indicated by their Authorization to Operate, and SHOULD use automated processing and filtering of machine readable information from cloud service providers.",
-              "note": "FedRAMP recommends that agencies only review overdue and accepted vulnerabilities Potential Agency Impact N-rating > 2 unless the cloud service provider recommends mitigations or the service is included in a higher risk federal information system. Furthermore, accepted vulnerabilities generally only need to be reviewed when they are added or during an updated risk assessment due to changes in the agency's use or authorization.",
+              "notes": [
+                "FedRAMP recommends that agencies only review overdue and accepted vulnerabilities Potential Agency Impact N-rating > 2 unless the cloud service provider recommends mitigations or the service is included in a higher risk federal information system. Furthermore, accepted vulnerabilities generally only need to be reviewed when they are added or during an updated risk assessment due to changes in the agency's use or authorization."
+              ],
               "force": "SHOULD",
               "affects": ["Agencies"],
               "updated": [
@@ -9578,7 +9764,9 @@
             "VER-RPT-NID": {
               "name": "Responsible Disclosure",
               "statement": "Providers MUST NOT irresponsibly disclose specific sensitive information about vulnerabilities that would likely lead to exploitation, but MUST disclose sufficient information for informed risk-based decision-making to all necessary parties.",
-              "note": "This requirement will be superseded in the event of formal action related to an investigation or corrective action plan.",
+              "notes": [
+                "This requirement will be superseded in the event of formal action related to an investigation or corrective action plan."
+              ],
               "force": "MUST NOT",
               "affects": ["Providers"],
               "updated": [

@@ -5,7 +5,7 @@ import { prose } from "./text";
 
 // 11B, E, F. Flow endpoints and resource titles require a target only.
 const named =
-  /^\/FRR\/[^/]+\/data\/[^/]+\/[^/]+\/[^/]+\/(?:varies_by_class\/[^/]+\/)?(?:statement|note|notes\/\d+|following_information(?:_bullets)?\/\d+|notification\/\d+\/(?:target|name|note|notes\/\d+))$/;
+  /^\/FRR\/[^/]+\/data\/[^/]+\/[^/]+\/[^/]+\/(?:varies_by_class\/[^/]+\/)?(?:statement|notes\/\d+|following_information(?:_bullets)?\/\d+|notification\/\d+\/(?:target|name|notes\/\d+))$/;
 
 // A second title can be leftover text. An explicit class list or prose
 // condition following a name can be a separate qualification.

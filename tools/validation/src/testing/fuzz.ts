@@ -59,10 +59,11 @@ export function generation(recipes: readonly Recipe[]) {
       () =>
         change(
           "untimed",
-          "/note",
-          "Read {unknown} for item " + n + ".",
+          "/notes",
+          ["Read {unknown} for item " + n + "."],
           "fedramp.citations",
           "unknown-citation",
+          "/notes/0",
         ),
       () =>
         change(
@@ -87,14 +88,15 @@ export function generation(recipes: readonly Recipe[]) {
           "timeframe-mismatch",
         ),
       () => change("independent", "/force", "$otherForce", "fedramp.force", "force-mismatch"),
-      () => change("rule", "/note", "Entry " + n + "...", "fedramp.text-quality"),
+      () => change("rule", "/notes", ["Entry " + n + "..."], "fedramp.text-quality"),
       () =>
         change(
           "untimed",
-          "/note",
-          "Review" + " ".repeat(2 + (n % 8)) + "entry.",
+          "/notes",
+          ["Review" + " ".repeat(2 + (n % 8)) + "entry."],
           "fedramp.text-quality",
           "repeated-space",
+          "/notes/0",
         ),
       approved.has("schema-boolean")
         ? () => change("control", "/assess_yearly_by_class/b", n, schema, "type")

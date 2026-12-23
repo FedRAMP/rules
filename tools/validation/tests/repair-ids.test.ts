@@ -51,7 +51,7 @@ test("use only the working version, keep issue links, and recognize complete rec
 test("include every resolved live occurrence and exclude historical and shadowed mentions", () => {
   const { d, record } = misplaced();
   Object.assign(record, {
-    note: old + " and " + old,
+    notes: [old + " and " + old],
     updated: [{ version: "01", comment: old }],
   });
   const base = index(d);
@@ -80,7 +80,7 @@ test("do not vacate an occupied destination in a chain", () => {
 
 test("report citations captured by a new override and newly resolved IDs", () => {
   const { d, record } = misplaced();
-  Object.assign(record, { note: next + " (Delivery)" });
+  Object.assign(record, { notes: [next + " (Delivery)"] });
   const local = index(d);
   for (const base of [index(document()), undefined]) {
     const mentions = [...citationMentions(schema)(local, base)];

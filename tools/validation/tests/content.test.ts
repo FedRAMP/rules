@@ -1,9 +1,10 @@
 import { expect, test } from "bun:test";
 import { renderText } from "../src";
+import { compileTarget } from "../src/core/schema";
 import { contentFor } from "../src/fedramp/content";
 import { membership } from "../src/fedramp/applicability";
 import { completeness, evidenceScope } from "../src/checks/content";
-import { check, content, document, index } from "./fixtures";
+import { check, content, document, index, schema } from "./fixtures";
 
 const parent = "/FRR/ABC/data/all/DEF/ABC-DEF-ONE";
 const member = (data: ReturnType<typeof document>) => data.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
@@ -47,6 +48,49 @@ test("the schema rejects retired metadata even when identifiers match their keys
     "/KSI/ABC/short_name",
     "/KSI/ABC/status",
   ]);
+});
+
+test("notes are optional nonempty string arrays in stored and effective content", async () => {
+  const effective = compileTarget(
+    { $defs: schema.$defs, $ref: "#/$defs/effective_rule_content" },
+    () => {},
+  );
+  const ksi = "/KSI/ABC/indicators/KSI-ABC-ONE";
+  const paths = [
+    "/FRD/data/all/FRD-ONE",
+    parent,
+    parent + "/notification/0",
+    parent + "/varies_by_class/a",
+    ksi,
+    ksi + "/varies_by_class/b",
+  ];
+  for (const [fields, code, suffix] of [
+    [{}],
+    [{ notes: ["One."] }],
+    [{ notes: ["One.", "Two."] }],
+    [{ note: "Old." }, "additionalProperties", "/note"],
+    [{ note: "Old.", notes: ["One."] }, "additionalProperties", "/note"],
+    [{ notes: [] }, "minItems", "/notes"],
+    [{ notes: "One." }, "type", "/notes"],
+    [{ notes: ["One.", 2] }, "type", "/notes/1"],
+  ] as const) {
+    const d = document();
+    const variant = { force: "MUST", ...fields };
+    const contact = { party: "FedRAMP", method: "update", target: "Portal", name: "Report" };
+    Object.assign(d.FRD.data.all["FRD-ONE"], fields);
+    Object.assign(member(d), fields, {
+      varies_by_class: { a: variant },
+      notification: [{ ...contact, ...fields }],
+    });
+    Object.assign(indicator(d), fields, { varies_by_class: { b: variant } });
+    const { result } = await check(d);
+    if (!code) expect(result.findings).toEqual([]);
+    const errors = result.findings.filter((f) => f.checkId === "schema.validate");
+    expect(errors.map((f) => [f.at.pointer, f.code]).sort()).toEqual(
+      code ? paths.map((path) => [path + suffix, code]).sort() : [],
+    );
+    expect(effective({ ...content, ...fields })).toBe(!code);
+  }
 });
 
 test("empty effective objects keep the shared or paired framework structure", async () => {
@@ -124,10 +168,11 @@ test("whole-field inheritance keeps each origin and never merges lists, objects 
   const d = document();
   Object.assign(member(d), {
     following_information: ["common"],
+    notes: ["First", "Second"],
     artifacts: { all: ["all"], rev5: ["old"] },
     varies_by_class: {
       a: { following_information: [], artifacts: { "20x": ["new"] }, applicable: true },
-      b: { statement: "B only", note: "Private" },
+      b: { statement: "B only", notes: ["Private"] },
     },
   });
   const record = index(d).rules[0]!;
@@ -138,7 +183,10 @@ test("whole-field inheritance keeps each origin and never merges lists, objects 
   expect(a.fields.following_information).toEqual([]);
   expect(a.fields.artifacts).toEqual({ "20x": ["new"] });
   expect(a.fields.statement).toBe(content.statement);
-  expect(a.origin("note")).toBeUndefined();
+  expect(a.fields.notes).toEqual(["First", "Second"]);
+  expect(a.origin("notes")).toBe(parent + "/notes");
+  expect(b.fields.notes).toEqual(["Private"]);
+  expect(b.origin("notes")).toBe(parent + "/varies_by_class/b/notes");
   expect(a.origin("force")).toBe(parent + "/force");
   expect(a.origin("artifacts")).toBe(parent + "/varies_by_class/a/artifacts");
   expect(b.origin("statement")).toBe(parent + "/varies_by_class/b/statement");
@@ -156,7 +204,7 @@ test("only affected FRR classes lack content, grouped by class alongside unrelat
   Object.assign(r, {
     varies_by_class: {
       a: content,
-      b: { ...content, note: "B" },
+      b: { ...content, notes: ["B"] },
       c: { ...content, applicable: true },
     },
   });
@@ -165,7 +213,7 @@ test("only affected FRR classes lack content, grouped by class alongside unrelat
   Object.assign(r, {
     varies_by_class: {
       a: content,
-      b: { note: "B" },
+      b: { notes: ["B"] },
       c: { statement: "C MUST act.", applicable: true },
     },
   });
@@ -219,7 +267,7 @@ test("class-independent construction checks common presence and timeframe depend
   Reflect.deleteProperty(r, "timeframe_type");
   Reflect.deleteProperty(r, "statement");
   Reflect.deleteProperty(r, "force");
-  Object.assign(r, { varies_by_class: { a: { note: "No membership" } } });
+  Object.assign(r, { varies_by_class: { a: { notes: ["No membership"] } } });
   const { result } = await check(d);
   expect(result.findings).toMatchObject([
     { code: "missing-content", at: { pointer: parent }, expected: ["statement", "force"] },
@@ -242,7 +290,9 @@ test("FRR and KSI missing content replaces only the redundant presence alternati
   );
   expect(result.findings.every((f) => f.code === "missing-content")).toBe(true);
   const k = indicator(d);
-  Object.assign(k, { varies_by_class: { a: content, b: content, c: { note: "c" }, d: content } });
+  Object.assign(k, {
+    varies_by_class: { a: content, b: content, c: { notes: ["c"] }, d: content },
+  });
   const pilot = await check(document(), d);
   const ksi = pilot.result.findings.filter((f) => f.at.pointer.startsWith("/KSI/"));
   expect(ksi).toMatchObject([
@@ -259,7 +309,7 @@ test("a single bad common field stays at its stored origin, including when class
   Object.assign(member(d), {
     force: "UNKNOWN",
     timeframe_num: 4,
-    varies_by_class: { a: { note: "Another" } },
+    varies_by_class: { a: { notes: ["Another"] } },
   });
   const { result } = await check(d);
   expect(result.findings.map((f) => [f.code, f.at.pointer])).toEqual([
@@ -375,7 +425,7 @@ test("a shared missing bound stays at the trigger even with distinct unit overri
 test("cached dimensions, profiles and all effective values are immutable", () => {
   const d = document();
   Reflect.deleteProperty(member(d), "force");
-  Object.assign(member(d), { varies_by_class: { a: { note: "Example" } } });
+  Object.assign(member(d), { varies_by_class: { a: { notes: ["Example"] } } });
   const data = index(d);
   const r = data.rules[0]!;
   const m = membership(r),
