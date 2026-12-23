@@ -154,7 +154,7 @@ export function document() {
             term: "Term",
             definition: "Meaning.",
             alts: [],
-            ignore_in_terms: undefined,
+            common: undefined,
             updated,
           },
         },

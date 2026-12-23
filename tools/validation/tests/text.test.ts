@@ -93,11 +93,27 @@ test("definition titles preserve acronyms and approved spellings and suggest a c
   ]);
 });
 
-test("aliases replace by ID including ignored terms, inherited ambiguity stays with its owner", async () => {
+test("definitions accept an optional common boolean and reject both legacy flags", async () => {
+  const d = document();
+  const def = d.FRD.data.all["FRD-ONE"];
+  for (const common of [undefined, false, true]) {
+    Object.assign(def, { common });
+    expect((await check(d)).result.findings).toEqual([]);
+  }
+  Object.assign(def, { common: "true", do_not_link: true, ignore_in_terms: true });
+  const { result } = await check(d);
+  expect(result.findings.map((f) => [f.code, f.at.pointer])).toEqual([
+    ["type", "/FRD/data/all/FRD-ONE/common"],
+    ["additionalProperties", "/FRD/data/all/FRD-ONE/do_not_link"],
+    ["additionalProperties", "/FRD/data/all/FRD-ONE/ignore_in_terms"],
+  ]);
+});
+
+test("common terms still participate in alias lookup and overlay ambiguity checks", async () => {
   const base = document(),
     overlay = document();
   const def = base.FRD.data.all["FRD-ONE"];
-  Object.assign(def, { alts: ["impact level", "Impact Level"], ignore_in_terms: true });
+  Object.assign(def, { alts: ["impact level", "Impact Level"], common: true });
   const other = { ...def, term: "Impact Level", alts: [] };
   Object.assign(overlay.FRD.data.all, { "FRD-TWO": other });
   expect((await check(base, overlay)).result.findings).toEqual([]);

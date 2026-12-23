@@ -142,6 +142,10 @@ Read short names from object keys, such as `FRD`, `AFC` in `FRR.AFC` and
 FRR rules and KSI indicators no longer store `terms` arrays. FRR rules also
 omit `related` arrays. Consult FRD for definitions and the text for citations.
 
+FRD definitions accept an optional boolean `common` in place of `do_not_link`
+and `ignore_in_terms`. Set `common` to `true` for a term so common that it
+needs no special treatment. Its definition and aliases still participate in lookup.
+
 Read FRD and FRR effective dates from `info.effective.date` or
 `info.<type>.effective.date`. When present, a date object requires `obtain`,
 `maintain` and `grace`. The schema rejects `effective.is` and

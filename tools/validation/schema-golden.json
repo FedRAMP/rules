@@ -1,5 +1,5 @@
 {
-  "sha256": "755002d87997d1b936aee7e99adf1ec4d2abe5c024ef80c396dfb112b33eef2f",
+  "sha256": "c6dc01f89ea0d314e0cb52e4e5ad54bdb1515a737c0bd6882d8d7194a861c516",
   "constraints": {
     "/$schema": "https://json-schema.org/draft/2020-12/schema",
     "/$id": "https://fedramp.gov/schema/documentation.json",
@@ -563,8 +563,7 @@
       "notes",
       "tag",
       "alts",
-      "do_not_link",
-      "ignore_in_terms",
+      "common",
       "reference",
       "reference_url",
       "referenceurl",
@@ -579,8 +578,7 @@
     "/$defs/frd_definition/properties/tag/type": "string",
     "/$defs/frd_definition/properties/alts/type": "array",
     "/$defs/frd_definition/properties/alts/items/type": "string",
-    "/$defs/frd_definition/properties/do_not_link/type": "boolean",
-    "/$defs/frd_definition/properties/ignore_in_terms/type": "boolean",
+    "/$defs/frd_definition/properties/common/type": "boolean",
     "/$defs/frd_definition/properties/reference/type": "string",
     "/$defs/frd_definition/properties/reference_url/type": "string",
     "/$defs/frd_definition/properties/reference_url/format": "uri",

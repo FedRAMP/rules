@@ -40,8 +40,7 @@ export interface DefinitionEntry {
   notes?: string[];
   tag?: string;
   alts: string[];
-  do_not_link?: boolean;
-  ignore_in_terms?: boolean;
+  common?: boolean;
   reference?: string;
   reference_url?: string;
   referenceurl?: string;

@@ -74,8 +74,7 @@
           "definition": "An entity that helps a provider understand, prepare for, or maintain FedRAMP Certification without replacing the provider's responsibility or the assessor's independence.",
           "tag": "Stakeholder",
           "alts": ["advisor", "advisors"],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.06.24.01",
@@ -88,8 +87,7 @@
           "definition": "Has the meaning given in 44 U.S. Code § 3502 (1), which is \"any executive department, military department, Government corporation, Government controlled corporation, or other establishment in the executive branch of the Government (including the Executive Office of the President), or any independent regulatory agency, but does not include—(A) the Government Accountability Office; (B) Federal Election Commission; (C) the governments of the District of Columbia and of the territories and possessions of the United States, and their various subdivisions; or (D) Government-owned contractor-operated facilities, including laboratories engaged in national defense research and production activities.\"",
           "tag": "Stakeholder",
           "alts": ["agency", "agencies"],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "reference": "44 U.S. Code § 3502 (1)",
           "reference_url": "https://www.govinfo.gov/app/details/USCODE-2023-title44/USCODE-2023-title44-chap35-subchapI-sec3502",
           "updated": [
@@ -141,8 +139,7 @@
           "note": "FedRAMP has transitioned from using the historical term \"Third-Party Assessment Organization (3PAO)\" to align with the explicit terminology used in the FedRAMP Authorization Act and to avoid the confusion caused when the same organizations provide both assessment and advisory services to different customers while being referred to as a 3PAO.",
           "tag": "Stakeholder",
           "alts": ["assessor", "assessors"],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.06.24.01",
@@ -647,8 +644,7 @@
           "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
           "tag": "Force of the Rule",
           "alts": [],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.09.13.02",
@@ -698,8 +694,7 @@
           "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
           "tag": "Force of the Rule",
           "alts": [],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.09.13.02",
@@ -726,8 +721,7 @@
           "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
           "tag": "Force of the Rule",
           "alts": [],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.09.13.02",
@@ -896,8 +890,7 @@
             "cloud service provider",
             "cloud service providers"
           ],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.06.24.01",
@@ -1025,8 +1018,7 @@
           "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
           "tag": "Force of the Rule",
           "alts": [],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.09.13.02",
@@ -1040,8 +1032,7 @@
           "note": "This definition only applies when the term is used in all capital letters in FedRAMP materials, otherwise the plain language meaning applies.",
           "tag": "Force of the Rule",
           "alts": [],
-          "do_not_link": true,
-          "ignore_in_terms": true,
+          "common": true,
           "updated": [
             {
               "version": "2026.10.08.01",
