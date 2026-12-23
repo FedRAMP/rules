@@ -17,7 +17,7 @@
     "test:fuzz": "bun --no-install ./validation/src/cli.ts fuzz --config ./validation.config.json",
     "schema:preview": "bun --no-install ./validation/src/cli.ts schema --config ./validation.config.json",
     "schema:accept": "bun --no-install ./validation/src/cli.ts schema --config ./validation.config.json --accept",
-    "repair": "bun --no-install ./validation/src/cli.ts repair --config ./validation.config.json",
+    "repair": "bun --no-install ./validation/src/cli.ts repair --interactive --config ./validation.config.json",
     "typecheck": "tsc --noEmit",
     "report": "bun run report.ts"
   },

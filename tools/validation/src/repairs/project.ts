@@ -1,15 +1,25 @@
 import type { Location } from "../core/types";
+import { timeframeKeys } from "../checks/timeframes";
 import { child, object, type Snapshot } from "../core/json";
 import type { Rename } from "./ids";
 import type { NameEdit } from "./names";
 import { permutation, type OrderEdit } from "./order";
 
 export type Edit = Rename | NameEdit | OrderEdit;
+export type TimeframeChange = {
+  pointer: string;
+  set: Record<string, string | number>;
+  remove: string[];
+};
 
 // Serialize a projection without mutating the indexed input. JSON.stringify
 // on a clone can round numbers and move integer-like keys ahead of other keys.
-export function project(source: Snapshot, edits: readonly Edit[]) {
-  if (!edits.length) return source.text;
+export function project(
+  source: Snapshot,
+  edits: readonly Edit[],
+  timeframe?: TimeframeChange & { properties: string[] },
+) {
+  if (!edits.length && !timeframe) return source.text;
   const changes = new Map(edits.map((edit) => [edit.at.pointer, edit]));
   const keys = new Map(source.containers.map((c) => [c.pointer, c.keys]));
   const lines = source.text.split(/\r\n?|\n/);
@@ -41,10 +51,28 @@ export function project(source: Snapshot, edits: readonly Edit[]) {
     }
     if (object(value)) {
       const original = keys.get(path)!;
-      const ordered =
+      let ordered =
         edit?.kind === "property-order" || edit?.kind === "id-order"
           ? permutation(original, edit).map((i) => original[i]!)
           : original;
+      const patch = timeframe?.pointer === path ? timeframe : undefined;
+      if (patch) {
+        // Reinsert just the timeframe fields. The schema may have rejected
+        // a bad unit before the regular ordering pass could run.
+        const next = original.filter((key) => !timeframeKeys.some((field) => field === key));
+        for (const key of timeframeKeys) {
+          if (
+            patch.remove.includes(key) ||
+            !(original.includes(key) || Object.hasOwn(patch.set, key))
+          )
+            continue;
+          const rank = patch.properties.indexOf(key);
+          if (rank < 0) throw new Error(`No schema position for ${key} at ${path}.`);
+          const index = next.findIndex((k) => patch.properties.indexOf(k) > rank);
+          next.splice(index < 0 ? next.length : index, 0, key);
+        }
+        ordered = next;
+      }
       // Prettier preserves the newline before an object's first property.
       // Keep that choice on untouched objects, including inside moved records.
       const multiline =
@@ -54,6 +82,8 @@ export function project(source: Snapshot, edits: readonly Edit[]) {
         ordered
           .map((key) => {
             const pointer = child(path, key);
+            if (patch && Object.hasOwn(patch.set, key))
+              return JSON.stringify(key) + ":" + JSON.stringify(patch.set[key]);
             const rename = changes.get(pointer);
             const field =
               rename?.kind === "rename" ? JSON.stringify(rename.after) : token(pointer, true);

@@ -1826,6 +1826,8 @@
               "statement": "Agencies SHOULD NOT authorize the use of a FedRAMP Class A Certified cloud service offering for more than 12 months UNLESS the cloud service offering is actively seeking a FedRAMP Class B, C, or D Certification.",
               "force": "SHOULD NOT",
               "affects": ["Agencies"],
+              "timeframe_type": "months",
+              "timeframe_num": 12,
               "terms": ["Cloud Service Offering", "FedRAMP Certified"],
               "updated": [
                 {
@@ -2265,6 +2267,8 @@
               "note": "This recommendation is intended to discourage hundreds of cloud service providers from releasing their Ongoing Certification Reports during the first or last week of each quarter because that is the easiest way for a single provider to track this deliverable; the result would overwhelm agencies with many cloud services. Widely used cloud service providers are encouraged to work with their customers to identify ideal timeframes for this cycle.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "timeframe_type": "months",
+              "timeframe_num": 3,
               "terms": ["Ongoing Certification", "Regularly"],
               "updated": [
                 {
@@ -2555,22 +2559,30 @@
                 "a": {
                   "statement": "Providers SHOULD maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service SHOULD be available even if the primary cloud service offering is unavailable.",
                   "force": "SHOULD",
-                  "note": "This service may be separate from the trust center."
+                  "note": "This service may be separate from the trust center.",
+                  "timeframe_type": "days",
+                  "timeframe_num": 30
                 },
                 "b": {
                   "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
                   "force": "MUST",
-                  "note": "This service may be separate from the trust center."
+                  "note": "This service may be separate from the trust center.",
+                  "timeframe_type": "days",
+                  "timeframe_num": 30
                 },
                 "c": {
                   "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
                   "force": "MUST",
-                  "note": "This service may be separate from the trust center."
+                  "note": "This service may be separate from the trust center.",
+                  "timeframe_type": "days",
+                  "timeframe_num": 30
                 },
                 "d": {
                   "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
                   "force": "MUST",
-                  "note": "This service may be separate from the trust center."
+                  "note": "This service may be separate from the trust center.",
+                  "timeframe_type": "days",
+                  "timeframe_num": 30
                 }
               },
               "affects": ["Providers"],
@@ -2877,7 +2889,7 @@
             },
             "CDS-TRC-ACL": {
               "name": "Access Logging",
-              "statement": "Trust centers MUST log access to FedRAMP Certification Data and store summaries of access for at least six months; such information, as it pertains to specific parties, SHOULD be made available upon request by those parties.",
+              "statement": "Trust centers MUST log access to FedRAMP Certification Data and store summaries of access for at least 6 months; such information, as it pertains to specific parties, SHOULD be made available upon request by those parties.",
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -2885,6 +2897,8 @@
                   "Explanation of how the appropriate parties can obtain this log information."
                 ]
               },
+              "timeframe_type": "months",
+              "timeframe_num": 6,
               "terms": ["Certification Data", "Trust Center"],
               "updated": [
                 {
@@ -3827,6 +3841,8 @@
               "statement": "Providers MUST supply a fresh initial FedRAMP Certification Package that shows the current status of the cloud service offering as verified and validated by the provider within the previous 7 days.",
               "force": "MUST",
               "affects": ["Providers"],
+              "timeframe_type": "days",
+              "timeframe_num": 7,
               "terms": [
                 "Certification Package",
                 "Cloud Service Offering",
@@ -3927,6 +3943,8 @@
               },
               "force": "MAY",
               "affects": ["Providers"],
+              "timeframe_type": "months",
+              "timeframe_num": 9,
               "terms": [
                 "Cloud Service Offering",
                 "FedRAMP Recognized",
@@ -3996,6 +4014,8 @@
               "note": "Downgrading or canceling FedRAMP Certification will have severe negative consequences for the provider and their agency customers and should only be done after careful consideration and planning... but if it must be done, notify all necessary parties as soon as possible.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "timeframe_type": "days",
+              "timeframe_num": 120,
               "terms": ["All Necessary Parties"],
               "updated": [
                 {
@@ -4039,6 +4059,8 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "timeframe_type": "months",
+              "timeframe_num": 12,
               "terms": ["Security Category"],
               "updated": [
                 {
@@ -5339,6 +5361,8 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "timeframe_type": "years",
+              "timeframe_num": 1,
               "terms": [],
               "updated": [
                 {
@@ -7739,6 +7763,8 @@
               "note": "This is an opportunity for a business to showcase its goals and progress, and should be seen as a marketing and customer experience challenge instead of a compliance challenge.",
               "force": "MUST",
               "affects": ["Providers"],
+              "timeframe_type": "months",
+              "timeframe_num": 3,
               "terms": ["Trust Center"],
               "updated": [
                 {
@@ -8550,7 +8576,7 @@
               "statement": "Providers MUST evaluate all potential significant changes to determine the type of significant change and follow the appropriate Significant Change Notification rules.",
               "following_information": [
                 "Is it a significant change? --> Continue evaluation and follow the Significant Change Notification rules.",
-                "If it is, is it a FedRAMP Certification class change?  --> This requires a new assessment and cannot be done under the Significant Change Notification rules.",
+                "If it is, is it a FedRAMP Certification class change? --> This requires a new assessment and cannot be done under the Significant Change Notification rules.",
                 "If it is not, is it a routine recurring change? --> Follow the Routine Recurring Change rules (SCN-RTR Routine Recurring Changes).",
                 "If it is not, is it a transformative change? --> Follow the Transformative Change rules (SCN-TRF Transformative Changes).",
                 "If it is not, then it is an adaptive change --> Follow the Adaptive Change rules (SCN-ADP Adaptive Changes)."
@@ -8596,6 +8622,8 @@
                   "Explanation of how FedRAMP can obtain this information."
                 ]
               },
+              "timeframe_type": "months",
+              "timeframe_num": 12,
               "terms": ["Certification Data", "Significant Change"],
               "updated": [
                 {
@@ -9387,7 +9415,7 @@
               ]
             },
             "VDR-CSO-DET": {
-              "name": "Vulnerability Detection",
+              "name": "Vulnerability Detection Expectations",
               "statement": "Providers MUST systematically, persistently, and promptly discover and identify vulnerabilities within their cloud service offering using appropriate techniques such as assessment, scanning, threat intelligence, vulnerability disclosure mechanisms, bug bounties, penetration testing, incident response, automated control testing, supply chain monitoring, and other relevant capabilities; this process is called vulnerability detection. Vulnerability detection includes persistently verifying and validating that information resources and processes are operating as intended and documented for FedRAMP Practices.",
               "danger": "Vulnerability Detection and Response includes all efforts to identify weaknesses in a system and is NOT limited to traditional vulnerability scanning or testing. An out-of-date control statement in the Security Decision Record is a vulnerability that must be detected and remediated just like any other vulnerability.",
               "notes": [
@@ -9504,7 +9532,7 @@
               ]
             },
             "VDR-CSO-RES": {
-              "name": "Vulnerability Response",
+              "name": "Vulnerability Response Expectations",
               "statement": "Providers MUST systematically, persistently, and promptly track, evaluate, monitor, mitigate, remediate, assess exploitation of, report, and otherwise manage all detected vulnerabilities within their cloud service offering; this process is called vulnerability response.",
               "notes": [
                 "If it is not possible to fully mitigate vulnerabilities or remediate vulnerabilities, providers SHOULD instead partially mitigate vulnerabilities promptly, progressively, and persistently.",
@@ -19079,7 +19107,7 @@
       "SI-08": {
         "guidance": [
           "When CSO sends email on behalf of the government as part of the business offering, Control Description should include implementation of Domain-based Message Authentication, Reporting & Conformance (DMARC) on the sending domain for outgoing messages as described in DHS Binding Operational Directive (BOD) 18-01. https://www.cisa.gov/news-events/directives",
-          "SI-8 Guidance: CSPs should confirm DMARC configuration (where appropriate) to ensure that policy=reject and the rua parameter includes reports@dmarc.cyber.dhs.gov.  DMARC compliance should be documented in the SI-08 control implementation solution description, and list the FROM: domain(s) when emails are sent on behalf of the government."
+          "SI-8 Guidance: CSPs should confirm DMARC configuration (where appropriate) to ensure that policy=reject and the rua parameter includes reports@dmarc.cyber.dhs.gov. DMARC compliance should be documented in the SI-08 control implementation solution description, and list the FROM: domain(s) when emails are sent on behalf of the government."
         ],
         "varies_by_class": {
           "b": {

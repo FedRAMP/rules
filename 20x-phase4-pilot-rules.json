@@ -118,83 +118,6 @@
       "data": {
         "all": {
           "AGP": {
-            "APO-AGP-PFR": {
-              "name": "Pick One FedRAMP Certification",
-              "statement": "Agency Providers MUST obtain and maintain only one FedRAMP Certification for an agency-provided offering.",
-              "force": "MUST",
-              "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Agency-Provided Offering"],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
-            "APO-AGP-ATO": {
-              "name": "Authorization to Operate",
-              "statement": "Agency Providers MUST obtain and maintain an agency authorization to operate for an agency-provided offering, following the requirements and expectations of the OMB A-130 and related requirements, that accepts the risk of allowing other agencies to also use the agency-provided offering.",
-              "force": "MUST",
-              "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Agency-Provided Offering"],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
-            "APO-AGP-POI": {
-              "name": "Public Offering Information",
-              "statement": "Agency Providers MUST publicly share up-to-date information about the agency-provided offering in both human-readable and JSON formats, including at least the following information:",
-              "following_information": [
-                "FedRAMP ID",
-                "Service Model",
-                "Deployment Model",
-                "Business Category",
-                "FIPS-200 Information System Impact Level (Low, Moderate, or High)",
-                "Authorizing Official Position Information (agency, title, etc. - personal name not required)",
-                "Potential Customer Point of  Contact Information",
-                "Security Contact Information",
-                "Product Website Link",
-                "Link to Product Logo",
-                "Overall Service Description",
-                "Link to Secure Configuration Guidance",
-                "Overview of documentation supplied by the agency provider for the agency-provided offering",
-                "Instructions on how to request authorization materials",
-                "Date of the next upcoming continuous collaborative monitoring meeting (if the agency provides such)"
-              ],
-              "force": "MUST",
-              "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering",
-                "Security Category"
-              ],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
-            "APO-AGP-MKT": {
-              "name": "FedRAMP Marketplace and Application",
-              "statement": "Agency Providers MUST apply for a FedRAMP Marketplace listing and a FedRAMP Certification assessment from FedRAMP to have their agency-provided cloud service offering FedRAMP Certified; agency providers are encouraged to engage directly with FedRAMP early in this process and will receive additional support from FedRAMP to complete the process.",
-              "force": "MUST",
-              "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Cloud Service Offering",
-                "FedRAMP Certified"
-              ],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
             "APO-AGP-ADS": {
               "name": "Authorization Data Sharing",
               "statement": "Agency Providers MUST supply authorization materials to current and prospective agency customers directly, using either a FedRAMP-compatible trust center or similar agency approved mechanism to distribute authorization materials; these materials are likely to include at least the following:",
@@ -224,36 +147,6 @@
                 }
               ]
             },
-            "APO-AGP-IMP": {
-              "name": "Implementation Summary",
-              "statement": "Agency Providers MUST supply an implementation summary to all necessary parties that provides a high level summary of the implementation and justification for each rule in this FedRAMP Agency-Provided Offerings ruleset.",
-              "force": "MUST",
-              "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering",
-                "All Necessary Parties"
-              ],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
-            "APO-AGP-SCG": {
-              "name": "Secure Configuration Guidance",
-              "statement": "Agency Providers MUST supply guidance for agency tenants that explains how to securely configure and operate the cloud service.",
-              "force": "MUST",
-              "affects": ["Agency Providers"],
-              "terms": ["Agency Provider"],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
             "APO-AGP-AFC": {
               "name": "Addressing FedRAMP Communication",
               "statement": "Agency Providers MUST promptly and appropriately respond to urgent security communications from FedRAMP, preferably by designating a FedRAMP Security Inbox to receive email from FedRAMP and agency partners; this FedRAMP Security Inbox email should be clearly marked in the information provided to FedRAMP.",
@@ -272,12 +165,12 @@
                 }
               ]
             },
-            "APO-AGP-AUN": {
-              "name": "Agency Use Notifications",
-              "statement": "Agency Providers MUST promptly notify FedRAMP each time a new agency customer authorizes the use or operation of the agency-provided cloud service, along with any changes to existing customer use.",
+            "APO-AGP-ATO": {
+              "name": "Authorization to Operate",
+              "statement": "Agency Providers MUST obtain and maintain an agency authorization to operate for an agency-provided offering, following the requirements and expectations of the OMB A-130 and related requirements, that accepts the risk of allowing other agencies to also use the agency-provided offering.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Promptly"],
+              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "version": "01",
@@ -298,11 +191,43 @@
                 }
               ]
             },
+            "APO-AGP-AUN": {
+              "name": "Agency Use Notifications",
+              "statement": "Agency Providers MUST promptly notify FedRAMP each time a new agency customer authorizes the use or operation of the agency-provided cloud service, along with any changes to existing customer use.",
+              "force": "MUST",
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "Promptly"],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-CCM": {
+              "name": "Collaborative Continuous Meetings",
+              "statement": "Agency Providers MAY host persistent collaborative meetings with agency customers to review significant changes and other security information that agency customers would benefit from discussing synchronously.",
+              "force": "MAY",
+              "affects": ["Agency Providers"],
+              "terms": [
+                "Agency Provider",
+                "Persistently",
+                "Significant Change"
+              ],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
             "APO-AGP-CCR": {
               "name": "Collaborative Continuous Reporting",
               "statement": "Agency Providers SHOULD supply continuous monitoring reports to all necessary parties, at least quarterly, that summarize the information security continuous monitoring program activities performed during the period since the last report; these reports SHOULD have a risk-based focus on relevant information that agency customers will need to make continuous risk decisions and include copies of critical agency Plans of Action and Milestones that might affect agency customers.",
               "force": "SHOULD",
               "affects": ["Agency Providers"],
+              "timeframe_type": "months",
+              "timeframe_num": 3,
               "terms": ["Agency Provider", "All Necessary Parties"],
               "updated": [
                 {
@@ -311,15 +236,109 @@
                 }
               ]
             },
-            "APO-AGP-TCN": {
-              "name": "Transformative Change Notifications",
-              "statement": "Agency Providers SHOULD notify all necessary parties within 1 month of completing an agency-identified transformative change.",
-              "force": "SHOULD",
+            "APO-AGP-FRA": {
+              "name": "FedRAMP Recognized Assessor",
+              "statement": "Agency Providers MAY use a FedRAMP Recognized Independent Assessment Service to independently assess the security and privacy decisions made in the authorization of the cloud service offering if the authorizing official determines doing so is efficient and in the best interests of the government; however, independent assessments are NOT required or expected by FedRAMP for FedRAMP Class G Certifications as the authorizing official is entirely responsible for the A-130 process and is already independently reviewed by existing government oversight.",
+              "force": "MAY",
               "affects": ["Agency Providers"],
               "terms": [
                 "Agency Provider",
-                "All Necessary Parties",
-                "Transformative Change"
+                "Cloud Service Offering",
+                "FedRAMP Recognized"
+              ],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-IMP": {
+              "name": "Implementation Summary",
+              "statement": "Agency Providers MUST supply an implementation summary to all necessary parties that provides a high level summary of the implementation and justification for each rule in this FedRAMP Agency-Provided Offerings ruleset.",
+              "force": "MUST",
+              "affects": ["Agency Providers"],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering",
+                "All Necessary Parties"
+              ],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-IOR": {
+              "name": "Ignore Other Rules",
+              "statement": "Agency Providers with a Class G FedRAMP Certification MAY ignore all other rules that apply to Providers in the Consolidated Rules for 2026, except for those in the Agency-Provided Offerings ruleset.",
+              "force": "MAY",
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "Agency-Provided Offering"],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-MKT": {
+              "name": "FedRAMP Marketplace and Application",
+              "statement": "Agency Providers MUST apply for a FedRAMP Marketplace listing and a FedRAMP Certification assessment from FedRAMP to have their agency-provided cloud service offering FedRAMP Certified; agency providers are encouraged to engage directly with FedRAMP early in this process and will receive additional support from FedRAMP to complete the process.",
+              "force": "MUST",
+              "affects": ["Agency Providers"],
+              "terms": [
+                "Agency Provider",
+                "Cloud Service Offering",
+                "FedRAMP Certified"
+              ],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-PFR": {
+              "name": "Pick One FedRAMP Certification",
+              "statement": "Agency Providers MUST obtain and maintain only one FedRAMP Certification for an agency-provided offering.",
+              "force": "MUST",
+              "affects": ["Agency Providers"],
+              "terms": ["Agency Provider", "Agency-Provided Offering"],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-POI": {
+              "name": "Public Offering Information",
+              "statement": "Agency Providers MUST publicly share up-to-date information about the agency-provided offering in both human-readable and JSON formats, including at least the following information:",
+              "following_information": [
+                "FedRAMP ID",
+                "Service Model",
+                "Deployment Model",
+                "Business Category",
+                "FIPS-200 Information System Impact Level (Low, Moderate, or High)",
+                "Authorizing Official Position Information (agency, title, etc. - personal name not required)",
+                "Potential Customer Point of Contact Information",
+                "Security Contact Information",
+                "Product Website Link",
+                "Link to Product Logo",
+                "Overall Service Description",
+                "Link to Secure Configuration Guidance",
+                "Overview of documentation supplied by the agency provider for the agency-provided offering",
+                "Instructions on how to request authorization materials",
+                "Date of the next upcoming continuous collaborative monitoring meeting (if the agency provides such)"
+              ],
+              "force": "MUST",
+              "affects": ["Agency Providers"],
+              "terms": [
+                "Agency Provider",
+                "Agency-Provided Offering",
+                "Security Category"
               ],
               "updated": [
                 {
@@ -345,15 +364,29 @@
                 }
               ]
             },
-            "APO-AGP-TCW": {
-              "name": "Transformative Change Warnings",
-              "statement": "Agency Providers MAY notify all necessary parties of plans to initiate transformative changes at least 31 days before starting the transformative change, including a summary of any likely security impacts or changes in risk.",
-              "force": "MAY",
+            "APO-AGP-SCG": {
+              "name": "Secure Configuration Guidance",
+              "statement": "Agency Providers MUST supply guidance for agency tenants that explains how to securely configure and operate the cloud service.",
+              "force": "MUST",
               "affects": ["Agency Providers"],
+              "terms": ["Agency Provider"],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "APO-AGP-TCN": {
+              "name": "Transformative Change Notifications",
+              "statement": "Agency Providers SHOULD notify all necessary parties within 1 month of completing an agency-identified transformative change.",
+              "force": "SHOULD",
+              "affects": ["Agency Providers"],
+              "timeframe_type": "months",
+              "timeframe_num": 1,
               "terms": [
                 "Agency Provider",
                 "All Necessary Parties",
-                "Likely",
                 "Transformative Change"
               ],
               "updated": [
@@ -363,46 +396,19 @@
                 }
               ]
             },
-            "APO-AGP-FRA": {
-              "name": "FedRAMP Recognized Assessor",
-              "statement": "Agency Providers MAY use a FedRAMP Recognized Independent Assessment Service to independently assess the security and privacy decisions made in the authorization of the cloud service offering if the authorizing official determines doing so is efficient and in the best interests of the government; however, independent assessments are NOT required or expected by FedRAMP for FedRAMP Class G Certifications as the authorizing official is entirely responsible for the A-130 process and is already independently reviewed by existing government oversight.",
+            "APO-AGP-TCW": {
+              "name": "Transformative Change Warnings",
+              "statement": "Agency Providers MAY notify all necessary parties of plans to initiate transformative changes at least 31 days before starting the transformative change, including a summary of any likely security impacts or changes in risk.",
               "force": "MAY",
               "affects": ["Agency Providers"],
+              "timeframe_type": "days",
+              "timeframe_num": 31,
               "terms": [
                 "Agency Provider",
-                "Cloud Service Offering",
-                "FedRAMP Recognized"
+                "All Necessary Parties",
+                "Likely",
+                "Transformative Change"
               ],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
-            "APO-AGP-CCM": {
-              "name": "Collaborative Continuous Meetings",
-              "statement": "Agency Providers MAY host persistent collaborative meetings with agency customers to review significant changes and other security information that agency customers would benefit from discussing synchronously.",
-              "force": "MAY",
-              "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Persistently",
-                "Significant Change"
-              ],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
-            "APO-AGP-IOR": {
-              "name": "Ignore Other Rules",
-              "statement": "Agency Providers with a Class G FedRAMP Certification MAY ignore all other rules that apply to Providers in the Consolidated Rules for 2026, except for those in the Agency-Provided Offerings ruleset.",
-              "force": "MAY",
-              "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "version": "01",
@@ -540,16 +546,6 @@
             "current_status": "20x Phase 4 Pilot"
           },
           "subsets": {
-            "FRA": {
-              "name": "FedRAMP Responsibilities",
-              "description": "These rules apply to FedRAMP when setting expectations for specific cloud service providers.",
-              "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["FedRAMP"]
-              }
-            },
             "CLD": {
               "name": "20x Class D-Specific Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP 20x Class D Certifications in the Phase 4 Pilot.",
@@ -558,6 +554,16 @@
                 "paths": ["Program"],
                 "classes": ["D"],
                 "affects": ["Providers"]
+              }
+            },
+            "FRA": {
+              "name": "FedRAMP Responsibilities",
+              "description": "These rules apply to FedRAMP when setting expectations for specific cloud service providers.",
+              "applicability": {
+                "types": ["20x"],
+                "paths": ["Program"],
+                "classes": ["D"],
+                "affects": ["FedRAMP"]
               }
             }
           }
@@ -570,35 +576,7 @@
       },
       "data": {
         "20x": {
-          "FRA": {
-            "FRC-FRA-FOD": {
-              "name": "FOCI Determinations are Agency Specific",
-              "statement": "FedRAMP MUST NOT request details of the foreign ownership, control, or influence of providers and will not make determinations about whether a provider's foreign ownership, control, or influence is acceptable.",
-              "force": "MUST NOT",
-              "affects": ["FedRAMP"],
-              "terms": ["Foreign Ownership, Control, Or Influence (FOCI)"],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            }
-          },
           "CLD": {
-            "FRC-CLD-PCD": {
-              "name": "Progressive Certification to Class D",
-              "statement": "Providers MUST maintain a 20x Class C Certification without corrective action for at least 6 months OR receive a special exemption from FedRAMP to apply directly for a 20x Class D Certification due to an urgent critical need; such exemptions may include cloud services prioritized by the FedRAMP Board and limited pilots.",
-              "force": "MUST",
-              "affects": ["Providers"],
-              "terms": [],
-              "updated": [
-                {
-                  "version": "01",
-                  "comment": "Initial release for 20x Phase 4."
-                }
-              ]
-            },
             "FRC-CLD-CCH": {
               "name": "Certified Cloud Hosting",
               "statement": "Providers MUST be deployed on a FedRAMP Class C or FedRAMP Class D Certified Infrastructure-as-a-Service/Platform-as-a-Service offering; OR meet all applicable FedRAMP 20x Class D Self-Hosted or Hybrid-Hosted rules.",
@@ -626,6 +604,36 @@
                 "Likely",
                 "Third-Party Information Resource"
               ],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            },
+            "FRC-CLD-PCD": {
+              "name": "Progressive Certification to Class D",
+              "statement": "Providers MUST maintain a 20x Class C Certification without corrective action for at least 6 months OR receive a special exemption from FedRAMP to apply directly for a 20x Class D Certification due to an urgent critical need; such exemptions may include cloud services prioritized by the FedRAMP Board and limited pilots.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "timeframe_type": "months",
+              "timeframe_num": 6,
+              "terms": [],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial release for 20x Phase 4."
+                }
+              ]
+            }
+          },
+          "FRA": {
+            "FRC-FRA-FOD": {
+              "name": "FOCI Determinations are Agency Specific",
+              "statement": "FedRAMP MUST NOT request details of the foreign ownership, control, or influence of providers and will not make determinations about whether a provider's foreign ownership, control, or influence is acceptable.",
+              "force": "MUST NOT",
+              "affects": ["FedRAMP"],
+              "terms": ["Foreign Ownership, Control, Or Influence (FOCI)"],
               "updated": [
                 {
                   "version": "01",
@@ -738,6 +746,8 @@
               "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every 3 days.",
               "force": "MUST",
               "affects": ["Providers"],
+              "timeframe_type": "days",
+              "timeframe_num": 3,
               "terms": [
                 "Information Resource",
                 "Machine-Based (Information Resources)",
@@ -825,6 +835,8 @@
               "statement": "Providers MUST make all recent historical vulnerability detection and response activity available in JSON format for automated retrieval by all necessary parties (e.g. using an API service or similar); this information SHOULD be updated persistently, at least once every 7 days.",
               "force": "MUST",
               "affects": ["Providers"],
+              "timeframe_type": "days",
+              "timeframe_num": 7,
               "terms": [
                 "All Necessary Parties",
                 "Persistently",

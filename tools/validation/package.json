@@ -15,7 +15,7 @@
     "tsconfig.json"
   ],
   "scripts": {
-    "repair": "bun ./src/cli.ts repair",
+    "repair": "bun ./src/cli.ts repair --interactive --config ../validation.config.json",
     "typecheck": "tsc --noEmit",
     "test": "bun ./src/cli.ts tools --config ../validation.config.json",
     "test:tools": "bun ./src/cli.ts tools --config ../validation.config.json",

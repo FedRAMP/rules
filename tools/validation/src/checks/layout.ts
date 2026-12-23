@@ -98,6 +98,21 @@ function ordering(root: Fields) {
   return { root: expand(root), walk };
 }
 
+function properties(nodes: Fields[]) {
+  return new Set(nodes.flatMap((node) => Object.keys(fields(node.properties))));
+}
+
+// Rule and indicator records, including class overrides, have object parents.
+export function recordProperties(schema: unknown, pointer: string) {
+  if (!object(schema)) throw new Error("Supply the schema for property order.");
+  const resolver = ordering(schema);
+  const nodes = parts(pointer).reduce(
+    (nodes, key) => resolver.walk(nodes, key, false),
+    resolver.root,
+  );
+  return [...properties(nodes)];
+}
+
 export function layout(schema: unknown, policy: unknown) {
   const ordered = alphabetical(policy);
   if (!object(schema)) throw new Error("Supply the schema for property order.");
@@ -114,7 +129,7 @@ export function layout(schema: unknown, policy: unknown) {
       stack[path.length] = { nodes, array: Array.isArray(value) };
       if (keys.length < 2) continue;
       const byId = ordered(path);
-      const names = new Set(nodes.flatMap((n) => Object.keys(fields(n.properties))));
+      const names = properties(nodes);
       const actual = byId ? [...keys] : keys.filter((k) => names.has(k));
       const expected = byId ? [...keys].sort() : [...names].filter((k) => Object.hasOwn(value, k));
       if (actual.some((key, i) => key !== expected[i]))

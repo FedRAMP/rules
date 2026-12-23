@@ -7,7 +7,7 @@ const unit = "timeframe_type",
   amount = "timeframe_num",
   min = "timeframe_num_min",
   max = "timeframe_num_max";
-const keys = [unit, amount, min, max];
+export const timeframeKeys = [unit, amount, min, max] as const;
 
 export const timeframes: RecordCheck = ({ source, rules, indicators }) => {
   const issues: Diagnostic[] = [];
@@ -25,7 +25,7 @@ export const timeframes: RecordCheck = ({ source, rules, indicators }) => {
     }
     for (const view of [common, ...variants]) {
       const text = view.origin("statement");
-      const supplied = keys.filter((k) => view.origin(k));
+      const supplied = timeframeKeys.filter((k) => view.origin(k));
       if (
         view !== common &&
         !["statement", ...supplied].some((k) => view.origin(k)?.startsWith(view.pointer + "/"))
@@ -76,7 +76,7 @@ export const timeframes: RecordCheck = ({ source, rules, indicators }) => {
         classes.length &&
         classes.every((c) => {
           const choice = forClass(c);
-          return choice.origin("statement") !== text || keys.some((k) => choice.origin(k));
+          return choice.origin("statement") !== text || timeframeKeys.some((k) => choice.origin(k));
         })
       )
         continue;

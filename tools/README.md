@@ -122,14 +122,30 @@ The [history check](validation/src/checks/history.ts) checks duplicate versions 
 
 ## Fixes
 
-Use the shared **repair** command on independent copies. It previews by default and writes changed candidates only to a new directory. It never writes in place. Choose `ids`, `display-names`, `order` or `all`. Specify each selected source explicitly. An example with a configuration pointing only to copies follows.
+Run `bun run repair` from `tools/` to check the consolidated rules and Phase 4 overlay. Only `y` or `yes` approves a change. Enter defaults to no.
+
+1. Review the proposed ID, citation, ordering and formatting fixes. Answer `Apply these changes in place? [y/N]` to apply them together or cancel. This step is skipped when those fixes are unnecessary.
+2. If timeframe errors or warnings remain, choose whether to review them. Each finding uses the same display as `bun run check`. Review the statement, the affected record or class and the proposed fields. Answer `y` to save that fix immediately or `n` to skip it and continue. Declining the review leaves earlier fixes in place.
+
+Timeframe fixes can set `timeframe_type` with `timeframe_num` or both `timeframe_num_min` and `timeframe_num_max`. The prompt lists any fields to remove when switching between an amount and a range. Check whether a warning describes a requirement, an exception or a historical window. The command preserves the statement and flags ambiguous or conflicting changes for manual review.
+
+Use `--preview` to inspect the initial plan without a prompt. Repeat `--source <id>` to select specific files for both steps. Selecting `ids`, `display-names` or `order` runs just that operation and skips timeframe review.
 
 ```bash
-bun run repair order --config "$work/copies/config.json" --source consolidated --source phase4
+bun run repair
+bun run repair --preview
+bun run repair order --source phase4
+```
+
+To export changed files separately without a prompt, specify the operation, each source and a new output directory. For example, with a configuration pointing to independent copies, run
+
+```bash
 bun run repair all --config "$work/copies/config.json" --source consolidated --output-dir "$work/candidates"
 ```
 
-Review unresolved cases, history and live citation impacts before adopting any edits. Citation IDs require manual review. The shared plan leaves titles, audiences and stored relationship and term lists alone. Validate candidates separately. See the [disposable proof](../TEST-FRAMEWORK.md#phase-5-evidence).
+The standalone `rules-check repair` command previews by default. Add `--interactive` to ask before writing. The TypeScript `runRepairs` API and `--format json` preview changes unless you request a separate output directory.
+
+Review unresolved cases, history and live citation impacts before adopting any edits. Citation IDs require manual review. The shared plan leaves titles, audiences and stored relationship and term lists alone. Run `bun run check` after applying repairs. See the [disposable proof](../TEST-FRAMEWORK.md#phase-5-evidence).
 
 ## Git Hooks And CI
 

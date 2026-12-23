@@ -6,12 +6,15 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  statSync,
   symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runRepairs, type Operation } from "../src";
+import { renderText, runRepairs, runRules, type Operation } from "../src";
+import { executeRepairs } from "../src/repairs/run";
+import { reviewTimeframes } from "../src/repairs/timeframes";
 import { document, pretty, schema } from "./fixtures";
 
 const read = (path: string) => readFileSync(path, "utf8");
@@ -331,12 +334,17 @@ test("no candidate from unreadable, duplicate-key, schema-invalid or unselected 
     ["{", 2],
     [invalid, 1],
   ] as const) {
-    await copies([source, JSON.stringify(d)], async ({ config, root }) => {
+    await copies([source, JSON.stringify(d)], async ({ config, root, paths }) => {
+      const originals = paths.map(read);
       const outputDir = join(root, "never");
       const { result } = await runRepairs(config, "all", { sources: ["pilot"], outputDir });
       expect(result.status).toBe(status);
       expect(result.validation.findings.length).toBeGreaterThan(0);
       expect(existsSync(outputDir)).toBe(false);
+      const child = interactive(config, "yes\n");
+      expect(child.exitCode).toBe(status);
+      expect(child.stderr.toString()).not.toContain("[y/N]");
+      expect(paths.map(read)).toEqual(originals);
     });
   }
 });
@@ -464,7 +472,349 @@ test("combined previews locate the original fields and histories before projecti
   }
 });
 
-test("the CLI shows unselected citation locations and rejects implicit or retired repair requests", async () => {
+test("the standalone repair CLI defaults to a combined preview of every configured source", async () => {
+  await copies([misplaced().d, document()], async ({ config, ids, root, paths }) => {
+    const originals = paths.map(read);
+    const before = readdirSync(root);
+    const preview = (...args: string[]) => {
+      const child = Bun.spawnSync([
+        process.execPath,
+        join(import.meta.dir, "../src/cli.ts"),
+        "repair",
+        "--config",
+        config,
+        "--format",
+        "json",
+        ...args,
+      ]);
+      expect(child.exitCode).toBe(0);
+      return JSON.parse(child.stdout.toString());
+    };
+    const result = preview();
+    expect(result).toEqual((await runRepairs(config, "all", { sources: ids })).result);
+    expect(result.mode).toBe("preview");
+    expect(result.candidates[0].edits[0].kind).toBe("rename");
+    expect(preview("order")).toEqual((await runRepairs(config, "order", { sources: ids })).result);
+    expect(preview("--source", "pilot").candidates).toEqual([result.candidates[1]]);
+    expect(paths.map(read)).toEqual(originals);
+    expect(readdirSync(root)).toEqual(before);
+  });
+});
+
+function interactive(config: string, answer: string, ...args: string[]) {
+  return Bun.spawnSync({
+    cmd: [
+      process.execPath,
+      join(import.meta.dir, "../src/cli.ts"),
+      "repair",
+      "--interactive",
+      "--config",
+      config,
+      ...args,
+    ],
+    stdin: new TextEncoder().encode(answer),
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+}
+
+test("show the proposed repairs first and require a positive answer before writing", async () => {
+  const pilot = document();
+  const { version, ...rest } = pilot.info;
+  pilot.info = { version, ...rest };
+  await copies([misplaced().d, pilot], async ({ config, paths, root }) => {
+    const originals = paths.map(read);
+    const files = readdirSync(root);
+    for (const answer of ["n\n", "\n", "", "yesterday\n"]) {
+      const child = interactive(config, answer);
+      expect(child.exitCode).toBe(0);
+      const text = child.stderr.toString();
+      expect(text).toContain("Cancelled");
+      const [plan, prompt] = text.split("Apply these changes in place? [y/N]");
+      expect(prompt).toBeDefined();
+      expect(plan).toContain(old);
+      expect(plan).toContain(aligned);
+      expect(plan).toContain("schema order");
+      expect(paths.map(read)).toEqual(originals);
+      expect(readdirSync(root)).toEqual(files);
+    }
+    const accepted = interactive(config, "Y\n", "--format", "both");
+    expect(accepted.exitCode).toBe(0);
+    const result = JSON.parse(accepted.stdout.toString());
+    expect(result.mode).toBe("in-place");
+    expect(result.candidates).toMatchObject([{ updated: true }, { updated: true }]);
+    expect(group(JSON.parse(read(paths[0]!)))[aligned].updated[0]?.comment).toContain(event);
+    expect(read(paths[1]!)).toBe(await pretty(document()));
+    expect(readdirSync(root)).toEqual(files);
+    const stats = paths.map((p) => statSync(p).ino);
+    const repeat = interactive(config, "y\n");
+    expect(repeat.exitCode).toBe(0);
+    expect(repeat.stderr.toString()).not.toContain("[y/N]");
+    expect(paths.map((p) => statSync(p).ino)).toEqual(stats);
+  });
+});
+
+test("preview and candidate output bypass confirmation and source filters limit writes", async () => {
+  const compact = JSON.stringify(document());
+  await copies([compact, compact], async ({ config, paths, root }) => {
+    for (const args of [
+      ["--preview"],
+      ["--format", "json"],
+      ["order", "--source", "pilot", "--output-dir", join(root, "out")],
+    ]) {
+      const result = interactive(config, "yes\n", ...args);
+      expect(result.exitCode).toBe(0);
+      expect(result.stderr.toString()).not.toContain("[y/N]");
+      expect(paths.map(read)).toEqual([compact, compact]);
+    }
+    const apply = interactive(config, "yes\n", "order", "--source", "pilot");
+    expect(apply.exitCode).toBe(0);
+    expect(apply.stderr.toString()).toContain("Format JSON");
+    expect(paths.map(read)).toEqual([compact, read(join(root, "out/1-pilot.json"))]);
+  });
+});
+
+test("an edit during confirmation prevents stale writes to either source", async () => {
+  const compact = JSON.stringify(document());
+  await copies([compact, compact], async ({ config, paths, root }) => {
+    const files = readdirSync(root);
+    const { result } = await executeRepairs(config, "all", undefined, async () => {
+      writeFileSync(paths[1]!, compact + "\n");
+      return true;
+    });
+    expect(result.status).toBe(2);
+    expect(result.problems[0]).toContain("changed since the preview");
+    expect(paths.map(read)).toEqual([compact, compact + "\n"]);
+    expect(readdirSync(root)).toEqual(files);
+  });
+});
+
+test("a linked source prevents replacing either file", async () => {
+  const compact = JSON.stringify(document());
+  await copies([compact, compact], async ({ config, paths, root }) => {
+    const link = join(root, "link.json");
+    symlinkSync(paths[1]!, link);
+    const settings = JSON.parse(read(config));
+    settings.sources[1].path = link;
+    writeFileSync(config, JSON.stringify(settings));
+    const files = readdirSync(root);
+    const child = interactive(config, "y\n");
+    expect(child.exitCode).toBe(2);
+    expect(child.stderr.toString()).toContain("Cannot replace a linked");
+    expect(paths.map(read)).toEqual([compact, compact]);
+    expect(read(link)).toBe(compact);
+    expect(readdirSync(root)).toEqual(files);
+  });
+});
+
+test("default repairs precede an independent timeframe review with the check renderer", async () => {
+  const { d, rule } = misplaced();
+  rule.statement = "Providers MUST keep the past 30 days of records.";
+  const pilot = document();
+  group(pilot)[aligned].statement = "Providers MUST respond within two business days.";
+  await copies([d, pilot], async ({ config, paths }) => {
+    const original = paths.map(read);
+    const initial = await runRules(config);
+    const start = interactive(config, "y\nn\n");
+    expect(start.exitCode).toBe(1);
+    const text = start.stderr.toString();
+    const findings = initial.result.findings.filter((f) => f.code === "misplaced-rule");
+    expect(findings).toHaveLength(1);
+    expect(text).toContain(renderText({ ...initial, result: { ...initial.result, findings } }));
+    expect(text.indexOf("Review timeframe findings")).toBeGreaterThan(text.indexOf("Updated"));
+    expect(text).not.toContain("Apply this timeframe fix?");
+    expect(group(JSON.parse(read(paths[0]!)))[aligned].updated[0]?.comment).toContain(event);
+    expect(read(paths[0]!)).not.toContain("timeframe_type");
+    expect(read(paths[1]!)).toBe(original[1]!);
+
+    const before = await runRules(config);
+    const review = interactive(config, "yes\nn\ny\n", "--format", "both");
+    expect(review.exitCode).toBe(1);
+    const shown = review.stderr.toString();
+    expect(shown).not.toContain("Apply these changes in place?");
+    expect(shown).toContain("Review timeframe findings (1 error, 1 warning)? [y/N]");
+    expect(shown.match(/Apply this timeframe fix\?/g)).toHaveLength(2);
+    expect(shown.indexOf("[missing-timeframe]")).toBeLessThan(shown.indexOf("[review-timeframe]"));
+    for (const f of before.result.findings.filter((f) => f.checkId === "fedramp.timeframes")) {
+      expect(shown).toContain(
+        renderText({ ...before, result: { ...before.result, findings: [f] } }),
+      );
+    }
+    expect(shown).toContain('timeframe_type = "bizdays", timeframe_num = 2');
+    expect(shown).toContain('timeframe_type = "days", timeframe_num = 30');
+    expect(JSON.parse(review.stdout.toString()).timeframes.decisions).toMatchObject([
+      { outcome: "skipped" },
+      { outcome: "applied" },
+    ]);
+    expect(group(JSON.parse(read(paths[0]!)))[aligned]).toMatchObject({
+      timeframe_type: "days",
+      timeframe_num: 30,
+      statement: rule.statement,
+    });
+    expect(read(paths[1]!)).toBe(original[1]!);
+    expect((await runRules(config)).result.findings.map((f) => f.code)).toEqual([
+      "missing-timeframe",
+    ]);
+  });
+});
+
+test("review each class separately, including mismatched inherited fields", async () => {
+  const d = document();
+  const base = { timeframe_type: "days", timeframe_num: 5 };
+  const statement = "Providers MUST act within 8 hours.";
+  Object.assign(group(d)[aligned], base, {
+    statement: "Providers MUST act within 5 days.",
+    varies_by_class: { a: { statement }, b: { statement: "Providers MUST act within 5 days." } },
+  });
+  await copies([d], async ({ config, paths }) => {
+    const run = interactive(config, "y\ny\nn\n", "--format", "both");
+    const { decisions, remaining } = JSON.parse(run.stdout.toString()).timeframes;
+    expect(decisions.map((d: { outcome: string }) => d.outcome)).toEqual(["applied", "skipped"]);
+    expect(remaining).toHaveLength(1);
+    const value = JSON.parse(read(paths[0]!)).FRR.ABC.data.all.DEF[aligned];
+    expect(value).toMatchObject(base);
+    expect(value.varies_by_class.a).toEqual({ statement, ...decisions[0].change.set });
+    expect(value.varies_by_class.b).toEqual({ statement: "Providers MUST act within 5 days." });
+    const again = interactive(config, "y\ny\n");
+    expect(again.exitCode).toBe(0);
+    expect(JSON.parse(read(paths[0]!)).FRR.ABC.data.all.DEF[aligned].varies_by_class.a).toEqual({
+      statement,
+      timeframe_num: 8,
+      timeframe_type: "hours",
+    });
+    expect((await runRules(config)).result.findings).toEqual([]);
+    expect(interactive(config, "y\n").stderr.toString()).not.toContain("[y/N]");
+  });
+});
+
+test("repair ranges, dependencies, and invalid units from the statement without rewriting prose", async () => {
+  for (const [stored, code] of [
+    [{ timeframe_type: "days", timeframe_num: 10 }, "timeframe-mismatch"],
+    [
+      { timeframe_type: "days", timeframe_num_min: 10, timeframe_num_max: 3 },
+      "non-increasing-range",
+    ],
+    [{ timeframe_num_min: 3 }, "content-dependency"],
+    [{ timeframe_type: "bogus", timeframe_num_min: 3, timeframe_num_max: 10 }, "enum"],
+  ] as const) {
+    const d = document();
+    const statement = "Providers MUST wait between three and ten days.";
+    Object.assign(group(d)[aligned], { statement }, stored);
+    await copies([d], async ({ config, paths }) => {
+      const fix = interactive(config, "y\ny\ny\n");
+      expect(fix.stderr.toString()).toContain("[" + code + "]");
+      expect(fix.exitCode).toBe(0);
+      const value = group(JSON.parse(read(paths[0]!)))[aligned];
+      expect(value).toMatchObject({
+        statement,
+        timeframe_type: "days",
+        timeframe_num_min: 3,
+        timeframe_num_max: 10,
+      });
+      expect(value).not.toHaveProperty("timeframe_num");
+      expect((await runRules(config)).result.findings).toEqual([]);
+    });
+  }
+});
+
+test("timeframe review respects source selection, preview, blank answers and end of input", async () => {
+  const d = document();
+  const indicator = d.KSI.ABC.indicators["KSI-ABC-ONE"];
+  indicator.statement = "Providers MUST check quarterly.";
+  await copies([d, d], async ({ config, paths }) => {
+    const before = paths.map(read);
+    for (const args of [["--preview"], ["--format", "json"], ["order"]]) {
+      const child = interactive(config, "y\ny\ny\n", ...args);
+      expect(child.stderr.toString()).not.toContain("Review timeframe");
+      expect(paths.map(read)).toEqual(before);
+    }
+    for (const input of ["n\n", "", "y\n", "y\n\nn\n"]) {
+      interactive(config, input);
+      expect(paths.map(read)).toEqual(before);
+    }
+    const fix = interactive(config, "y\ny\n", "--source", "pilot");
+    expect(fix.exitCode).toBe(0);
+    expect(fix.stderr.toString()).toContain("1 error, 0 warnings");
+    expect(read(paths[0]!)).toBe(before[0]!);
+    expect(JSON.parse(read(paths[1]!)).KSI.ABC.indicators["KSI-ABC-ONE"]).toEqual({
+      ...indicator,
+      timeframe_type: "months",
+      timeframe_num: 3,
+    });
+  });
+});
+
+test("unclear durations and changes that would break a class require manual review", async () => {
+  const d = document();
+  Object.assign(group(d)[aligned], {
+    statement: "Providers MUST act every week.",
+    varies_by_class: { a: { statement: "Providers MUST act within 3 days." } },
+  });
+  d.KSI.ABC.indicators["KSI-ABC-ONE"].statement =
+    "Providers MUST act every week and respond within 2 days.";
+  await copies([d], async ({ config, paths }) => {
+    const original = paths.map(read);
+    const review = interactive(config, "y\nn\n", "--format", "both");
+    expect(review.stderr.toString()).toContain("multiple time expressions");
+    expect(review.stderr.toString().match(/Apply this timeframe fix\?/g)).toHaveLength(1);
+    expect(JSON.parse(review.stdout.toString()).timeframes.decisions).toMatchObject([
+      { outcome: "skipped" },
+      { outcome: "manual" },
+      { outcome: "manual" },
+    ]);
+    expect(paths.map(read)).toEqual(original);
+    const approved = interactive(config, "y\ny\ny\n");
+    expect(approved.exitCode).toBe(0);
+    const record = JSON.parse(read(paths[0]!)).FRR.ABC.data.all.DEF[aligned];
+    expect(record).toMatchObject({
+      timeframe_type: "weeks",
+      timeframe_num: 1,
+      varies_by_class: { a: { timeframe_type: "days", timeframe_num: 3 } },
+    });
+  });
+});
+
+test("a shared duration cannot silently accept a skipped class warning", async () => {
+  const d = document();
+  Object.assign(group(d)[aligned], {
+    statement: "Providers MUST show the past 30 days.",
+    varies_by_class: { a: { statement: "Providers MUST verify the previous 30 days." } },
+  });
+  await copies([d], async ({ config, paths }) => {
+    const original = paths.map(read);
+    const review = interactive(config, "y\nn\ny\n", "--format", "both");
+    expect(JSON.parse(review.stdout.toString()).timeframes.decisions).toMatchObject([
+      {
+        outcome: "skipped",
+        change: { pointer: "/FRR/ABC/data/all/DEF/ABC-DEF-ONE/varies_by_class/a" },
+      },
+      { outcome: "manual" },
+    ]);
+    expect(paths.map(read)).toEqual(original);
+  });
+});
+
+test("recheck input hashes before every accepted timeframe edit", async () => {
+  const d = document();
+  group(d)[aligned].statement = "Providers MUST act every week.";
+  await copies([d], async ({ config, paths }) => {
+    const edited = read(paths[0]!) + "\n";
+    const review = reviewTimeframes(
+      config,
+      undefined,
+      {},
+      async (question) => {
+        if (question.startsWith("Apply")) writeFileSync(paths[0]!, edited);
+        return true;
+      },
+      () => {},
+    );
+    await expect(review).rejects.toThrow("changed since the preview");
+    expect(read(paths[0]!)).toBe(edited);
+  });
+});
+
+test("the CLI shows unselected citation locations and rejects implicit writes or retired repairs", async () => {
   const { d, rule } = misplaced();
   rule.updated = [{ version: "01", comment: "Previous XYZ-ABC-OLD." }];
   const source = (await pretty(d)).replace("Previous", "\\u0050revious");
@@ -498,6 +848,8 @@ test("the CLI shows unselected citation locations and rejects implicit or retire
     for (const args of [
       ["rules"],
       ["all"],
+      ["repair"],
+      ["repair", "--source", "main"],
       ["repair", "ids"],
       ["repair", "terms", "--source", "main"],
       ["repair", "all", "--source", "unknown"],

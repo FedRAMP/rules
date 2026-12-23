@@ -12,6 +12,22 @@ function integer(value?: string) {
   return Number(value);
 }
 
+function prompts() {
+  // Keep one reader for the entire session, including answers already buffered
+  // when the next question is asked.
+  const answers = console[Symbol.asyncIterator]();
+  function print(message: string) {
+    process.stderr.write(message + "\n");
+  }
+  async function ask(question: string) {
+    process.stderr.write("\n" + question + " [y/N] ");
+    const answer = await answers.next();
+    if (answer.done || !process.stdin.isTTY) print("");
+    if (!answer.done) return /^(y|yes)$/i.test(answer.value.trim());
+  }
+  return { print, ask, close: () => answers.return?.() };
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     args: process.argv.slice(2),
@@ -21,6 +37,8 @@ async function main() {
       build: { type: "string" },
       "keep-build": { type: "string" },
       source: { type: "string", multiple: true },
+      interactive: { type: "boolean" },
+      preview: { type: "boolean" },
       "output-dir": { type: "string" },
       format: { type: "string", default: "text" },
       seed: { type: "string" },
@@ -41,7 +59,7 @@ async function main() {
     width: process.stderr.columns,
   };
   // Emit both renderings from one run, including complete child logs in JSON.
-  function emit(result: { status: number }, render: () => string) {
+  function emit<T extends { status: number }>(result: T, render: () => string) {
     if (values.format !== "text") console.log(JSON.stringify(result, null, 2));
     if (values.format !== "json") {
       const text = render();
@@ -51,25 +69,89 @@ async function main() {
     process.exitCode = result.status;
   }
   if (suite === "repair") {
+    const outputDir = values["output-dir"];
+    const allowed = ["config", "format", "source", "output-dir", "interactive", "preview"];
     if (
-      positionals.length !== 2 ||
+      positionals.length > 2 ||
       !values.config ||
-      !values.source ||
       !["text", "json", "both"].includes(values.format) ||
-      Object.keys(values).some((k) => !["config", "format", "source", "output-dir"].includes(k))
+      Object.keys(values).some((k) => !allowed.includes(k))
     )
       throw new Error(
-        "Use rules-check repair ids|display-names|order|all --config <file> --source <id> [--output-dir <new-directory>] [--format text|json|both].",
+        "Use rules-check repair [ids|display-names|order|all] --config <file> [--source <id>] [--interactive | --preview | --output-dir <new-directory>] [--format text|json|both].",
       );
-    const { runRepairs, renderRepairs } = await import("./repairs/run");
-    const report = await runRepairs(values.config, positionals[1] as Operation, {
-      sources: values.source,
-      outputDir: values["output-dir"],
-    });
-    emit(report.result, () => renderRepairs(report));
+    if (values.preview && outputDir !== undefined)
+      throw new Error("Choose --preview or --output-dir.");
+    if (outputDir !== undefined && (!positionals[1] || !values.source))
+      throw new Error(
+        "Writing candidates requires an explicit repair operation and --source <id>.",
+      );
+    const { executeRepairs, renderRepairs } = await import("./repairs/run");
+    const operation = (positionals[1] ?? "all") as Operation;
+    const options = values.source ? { sources: values.source, outputDir } : undefined;
+    if (
+      !values.interactive ||
+      values.preview ||
+      values.format === "json" ||
+      outputDir !== undefined
+    ) {
+      const report = await executeRepairs(values.config, operation, options);
+      emit(report.result, () => renderRepairs(report, terminal));
+      return;
+    }
+    const { reviewTimeframes, isTimeframe } = await import("./repairs/timeframes");
+    const { ask, print, close } = prompts();
+    try {
+      const report = await executeRepairs(
+        values.config,
+        operation,
+        options,
+        async (plan) => {
+          print(plan);
+          return (await ask("Apply these changes in place?")) === true;
+        },
+        terminal,
+      );
+      const { result } = report;
+      const summary =
+        result.mode === "preview" &&
+        !result.status &&
+        !result.citations.length &&
+        !result.candidates.some((c) => c.changed)
+          ? operation === "all"
+            ? "No ID, citation, ordering or formatting fixes needed."
+            : "No changes needed for the selected repairs."
+          : renderRepairs(report, terminal);
+      if (summary) print(summary);
+      if (
+        operation !== "all" ||
+        result.mode === "cancelled" ||
+        result.status === 2 ||
+        result.validation.findings.some((f) => !isTimeframe(f))
+      ) {
+        emit(result, () => "");
+        return;
+      }
+      const timeframes = await reviewTimeframes(values.config, values.source, terminal, ask, print);
+      if (timeframes) {
+        if (timeframes.decisions.some((item) => item.outcome === "applied"))
+          result.mode = "in-place";
+        const errors =
+          timeframes.remaining.some((f) => f.severity === "error") ||
+          result.validation.findings.some(
+            (f) => values.source && !values.source.includes(f.at.sourceId),
+          );
+        result.status = errors || result.review.length ? 1 : 0;
+      }
+      emit({ ...result, timeframes }, () => "");
+    } finally {
+      await close();
+    }
     return;
   }
   if (
+    values.interactive ||
+    values.preview ||
     values.source ||
     values["output-dir"] !== undefined ||
     positionals.length !== 1 ||
@@ -88,7 +170,7 @@ async function main() {
     ].includes(suite!)
   ) {
     throw new Error(
-      "Use rules-check rules|tools|exports|release|outputs|all|catalog|fuzz|schema --config <file> [--format text|json|both], or repair <operation> --config <file> --source <id>.",
+      "Use rules-check rules|tools|exports|release|outputs|all|catalog|fuzz|schema --config <file> [--format text|json|both], or repair [operation] --config <file> [--source <id>].",
     );
   }
   if (suite === "rules") {
