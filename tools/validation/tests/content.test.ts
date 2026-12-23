@@ -26,36 +26,98 @@ test("all evidence scopes work in shared rules, only matching scopes in restrict
     }
 });
 
-test("calendar formats cover shared, framework, entry and class dates without chronology", async () => {
+test("the schema rejects retired metadata even when identifiers match their keys", async () => {
+  const d = document();
+  Object.assign(d.FRD.info, { short_name: "FRD", status: "stable" });
+  Object.assign(d.FRR.ABC.info, { short_name: "ABC", status: "stable" });
+  Object.assign(d.KSI.ABC, { id: "KSI-ABC", short_name: "ABC", status: "pilot" });
+  Object.assign(member(d), { terms: ["Term"], related: ["KSI-ABC-ONE"] });
+  Object.assign(indicator(d), { terms: ["Term"] });
+  const { result } = await check(d);
+  expect(result.findings.every((f) => f.code === "additionalProperties")).toBe(true);
+  expect(result.findings.map((f) => f.at.pointer).sort()).toEqual([
+    "/FRD/info/short_name",
+    "/FRD/info/status",
+    parent + "/related",
+    parent + "/terms",
+    "/FRR/ABC/info/short_name",
+    "/FRR/ABC/info/status",
+    "/KSI/ABC/id",
+    "/KSI/ABC/indicators/KSI-ABC-ONE/terms",
+    "/KSI/ABC/short_name",
+    "/KSI/ABC/status",
+  ]);
+});
+
+test("empty effective objects keep the shared or paired framework structure", async () => {
+  const d = document();
+  const info = d.FRR.ABC.info;
+  const effective = {};
+  const frameworks = ["20x", "rev5", "A-130"];
+  const errors = async () =>
+    (await check(d)).result.findings.filter((f) => f.checkId === "schema.validate");
+  expect(await errors()).toEqual([]);
+  Reflect.deleteProperty(info, "effective");
+  expect((await errors()).map((f) => f.code)).toContain("anyOf");
+  Object.assign(info, { "20x": { effective } });
+  expect((await errors()).map((f) => f.expected)).toContain("rev5");
+  Object.assign(info, { rev5: { effective }, "A-130": { effective } });
+  expect(await errors()).toEqual([]);
+  Object.assign(info, { effective });
+  expect((await errors()).map((f) => f.at.pointer).sort()).toEqual([
+    "/FRR/ABC/info/20x",
+    "/FRR/ABC/info/A-130/effective",
+    "/FRR/ABC/info/rev5",
+  ]);
+  Reflect.deleteProperty(info, "effective");
+  const retired = { is: "pilot", current_status: "Pilot" };
+  Object.assign(d.FRD.info.effective, retired);
+  Object.assign(effective, retired);
+  const paths = ["/FRD/info", ...frameworks.map((key) => "/FRR/ABC/info/" + key)];
+  expect((await errors()).map((f) => f.at.pointer).sort()).toEqual(
+    paths.flatMap((p) => [p + "/effective/is", p + "/effective/current_status"]).sort(),
+  );
+});
+
+test("shared, framework, entry and class dates retain calendar checks and reject optional adoption", async () => {
   const d = document();
   const date = {
     obtain: "2032-01-01",
     maintain: "2028-02-29",
-    optional_adoption: "2034-01-01",
     grace: { default: "2026-01-01", until_next_assessment: false, expires: "2025-01-01" },
   };
-  const effective = { is: "required", date };
+  const effective = { date };
   Object.assign(d.FRD.info, { effective });
   Reflect.deleteProperty(d.FRR.ABC.info, "effective");
-  Object.assign(d.FRR.ABC.info, { "20x": { effective }, rev5: { effective } });
+  Object.assign(d.FRR.ABC.info, {
+    "20x": { effective },
+    rev5: { effective },
+    "A-130": { effective },
+  });
   const variant = { effective_date: date };
   Object.assign(member(d), { effective_date: date, varies_by_class: { a: variant } });
-  Object.assign(indicator(d), { varies_by_class: { b: variant } });
+  Object.assign(indicator(d), { effective_date: date, varies_by_class: { b: variant } });
   const errors = async () =>
     (await check(d)).result.findings.filter((f) => f.checkId === "schema.validate");
   expect(await errors()).toEqual([]);
-  date.optional_adoption = date.grace.expires = "2027-02-29";
+  Object.assign(date, { optional_adoption: "2034-01-01" });
+  date.grace.expires = "2027-02-29";
   const paths = [
     "/FRD/info/effective/date",
     "/FRR/ABC/info/20x/effective/date",
     "/FRR/ABC/info/rev5/effective/date",
+    "/FRR/ABC/info/A-130/effective/date",
     parent + "/effective_date",
     parent + "/varies_by_class/a/effective_date",
+    "/KSI/ABC/indicators/KSI-ABC-ONE/effective_date",
     "/KSI/ABC/indicators/KSI-ABC-ONE/varies_by_class/b/effective_date",
   ];
   expect((await errors()).map((f) => f.at.pointer).sort()).toEqual(
     paths.flatMap((path) => [path + "/optional_adoption", path + "/grace/expires"]).sort(),
   );
+  Object.assign(d.FRD.info, { effective: { date: {} } });
+  const missing = (await errors()).filter((f) => f.at.pointer === "/FRD/info/effective/date");
+  expect(missing.map((f) => f.expected).sort()).toEqual(["grace", "maintain", "obtain"]);
 });
 
 test("whole-field inheritance keeps each origin and never merges lists, objects or siblings", () => {

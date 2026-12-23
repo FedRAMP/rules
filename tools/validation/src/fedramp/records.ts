@@ -26,7 +26,6 @@ export type Content = Entry & {
 export type Rule = Content & { readonly group: Group; readonly parties: readonly string[] };
 export type Indicator = Content & { readonly theme: string };
 export type Control = Entry & { readonly family: string };
-type Metadata = Readonly<{ pointer: string; field: string; expected: string; actual: string }>;
 
 type Index<T> = Pick<ReadonlyMap<string, readonly T[]>, "get" | typeof Symbol.iterator>;
 export type Sites = Index<Location>;
@@ -47,7 +46,6 @@ export interface Records {
   readonly artifactScopes: readonly string[] | undefined;
   readonly ids: Sites;
   readonly names: Sites;
-  readonly metadata: readonly Metadata[];
   readonly claims: Index<Claim>;
   readonly definitions: readonly Entry[];
   readonly target: (id: string) => Entry | undefined;
@@ -85,7 +83,6 @@ function build(source: Snapshot, schema: unknown): Records {
   const root = fields(source.value);
   const ids = new Map<string, Location[]>();
   const names = new Map<string, Location[]>();
-  const metadata: Metadata[] = [];
   const definitions: Entry[] = [];
   const claims = new Map<string, Claim[]>();
   const targets = new Map<string, Entry>();
@@ -115,12 +112,6 @@ function build(source: Snapshot, schema: unknown): Records {
       add(names, item.fields[label], source.at(child(item.pointer, label)));
   }
 
-  function header(data: Fields, parent: string, field: string, expected: string) {
-    const actual = data[field];
-    if (typeof actual === "string")
-      metadata.push({ pointer: child(parent, field), field, expected, actual });
-  }
-
   const fallbackKeys = Object.freeze(indicatorClasses.map((name) => name.toLowerCase()));
   function content(item: Entry, variantKeys: readonly string[] = fallbackKeys): Content {
     const variants = entries(item.fields.varies_by_class, item.pointer + "/varies_by_class");
@@ -132,7 +123,6 @@ function build(source: Snapshot, schema: unknown): Records {
   }
 
   const frd = fields(root.FRD);
-  header(fields(frd.info), "/FRD/info", "short_name", "FRD");
   for (const bucket of entries(frd.data, "/FRD/data")) {
     for (const definition of entries(bucket.fields, bucket.pointer)) record(definition, "term");
   }
@@ -140,7 +130,6 @@ function build(source: Snapshot, schema: unknown): Records {
   for (const process of entries(root.FRR, "/FRR")) {
     const info = fields(process.fields.info);
     const parent = process.pointer + "/info";
-    header(info, parent, "short_name", process.id);
 
     // Keep the lookup local to this process. A framework declaration cannot
     // supply a sibling framework, another process, or the shared data bucket.
@@ -190,8 +179,6 @@ function build(source: Snapshot, schema: unknown): Records {
   }
 
   for (const theme of entries(root.KSI, "/KSI")) {
-    header(theme.fields, theme.pointer, "short_name", theme.id);
-    header(theme.fields, theme.pointer, "id", "KSI-" + theme.id);
     for (const item of entries(theme.fields.indicators, theme.pointer + "/indicators")) {
       record(item, "name");
       indicators.push({ ...content(item, policy.indicatorKeys), theme: theme.id });
@@ -208,7 +195,6 @@ function build(source: Snapshot, schema: unknown): Records {
     artifactScopes: policy.artifactScopes,
     ids: sites(ids),
     names: sites(names),
-    metadata: freeze(metadata),
     claims: sites(claims),
     definitions: freeze(definitions),
     target: (id: string) => targets.get(id),

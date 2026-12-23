@@ -18,7 +18,7 @@ The [shared framework](../TEST-FRAMEWORK.md) implements the [audit decisions](..
 
 ## Reports and exports
 
-Keep reports read-only. Register new reports in `src/reports/index.ts`, use the shared profile selector and class resolver, and add a command example. Keep independent JSON export coverage under [decisions 20 and 21](../TEST-AUDIT.md#21-text-reports-and-command-behavior). The profile report filters by type, class, and provider audience. A determination about a particular offering also requires path, status, and date. [Report contracts](README.md#reports)
+Keep reports read-only. Register new reports in `src/reports/index.ts`, use the shared profile selector and class resolver, and add a command example. Keep independent JSON export coverage under [decisions 20 and 21](../TEST-AUDIT.md#21-text-reports-and-command-behavior). The profile report filters by type, class, and provider audience. A determination about a particular offering also requires its certification path and the relevant dates. [Report contracts](README.md#reports)
 
 Use `bun tools/export-profile.ts` from the repository root with `definitions`, `20x A` through `20x C`, or `rev5 B` through `rev5 D`. The exporter validates the source and emits one formatted JSON document to stdout. Preserve split release metadata, resolved rule content, and profile scope. Verify each projection against the same source revision. Callers own the filenames, minification, and publication. [Provider and definitions output](README.md#provider-profile-and-definitions-json)
 

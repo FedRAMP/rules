@@ -61,7 +61,7 @@ test("actual class inclusion, exclusion, replacement, dates and defaults survive
     grace: { default: "2040-01-01", until_next_assessment: false },
   };
   Object.assign(member, {
-    effective_date: { ...date, optional_adoption: "2039-12-01" },
+    effective_date: { ...date, grace: { ...date.grace, expires: "2040-02-01" } },
     following_information: ["shared"],
     artifacts: { all: ["common"], "20x": ["old"] },
     varies_by_class: {

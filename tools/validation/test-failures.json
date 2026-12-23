@@ -47,13 +47,13 @@
     ]
   },
   {
-    "id": "header",
+    "id": "retired-short-name",
     "select": "definition-header",
-    "edit": [{ "op": "set", "path": "/short_name", "value": "XYZ" }],
+    "edit": [{ "op": "set", "path": "/short_name", "value": "FRD" }],
     "expect": [
       {
-        "checkId": "fedramp.id-placement",
-        "code": "container-identity",
+        "checkId": "schema.validate",
+        "code": "additionalProperties",
         "severity": "error",
         "path": "/short_name"
       }

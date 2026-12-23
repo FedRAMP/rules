@@ -19,14 +19,9 @@
   "FRD": {
     "info": {
       "name": "FedRAMP Definitions",
-      "short_name": "FRD",
       "web_name": "definitions",
       "purpose": "FedRAMP Definitions establish a shared understanding for terms when the plain-language meaning is not precise enough to support consistent use across the rules. When a defined term appears in a rule, the definition is a critical part of that rule and must be followed precisely, even if the term is commonly used differently elsewhere; when no definition exists, the plain-language meaning is expected.",
-      "status": "pilot",
-      "effective": {
-        "is": "pilot",
-        "current_status": "20x Phase 4 Pilot"
-      }
+      "effective": {}
     },
     "data": {
       "all": {
@@ -82,10 +77,8 @@
     "APO": {
       "info": {
         "name": "Agency-Provided Offerings",
-        "short_name": "APO",
         "web_name": "agency-provided-offerings",
         "purpose": "The Agency-Provided Offerings (APO) ruleset establishes a new FedRAMP Certification pathway specifically for agency-provided cloud services that already meet government information security regulations. This ruleset exempts agency-provided cloud services from FedRAMP rules that are designed for the assessment and assurance of commercial cloud services whose operators are not subject to the rules and regulations that apply to agencies. This ruleset effectively establishes clear reciprocity between an agency authorization to operate and a FedRAMP Certification for agency-provided cloud service offerings.",
-        "status": "pilot",
         "tag": "A-130",
         "subsets": {
           "AGP": {
@@ -100,19 +93,13 @@
           }
         },
         "20x": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         },
         "rev5": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         },
         "A-130": {
-          "effective": {
-            "is": "pilot"
-          }
+          "effective": {}
         }
       },
       "data": {
@@ -132,14 +119,6 @@
               ],
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering",
-                "Incident",
-                "Likely",
-                "Trust Center",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -152,12 +131,6 @@
               "statement": "Agency Providers MUST promptly and appropriately respond to urgent security communications from FedRAMP, preferably by designating a FedRAMP Security Inbox to receive email from FedRAMP and agency partners; this FedRAMP Security Inbox email should be clearly marked in the information provided to FedRAMP.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "FedRAMP Security Inbox",
-                "Promptly",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -170,7 +143,6 @@
               "statement": "Agency Providers MUST obtain and maintain an agency authorization to operate for an agency-provided offering, following the requirements and expectations of the OMB A-130 and related requirements, that accepts the risk of allowing other agencies to also use the agency-provided offering.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "version": "01",
@@ -183,7 +155,6 @@
               "statement": "Agency Providers SHOULD supply template Authorization to Use packages that can be used by agency customers to populate an Authorization to Use, including a template for the application of Secure Configuration Guidance by the agency customer such as a Customer Responsibility Matrix.",
               "force": "SHOULD",
               "affects": ["Agency Providers"],
-              "terms": ["Agency Provider"],
               "updated": [
                 {
                   "version": "01",
@@ -196,7 +167,6 @@
               "statement": "Agency Providers MUST promptly notify FedRAMP each time a new agency customer authorizes the use or operation of the agency-provided cloud service, along with any changes to existing customer use.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Promptly"],
               "updated": [
                 {
                   "version": "01",
@@ -209,11 +179,6 @@
               "statement": "Agency Providers MAY host persistent collaborative meetings with agency customers to review significant changes and other security information that agency customers would benefit from discussing synchronously.",
               "force": "MAY",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Persistently",
-                "Significant Change"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -228,7 +193,6 @@
               "affects": ["Agency Providers"],
               "timeframe_type": "months",
               "timeframe_num": 3,
-              "terms": ["Agency Provider", "All Necessary Parties"],
               "updated": [
                 {
                   "version": "01",
@@ -241,11 +205,6 @@
               "statement": "Agency Providers MAY use a FedRAMP Recognized Independent Assessment Service to independently assess the security and privacy decisions made in the authorization of the cloud service offering if the authorizing official determines doing so is efficient and in the best interests of the government; however, independent assessments are NOT required or expected by FedRAMP for FedRAMP Class G Certifications as the authorizing official is entirely responsible for the A-130 process and is already independently reviewed by existing government oversight.",
               "force": "MAY",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Cloud Service Offering",
-                "FedRAMP Recognized"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -258,11 +217,6 @@
               "statement": "Agency Providers MUST supply an implementation summary to all necessary parties that provides a high level summary of the implementation and justification for each rule in this FedRAMP Agency-Provided Offerings ruleset.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering",
-                "All Necessary Parties"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -275,7 +229,6 @@
               "statement": "Agency Providers with a Class G FedRAMP Certification MAY ignore all other rules that apply to Providers in the Consolidated Rules for 2026, except for those in the Agency-Provided Offerings ruleset.",
               "force": "MAY",
               "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "version": "01",
@@ -288,11 +241,6 @@
               "statement": "Agency Providers MUST apply for a FedRAMP Marketplace listing and a FedRAMP Certification assessment from FedRAMP to have their agency-provided cloud service offering FedRAMP Certified; agency providers are encouraged to engage directly with FedRAMP early in this process and will receive additional support from FedRAMP to complete the process.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Cloud Service Offering",
-                "FedRAMP Certified"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -305,7 +253,6 @@
               "statement": "Agency Providers MUST obtain and maintain only one FedRAMP Certification for an agency-provided offering.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": ["Agency Provider", "Agency-Provided Offering"],
               "updated": [
                 {
                   "version": "01",
@@ -335,11 +282,6 @@
               ],
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering",
-                "Security Category"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -352,11 +294,6 @@
               "statement": "Agency Providers SHOULD NOT include sensitive information in their shared authorization materials that would likely enable a threat actor to gain unauthorized access, cause harm, disrupt operations, or otherwise have a negative adverse impact on the agency-provided offering.",
               "force": "SHOULD NOT",
               "affects": ["Agency Providers"],
-              "terms": [
-                "Agency Provider",
-                "Agency-Provided Offering",
-                "Likely"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -369,7 +306,6 @@
               "statement": "Agency Providers MUST supply guidance for agency tenants that explains how to securely configure and operate the cloud service.",
               "force": "MUST",
               "affects": ["Agency Providers"],
-              "terms": ["Agency Provider"],
               "updated": [
                 {
                   "version": "01",
@@ -384,11 +320,6 @@
               "affects": ["Agency Providers"],
               "timeframe_type": "months",
               "timeframe_num": 1,
-              "terms": [
-                "Agency Provider",
-                "All Necessary Parties",
-                "Transformative Change"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -403,12 +334,6 @@
               "affects": ["Agency Providers"],
               "timeframe_type": "days",
               "timeframe_num": 31,
-              "terms": [
-                "Agency Provider",
-                "All Necessary Parties",
-                "Likely",
-                "Transformative Change"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -423,16 +348,11 @@
     "CDS": {
       "info": {
         "name": "Certification Data Sharing",
-        "short_name": "CDS",
         "web_name": "certification-data-sharing",
         "purpose": "The Certification Data Sharing rules allow providers to store and share FedRAMP Certification Data through the platform they choose as long as it follows FedRAMP rules for access, accuracy, and transparency. This helps customers and the public review consistent, current security and compliance information while recognizing that the information usually remains the provider's intellectual property and is not federal information.",
-        "status": "pilot",
         "tag": "boundary",
         "20x": {
-          "effective": {
-            "is": "pilot",
-            "current_status": "20x Phase 4 Pilot"
-          },
+          "effective": {},
           "subsets": {
             "CSX": {
               "name": "20x-Specific Provider Responsibilities",
@@ -447,9 +367,7 @@
           }
         },
         "rev5": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         }
       },
       "data": {
@@ -460,11 +378,6 @@
               "statement": "Providers MUST responsibly supply all machine-readable parts of the FedRAMP Certification Package via web-compatible Application Programming Interface (API).",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Certification Package",
-                "Machine-Readable",
-                "Responsibly"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -479,16 +392,11 @@
     "CMU": {
       "info": {
         "name": "Cryptographic Module Use",
-        "short_name": "CMU",
         "web_name": "cryptographic-module-use",
         "purpose": "The Cryptographic Module Use rules clarify how providers should select and use cryptographic modules. These rules allow risk-based decisions for some services while still encouraging validated cryptographic modules whenever they are technically feasible and reasonable.",
-        "status": "pilot",
         "tag": "boundary",
         "20x": {
-          "effective": {
-            "is": "pilot",
-            "current_status": "20x Phase 4 Pilot"
-          },
+          "effective": {},
           "subsets": {
             "CSO": {
               "name": "Cloud Service Provider Responsibilities",
@@ -503,9 +411,7 @@
           }
         },
         "rev5": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         }
       },
       "data": {
@@ -520,7 +426,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Federal Customer Data"],
               "updated": [
                 {
                   "version": "01",
@@ -535,16 +440,11 @@
     "FRC": {
       "info": {
         "name": "FedRAMP Certification",
-        "short_name": "FRC",
         "web_name": "fedramp-certification",
         "purpose": "This ruleset explains how cloud service offerings obtain and maintain FedRAMP Certification across certification classes and paths.",
-        "status": "pilot",
         "tag": "core",
         "20x": {
-          "effective": {
-            "is": "pilot",
-            "current_status": "20x Phase 4 Pilot"
-          },
+          "effective": {},
           "subsets": {
             "CLD": {
               "name": "20x Class D-Specific Provider Responsibilities",
@@ -569,9 +469,7 @@
           }
         },
         "rev5": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         }
       },
       "data": {
@@ -582,7 +480,6 @@
               "statement": "Providers MUST be deployed on a FedRAMP Class C or FedRAMP Class D Certified Infrastructure-as-a-Service/Platform-as-a-Service offering; OR meet all applicable FedRAMP 20x Class D Self-Hosted or Hybrid-Hosted rules.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["FedRAMP Certified"],
               "updated": [
                 {
                   "version": "01",
@@ -595,15 +492,6 @@
               "statement": "Providers SHOULD limit the likely handling of federal customer data within the cloud service offering to third-party information resources that are included in a FedRAMP Class B, Class C, Class D, or Class G Certified offering.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Certified",
-                "Federal Customer Data",
-                "Handle",
-                "Information Resource",
-                "Likely",
-                "Third-Party Information Resource"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -618,7 +506,6 @@
               "affects": ["Providers"],
               "timeframe_type": "months",
               "timeframe_num": 6,
-              "terms": [],
               "updated": [
                 {
                   "version": "01",
@@ -633,7 +520,6 @@
               "statement": "FedRAMP MUST NOT request details of the foreign ownership, control, or influence of providers and will not make determinations about whether a provider's foreign ownership, control, or influence is acceptable.",
               "force": "MUST NOT",
               "affects": ["FedRAMP"],
-              "terms": ["Foreign Ownership, Control, Or Influence (FOCI)"],
               "updated": [
                 {
                   "version": "01",
@@ -648,16 +534,11 @@
     "SDR": {
       "info": {
         "name": "Security Decision Record",
-        "short_name": "SDR",
         "web_name": "security-decision-record",
         "purpose": "The Security Decision Record replaced a traditional System Security Plan with a persistently maintained, verified, and validated record of the security decisions made by the cloud service provider over the lifecycle of their cloud service offering.",
-        "status": "pilot",
         "tag": "materials",
         "20x": {
-          "effective": {
-            "is": "pilot",
-            "current_status": "20x Phase 4 Pilot"
-          },
+          "effective": {},
           "subsets": {
             "CSX": {
               "name": "20x-Specific Provider Responsibilities",
@@ -672,9 +553,7 @@
           }
         },
         "rev5": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         }
       },
       "data": {
@@ -690,11 +569,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Persistently",
-                "Security Decision Record (SDR)",
-                "Validation"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -709,16 +583,11 @@
     "VDR": {
       "info": {
         "name": "Vulnerability Detection and Response",
-        "short_name": "VDR",
         "web_name": "vulnerability-detection-and-response",
         "purpose": "The Vulnerability Detection and Response rules require providers to continuously identify, analyze, prioritize, mitigate, and remediate vulnerabilities and related exposures through automated systems. These rules give providers flexibility in implementation while ensuring agencies receive the information needed to support ongoing authorization decisions.",
-        "status": "pilot",
         "tag": "boundary",
         "20x": {
-          "effective": {
-            "is": "pilot",
-            "current_status": "20x Phase 4 Pilot"
-          },
+          "effective": {},
           "subsets": {
             "TFR": {
               "name": "Timeframes",
@@ -733,9 +602,7 @@
           }
         },
         "rev5": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         }
       },
       "data": {
@@ -748,12 +615,6 @@
               "affects": ["Providers"],
               "timeframe_type": "days",
               "timeframe_num": 3,
-              "terms": [
-                "Information Resource",
-                "Machine-Based (Information Resources)",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -768,16 +629,11 @@
     "VER": {
       "info": {
         "name": "Vulnerability Evaluation and Reporting",
-        "short_name": "VER",
         "web_name": "vulnerability-evaluation-and-reporting",
         "purpose": "The Vulnerability Evaluation and Reporting rules require cloud service providers to determine when vulnerabilities are likely to impact federal customers and report the status of such vulnerabilities to all necessary parties.",
-        "status": "pilot",
         "tag": "assurance",
         "20x": {
-          "effective": {
-            "is": "pilot",
-            "current_status": "20x Phase 4 Pilot"
-          },
+          "effective": {},
           "subsets": {
             "EVA": {
               "name": "Evaluation",
@@ -802,9 +658,7 @@
           }
         },
         "rev5": {
-          "effective": {
-            "is": "no"
-          }
+          "effective": {}
         }
       },
       "data": {
@@ -815,12 +669,6 @@
               "statement": "Providers SHOULD evaluate detected vulnerabilities, considering the context of the cloud service offering, to determine when the likelihood of exploitation is high enough to initiate forensic activities such as searching for indicators of compromise; then do so.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Likely",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -837,13 +685,6 @@
               "affects": ["Providers"],
               "timeframe_type": "days",
               "timeframe_num": 7,
-              "terms": [
-                "All Necessary Parties",
-                "Persistently",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "01",
@@ -858,11 +699,8 @@
   },
   "KSI": {
     "CMT": {
-      "id": "KSI-CMT",
       "name": "Change Management",
       "web_name": "change-management",
-      "short_name": "CMT",
-      "status": "pilot",
       "indicators": {
         "KSI-CMT-TNP": {
           "name": "Testing in Non-Production Environments",
@@ -874,7 +712,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": ["Persistently", "Validation", "Verification"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -893,11 +730,8 @@
       }
     },
     "IAM": {
-      "id": "KSI-IAM",
       "name": "Identity and Access Management",
       "web_name": "identity-and-access-management",
-      "short_name": "IAM",
-      "status": "pilot",
       "indicators": {
         "KSI-IAM-MST": {
           "name": "Monitoring Suitability",
@@ -909,7 +743,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": ["Information Resource", "Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -935,7 +768,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": ["Persistently", "Validation", "Verification"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -954,11 +786,8 @@
       }
     },
     "PIY": {
-      "id": "KSI-PIY",
       "name": "Policy and Inventory",
       "web_name": "policy-and-inventory",
-      "short_name": "PIY",
-      "status": "pilot",
       "indicators": {
         "KSI-PIY-DFC": {
           "name": "Detecting FOCI Changes",
@@ -969,10 +798,6 @@
               "version": "01",
               "comment": "Initial release for 20x Phase 4."
             }
-          ],
-          "terms": [
-            "Foreign Ownership, Control, Or Influence (FOCI)",
-            "Vulnerability Detection"
           ],
           "varies_by_class": {
             "a": {
@@ -999,7 +824,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": ["Cloud Service Offering", "Foreign Person", "Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -1025,7 +849,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": ["Cloud Service Offering", "Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -1051,11 +874,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": [
-            "Cloud Service Offering",
-            "Foreign Ownership, Control, Or Influence (FOCI)",
-            "Persistently"
-          ],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -1074,11 +892,8 @@
       }
     },
     "RPL": {
-      "id": "KSI-RPL",
       "name": "Recovery Planning",
       "web_name": "recovery-planning",
-      "short_name": "RPL",
-      "status": "pilot",
       "indicators": {
         "KSI-RPL-MCA": {
           "name": "Maintaining Cryptographic Access",
@@ -1090,7 +905,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -1109,11 +923,8 @@
       }
     },
     "SVC": {
-      "id": "KSI-SVC",
       "name": "Service Configuration",
       "web_name": "service-configuration",
-      "short_name": "SVC",
-      "status": "pilot",
       "indicators": {
         "KSI-SVC-IED": {
           "name": "Inspecting Encrypted Data",
@@ -1125,7 +936,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": ["Responsibly"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -1151,7 +961,6 @@
               "comment": "Initial release for 20x Phase 4."
             }
           ],
-          "terms": [],
           "varies_by_class": {
             "a": {
               "force": "MAY"

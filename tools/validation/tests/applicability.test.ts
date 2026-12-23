@@ -55,7 +55,6 @@ test("subset identity is reversible across processes and scopes with only the IA
 test("conflicting declarations preserve competing values, counts, ties and paths on screen", async () => {
   const data = document();
   const second = structuredClone(data.FRR.ABC);
-  second.info.short_name = "XYZ";
   second.info.subsets.DEF.name = "Another";
   second.info.subsets.DEF.description = "Different";
   Object.assign(data.FRR, { XYZ: { ...second, data: {} } });
@@ -88,7 +87,7 @@ test("a declaration must belong to the local process and scope, even for an empt
   Reflect.deleteProperty(section.info, "subsets");
   Object.assign(section.info, { rev5: { subsets: { DEF: declaration({ types: ["Rev5"] }) } } });
   Object.assign(pilot.FRR, {
-    XYZ: { info: { ...base.FRR.ABC.info, short_name: "XYZ" }, data: {} },
+    XYZ: { info: base.FRR.ABC.info, data: {} },
   });
   const { result } = await check(base, pilot);
   expect(result.findings.map((f) => [f.at.sourceId, f.code])).toEqual([

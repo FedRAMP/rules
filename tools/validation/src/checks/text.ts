@@ -43,7 +43,7 @@ export const textQuality: RecordCheck = ({ source }) => {
     if (/ {2,}/.test(value.trim()))
       issue("repeated-space", value, "Use a single space between words or after punctuation.");
     if (
-      /\/(?:url|reference_url|referenceurl|issue|web_name|parameterId|terms|related|controls|rev5_controls_list)(?:\/|$)/.test(
+      /\/(?:url|reference_url|referenceurl|issue|web_name|parameterId|controls|rev5_controls_list)(?:\/|$)/.test(
         pointer,
       )
     )

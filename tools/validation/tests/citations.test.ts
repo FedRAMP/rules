@@ -55,15 +55,13 @@ test("notification names, targets and notes need names, address strings are lite
   expect(validate(index(d))).toHaveLength(6);
 });
 
-test("schema titles and flow strings require existence only, history and retired lists stay out", () => {
+test("schema titles and flow strings require existence only, history stays out", () => {
   const d = document();
   const label = { name: "External (ABC-DEF-ONE / KSI-ABC-ONE)" };
   const retired = "XYZ-XYZ-OLD";
   Object.assign(rule(d), {
     schema: label,
     updated: [{ comment: retired }],
-    related: [retired],
-    terms: [retired],
   });
   Object.assign(d.FRR.ABC.info, { flows: [{ from: "ABC-DEF-ONE" }] });
   expect(validate(index(d))).toEqual([]);

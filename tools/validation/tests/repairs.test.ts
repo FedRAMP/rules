@@ -111,8 +111,6 @@ test("ID candidates preserve issue links, exact historical text and manual citat
   const history = [{ version: "01", comment: `Retired XYZ-ABC-OLD, formerly ${old}.`, issue }];
   Object.assign(rule, {
     note: `See ${old} (Delivery).`,
-    related: [old],
-    terms: [old],
     updated: history,
   });
   const pilot = document();
@@ -236,8 +234,6 @@ test("combined repair has independently specified keys, history, prose and exclu
   Object.assign(rule, {
     note: "See KSI-ABC-ONE (Old Name).",
     updated: [past, prior],
-    related: [old],
-    terms: ["X", "Y"],
     affects: ["FedRAMP"],
   });
   Object.assign(group(d), { "ABC-DEF-AAA": extra });
@@ -271,10 +267,8 @@ test("combined repair has independently specified keys, history, prose and exclu
     "name",
     "statement",
     "note",
-    "related",
     "force",
     "affects",
-    "terms",
     "updated",
   ]);
 });
@@ -422,7 +416,7 @@ test("the audit's complete stale citation is restored in a disposable record", a
     ...d,
     FRR: {
       AFC: {
-        info: { ...ABC.info, short_name: "AFC", subsets: { CSO: ABC.info.subsets.DEF } },
+        info: { ...ABC.info, subsets: { CSO: ABC.info.subsets.DEF } },
         data: {
           all: {
             CSO: {

@@ -38,7 +38,7 @@ The [exporter](export-profile.ts) and [reports](src/reports/index.ts) read `rule
 
 ## Class Content
 
-For production commands use [the host resolver](src/class-content.ts) for FRR/KSI field inheritance and FRR class membership. The schema defines which fields can vary. Validation checks effective statements, forces, and timeframe dependencies after inheritance. Review citations and effective content when moving text. Term generation is separate from validation and repair. [Class semantics and examples](../README.md#class-specific-metadata)
+For production commands use [the host resolver](src/class-content.ts) for FRR/KSI field inheritance and FRR class membership. The schema defines which fields can vary. Validation checks effective statements, forces, and timeframe dependencies after inheritance. Review citations and effective content when moving text. [Class semantics and examples](../README.md#class-specific-metadata)
 
 ### Rev5 Control Metadata
 
@@ -72,7 +72,7 @@ and report errors exit nonzero with diagnostics on stderr.
 
 ### Profile
 
-The report considers shared rules and the selected framework bucket. It combines the applicable subset type and class lists, applies the rule’s class inclusion or exclusion, and requires the rule’s own `affects` to contain `Providers`. It includes every certification path and does not filter on status or dates. Use those dimensions when deciding what applies to a particular offering.
+The report considers shared rules and the selected framework bucket. It combines the applicable subset type and class lists, applies the rule’s class inclusion or exclusion, and requires the rule’s own `affects` to contain `Providers`. It includes every certification path and does not filter on dates. Check the path and [effective dates](../README.md#compatibility-and-validation) when deciding what applies to a particular offering.
 
 Output lists each matching ID and name under its effective primary force, with a count for each group and dataset order within the group. Secondary forces in statement text do not contribute to the count. An empty selection prints `0 rules`.
 
@@ -145,7 +145,7 @@ bun run repair all --config "$work/copies/config.json" --source consolidated --o
 
 The standalone `rules-check repair` command previews by default. Add `--interactive` to ask before writing. The TypeScript `runRepairs` API and `--format json` preview changes unless you request a separate output directory.
 
-Review unresolved cases, history and live citation impacts before adopting any edits. Citation IDs require manual review. The shared plan leaves titles, audiences and stored relationship and term lists alone. Run `bun run check` after applying repairs. See the [disposable proof](../TEST-FRAMEWORK.md#phase-5-evidence).
+Review unresolved cases, history and live citation impacts before adopting any edits. Citation IDs require manual review. The shared plan leaves titles and audiences alone. Run `bun run check` after applying repairs. See the [disposable proof](../TEST-FRAMEWORK.md#phase-5-evidence).
 
 ## Git Hooks And CI
 

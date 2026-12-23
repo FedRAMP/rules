@@ -53,8 +53,6 @@ test("include every resolved live occurrence and exclude historical and shadowed
   Object.assign(record, {
     note: old + " and " + old,
     updated: [{ version: "01", comment: old }],
-    related: [old],
-    terms: [old],
   });
   const base = index(d);
   const edits = planIds(base, []);

@@ -26,7 +26,7 @@ For a provider question, download the JSON for the certification type and class 
 For consolidated-source analysis, use the dataset with its matching schema. Definitions explain
 terms used in the rules. Process rules describe requirements and recommendations;
 security indicators describe capabilities and evidence expectations. Account for
-framework applicability, service class, document status, and effective dates
+framework applicability, service class, certification path, and effective dates
 when interpreting the information.
 
 **AI agents:** Read [AGENTS.md](AGENTS.md) before ingesting or analyzing the
@@ -135,6 +135,22 @@ than an individual change. [History validation](tools/README.md#update-history)
 orders numeric versions first, then dated history by date and sequence.
 
 ### Compatibility And Validation
+
+Read short names from object keys, such as `FRD`, `AFC` in `FRR.AFC` and
+`IAM` in `KSI.IAM`. The schema rejects `short_name`, document and theme
+`status`, and theme `id`. Indicator IDs remain the keys under `indicators`.
+FRR rules and KSI indicators no longer store `terms` arrays. FRR rules also
+omit `related` arrays. Consult FRD for definitions and the text for citations.
+
+Read FRD and FRR effective dates from `info.effective.date` or
+`info.<type>.effective.date`. When present, a date object requires `obtain`,
+`maintain` and `grace`. The schema rejects `effective.is` and
+`effective.current_status`. All date objects exclude `optional_adoption`,
+including entry and class `effective_date` overrides.
+
+An empty `effective` object supplies no dates. Identify the pilot overlay
+and its scope using `overlay`, `overlay_name` and `profiles` under `info.meta`.
+Apply it only to confirmed participants.
 
 The current schema rejects `force_by_class`, rule-level `applicability`, and
 class-level `applies` or `applicability.add`/`applicability.exclude`. Their

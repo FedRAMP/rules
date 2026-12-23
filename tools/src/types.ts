@@ -10,7 +10,6 @@ export type ClassKey = "a" | "b" | "c" | "d" | "g";
 export type ClassName = "A" | "B" | "C" | "D" | "G";
 export type CertificationType = "20x" | "Rev5";
 export type CertificationPath = "Program" | "Agency";
-export type DocumentStatus = "stable" | "placeholder" | "empty";
 export type Force = "MUST" | "MUST NOT" | "SHOULD" | "SHOULD NOT" | "MAY";
 export type AffectedParty =
   | "Advisors"
@@ -52,13 +51,10 @@ export interface DefinitionEntry {
 export interface EffectiveDates {
   obtain: string;
   maintain: string;
-  optional_adoption?: string;
   grace: { default: string; until_next_assessment: boolean; expires?: string };
 }
 
 export interface EffectiveEntry {
-  is: "required" | "optional" | "no";
-  current_status?: string;
   date?: EffectiveDates;
   comments?: string[];
   warnings?: string[];
@@ -128,7 +124,6 @@ export type Requirement = {
   danger?: string;
   note?: string;
   notes?: string[];
-  related?: string[];
   reference?: string;
   reference_url?: string;
   reference_url_web_name?: string;
@@ -140,7 +135,6 @@ export type Requirement = {
   examples?: Array<{ id: string; key_tests: string[]; examples: string[] }>;
   notification?: RuleNotification[];
   controls?: string[];
-  terms?: string[];
   updated: UpdatedEntry[];
 } & ClassContent & { varies_by_class?: RequirementByClass };
 
@@ -151,15 +145,11 @@ export type KsiIndicator = ClassContent & {
   reference?: string;
   reference_url?: string;
   updated: UpdatedEntry[];
-  terms?: string[];
 };
 
 export interface KsiTheme {
-  id: string;
   name: string;
   web_name: string;
-  short_name: string;
-  status: DocumentStatus;
   indicators: Record<string, KsiIndicator>;
 }
 
@@ -178,10 +168,8 @@ export interface FrrSubsetDefinition {
 
 type DocumentInfo = {
   name: string;
-  short_name: string;
   web_name: string;
   purpose: string;
-  status: DocumentStatus;
 };
 
 type EffectiveInfo<T extends object> =

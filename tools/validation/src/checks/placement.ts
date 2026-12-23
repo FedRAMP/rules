@@ -1,20 +1,8 @@
 import type { RecordCheck } from "../fedramp/records";
 import type { Diagnostic } from "../core/types";
 
-export const placement: RecordCheck = ({ source, ids, metadata, rules, indicators, controls }) => {
+export const placement: RecordCheck = ({ source, ids, rules, indicators, controls }) => {
   const findings: Diagnostic[] = [];
-  for (const { field, pointer, actual, expected } of metadata) {
-    if (actual !== expected)
-      findings.push({
-        code: "container-identity",
-        severity: "error",
-        at: source.at(pointer),
-        expected,
-        actual,
-        message: `${field} disagrees with the containing key.`,
-        correction: `Check the container and set ${field} to ${expected} if the key is correct.`,
-      });
-  }
   for (const {
     id: recordId,
     group: { process, subset },

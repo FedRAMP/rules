@@ -46,23 +46,14 @@ test("report all local locations of an ID and an exact display name across colle
   expect(uniqueNames(index(data))).toEqual([]);
 });
 
-test("process and theme metadata, indicator prefix and theme come from containers", () => {
+test("indicator placement uses the KSI prefix and containing theme key", () => {
   const data = document();
   expect(placement(index(data))).toEqual([]);
-  data.FRD.info.short_name = "XXX";
-  data.FRR.ABC.info.short_name = "YYY";
-  data.KSI.ABC.id = "KSI-DEF";
-  data.KSI.ABC.short_name = "DEF";
   Object.assign(data.KSI.ABC.indicators, { "FRR-ABC-TWO": indicator, "KSI-DEF-ONE": indicator });
   const issues = placement(index(data));
-  expect(issues.filter((i) => i.code === "container-identity").map((i) => i.at.pointer)).toEqual([
-    "/FRD/info/short_name",
-    "/FRR/ABC/info/short_name",
-    "/KSI/ABC/short_name",
-    "/KSI/ABC/id",
-  ]);
-  expect(issues[4]).toMatchObject({ code: "misplaced-indicator", actual: "FRR-ABC-TWO" });
-  expect(issues[5]).toMatchObject({
+  expect(issues).toHaveLength(2);
+  expect(issues[0]).toMatchObject({ code: "misplaced-indicator", actual: "FRR-ABC-TWO" });
+  expect(issues[1]).toMatchObject({
     code: "occupied-target",
     related: [{ pointer: "/KSI/ABC/indicators/KSI-ABC-ONE" }],
   });

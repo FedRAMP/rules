@@ -141,7 +141,7 @@ function edit(
   // A rename must not break a citation, resolve a dangling one or move an
   // existing finding. Inspect decoded strings so JSON escapes cannot hide IDs.
   const current = JSON.stringify([document, ...otherSources], (key, value) =>
-    ["updated", "terms", "related"].includes(key) ? undefined : value,
+    key === "updated" ? undefined : value,
   );
   const occurrences = new Map<string, number>();
   for (const [id, segment] of current.matchAll(/\b[A-Z]{3}-([A-Z]{3})-[A-Z0-9]{3}\b/g)) {

@@ -17,17 +17,12 @@
   "FRD": {
     "info": {
       "name": "FedRAMP Definitions",
-      "short_name": "FRD",
       "web_name": "definitions",
       "purpose": "FedRAMP Definitions establish a shared understanding for terms when the plain-language meaning is not precise enough to support consistent use across the rules. When a defined term appears in a rule, the definition is a critical part of that rule and must be followed precisely, even if the term is commonly used differently elsewhere; when no definition exists, the plain-language meaning is expected.",
-      "status": "stable",
       "effective": {
-        "is": "required",
-        "current_status": "Consolidated Rules for 2026",
         "date": {
           "obtain": "2026-07-04",
           "maintain": "2026-07-04",
-          "optional_adoption": "2026-07-04",
           "grace": {
             "default": "2026-05-04",
             "until_next_assessment": false
@@ -1201,14 +1196,10 @@
     "AFC": {
       "info": {
         "name": "Addressing FedRAMP Communication",
-        "short_name": "AFC",
         "web_name": "addressing-fedramp-communication",
         "purpose": "The Addressing FedRAMP Communication rules (formerly FedRAMP Security Inbox) ensure FedRAMP can reliably contact the security and compliance staff responsible for every FedRAMP-authorized cloud service offering. These rules also set expectations for urgent communications, response time testing, and routing important messages separately from general support or customer service channels.",
-        "status": "stable",
         "tag": "assurance",
         "effective": {
-          "is": "required",
-          "current_status": "Consolidated Rules for 2026",
           "date": {
             "obtain": "2026-01-05",
             "maintain": "2026-01-05",
@@ -1249,7 +1240,6 @@
               "statement": "Providers SHOULD promptly and automatically acknowledge the receipt of messages received from FedRAMP in their FedRAMP Security Inbox.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": ["FedRAMP Security Inbox", "Promptly"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1263,7 +1253,6 @@
               "note": "Timeframes may vary by FedRAMP Certification class.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Certification Class"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1277,7 +1266,6 @@
               "note": "Senior security officials are determined by the provider.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "33",
@@ -1296,7 +1284,6 @@
               "note": "Timeframes may vary by FedRAMP Certification class.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": ["Certification Class"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1312,14 +1299,12 @@
                 "Unless otherwise notified, FedRAMP will use the listed Security Email on the Marketplace for these notifications.",
                 "If a provider establishes a new inbox in reaction to this guidance that is different from the Security Email then they must follow the AFC-CSO-NOC (Notification of Changes) rules to notify FedRAMP."
               ],
-              "related": ["AFC-CSO-NOC"],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
                 "all": ["Email address to receive messages from FedRAMP"]
               },
               "controls": ["si-5"],
-              "terms": ["FedRAMP Security Inbox"],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -1357,7 +1342,6 @@
                   "note": "This only applies if the FedRAMP Security Inbox is not publicly listed in MKT-CSO-PMI (Public Marketplace Information)! Otherwise updating MKT-CSO-PMI (Public Marketplace Information) is sufficient."
                 }
               ],
-              "terms": ["FedRAMP Security Inbox"],
               "updated": [
                 {
                   "version": "33",
@@ -1376,7 +1360,6 @@
               "note": "This requirement is intended to prevent cloud service providers from requiring FedRAMP to complete a CAPTCHA, log into a customer portal, or otherwise take service-specific actions that might prevent the security team from receiving the message.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1389,7 +1372,6 @@
               "statement": "Providers MUST treat any email originating from an @fedramp.gov or @gsa.gov email address as if it was sent from FedRAMP by default; if such a message is confirmed to originate from someone other than FedRAMP then the FedRAMP Security Inbox rules no longer apply.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["FedRAMP Security Inbox"],
               "updated": [
                 {
                   "version": "33",
@@ -1432,7 +1414,6 @@
               "note": "Messages sent by FedRAMP without one of these designators are considered general communications and do not require an elevated reaction; these may be resolved in the normal course of business by the cloud service provider.",
               "force": "MUST",
               "affects": ["FedRAMP"],
-              "terms": ["FedRAMP Security Inbox", "Incident"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1452,7 +1433,6 @@
               "note": "FedRAMP Class D Certified cloud service providers are expected to address Emergency messages (including tests) from FedRAMP with a reaction time appropriate to operating a service where failure to react rapidly might have a severe or debilitating customer effect on the U.S. Government; some Emergency messages may require faster reaction and all such messages should be addressed as quickly as possible.",
               "force": "MUST",
               "affects": ["FedRAMP"],
-              "terms": ["Debilitating Customer Effect", "FedRAMP Certified"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1479,7 +1459,6 @@
                   "name": "FedRAMP Public Notices"
                 }
               ],
-              "terms": ["Likely"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1492,7 +1471,6 @@
               "statement": "FedRAMP MAY track and publicly share the time required by cloud service providers to take the actions specified in messages that require an elevated reaction.",
               "force": "MAY",
               "affects": ["FedRAMP"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1530,7 +1508,6 @@
               "note": "Anyone at GSA can send email from @fedramp.gov or @gsa.gov - FedRAMP team members will typically have \"FedRAMP\" or \"F20B\" in their name but this is not universal or enforceable. The nature of government enterprise IT services makes it difficult for FedRAMP to isolate FedRAMP-specific team members with enforceable identifiers.",
               "force": "MUST",
               "affects": ["FedRAMP"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1545,18 +1522,13 @@
     "AGU": {
       "info": {
         "name": "Agency Use of FedRAMP Certified Cloud Services",
-        "short_name": "AGU",
         "web_name": "agency-use",
         "purpose": "The Agency Use rules summarize the many demands made on agencies by the FedRAMP Authorization Act and OMB Memorandum M-24-15 in a simple, clear, easy-to-follow set of FedRAMP-style rules. These rules align agency policies, authorization letters, machine-readable tools, secure configuration review, continuous monitoring, and communication with FedRAMP so certifications can be reused consistently across government.",
-        "status": "placeholder",
         "tag": "gov",
         "effective": {
-          "is": "required",
-          "current_status": "Consolidated Rules for 2026",
           "date": {
             "obtain": "2026-07-04",
             "maintain": "2026-07-04",
-            "optional_adoption": "2026-07-04",
             "grace": {
               "default": "2026-07-04",
               "until_next_assessment": false
@@ -1604,7 +1576,6 @@
               "statement": "Agencies MUST maintain agency-wide policy that aligns with the requirements in OMB Memorandum M-24-15.",
               "force": "MUST",
               "affects": ["Agencies"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1621,7 +1592,6 @@
               ],
               "force": "MUST",
               "affects": ["Agencies"],
-              "terms": ["Artifacts", "Machine-Readable"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1636,7 +1606,6 @@
               "reference_url": "https://www.fedramp.gov/2026/agencies/support/liaisons",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.09.13.01",
@@ -1665,7 +1634,6 @@
                   "name": "Submit an ATO Letter"
                 }
               ],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1687,7 +1655,6 @@
                   "name": "[For Agencies] Additional Information, Security Requirements, or Certification Change, or After Request Form"
                 }
               ],
-              "terms": ["Cloud Service Offering", "FedRAMP Certified"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1709,11 +1676,6 @@
                   "name": "info@fedramp.gov"
                 }
               ],
-              "terms": [
-                "Certification Data",
-                "Cloud Service Offering",
-                "FedRAMP Certified"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1727,7 +1689,6 @@
               "note": "A shared FedRAMP agency inbox may follow an agency-specific format such as agency-fedramp@agency.gov.",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1749,12 +1710,6 @@
                   "name": "info@fedramp.gov"
                 }
               ],
-              "terms": [
-                "Certification Path",
-                "Certification Type",
-                "Cloud Service Offering",
-                "FedRAMP Certified"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1767,7 +1722,6 @@
               "statement": "Agencies SHOULD participate in FedRAMP working groups, communities of practice, and stakeholder engagements to supply feedback and align practices across government.",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1782,7 +1736,6 @@
               "statement": "Agencies MUST follow the most recent FedRAMP Consolidated Rules when initiating agency-sponsored FedRAMP Certification.",
               "force": "MUST",
               "affects": ["Agencies"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1800,7 +1753,6 @@
               "reference_url": "https://www.fedramp.gov/2026/agencies/use",
               "force": "MUST",
               "affects": ["Agencies"],
-              "terms": ["Cloud Service Offering", "FedRAMP Certified"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1813,7 +1765,6 @@
               "statement": "Agencies MUST allow FedRAMP Certified cloud service offerings to follow FedRAMP rules.",
               "force": "MUST",
               "affects": ["Agencies"],
-              "terms": ["Cloud Service Offering", "FedRAMP Certified"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1828,7 +1779,6 @@
               "affects": ["Agencies"],
               "timeframe_type": "months",
               "timeframe_num": 12,
-              "terms": ["Cloud Service Offering", "FedRAMP Certified"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1841,11 +1791,6 @@
               "statement": "Agencies SHOULD designate a federal senior information security official to review Ongoing Certification Reports and represent the agency at Quarterly Reviews for cloud service offerings included in agency information systems.",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [
-                "Cloud Service Offering",
-                "Ongoing Certification",
-                "Quarterly Review"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1867,14 +1812,6 @@
                   "name": "Report Concerns on Ongoing Certifications"
                 }
               ],
-              "terms": [
-                "Certification Data",
-                "FedRAMP Certification Report",
-                "Likely",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)",
-                "Quarterly Review"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1895,14 +1832,6 @@
                   "name": "The provider's security contact email or form."
                 }
               ],
-              "terms": [
-                "Certification Data",
-                "FedRAMP Certification Report",
-                "Likely",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)",
-                "Quarterly Review"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1915,7 +1844,6 @@
               "statement": "Agencies MUST collaborate with FedRAMP when discrepancies or conflicts arise between agency-specific security determinations and the FedRAMP Certification Package.",
               "force": "MUST",
               "affects": ["Agencies"],
-              "terms": ["Certification Package"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1928,11 +1856,6 @@
               "statement": "Agencies SHOULD consider third-party information resources used by the cloud service offering during initial and ongoing authorization activities.",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [
-                "Cloud Service Offering",
-                "Information Resource",
-                "Third-Party Information Resource"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1946,12 +1869,6 @@
               "note": "This agency review supports agency responsibilities under 44 USC § 35, OMB Circular A-130, FIPS-200, and OMB Memorandum M-24-15.",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Certification Report",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1965,7 +1882,6 @@
               "force": "MUST",
               "affects": ["Agencies"],
               "controls": ["cm-10", "cm-5", "cm-6", "ia-11"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -1984,10 +1900,8 @@
     "CCM": {
       "info": {
         "name": "Collaborative Continuous Monitoring",
-        "short_name": "CCM",
         "web_name": "collaborative-continuous-monitoring",
         "purpose": "The Collaborative Continuous Monitoring rules help agencies use shared, current authorization information from providers as part of each agency's own Information Security Continuous Monitoring strategy. These rules reduce unnecessary manual burden by encouraging automated monitoring and review while allowing each agency to make its own risk-based decisions about ongoing authorization.",
-        "status": "stable",
         "tag": "assurance",
         "subsets": {
           "AGM": {
@@ -2023,12 +1937,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -2039,12 +1950,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-04-02",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-10-01",
                 "until_next_assessment": false
@@ -2061,13 +1969,6 @@
               "statement": "Agencies SHOULD consider the Security Category noted in their Authorization to Operate of the federal information system that includes the cloud service offering in its boundary and assign appropriate information security resources for reviewing Ongoing Certification Reports, attending Quarterly Reviews, and other ongoing FedRAMP Certification Data.",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [
-                "Certification Data",
-                "Cloud Service Offering",
-                "Ongoing Certification",
-                "Quarterly Review",
-                "Security Category"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2081,12 +1982,6 @@
               "note": "This is required by 44 USC § 35, OMB A-130, FIPS-200, and M-24-15.",
               "force": "MUST",
               "affects": ["Agencies"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Certification Report",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2105,11 +2000,6 @@
               "artifacts": {
                 "all": ["How the summary will be delivered"]
               },
-              "terms": [
-                "FedRAMP Certification Report",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2158,19 +2048,6 @@
               "timeframe_type": "months",
               "timeframe_num": 3,
               "controls": ["ca-7"],
-              "terms": [
-                "Accepted Vulnerability",
-                "All Necessary Parties",
-                "Certification Data",
-                "Cloud Service Offering",
-                "FedRAMP Certification Report",
-                "FedRAMP Reportable Incident",
-                "Incident",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)",
-                "Transformative Change",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "34",
@@ -2199,12 +2076,6 @@
               "artifacts": {
                 "all": ["How to access the feedback mechanism."]
               },
-              "terms": [
-                "All Necessary Parties",
-                "FedRAMP Certification Report",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2222,13 +2093,6 @@
               },
               "force": "MUST NOT",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Certification Report",
-                "Likely",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2246,14 +2110,6 @@
               },
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Certification Report",
-                "Likely",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)",
-                "Responsibly"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2269,7 +2125,6 @@
               "affects": ["Providers"],
               "timeframe_type": "months",
               "timeframe_num": 3,
-              "terms": ["Ongoing Certification", "Regularly"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2285,7 +2140,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["ca-7"],
-              "terms": ["Quarterly Review"],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -2332,11 +2186,6 @@
               "timeframe_type": "months",
               "timeframe_num": 3,
               "controls": ["ca-7"],
-              "terms": [
-                "All Necessary Parties",
-                "Ongoing Certification",
-                "Quarterly Review"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -2353,7 +2202,6 @@
               "statement": "Providers MUST NOT irresponsibly disclose sensitive information in a Quarterly Review that would likely have an adverse effect on the cloud service offering.",
               "force": "MUST NOT",
               "affects": ["Providers"],
-              "terms": ["Cloud Service Offering", "Likely", "Quarterly Review"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2369,7 +2217,6 @@
               "artifacts": {
                 "all": ["URL to the registration page or calendar file."]
               },
-              "terms": ["All Necessary Parties", "Quarterly Review"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2383,7 +2230,6 @@
               "note": "This is because agencies are less likely to actively participate in meetings with third parties; the cloud service provider's independent assessor should be considered relevant by default.",
               "force": "SHOULD NOT",
               "affects": ["Providers"],
-              "terms": ["Likely", "Quarterly Review"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2396,7 +2242,6 @@
               "statement": "Providers SHOULD record or transcribe Quarterly Reviews and supply them to all necessary parties.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": ["All Necessary Parties", "Quarterly Review"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2412,13 +2257,6 @@
               "timeframe_type": "bizdays",
               "timeframe_num_min": 3,
               "timeframe_num_max": 10,
-              "terms": [
-                "FedRAMP Certification Report",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)",
-                "Quarterly Review",
-                "Regularly"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2431,12 +2269,6 @@
               "statement": "Providers MAY responsibly supply content prepared for a Quarterly Review to the public or other parties if the provider determines doing so will NOT likely have an adverse effect on the cloud service offering.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Likely",
-                "Quarterly Review",
-                "Responsibly"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2449,12 +2281,6 @@
               "statement": "Providers MAY responsibly supply recordings or transcriptions of Quarterly Reviews to the public or other parties ONLY if the provider removes all agency information (comments, questions, names, etc.) AND determines doing so will NOT likely have an adverse effect on the cloud service offering.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Likely",
-                "Quarterly Review",
-                "Responsibly"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2469,10 +2295,8 @@
     "CDS": {
       "info": {
         "name": "Certification Data Sharing",
-        "short_name": "CDS",
         "web_name": "certification-data-sharing",
         "purpose": "The Certification Data Sharing rules allow providers to store and share FedRAMP Certification Data through the platform they choose as long as it follows FedRAMP rules for access, accuracy, and transparency. This helps customers and the public review consistent, current security and compliance information while recognizing that the information usually remains the provider's intellectual property and is not federal information.",
-        "status": "stable",
         "tag": "boundary",
         "subsets": {
           "CSO": {
@@ -2508,12 +2332,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -2524,12 +2345,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-08-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2028-02-01",
                 "until_next_assessment": false
@@ -2586,12 +2404,6 @@
                 }
               },
               "affects": ["Providers"],
-              "terms": [
-                "All Necessary Parties",
-                "Cloud Service Offering",
-                "Incident",
-                "Machine-Readable"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2604,7 +2416,6 @@
               "statement": "Providers MUST use automation to ensure information remains consistent between human-readable and machine-readable formats when FedRAMP Certification Data is provided in both formats.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Certification Data", "Machine-Readable"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2621,7 +2432,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Certification Data", "Cloud Service Offering"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2637,11 +2447,6 @@
               "affects": ["Providers"],
               "timeframe_type": "weeks",
               "timeframe_num": 2,
-              "terms": [
-                "Certification Data",
-                "Certification Path",
-                "Cloud Service Offering"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2677,13 +2482,6 @@
               "artifacts": {
                 "all": ["Explanation of how to access this information."]
               },
-              "terms": [
-                "All Necessary Parties",
-                "Certification Data",
-                "FedRAMP Certification Report",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -2713,11 +2511,6 @@
               "artifacts": {
                 "all": ["Explanation of how to access this information."]
               },
-              "terms": [
-                "Certification Data",
-                "FedRAMP Practices",
-                "Machine-Readable"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2754,7 +2547,6 @@
                   "Explanation of the supplied materials, including how to access and use them."
                 ]
               },
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2786,11 +2578,6 @@
                   ]
                 }
               ],
-              "terms": [
-                "Certification Data",
-                "Cloud Service Offering",
-                "Likely"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2808,12 +2595,6 @@
                   "Explanation of if and how this information is shared with other parties."
                 ]
               },
-              "terms": [
-                "Certification Package",
-                "Cloud Service Offering",
-                "Likely",
-                "Responsibly"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2850,11 +2631,6 @@
                 "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
               },
-              "terms": [
-                "All Necessary Parties",
-                "Certification Data",
-                "Trust Center"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -2879,7 +2655,6 @@
                   "Explanation of how FedRAMP can obtain this information."
                 ]
               },
-              "terms": ["Certification Data", "Trust Center"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2899,7 +2674,6 @@
               },
               "timeframe_type": "months",
               "timeframe_num": 6,
-              "terms": ["Certification Data", "Trust Center"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2912,11 +2686,6 @@
               "statement": "Trust centers SHOULD make FedRAMP Certification Data available to view and download in both human-readable and machine-readable formats.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "Certification Data",
-                "Machine-Readable",
-                "Trust Center"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2935,7 +2704,6 @@
               ],
               "force": "SHOULD NOT",
               "affects": ["Providers"],
-              "terms": ["Certification Data", "Trust Center"],
               "updated": [
                 {
                   "version": "33",
@@ -2954,7 +2722,6 @@
               ],
               "force": "MUST NOT",
               "affects": ["Providers"],
-              "terms": ["Certification Data", "Trust Center"],
               "updated": [
                 {
                   "version": "33",
@@ -2971,7 +2738,6 @@
               "artifacts": {
                 "all": ["URL to the documentation for programmatic access."]
               },
-              "terms": ["Certification Data", "Trust Center"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2989,11 +2755,6 @@
                   "URL or explanation how to access documentation of these features and capabilities."
                 ]
               },
-              "terms": [
-                "All Necessary Parties",
-                "Certification Data",
-                "Trust Center"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3007,11 +2768,6 @@
               "note": "\"Without interruption\" means that parties should not have to request manual approval each time they need to access FedRAMP Certification Data or go through a complicated process. The preferred way of ensuring access without interruption is to use on-demand just-in-time access provisioning.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "All Necessary Parties",
-                "Certification Data",
-                "Trust Center"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3032,7 +2788,6 @@
                   "Explanation of how the provider decides whether or not to share these materials or other related policies."
                 ]
               },
-              "terms": ["Certification Package"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3063,11 +2818,6 @@
                   "name": "Agency Security Contact"
                 }
               ],
-              "terms": [
-                "All Necessary Parties",
-                "Certification Data",
-                "Trust Center"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3082,10 +2832,8 @@
     "CMU": {
       "info": {
         "name": "Cryptographic Module Use",
-        "short_name": "CMU",
         "web_name": "cryptographic-module-use",
         "purpose": "The Cryptographic Module Use rules clarify how providers should select and use cryptographic modules. These rules allow risk-based decisions for some services while still encouraging validated cryptographic modules whenever they are technically feasible and reasonable.",
-        "status": "stable",
         "tag": "boundary",
         "subsets": {
           "CSO": {
@@ -3101,12 +2849,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -3117,12 +2862,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-06-01",
                 "until_next_assessment": false
@@ -3144,7 +2886,6 @@
                   "List of cryptographic modules used by default including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules."
                 ]
               },
-              "terms": ["Validation"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3163,7 +2904,6 @@
                 ]
               },
               "controls": ["au-9.3", "cm-3.6", "ia-7", "sc-28.1", "sc-8.1"],
-              "terms": ["Federal Customer Data", "Validation"],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -3204,7 +2944,6 @@
                 ]
               },
               "controls": ["ac-18", "au-9.3", "ia-7", "sc-28.1", "sc-8.1"],
-              "terms": ["Federal Customer Data", "Validation"],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -3227,10 +2966,8 @@
     "CPO": {
       "info": {
         "name": "Certification Package Overview",
-        "short_name": "CPO",
         "web_name": "certification-package-overview",
         "purpose": "The Certification Package Overview rules outline the expectations for a simple overview of the cloud service offering that must be included within a FedRAMP Certification Package. This overview replaces the historically required base System Security Plan for FedRAMP Rev5 and is intended to provide a clear, concise, and consistent summary of the offering and the information included in the package to help customers understand the offering at a high level.",
-        "status": "stable",
         "tag": "materials",
         "subsets": {
           "CSO": {
@@ -3246,12 +2983,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -3274,12 +3008,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-07-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-07-01",
                 "until_next_assessment": true,
@@ -3322,7 +3053,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Certification Package"],
               "updated": [
                 {
                   "version": "34",
@@ -3348,14 +3078,9 @@
                   "statement": "Providers MUST also include the overall summary of their FedRAMP independent assessment, supplied by the assessor per IVV-IAS-OSA (Overall Summary of Assessment), in their Certification Package Overview."
                 }
               },
-              "related": ["IVV-IAS-OSA"],
               "force": "MUST",
               "affects": ["Providers"],
               "controls": ["ca-2", "ca-2.1", "ca-2.2", "ca-7.1"],
-              "terms": [
-                "Certification Package",
-                "FedRAMP Independent Assessment"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -3395,34 +3120,12 @@
                 "For FedRAMP Rev5, the Certification Package Overview replaces the historically required System Security Plan (not including appendices).",
                 "This list of rules may not apply to all FedRAMP Certification Classes or Types - if a rule does not apply then the information is not required."
               ],
-              "related": [
-                "CPO-CSO-MTD",
-                "MKT-CSO-PMI",
-                "MAS-CSO-IIR",
-                "MAS-CSO-FLO",
-                "MAS-CSO-TPR",
-                "CMU-CSO-CMD",
-                "CDS-CSO-IRP",
-                "IVV-CSO-ICP"
-              ],
               "force": "MUST",
               "affects": ["Providers"],
               "schema": {
                 "name": "FedRAMP Certification Package Overview Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
               },
-              "terms": [
-                "Certification Class",
-                "Certification Data",
-                "Certification Package",
-                "Information Resource",
-                "Initial Incident Report (IIR)",
-                "Minimum Assessment Scope",
-                "Security Category",
-                "Third-Party Information Resource",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "34",
@@ -3472,7 +3175,6 @@
                 "This rule does not require or expect persistent human review of all materials in this cadence."
               ],
               "affects": ["Providers"],
-              "terms": ["Certification Package", "Persistently"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3509,12 +3211,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Certification Package",
-                "Persistently",
-                "Significant Change",
-                "Transformative Change"
-              ],
               "updated": [
                 {
                   "version": "2026.07.14.01",
@@ -3533,10 +3229,8 @@
     "ECR": {
       "info": {
         "name": "Enforcing Consolidated Rules",
-        "short_name": "ECR",
         "web_name": "enforcing-consolidated-rules",
         "purpose": "This ruleset establishes enforcement expectations and mechanisms for the FedRAMP Consolidated Rules.",
-        "status": "stable",
         "tag": "core",
         "subsets": {
           "MFC": {
@@ -3572,12 +3266,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": false
@@ -3587,12 +3278,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": false
@@ -3609,7 +3297,6 @@
               "statement": "Providers MUST follow applicable FedRAMP Rules to maintain an existing FedRAMP Certification, based on the effective maintain dates for each rule.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "34",
@@ -3622,7 +3309,6 @@
               "statement": "Providers MAY partially address applicable FedRAMP Rules during the grace period if they supply a corrective action plan to fully address the rules by the end of the grace period.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "34",
@@ -3637,7 +3323,6 @@
               "statement": "Providers MUST follow applicable FedRAMP Rules to obtain a new FedRAMP Certification, based on the effective obtain dates for each rule.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "34",
@@ -3652,7 +3337,6 @@
               "statement": "Providers MUST apply to obtain a new FedRAMP Rev5 Certification by 2pm Eastern on June 11, 2027; applications after this deadline will not be accepted by FedRAMP without a Late Application Exemption.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "34",
@@ -3666,7 +3350,6 @@
               "note": "Do not expect FedRAMP to grant a Late Application Exemption for Rev5 applications without a compelling agency need and minimal additional delay.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "34",
@@ -3683,7 +3366,6 @@
               ],
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "34",
@@ -3698,10 +3380,8 @@
     "FRC": {
       "info": {
         "name": "FedRAMP Certification",
-        "short_name": "FRC",
         "web_name": "fedramp-certification",
         "purpose": "This ruleset explains how cloud service offerings obtain and maintain FedRAMP Certification across certification classes and paths.",
-        "status": "stable",
         "tag": "core",
         "subsets": {
           "APP": {
@@ -3757,12 +3437,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -3785,12 +3462,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -3828,7 +3502,6 @@
                   "name": "[For CSPs] FedRAMP Certification Application Form"
                 }
               ],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3843,12 +3516,6 @@
               "affects": ["Providers"],
               "timeframe_type": "days",
               "timeframe_num": 7,
-              "terms": [
-                "Certification Package",
-                "Cloud Service Offering",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3878,7 +3545,6 @@
               "affects": ["Providers"],
               "timeframe_type": "months",
               "timeframe_num": 3,
-              "terms": ["FedRAMP Independent Assessment", "FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "33",
@@ -3900,15 +3566,8 @@
                 "FedRAMP Marketplace: MKT-IIP-AGU (Agency Use Cases)",
                 "FedRAMP Marketplace: MKT-IIP-DCP (Demonstrating Continuous Progress)"
               ],
-              "related": [
-                "MKT-CSO-PMI",
-                "MKT-CSO-PML",
-                "MKT-IIP-AGU",
-                "MKT-IIP-DCP"
-              ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3925,7 +3584,6 @@
               ],
               "force": "MUST NOT",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3945,12 +3603,6 @@
               "affects": ["Providers"],
               "timeframe_type": "months",
               "timeframe_num": 9,
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Recognized",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3965,7 +3617,6 @@
               "statement": "Providers MUST have completed the Authorization to Operate (ATO) process with their agency sponsor for the cloud service offering, concluding with a formal signed ATO letter that the agency has sent over official government channels to FedRAMP.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Cloud Service Offering"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3987,10 +3638,8 @@
                 "Downgrade paths include moving from D to C, B, or A; C to B or A; or B to A.",
                 "FRC-CCL-DNP (Downgrade Notification Period) applies - please DO NOT downgrade Certification Class without providing advance notification to all necessary parties!"
               ],
-              "related": ["FRC-CCL-DNP"],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["All Necessary Parties", "Certification Class"],
               "updated": [
                 {
                   "version": "2026.11.02.01",
@@ -4016,7 +3665,6 @@
               "affects": ["Providers"],
               "timeframe_type": "days",
               "timeframe_num": 120,
-              "terms": ["All Necessary Parties"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4034,7 +3682,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Certification Class"],
               "updated": [
                 {
                   "version": "2026.11.02.01",
@@ -4061,7 +3708,6 @@
               "affects": ["Providers"],
               "timeframe_type": "months",
               "timeframe_num": 12,
-              "terms": ["Security Category"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4079,7 +3725,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["All Necessary Parties", "Verification"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4092,7 +3737,6 @@
               "statement": "Providers MUST address the 3 required Key Security Indicators along with any 5 optional Key Security Indicators of their choice in their Security Decision Record.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Security Decision Record (SDR)"],
               "updated": [
                 {
                   "version": "33",
@@ -4109,15 +3753,6 @@
               "note": "Information resources (including third-party information resources) MAY vary by security category as appropriate to the type of information handled by or impacted by the information resource.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Certification Profile",
-                "Cloud Service Offering",
-                "FedRAMP Practices",
-                "Handle",
-                "Information Resource",
-                "Security Category",
-                "Third-Party Information Resource"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4139,7 +3774,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Likely", "Machine-Readable"],
               "updated": [
                 {
                   "version": "2026.10.05.01",
@@ -4156,7 +3790,6 @@
               "statement": "Providers MUST maintain responsibility and accountability for the accuracy and completeness of all information in the FedRAMP Certification Package, especially when they engage a third party (such as an independent assessor, advisory service, or external tools) to supply information on their behalf.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Certification Package"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4172,23 +3805,12 @@
                 "A Security Decision Record (SDR) that includes all required information for each applicable FedRAMP Practice, following the applicable rules in the SDR Ruleset",
                 "A real or example Ongoing Certification Report following CCM-OCR-AVL (Ongoing Certification Report Availability)"
               ],
-              "related": ["CPO-CSO-OVR", "CCM-OCR-AVL"],
               "force": "MUST",
               "affects": ["Providers"],
               "schema": {
                 "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
               },
-              "terms": [
-                "Certification Package",
-                "Cloud Service Offering",
-                "FedRAMP Certification Report",
-                "FedRAMP Practices",
-                "Initial Certification",
-                "Ongoing Certification",
-                "Ongoing Certification Report (OCR)",
-                "Security Decision Record (SDR)"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -4211,7 +3833,6 @@
               "note": "This rule does not prevent a provider from seeking and maintaining a FedRAMP Rev5 Agency Certification and a FedRAMP 20x Program Certification for the same cloud service offering, however, doing so is strongly discouraged due to the increased complexity and risk of confusion for all parties.",
               "force": "MUST NOT",
               "affects": ["Providers"],
-              "terms": ["Cloud Service Offering"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4233,7 +3854,6 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": ["Cloud Service Offering", "Minimum Assessment Scope"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4262,7 +3882,6 @@
               },
               "affects": ["Providers"],
               "controls": ["cm-2.2", "si-6"],
-              "terms": ["Persistently", "Validation", "Verification"],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -4296,12 +3915,6 @@
               "note": "Different rules will be easy to automate for different providers, depending on the implementation, so FedRAMP generally leaves this implementation up to providers based on what makes the most sense for their own business and approach.",
               "affects": ["Providers"],
               "controls": ["si-6"],
-              "terms": [
-                "Persistently",
-                "Security Decision Record (SDR)",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -4322,7 +3935,6 @@
               "statement": "Providers MUST assign all organization-defined control parameters, following FedRAMP Rev5 Controls Guidance, and ensure that all control parameter assignments are documented in the Security Decision Record (SDR).",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Security Decision Record (SDR)"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -5331,7 +4943,6 @@
               "reference_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Security Decision Record (SDR)"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -5344,7 +4955,6 @@
               "statement": "Providers MUST follow FedRAMP Rev5 Controls Guidance for the implementation and documentation of all applicable controls.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -5363,7 +4973,6 @@
               "affects": ["Providers"],
               "timeframe_type": "years",
               "timeframe_num": 1,
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.10.05.01",
@@ -5382,10 +4991,8 @@
     "IEC": {
       "info": {
         "name": "Incident Evaluation and Communication",
-        "short_name": "IEC",
         "web_name": "incident-evaluation-and-communication",
         "purpose": "The Incident Evaluation and Communication rules explain how providers must communicate incident information to FedRAMP and government customers when they are affected by an incident or likely to be affected by an incident.",
-        "status": "stable",
         "tag": "assurance",
         "subsets": {
           "CSO": {
@@ -5472,12 +5079,9 @@
         ],
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -5488,12 +5092,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-06-01",
                 "until_next_assessment": false
@@ -5516,11 +5117,6 @@
               "danger": "Modern cloud services should not be reporting incidents by hand-crafting emails!",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "All Affected Parties",
-                "FedRAMP Reportable Incident",
-                "Incident"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -5531,15 +5127,8 @@
             "IEC-CSO-DPR": {
               "name": "Default PAIN Rating",
               "statement": "Providers MUST treat FedRAMP Reportable Incidents as if they have a Potential Agency Impact N-rating (PAIN) of 5 UNLESS they promptly estimate the PAIN rating following the rule in IEC-CSO-EFI (Estimate Federal Impact).",
-              "related": ["IEC-CSO-EFI"],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "FedRAMP Reportable Incident",
-                "Incident",
-                "Potential Agency Impact",
-                "Promptly"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -5558,7 +5147,6 @@
                 "**N5** for a likely debilitating customer effect on more than 1 agency."
               ],
               "note": "All incidents must be assigned a default PAIN-5 as required by IEC-CSO-DPR (Default PAIN Rating) if this step is not completed.",
-              "related": ["IEC-CSO-DPR"],
               "force": "SHOULD",
               "affects": ["Providers"],
               "artifacts": {
@@ -5570,16 +5158,6 @@
                 "name": "FedRAMP Incident Report (IEC-CSO-IIR / IEC-CSO-OIR / IEC-CSO-FIR)",
                 "url": "https://fedramp.gov/schemas/fedramp-incident-report-schema-2026-06-24.json"
               },
-              "terms": [
-                "Debilitating Customer Effect",
-                "Disruptive Customer Effect",
-                "Incident",
-                "Likely",
-                "Minimal Customer Effect",
-                "Narrow Customer Effect",
-                "Potential Agency Impact",
-                "Promptly"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -5598,13 +5176,6 @@
                 ]
               },
               "controls": ["au-5.2", "ir-4.11"],
-              "terms": [
-                "FedRAMP Reportable Incident",
-                "Federal Customer Data",
-                "Incident",
-                "Likely",
-                "Promptly"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -5817,12 +5388,6 @@
                 }
               ],
               "controls": ["ir-5"],
-              "terms": [
-                "All Affected Parties",
-                "Final Incident Report (FIR)",
-                "Incident",
-                "Responsibly"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -6042,7 +5607,6 @@
                   }
                 }
               },
-              "related": ["IEC-CSO-EFI"],
               "affects": ["Providers"],
               "artifacts": {
                 "all": [
@@ -6075,13 +5639,6 @@
                 }
               ],
               "controls": ["au-5.2", "ir-5"],
-              "terms": [
-                "All Affected Parties",
-                "FedRAMP Reportable Incident",
-                "Incident",
-                "Initial Incident Report (IIR)",
-                "Responsibly"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -6321,13 +5878,6 @@
                 }
               ],
               "controls": ["ir-5"],
-              "terms": [
-                "All Affected Parties",
-                "FedRAMP Reportable Incident",
-                "Incident",
-                "Responsibly",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -6354,7 +5904,6 @@
               ],
               "force": "MUST",
               "affects": ["FedRAMP"],
-              "terms": ["Incident"],
               "updated": [
                 {
                   "version": "2026.07.02.02",
@@ -6373,10 +5922,8 @@
     "IVV": {
       "info": {
         "name": "Independent Verification and Validation",
-        "short_name": "IVV",
         "web_name": "independent-verification-and-validation",
         "purpose": "This ruleset explains the expectations for independent verification and validation assessments.",
-        "status": "stable",
         "tag": "assurance",
         "subsets": {
           "CSO": {
@@ -6402,12 +5949,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -6430,12 +5974,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -6463,10 +6004,8 @@
             "IVV-CSO-DUS": {
               "name": "Document Use of Representative Samples",
               "statement": "Providers MUST document and explain the use of representative samples during verification and validation when using representative samples as allowed by IVV-CSO-USR (Use Representative Samples).",
-              "related": ["IVV-CSO-USR"],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Validation", "Verification"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6498,14 +6037,6 @@
               "timeframe_type": "years",
               "timeframe_num": 1,
               "controls": ["ca-2", "ca-2.1", "ca-2.2", "ca-7.1", "ca-7.4"],
-              "terms": [
-                "Certification Class",
-                "FedRAMP Independent Assessment",
-                "FedRAMP Recognized",
-                "Persistently",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -6524,14 +6055,8 @@
                 "Inappropriate modification in this context means changing the underlying intent/etc. of the content provided by the independent assessment service - the content itself may be modified for presentation, formatting, etc. as needed.",
                 "This rule is related to IVV-IAS-VIP (Verify Inclusion in Certification Package)."
               ],
-              "related": ["IVV-IAS-VIP"],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Certification Package",
-                "FedRAMP Independent Assessment",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6544,7 +6069,6 @@
               "statement": "Providers MAY ask for and accept advice from their assessor during assessment regarding techniques and procedures that will improve their security posture or the effectiveness, clarity, and accuracy of their verification, validation and reporting procedures, UNLESS doing so is likely to compromise the objectivity and integrity of the assessment.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": ["Likely", "Validation", "Verification"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6556,14 +6080,8 @@
               "name": "Supply Evidence of Effectiveness",
               "statement": "Providers MUST supply evidence to all necessary assessors of the effectiveness of the measures that have been implemented to meet FedRAMP Practices; this evidence is the result of validation.",
               "note": "For example, after verifying that firewalls are configured to block traffic following IVV-CSO-SEI (Supply Evidence of Implementation), the provider would validate that traffic is actually being blocked and supply evidence of that validation to assessors (such as by allowing them to see metrics on the traffic that is blocked vs not).",
-              "related": ["IVV-CSO-SEI"],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "All Necessary Assessors",
-                "FedRAMP Practices",
-                "Validation"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6577,11 +6095,6 @@
               "note": "For example, if the documentation says that firewall rules are used to block traffic then the cloud service provider would verify that firewall rules are in place to block traffic and supply that evidence to assessors (preferably by allowing them to see how firewall configurations are deployed from a source of truth).",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "All Necessary Assessors",
-                "FedRAMP Practices",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6594,11 +6107,6 @@
               "statement": "Providers SHOULD supply all necessary assessors with technical explanations, demonstrations, and other relevant supporting information about the technical capabilities they employ to address FedRAMP rules; this SHOULD be supplied as necessary to ensure the assessor can effectively complete verification and validation.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "All Necessary Assessors",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6612,7 +6120,6 @@
               "note": "Many modern cloud services using effective automation do not need to use representative sampling and are capable of persistently verifying and validating the majority of their security measures automatically.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": ["Persistently", "Validation", "Verification"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6627,7 +6134,6 @@
               "statement": "Assessors SHOULD engage provider experts in discussion to understand the decisions made by the provider and inform expert qualitative assessment, and SHOULD perform independent research to test such information as part of the expert qualitative assessment process.",
               "force": "SHOULD",
               "affects": ["Assessors"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6641,12 +6147,6 @@
               "note": "FedRAMP does not supply a template for this summary and encourages independent assessment services to optimize for the best customer experience in the creation of these materials.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": [
-                "Certification Package",
-                "Cloud Service Offering",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6659,7 +6159,6 @@
               "statement": "Assessors MAY share advice with providers they are assessing about techniques and procedures that will improve the provider's security posture or the effectiveness, clarity, and accuracy of their verification, validation and reporting procedures, UNLESS doing so is likely to compromise the objectivity and integrity of the assessment.",
               "force": "MAY",
               "affects": ["Assessors"],
-              "terms": ["Likely", "Validation", "Verification"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6673,11 +6172,6 @@
               "note": "FedRAMP does not require a separate Security Assessment Plan or Security Assessment Report for FedRAMP 20x or FedRAMP Rev5 Certifications; this information is expected to be included in the Security Decision Record by the cloud service provider.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Practices",
-                "Security Decision Record (SDR)"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6692,7 +6186,6 @@
               "force": "MUST",
               "affects": ["Assessors"],
               "controls": [],
-              "terms": ["FedRAMP Practices", "Validation"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6706,11 +6199,6 @@
               "note": "This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Practices",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6722,14 +6210,8 @@
               "name": "Verify Inclusion in Certification Package",
               "statement": "Assessors MUST verify that information supplied during a FedRAMP independent assessment is included in the FedRAMP Certification Package by the provider without inappropriate modification.",
               "note": "This rule is related to IVV-CSO-ICP (Inclusion in Certification Package).",
-              "related": ["IVV-CSO-ICP"],
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": [
-                "Certification Package",
-                "FedRAMP Independent Assessment",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -6766,12 +6248,6 @@
               },
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "FedRAMP Independent Assessment",
-                "Persistently",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -6793,7 +6269,6 @@
               "statement": "Providers MUST have Rev5 Controls with negative findings from the previous FedRAMP independent assessment included in the next FedRAMP independent assessment.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["FedRAMP Independent Assessment"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7057,7 +6532,6 @@
               "affects": ["Providers"],
               "timeframe_type": "years",
               "timeframe_num": 1,
-              "terms": ["FedRAMP Independent Assessment"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7069,12 +6543,10 @@
               "name": "Mandatory Control Assessment",
               "statement": "Providers MUST have all applicable Rev5 Controls included in FedRAMP independent assessments every 3 years but are not required to have all Rev5 Controls included in the same FedRAMP independent assessment.",
               "note": "Traditionally this has been done by reviewing a rotating selection of Rev5 Controls at each annual assessment, however this requirement is a ceiling and not a floor. See IVV-CSF-PCA (Preferred Control Assessment) for FedRAMP's recommended approach to Rev5 control assessments.",
-              "related": ["IVV-CSF-PCA"],
               "force": "MUST",
               "affects": ["Providers"],
               "timeframe_type": "years",
               "timeframe_num": 3,
-              "terms": ["FedRAMP Independent Assessment"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7087,7 +6559,6 @@
               "statement": "Providers SHOULD include all applicable Rev5 Controls in each FedRAMP independent assessment.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": ["FedRAMP Independent Assessment"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7102,10 +6573,8 @@
     "MAS": {
       "info": {
         "name": "Minimum Assessment Scope",
-        "short_name": "MAS",
         "web_name": "minimum-assessment-scope",
         "purpose": "The Minimum Assessment Scope rules help providers define assessment boundaries narrowly enough to avoid unnecessary review of components that do not affect the offering's security. These rules still ensure the assessment includes the resources and connections needed to understand the offering's confidentiality, integrity, and availability.",
-        "status": "stable",
         "tag": "boundary",
         "subsets": {
           "CSO": {
@@ -7121,12 +6590,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -7137,12 +6603,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -7168,13 +6631,6 @@
                 ]
               },
               "controls": ["ac-4", "cm-12", "cm-12.1", "ra-3", "si-4.19"],
-              "terms": [
-                "Cloud Service Offering",
-                "Handle",
-                "Information Resource",
-                "Security Category",
-                "Third-Party Information Resource"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -7213,14 +6669,6 @@
                 ]
               },
               "controls": ["cm-8.4", "ra-3", "si-4.19"],
-              "terms": [
-                "Certification Package",
-                "Cloud Service Offering",
-                "Federal Customer Data",
-                "Handle",
-                "Information Resource",
-                "Likely"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -7240,7 +6688,6 @@
             "MAS-CSO-MDI": {
               "name": "Metadata Inclusion",
               "statement": "Providers MUST include metadata (including metadata about federal customer data) in the Minimum Assessment Scope ONLY IF MAS-CSO-IIR (Identify Information Resources) APPLIES.",
-              "related": ["MAS-CSO-IIR"],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -7249,12 +6696,6 @@
                   "A human readable explanation of how the machine readable output is derived."
                 ]
               },
-              "terms": [
-                "Federal Customer Data",
-                "Information Resource",
-                "Initial Incident Report (IIR)",
-                "Minimum Assessment Scope"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -7273,12 +6714,6 @@
               "note": "This is intended to allow inclusion of things like security materials for apps, supplemental marketing collateral, and other information that is not part of the cloud service offering but may be useful to agencies.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": [
-                "Certification Package",
-                "Cloud Service Offering",
-                "FedRAMP Certified",
-                "Information Resource"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7295,7 +6730,6 @@
                 "Mitigation measures in place to reduce the potential impact to federal customer data",
                 "Compensating controls in place to reduce the potential impact to federal customer data"
               ],
-              "related": ["MAS-CSO-IIR"],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -7309,14 +6743,6 @@
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
               },
               "controls": ["ra-3"],
-              "terms": [
-                "Cloud Service Offering",
-                "Federal Customer Data",
-                "Information Resource",
-                "Initial Incident Report (IIR)",
-                "Minimum Assessment Scope",
-                "Third-Party Information Resource"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -7340,18 +6766,13 @@
     "MKT": {
       "info": {
         "name": "Marketplace Listing",
-        "short_name": "MKT",
         "web_name": "marketplace-listing",
         "purpose": "The Marketplace Listing rules define how FedRAMP decides which cloud service offerings, assessors, and advisors may be listed in the FedRAMP Marketplace. These rules help agencies and other customers rely on the Marketplace as a consistent source of eligible services and supporting organizations, while requiring listed organizations to supply accurate, accessible, and machine-readable information.",
-        "status": "stable",
         "tag": "core",
         "effective": {
-          "is": "required",
-          "current_status": "Consolidated Rules for 2026",
           "date": {
             "obtain": "2026-07-04",
             "maintain": "2026-07-04",
-            "optional_adoption": "2026-07-04",
             "grace": {
               "default": "2026-07-04",
               "until_next_assessment": false
@@ -7427,7 +6848,6 @@
                   "name": "[For Advisors] Marketplace Listing Request Form"
                 }
               ],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.10.05.01",
@@ -7451,7 +6871,6 @@
               "affects": ["Advisors"],
               "timeframe_type": "bizdays",
               "timeframe_num": 5,
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7480,7 +6899,6 @@
                 "name": "FedRAMP Advisory Service Information Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-advisor-information-schema-2026-06-24.json"
               },
-              "terms": ["Machine-Readable"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7581,7 +6999,6 @@
                 "Generally, this information should be available on a public webpage or publicly shared in a FedRAMP-compatible trust center.",
                 "The JSON data for this rule will be consumed by FedRAMP and agency GRC tools using automation with web-based tools. Do not expect FedRAMP or your customers to download this data directly, it should be accessible for common web frameworks. FedRAMP strongly recommends that application engineering experts be involved in making public JSON data and the related information available in a way that can work with web-based applications."
               ],
-              "related": ["CCM-OCR-AVL", "CCM-QTR-MTG"],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -7594,7 +7011,6 @@
                 "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
               },
-              "terms": ["Cloud Service Offering", "Trust Center"],
               "updated": [
                 {
                   "version": "34",
@@ -7630,7 +7046,6 @@
                   "name": "FedRAMP Marketplace Provider Listing Request Form"
                 }
               ],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.11.02.01",
@@ -7652,7 +7067,6 @@
               "reference_url": "https://fedramp.gov/scope",
               "force": "MUST NOT",
               "affects": ["FedRAMP"],
-              "terms": ["Cloud Service Offering"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7675,7 +7089,6 @@
                   "name": "[For Assessors] Marketplace Listing Request Form"
                 }
               ],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.10.05.01",
@@ -7692,7 +7105,6 @@
               "statement": "Assessors MUST obtain and maintain FedRAMP Recognition to be listed in the FedRAMP Marketplace.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7721,7 +7133,6 @@
                 "name": "FedRAMP Assessor Information Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-assessor-information-schema-2026-06-24.json"
               },
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7742,14 +7153,8 @@
                 "FedRAMP will not list products or services that are outside the explicit statutory scope of FedRAMP; See MKT-FRP-SOF (Scope of FedRAMP).",
                 "Services used by private companies to meet other compliance requirements (such as CMMC) that do not also meet one of the above use cases are outside the scope of FedRAMP."
               ],
-              "related": ["MKT-FRP-SOF"],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Information Resource",
-                "Third-Party Information Resource"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7765,7 +7170,6 @@
               "affects": ["Providers"],
               "timeframe_type": "months",
               "timeframe_num": 3,
-              "terms": ["Trust Center"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7784,7 +7188,6 @@
               "affects": ["Providers"],
               "timeframe_type": "years",
               "timeframe_num": 2,
-              "terms": ["Initial FedRAMP Assessment"],
               "updated": [
                 {
                   "version": "34",
@@ -7809,18 +7212,13 @@
     "REC": {
       "info": {
         "name": "FedRAMP Recognition of Independent Assessment Services",
-        "short_name": "REC",
         "web_name": "fedramp-recognition",
         "purpose": "The FedRAMP Recognition of independent assessment services rules explain the requirements for assessors to obtain and maintain FedRAMP Recognition in order to support the FedRAMP Certification process.",
-        "status": "stable",
         "tag": "recognition",
         "effective": {
-          "is": "required",
-          "current_status": "Consolidated Rules for 2026",
           "date": {
             "obtain": "2026-07-04",
             "maintain": "2026-07-04",
-            "optional_adoption": "2026-07-04",
             "grace": {
               "default": "2026-07-04",
               "until_next_assessment": false
@@ -7858,7 +7256,6 @@
               "statement": "FedRAMP MUST NOT restore FedRAMP Recognition for an assessor after FedRAMP has revoked that assessor's FedRAMP Recognition 2 times.",
               "force": "MUST NOT",
               "affects": ["FedRAMP"],
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7871,7 +7268,6 @@
               "statement": "FedRAMP MUST maintain a process to collect foreign ownership, control, or influence declarations from FedRAMP Recognized assessors and updates to those declarations.",
               "force": "MUST",
               "affects": ["FedRAMP"],
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7884,7 +7280,6 @@
               "statement": "FedRAMP MUST NOT accept verification, validation, or other attestations from independent assessors who are not FedRAMP Recognized.",
               "force": "MUST NOT",
               "affects": ["FedRAMP"],
-              "terms": ["FedRAMP Recognized", "Validation", "Verification"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7900,7 +7295,6 @@
               "note": "FedRAMP will remove FedRAMP Recognition immediately after the American Association for Laboratory Accreditation notifies FedRAMP that an assessor's accreditation has lapsed.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7920,7 +7314,6 @@
               "affects": ["Assessors"],
               "timeframe_type": "years",
               "timeframe_num": 2,
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7943,7 +7336,6 @@
                   "name": "FedRAMP Foreign Ownership, Control, or Influence Declaration Form"
                 }
               ],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7961,7 +7353,6 @@
               "affects": ["Assessors"],
               "timeframe_type": "years",
               "timeframe_num": 1,
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7974,7 +7365,6 @@
               "statement": "Assessors MUST supply a corrective action plan when FedRAMP requires one for performance standards deficiencies or organizational risks.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7997,7 +7387,6 @@
                   "name": "FedRAMP Foreign Ownership, Control, or Influence Declaration Form"
                 }
               ],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8010,7 +7399,6 @@
               "statement": "Assessors MUST treat deliverables prepared, performed, or submitted by personnel who do not meet required role qualifications as invalid for FedRAMP purposes.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8025,7 +7413,6 @@
               "reference_url": "https://portal.a2la.org/documents/",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8047,7 +7434,6 @@
               ],
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": ["Cloud Service Offering"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8061,7 +7447,6 @@
               "note": "A revocation may require extended time in revoked status while the assessor demonstrates acceptable performance in the A2LA Cybersecurity Inspection Body Program before seeking FedRAMP Recognition again.",
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8079,7 +7464,6 @@
               "affects": ["Assessors"],
               "timeframe_type": "years",
               "timeframe_num": 2,
-              "terms": ["FedRAMP Recognized"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8095,7 +7479,6 @@
               ],
               "force": "MUST",
               "affects": ["Assessors"],
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8113,10 +7496,6 @@
               "affects": ["Assessors"],
               "timeframe_type": "years",
               "timeframe_num": 2,
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Independent Assessment"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8131,14 +7510,10 @@
     "SCG": {
       "info": {
         "name": "Secure Configuration Guide",
-        "short_name": "SCG",
         "web_name": "secure-configuration-guide",
         "purpose": "The Secure Configuration Guide rules help agencies and other customers understand how to configure a cloud service offering securely. These rules require providers to clearly explain the security impact of common settings so customers can make informed configuration choices.",
-        "status": "stable",
         "tag": "materials",
         "effective": {
-          "is": "required",
-          "current_status": "Consolidated Rules for 2026",
           "date": {
             "obtain": "2026-03-01",
             "maintain": "2026-03-01",
@@ -8186,7 +7561,6 @@
                   "Explanation of how the provider decides whether or not to share these materials or other related policies."
                 ]
               },
-              "terms": ["Certification Package"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8205,7 +7579,6 @@
                   "or explanation why this functionality is not available"
                 ]
               },
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8238,11 +7611,6 @@
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
               },
               "controls": ["cm-7"],
-              "terms": [
-                "Cloud Service Offering",
-                "Privileged Account",
-                "Top-Level Administrative Account"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -8264,10 +7632,6 @@
                   "Explanation of how to access this information or explanation why this functionality is not available"
                 ]
               },
-              "terms": [
-                "Privileged Account",
-                "Top-Level Administrative Account"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8287,7 +7651,6 @@
                   "Explanation of how to access this information or explanation why this functionality is not available"
                 ]
               },
-              "terms": [],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8305,10 +7668,6 @@
                   "Explanation of how to access this information or explanation why this functionality is not available"
                 ]
               },
-              "terms": [
-                "Privileged Account",
-                "Top-Level Administrative Account"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8326,7 +7685,6 @@
                   "Explanation of how to access this information or explanation why this functionality is not available"
                 ]
               },
-              "terms": ["Machine-Readable"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8344,7 +7702,6 @@
                   "Explanation of how to access this information or explanation why this functionality is not available"
                 ]
               },
-              "terms": ["Machine-Readable"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8362,10 +7719,6 @@
                   "Explanation of how to access this information or explanation why this functionality is not available"
                 ]
               },
-              "terms": [
-                "Privileged Account",
-                "Top-Level Administrative Account"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8380,10 +7733,8 @@
     "SCN": {
       "info": {
         "name": "Significant Change Notification",
-        "short_name": "SCN",
         "web_name": "significant-change-notification",
         "purpose": "The Significant Change Notification rules supply a simple framework allowing providers to make significant changes to their own products while keeping agency customers in the loop. These rules organize significant changes into clear categories so agencies can understand the expected risk and make authorization decisions accordingly.",
-        "status": "stable",
         "tag": "assurance",
         "subsets": {
           "ADP": {
@@ -8439,12 +7790,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -8455,12 +7803,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-06-01",
                 "until_next_assessment": false
@@ -8516,13 +7861,6 @@
                   "name": "FedRAMP Certification Data"
                 }
               ],
-              "terms": [
-                "Adaptive Change",
-                "All Necessary Parties",
-                "Regularly",
-                "Significant Change",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8538,7 +7876,6 @@
               "note": "This allows providers to convey whatever additional information they think is relevant without worrying about negative consequences from not following an exact template.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": ["Significant Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8553,13 +7890,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "controls": ["ir-4.2"],
-              "terms": [
-                "All Necessary Parties",
-                "Certification Package",
-                "Incident",
-                "Significant Change",
-                "Transformative Change"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -8593,14 +7923,6 @@
                 "url": "https://fedramp.gov/schemas/fedramp-significant-change-notifications-schema-2026-06-24.json"
               },
               "controls": ["cm-4"],
-              "terms": [
-                "Adaptive Change",
-                "Certification Class",
-                "Certification Class Change",
-                "Routine Recurring Change",
-                "Significant Change",
-                "Transformative Change"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -8624,7 +7946,6 @@
               },
               "timeframe_type": "months",
               "timeframe_num": 12,
-              "terms": ["Certification Data", "Significant Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8647,7 +7968,6 @@
                 "name": "FedRAMP Significant Change Notifications Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-significant-change-notifications-schema-2026-06-24.json"
               },
-              "terms": ["Significant Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8682,12 +8002,6 @@
                 "name": "FedRAMP Significant Change Notification (SCN-CSO-INF)",
                 "url": "https://fedramp.gov/schemas/fedramp-significant-change-notifications-schema-2026-06-24.json"
               },
-              "terms": [
-                "Significant Change",
-                "Validation",
-                "Verification",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8699,7 +8013,6 @@
               "name": "Maintain Audit Records",
               "statement": "Providers MUST maintain auditable records of the significant change evaluation activities required by SCN-CSO-EVA (Evaluate Changes) and make them available to FedRAMP as requested.",
               "note": "These audit records must be available to FedRAMP on request; these records do not need to be included in the FedRAMP Certification Package by default and do not need to be emailed to FedRAMP continuously.",
-              "related": ["SCN-CSO-EVA"],
               "force": "MUST",
               "affects": ["Providers"],
               "artifacts": {
@@ -8707,7 +8020,6 @@
                   "Explanation of how FedRAMP can obtain this information."
                 ]
               },
-              "terms": ["Certification Package", "Significant Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8727,7 +8039,6 @@
               "artifacts": {
                 "all": ["Current list of available notification mechanisms"]
               },
-              "terms": ["Certification Package"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8743,7 +8054,6 @@
               "note": "The circumstances and conditions of such a Corrective Action Plan will vary and be documented in the Corrective Action Plan.",
               "force": "MAY",
               "affects": ["FedRAMP"],
-              "terms": ["Significant Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8793,13 +8103,6 @@
                   ]
                 }
               ],
-              "terms": [
-                "Incident",
-                "Regularly",
-                "Routine Recurring Change",
-                "Significant Change",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8829,7 +8132,6 @@
                   "name": "FedRAMP Certification Data"
                 }
               ],
-              "terms": ["All Necessary Parties", "Transformative Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8862,13 +8164,6 @@
                   "name": "FedRAMP Certification Data"
                 }
               ],
-              "terms": [
-                "All Necessary Parties",
-                "Transformative Change",
-                "Validation",
-                "Verification",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8896,7 +8191,6 @@
                   "name": "FedRAMP Certification Data"
                 }
               ],
-              "terms": ["All Necessary Parties", "Transformative Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8923,11 +8217,6 @@
                   "target": "FedRAMP Certification Data",
                   "name": "FedRAMP Certification Data"
                 }
-              ],
-              "terms": [
-                "All Necessary Parties",
-                "Likely",
-                "Transformative Change"
               ],
               "updated": [
                 {
@@ -8964,12 +8253,6 @@
                   ]
                 }
               ],
-              "terms": [
-                "Cloud Service Offering",
-                "Significant Change",
-                "Transformative Change",
-                "Validation"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8990,7 +8273,6 @@
               },
               "timeframe_type": "bizdays",
               "timeframe_num": 30,
-              "terms": ["Certification Package", "Transformative Change"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -9005,10 +8287,8 @@
     "SDR": {
       "info": {
         "name": "Security Decision Record",
-        "short_name": "SDR",
         "web_name": "security-decision-record",
         "purpose": "The Security Decision Record replaced a traditional System Security Plan with a persistently maintained, verified, and validated record of the security decisions made by the cloud service provider over the lifecycle of their cloud service offering.",
-        "status": "stable",
         "tag": "materials",
         "subsets": {
           "CSO": {
@@ -9024,12 +8304,9 @@
         },
         "20x": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2026-07-04",
               "maintain": "2027-01-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-01-01",
                 "until_next_assessment": true,
@@ -9052,12 +8329,9 @@
         },
         "rev5": {
           "effective": {
-            "is": "required",
-            "current_status": "Consolidated Rules for 2026",
             "date": {
               "obtain": "2027-01-01",
               "maintain": "2027-08-01",
-              "optional_adoption": "2026-07-04",
               "grace": {
                 "default": "2027-08-01",
                 "until_next_assessment": true,
@@ -9137,7 +8411,6 @@
                 "name": "FedRAMP Security Decision Record Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json"
               },
-              "terms": ["Security Decision Record (SDR)"],
               "updated": [
                 {
                   "version": "33",
@@ -9162,7 +8435,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Security Decision Record (SDR)"],
               "updated": [
                 {
                   "version": "34",
@@ -9214,10 +8486,6 @@
                 "name": "FedRAMP Security Decision Record Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json"
               },
-              "terms": [
-                "Initial Certification",
-                "Security Decision Record (SDR)"
-              ],
               "updated": [
                 {
                   "version": "2026.10.08.01",
@@ -9245,7 +8513,6 @@
                 "name": "FedRAMP Security Decision Record Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json"
               },
-              "terms": ["Persistently", "Validation", "Verification"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -9273,12 +8540,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Artifacts",
-                "Cloud Service Offering",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -9293,18 +8554,13 @@
     "VDR": {
       "info": {
         "name": "Vulnerability Detection and Response",
-        "short_name": "VDR",
         "web_name": "vulnerability-detection-and-response",
         "purpose": "The Vulnerability Detection and Response rules require providers to continuously identify, analyze, prioritize, mitigate, and remediate vulnerabilities and related exposures through automated systems. These rules give providers flexibility in implementation while ensuring agencies receive the information needed to support ongoing authorization decisions.",
-        "status": "stable",
         "tag": "boundary",
         "effective": {
-          "is": "required",
-          "current_status": "Mandated by CISA BOD 26-04",
           "date": {
             "obtain": "2026-12-07",
             "maintain": "2026-12-07",
-            "optional_adoption": "2026-07-04",
             "grace": {
               "default": "2027-03-07",
               "until_next_assessment": false
@@ -9348,11 +8604,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["ra-5", "si-2.2", "si-3", "si-4.2", "si-4.5"],
-              "terms": [
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9370,12 +8621,6 @@
               "force": "SHOULD NOT",
               "affects": ["Providers"],
               "controls": ["ra-5", "si-5"],
-              "terms": [
-                "Information Resource",
-                "Known Exploited Vulnerability (KEV)",
-                "Machine-Based (Information Resources)",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9398,11 +8643,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["ra-5"],
-              "terms": [
-                "Information Resource",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9442,17 +8682,6 @@
                 "si-4.22",
                 "si-5.1"
               ],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Practices",
-                "Incident",
-                "Information Resource",
-                "Persistently",
-                "Promptly",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9474,12 +8703,6 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -9493,11 +8716,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "controls": ["au-5.2", "si-4", "si-4.1", "si-7.7"],
-              "terms": [
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9515,11 +8733,6 @@
               "force": "SHOULD NOT",
               "affects": ["Providers"],
               "controls": ["ra-5.5", "si-2"],
-              "terms": [
-                "Information Resource",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9549,17 +8762,6 @@
                 "si-2",
                 "si-3"
               ],
-              "terms": [
-                "Cloud Service Offering",
-                "Fully Mitigated Vulnerability",
-                "Partially Mitigated Vulnerability",
-                "Persistently",
-                "Promptly",
-                "Remediated Vulnerability",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9577,12 +8779,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "controls": ["ra-5.3", "ra-5.5"],
-              "terms": [
-                "Information Resource",
-                "Machine-Based (Information Resources)",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9603,7 +8799,6 @@
               "reference_url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": ["Known Exploited Vulnerability (KEV)", "Vulnerability"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -9633,12 +8828,6 @@
               "affects": ["Providers"],
               "timeframe_type": "months",
               "timeframe_num": 3,
-              "terms": [
-                "Information Resource",
-                "Machine-Based (Information Resources)",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -9674,14 +8863,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "timeframe_type": "months",
-              "terms": [
-                "Drift",
-                "Information Resource",
-                "Likely",
-                "Persistently",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -9716,14 +8897,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["si-4.22", "si-7", "si-7.1"],
-              "terms": [
-                "Drift",
-                "Information Resource",
-                "Likely",
-                "Persistently",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -9758,13 +8931,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "timeframe_type": "days",
-              "terms": [
-                "Information Resource",
-                "Machine-Based (Information Resources)",
-                "Persistently",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10001,18 +9167,9 @@
                   }
                 }
               },
-              "related": ["VER-EVA-EPA"],
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["si-2.3"],
-              "terms": [
-                "Fully Mitigated Vulnerability",
-                "Likely",
-                "Partially Mitigated Vulnerability",
-                "Potential Agency Impact",
-                "Remediated Vulnerability",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -10033,7 +9190,6 @@
               "statement": "Providers SHOULD mitigate or remediate remaining vulnerabilities during routine operations as determined necessary by the provider.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": ["Vulnerability"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10074,12 +9230,6 @@
                 }
               },
               "affects": ["Providers"],
-              "terms": [
-                "Information Resource",
-                "Machine-Based (Information Resources)",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "33",
@@ -10122,12 +9272,6 @@
                 }
               },
               "affects": ["Providers"],
-              "terms": [
-                "Information Resource",
-                "Machine-Based (Information Resources)",
-                "Validation",
-                "Verification"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10142,18 +9286,13 @@
     "VER": {
       "info": {
         "name": "Vulnerability Evaluation and Reporting",
-        "short_name": "VER",
         "web_name": "vulnerability-evaluation-and-reporting",
         "purpose": "The Vulnerability Evaluation and Reporting rules require cloud service providers to determine when vulnerabilities are likely to impact federal customers and report the status of such vulnerabilities to all necessary parties.",
-        "status": "stable",
         "tag": "assurance",
         "effective": {
-          "is": "required",
-          "current_status": "Mandated by CISA BOD 26-04",
           "date": {
             "obtain": "2026-12-07",
             "maintain": "2026-12-07",
-            "optional_adoption": "2026-07-04",
             "grace": {
               "default": "2027-03-07",
               "until_next_assessment": false
@@ -10221,11 +9360,6 @@
               "statement": "Agencies SHOULD use vulnerability information reported by the Provider to maintain Plans of Action and Milestones for agency security programs when relevant according to agency security policies (such as if the agency takes action to mitigate the risk of exploitation or authorized the continued use of a cloud service with accepted vulnerabilities that put agency information systems at risk).",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [
-                "Accepted Vulnerability",
-                "FedRAMP Certified",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10239,11 +9373,6 @@
               "note": "FedRAMP recommends that agencies only review overdue and accepted vulnerabilities Potential Agency Impact N-rating > 2 unless the cloud service provider recommends mitigations or the service is included in a higher risk federal information system. Furthermore, accepted vulnerabilities generally only need to be reviewed when they are added or during an updated risk assessment due to changes in the agency's use or authorization.",
               "force": "SHOULD",
               "affects": ["Agencies"],
-              "terms": [
-                "Accepted Vulnerability",
-                "Potential Agency Impact",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10258,7 +9387,6 @@
               "statement": "Providers MUST assume the exploitation of vulnerabilities can be automated UNLESS they have evidence proving otherwise.",
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": ["Vulnerability"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10282,13 +9410,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "controls": ["ra-9"],
-              "terms": [
-                "Cloud Service Offering",
-                "Fully Mitigated Vulnerability",
-                "Likely",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -10305,12 +9426,6 @@
               "statement": "Providers SHOULD evaluate detected vulnerabilities, considering the context of the cloud service offering, to determine if they are false positive vulnerabilities.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "False Positive Vulnerability",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10329,13 +9444,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "FedRAMP Certified",
-                "Internet-Reachable Vulnerability (IRV)",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10352,14 +9460,6 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Likely",
-                "Likely Exploitable Vulnerability (LEV)",
-                "Regularly",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10381,17 +9481,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "controls": ["ra-3"],
-              "terms": [
-                "Cloud Service Offering",
-                "Debilitating Customer Effect",
-                "Disruptive Customer Effect",
-                "Likely",
-                "Minimal Customer Effect",
-                "Narrow Customer Effect",
-                "Potential Agency Impact",
-                "Vulnerability",
-                "Vulnerability Detection"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -10412,13 +9501,6 @@
               "statement": "Providers SHOULD evaluate detected vulnerabilities, considering the context of the cloud service offering, to identify logical groupings of affected information resources that may improve the efficiency and effectiveness of vulnerability response by consolidating further activity; FedRAMP Vulnerability Detection and Response rules are then applied to these consolidated groupings of vulnerabilities instead of each individual detected instance.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Information Resource",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10433,7 +9515,6 @@
               "statement": "FedRAMP MAY require providers to share additional information or details about vulnerabilities, including sensitive information that would likely lead to exploitation, as part of review, response or investigation by necessary parties.",
               "force": "MAY",
               "affects": ["FedRAMP"],
-              "terms": ["Likely", "Vulnerability", "Vulnerability Response"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10446,7 +9527,6 @@
               "statement": "FedRAMP MAY require providers to share additional vulnerability information, alternative reports, or to report at an alternative frequency as a condition of a FedRAMP Corrective Action Plan or other agreements with federal agencies.",
               "force": "MAY",
               "affects": ["FedRAMP"],
-              "terms": ["Vulnerability"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10480,19 +9560,6 @@
                 "name": "FedRAMP Accepted Vulnerability Info (VER-RPT-AVI)",
                 "url": "https://fedramp.gov/schemas/fedramp-accepted-vulnerability-info-schema-2026-06-24.json"
               },
-              "terms": [
-                "Accepted Vulnerability",
-                "Cloud Service Offering",
-                "Federal Customer Data",
-                "Internet-Reachable Vulnerability (IRV)",
-                "Likely",
-                "Likely Exploitable Vulnerability (LEV)",
-                "Potential Agency Impact",
-                "Responsibly",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10505,12 +9572,6 @@
               "statement": "Providers SHOULD include high-level overviews of ALL vulnerability detection and response activities conducted during this period for the cloud service offering; this includes vulnerability disclosure programs, bug bounty programs, penetration testing, assessments, etc.",
               "force": "SHOULD",
               "affects": ["Providers"],
-              "terms": [
-                "Cloud Service Offering",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10524,7 +9585,6 @@
               "note": "This requirement will be superseded in the event of formal action related to an investigation or corrective action plan.",
               "force": "MUST NOT",
               "affects": ["Providers"],
-              "terms": ["All Necessary Parties", "Likely", "Vulnerability"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10542,16 +9602,6 @@
                 "url": "https://fedramp.gov/schemas/fedramp-vulnerability-detail-report-schema-2026-06-24.json"
               },
               "controls": ["si-7.2"],
-              "terms": [
-                "All Necessary Parties",
-                "Persistently",
-                "Responsibly",
-                "Validation",
-                "Verification",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "34",
@@ -10578,7 +9628,6 @@
               "statement": "Providers MAY responsibly disclose vulnerabilities publicly or with other parties if the provider determines doing so will NOT likely lead to exploitation.",
               "force": "MAY",
               "affects": ["Providers"],
-              "terms": ["Likely", "Responsibly", "Vulnerability"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10614,20 +9663,6 @@
                 "url": "https://fedramp.gov/schemas/fedramp-vulnerability-detail-report-schema-2026-06-24.json"
               },
               "controls": ["si-2.3"],
-              "terms": [
-                "Accepted Vulnerability",
-                "Cloud Service Offering",
-                "Federal Customer Data",
-                "Internet-Reachable Vulnerability (IRV)",
-                "Likely",
-                "Likely Exploitable Vulnerability (LEV)",
-                "Overdue Vulnerability",
-                "Potential Agency Impact",
-                "Responsibly",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.10.13.01",
@@ -10660,7 +9695,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "timeframe_type": "days",
-              "terms": ["Vulnerability", "Vulnerability Detection"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10685,15 +9719,6 @@
                 }
               },
               "affects": ["Providers"],
-              "terms": [
-                "FedRAMP Reportable Incident",
-                "Incident",
-                "Likely",
-                "Likely Exploitable Vulnerability (LEV)",
-                "Partially Mitigated Vulnerability",
-                "Potential Agency Impact",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10708,7 +9733,6 @@
               "affects": ["Providers"],
               "timeframe_type": "days",
               "timeframe_num": 192,
-              "terms": ["Accepted Vulnerability", "Vulnerability"],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10728,12 +9752,6 @@
               },
               "timeframe_type": "months",
               "timeframe_num": 1,
-              "terms": [
-                "All Necessary Parties",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10771,13 +9789,6 @@
                 "name": "FedRAMP Historical Vulnerability Evaluation and Reporting Activity (VER-TFR-MRH)",
                 "url": "https://fedramp.gov/schemas/fedramp-historical-ver-activity-schema-2026-06-24.json"
               },
-              "terms": [
-                "All Necessary Parties",
-                "Persistently",
-                "Vulnerability",
-                "Vulnerability Detection",
-                "Vulnerability Response"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10802,15 +9813,6 @@
                 }
               },
               "affects": ["Providers"],
-              "terms": [
-                "FedRAMP Reportable Incident",
-                "Incident",
-                "Likely",
-                "Likely Exploitable Vulnerability (LEV)",
-                "Partially Mitigated Vulnerability",
-                "Potential Agency Impact",
-                "Vulnerability"
-              ],
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10827,11 +9829,8 @@
   },
   "KSI": {
     "CED": {
-      "id": "KSI-CED",
       "name": "Cybersecurity Education",
       "web_name": "cybersecurity-education",
-      "short_name": "CED",
-      "status": "stable",
       "indicators": {
         "KSI-CED-RAT": {
           "name": "Reviewing All Training",
@@ -10872,7 +9871,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Incident", "Persistently", "Vulnerability Response"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -10891,11 +9889,8 @@
       }
     },
     "CMT": {
-      "id": "KSI-CMT",
       "name": "Change Management",
       "web_name": "change-management",
-      "short_name": "CMT",
-      "status": "stable",
       "indicators": {
         "KSI-CMT-LMC": {
           "name": "Logging Changes",
@@ -10926,7 +9921,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Cloud Service Offering"],
           "force": "MUST"
         },
         "KSI-CMT-RMV": {
@@ -10951,10 +9945,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)"
           ],
           "varies_by_class": {
             "a": {
@@ -10986,7 +9976,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11021,7 +10010,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently", "Validation"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11040,11 +10028,8 @@
       }
     },
     "CNA": {
-      "id": "KSI-CNA",
       "name": "Cloud Native Architecture",
       "web_name": "cloud-native-architecture",
-      "short_name": "CNA",
-      "status": "stable",
       "indicators": {
         "KSI-CNA-DFP": {
           "name": "Defining Functionality and Privileges",
@@ -11107,11 +10092,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
-          ],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11145,11 +10125,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
           ],
           "varies_by_class": {
             "a": {
@@ -11201,11 +10176,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
-          ],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11239,11 +10209,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
           ],
           "varies_by_class": {
             "a": {
@@ -11293,11 +10258,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
-          ],
           "force": "MUST"
         },
         "KSI-CNA-RVP": {
@@ -11318,11 +10278,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
           ],
           "varies_by_class": {
             "a": {
@@ -11371,7 +10326,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11390,11 +10344,8 @@
       }
     },
     "IAM": {
-      "id": "KSI-IAM",
       "name": "Identity and Access Management",
       "web_name": "identity-and-access-management",
-      "short_name": "IAM",
-      "status": "stable",
       "indicators": {
         "KSI-IAM-AAM": {
           "name": "Automating Account Management",
@@ -11565,7 +10516,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11652,7 +10602,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11698,7 +10647,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11754,7 +10702,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Vulnerability Response"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11773,11 +10720,8 @@
       }
     },
     "INR": {
-      "id": "KSI-INR",
       "name": "Incident Response",
       "web_name": "incident-response",
-      "short_name": "INR",
-      "status": "stable",
       "indicators": {
         "KSI-INR-AAR": {
           "name": "Generating After Action Reports",
@@ -11798,7 +10742,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Incident", "Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11846,7 +10789,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Incident", "Persistently", "Vulnerability Response"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11891,7 +10833,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Incident", "Persistently", "Vulnerability"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11910,11 +10851,8 @@
       }
     },
     "MLA": {
-      "id": "KSI-MLA",
       "name": "Monitoring, Logging, and Auditing",
       "web_name": "monitoring-logging-and-auditing",
-      "short_name": "MLA",
-      "status": "stable",
       "indicators": {
         "KSI-MLA-ALA": {
           "name": "Authorizing Log Access",
@@ -11930,7 +10868,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -11972,11 +10909,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
           ],
           "varies_by_class": {
             "a": {
@@ -12029,7 +10961,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Information Resource", "Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12087,7 +11018,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12133,7 +11063,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12152,11 +11081,8 @@
       }
     },
     "PIY": {
-      "id": "KSI-PIY",
       "name": "Policy and Inventory",
       "web_name": "policy-and-inventory",
-      "short_name": "PIY",
-      "status": "stable",
       "indicators": {
         "KSI-PIY-GIV": {
           "name": "Generating Inventories",
@@ -12187,7 +11113,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Information Resource"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12218,7 +11143,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12265,7 +11189,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12315,7 +11238,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12346,7 +11268,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently", "Vulnerability"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12365,11 +11286,8 @@
       }
     },
     "RPL": {
-      "id": "KSI-RPL",
       "name": "Recovery Planning",
       "web_name": "recovery-planning",
-      "short_name": "RPL",
-      "status": "stable",
       "indicators": {
         "KSI-RPL-ABO": {
           "name": "Aligning Backups with Objectives",
@@ -12389,11 +11307,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
           ],
           "varies_by_class": {
             "a": {
@@ -12442,7 +11355,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12473,7 +11385,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12521,7 +11432,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Incident", "Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12540,11 +11450,8 @@
       }
     },
     "SCR": {
-      "id": "KSI-SCR",
       "name": "Supply Chain Risk",
       "web_name": "supply-chain-risk",
-      "short_name": "SCR",
-      "status": "stable",
       "indicators": {
         "KSI-SCR-MIT": {
           "name": "Mitigating Supply Chain Risk",
@@ -12602,7 +11509,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12652,7 +11558,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Information Resource", "Vulnerability"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12671,11 +11576,8 @@
       }
     },
     "SVC": {
-      "id": "KSI-SVC",
       "name": "Service Configuration",
       "web_name": "service-configuration",
-      "short_name": "SVC",
-      "status": "stable",
       "indicators": {
         "KSI-SVC-ACM": {
           "name": "Automating Configuration Management",
@@ -12711,12 +11613,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Drift",
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently"
           ],
           "varies_by_class": {
             "a": {
@@ -12759,7 +11655,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Persistently", "Regularly"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12807,7 +11702,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Information Resource", "Persistently"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12836,12 +11730,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Federal Customer Data",
-            "Information Resource",
-            "Likely",
-            "Persistently"
           ],
           "varies_by_class": {
             "a": {
@@ -12872,7 +11760,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": ["Federal Customer Data", "Promptly"],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -12951,12 +11838,6 @@
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
           ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Persistently",
-            "Validation"
-          ],
           "varies_by_class": {
             "a": {
               "force": "MAY"
@@ -13005,11 +11886,6 @@
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
-          ],
-          "terms": [
-            "Information Resource",
-            "Machine-Based (Information Resources)",
-            "Validation"
           ],
           "varies_by_class": {
             "a": {

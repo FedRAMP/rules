@@ -37,7 +37,7 @@ export function citationMentions(schema: unknown) {
   const embedded = new RegExp(ids.source, "u");
   return function* (local: Records, base?: Records): Generator<Mention> {
     for (const { pointer, value } of local.source.strings) {
-      if (/\/(?:updated|related|terms|reference_url_web_name)(?:\/|$)/.test(pointer)) continue;
+      if (/\/(?:updated|reference_url_web_name)(?:\/|$)/.test(pointer)) continue;
       if (!value.includes("-")) continue;
       const needsName = named.test(pointer);
       const masked = needsName ? prose(value) : "";

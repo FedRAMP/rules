@@ -1,5 +1,5 @@
 {
-  "sha256": "d2d405f8ac407cb977a633d041f337d5925c5b52dc96dde4bddd1305b329d9ff",
+  "sha256": "755002d87997d1b936aee7e99adf1ec4d2abe5c024ef80c396dfb112b33eef2f",
   "constraints": {
     "/$schema": "https://json-schema.org/draft/2020-12/schema",
     "/$id": "https://fedramp.gov/schema/documentation.json",
@@ -94,26 +94,17 @@
     "/properties/KSI/propertyNames/$ref": "#/$defs/ksi_theme_key",
     "/properties/KSI/additionalProperties/type": "object",
     "/properties/KSI/additionalProperties/required": [
-      "id",
       "name",
       "web_name",
-      "short_name",
-      "status",
       "indicators"
     ],
     "/properties/KSI/additionalProperties/properties": [
-      "id",
       "name",
       "web_name",
-      "short_name",
-      "status",
       "indicators"
     ],
-    "/properties/KSI/additionalProperties/properties/id/$ref": "#/$defs/ksi_theme_id",
     "/properties/KSI/additionalProperties/properties/name/type": "string",
     "/properties/KSI/additionalProperties/properties/web_name/type": "string",
-    "/properties/KSI/additionalProperties/properties/short_name/$ref": "#/$defs/ksi_theme_key",
-    "/properties/KSI/additionalProperties/properties/status/$ref": "#/$defs/document_status",
     "/properties/KSI/additionalProperties/properties/indicators/type": "object",
     "/properties/KSI/additionalProperties/properties/indicators/propertyNames/$ref": "#/$defs/ksi_indicator_id",
     "/properties/KSI/additionalProperties/properties/indicators/additionalProperties/$ref": "#/$defs/ksi_indicator",
@@ -234,27 +225,20 @@
     "/$defs/frd_document_info/type": "object",
     "/$defs/frd_document_info/required": [
       "name",
-      "short_name",
       "web_name",
-      "purpose",
-      "status"
+      "purpose"
     ],
     "/$defs/frd_document_info/properties": [
       "name",
-      "short_name",
       "web_name",
       "purpose",
-      "status",
       "effective",
       "20x",
       "rev5"
     ],
     "/$defs/frd_document_info/properties/name/type": "string",
-    "/$defs/frd_document_info/properties/short_name/type": "string",
-    "/$defs/frd_document_info/properties/short_name/pattern": "^[A-Z]{3}$",
     "/$defs/frd_document_info/properties/web_name/type": "string",
     "/$defs/frd_document_info/properties/purpose/type": "string",
-    "/$defs/frd_document_info/properties/status/$ref": "#/$defs/document_status",
     "/$defs/frd_document_info/properties/effective/$ref": "#/$defs/effective_entry",
     "/$defs/frd_document_info/properties/20x/$ref": "#/$defs/frd_document_info_certification",
     "/$defs/frd_document_info/properties/rev5/$ref": "#/$defs/frd_document_info_certification",
@@ -281,17 +265,13 @@
     "/$defs/frr_document_info/type": "object",
     "/$defs/frr_document_info/required": [
       "name",
-      "short_name",
       "web_name",
-      "purpose",
-      "status"
+      "purpose"
     ],
     "/$defs/frr_document_info/properties": [
       "name",
-      "short_name",
       "web_name",
       "purpose",
-      "status",
       "tag",
       "effective",
       "subsets",
@@ -301,11 +281,8 @@
       "A-130"
     ],
     "/$defs/frr_document_info/properties/name/type": "string",
-    "/$defs/frr_document_info/properties/short_name/type": "string",
-    "/$defs/frr_document_info/properties/short_name/pattern": "^[A-Z]{3}$",
     "/$defs/frr_document_info/properties/web_name/type": "string",
     "/$defs/frr_document_info/properties/purpose/type": "string",
-    "/$defs/frr_document_info/properties/status/$ref": "#/$defs/document_status",
     "/$defs/frr_document_info/properties/tag/type": "string",
     "/$defs/frr_document_info/properties/effective/$ref": "#/$defs/effective_entry",
     "/$defs/frr_document_info/properties/subsets/$ref": "#/$defs/frr_info_subsets",
@@ -325,13 +302,6 @@
     "/$defs/frr_document_info_certification/properties/subsets/$ref": "#/$defs/frr_info_subsets",
     "/$defs/frr_document_info_certification/properties/flows/$ref": "#/$defs/info_flows",
     "/$defs/frr_document_info_certification/additionalProperties": false,
-    "/$defs/document_status/type": "string",
-    "/$defs/document_status/enum": [
-      "stable",
-      "placeholder",
-      "empty",
-      "pilot"
-    ],
     "/$defs/frr_data_subset_name/type": "string",
     "/$defs/frr_data_subset_name/pattern": "^[A-Z]{3}$",
     "/$defs/frr_subset_definition/type": "object",
@@ -518,25 +488,12 @@
       "20x"
     ],
     "/$defs/effective_entry/type": "object",
-    "/$defs/effective_entry/required": [
-      "is"
-    ],
     "/$defs/effective_entry/properties": [
-      "is",
-      "current_status",
       "date",
       "comments",
       "warnings",
       "signup_url"
     ],
-    "/$defs/effective_entry/properties/is/type": "string",
-    "/$defs/effective_entry/properties/is/enum": [
-      "required",
-      "optional",
-      "no",
-      "pilot"
-    ],
-    "/$defs/effective_entry/properties/current_status/type": "string",
     "/$defs/effective_entry/properties/date/$ref": "#/$defs/effective_dates",
     "/$defs/effective_entry/properties/comments/type": "array",
     "/$defs/effective_entry/properties/comments/items/type": "string",
@@ -553,15 +510,12 @@
     "/$defs/effective_dates/properties": [
       "obtain",
       "maintain",
-      "optional_adoption",
       "grace"
     ],
     "/$defs/effective_dates/properties/obtain/type": "string",
     "/$defs/effective_dates/properties/obtain/format": "date",
     "/$defs/effective_dates/properties/maintain/type": "string",
     "/$defs/effective_dates/properties/maintain/format": "date",
-    "/$defs/effective_dates/properties/optional_adoption/type": "string",
-    "/$defs/effective_dates/properties/optional_adoption/format": "date",
     "/$defs/effective_dates/properties/grace/type": "object",
     "/$defs/effective_dates/properties/grace/required": [
       "default",
@@ -665,7 +619,6 @@
       "danger",
       "note",
       "notes",
-      "related",
       "reference",
       "reference_url",
       "reference_url_web_name",
@@ -682,7 +635,6 @@
       "timeframe_num_max",
       "notification",
       "controls",
-      "terms",
       "updated",
       "rev5_controls_list",
       "pain_timeframes"
@@ -711,8 +663,6 @@
     "/$defs/frr_requirement/properties/notes/type": "array",
     "/$defs/frr_requirement/properties/notes/items/type": "string",
     "/$defs/frr_requirement/properties/notes/minItems": 2,
-    "/$defs/frr_requirement/properties/related/type": "array",
-    "/$defs/frr_requirement/properties/related/items/type": "string",
     "/$defs/frr_requirement/properties/reference/type": "string",
     "/$defs/frr_requirement/properties/reference_url/type": "string",
     "/$defs/frr_requirement/properties/reference_url/format": "uri",
@@ -778,8 +728,6 @@
     "/$defs/frr_requirement/properties/controls/type": "array",
     "/$defs/frr_requirement/properties/controls/items/$ref": "#/$defs/control_id",
     "/$defs/frr_requirement/properties/controls/uniqueItems": true,
-    "/$defs/frr_requirement/properties/terms/type": "array",
-    "/$defs/frr_requirement/properties/terms/items/type": "string",
     "/$defs/frr_requirement/properties/updated/$ref": "#/$defs/updated_list",
     "/$defs/frr_requirement/properties/rev5_controls_list/$ref": "#/$defs/rev5_controls_list",
     "/$defs/frr_requirement/properties/pain_timeframes/$ref": "#/$defs/pain_timeframes",
@@ -902,7 +850,6 @@
       "reference_url",
       "updated",
       "artifacts",
-      "terms",
       "following_information",
       "following_information_bullets",
       "force",
@@ -928,8 +875,6 @@
     "/$defs/ksi_indicator/properties/reference_url/format": "uri",
     "/$defs/ksi_indicator/properties/updated/$ref": "#/$defs/updated_list",
     "/$defs/ksi_indicator/properties/artifacts/$ref": "#/$defs/artifacts",
-    "/$defs/ksi_indicator/properties/terms/type": "array",
-    "/$defs/ksi_indicator/properties/terms/items/type": "string",
     "/$defs/ksi_indicator/properties/following_information/type": "array",
     "/$defs/ksi_indicator/properties/following_information/items/type": "string",
     "/$defs/ksi_indicator/properties/following_information_bullets/type": "array",
@@ -1324,8 +1269,6 @@
     "/$defs/frr_requirement_id/pattern": "^(?!KSI-)[A-Z]{3}-[A-Z]{3}-[A-Z0-9]{3}$",
     "/$defs/ksi_theme_key/type": "string",
     "/$defs/ksi_theme_key/pattern": "^[A-Z]{3}$",
-    "/$defs/ksi_theme_id/type": "string",
-    "/$defs/ksi_theme_id/pattern": "^KSI-[A-Z]{3}$",
     "/$defs/ksi_indicator_id/type": "string",
     "/$defs/ksi_indicator_id/pattern": "^KSI-[A-Z]{3}-[A-Z0-9]{3}$",
     "/$defs/rules_version/type": "string",

@@ -24,7 +24,7 @@ function targets(records: Records, schema: unknown, base?: Records) {
   const has = (path: string) => get(root, path) !== undefined;
   add("document", "");
   if (has("/info/version")) add("metadata", "/info");
-  if (has("/FRD/info/short_name")) add("definition-header", "/FRD/info");
+  if (has("/FRD/info")) add("definition-header", "/FRD/info");
   const uniqueRule = rules.find(
     (r) => typeof r.fields.name === "string" && records.names.get(r.fields.name)?.length === 1,
   );

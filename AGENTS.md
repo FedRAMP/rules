@@ -21,7 +21,7 @@ IDs are object keys. Read the entire entry and its enclosing metadata.
 | Dataset | `info` | Release metadata, profiles, and any default artifacts |
 | Definitions | `FRD.data.<bucket>.<id>` | `FRD.info`, term, definition, aliases (`alts`), notes, references |
 | Process rules | `FRR.<process>.data.<bucket>.<subset>.<id>` | Process `info`, subset declaration, rule audience and supporting information |
-| Key Security Indicators | `KSI.<theme>.indicators.<id>` | Theme status, capability statement and effective force |
+| Key Security Indicators | `KSI.<theme>.indicators.<id>` | Theme key and name, capability statement and effective force |
 | Rev5 controls, when present | `CTL.<family>.<id>` | Guidance, parameters, class forces and annual assessment flags |
 
 For example, `jq -e '.FRR.AFC.data.all.FRP["AFC-FRP-VRE"]' fedramp-consolidated-rules.json` retrieves the complete rule. Use the dataset's definition where a term is defined.
@@ -30,7 +30,7 @@ For example, `jq -e '.FRR.AFC.data.all.FRP["AFC-FRP-VRE"]' fedramp-consolidated-
 
 1. Identify the certification type, path, class, affected party, and date relevant to the question. For FRD and FRR, read shared `all` content and the matching `20x` or `rev5` bucket. The certification type value for Rev5 is `Rev5`.
 2. For FRR, start with the common subset declaration under `info.subsets`. For rules in a framework bucket, also read that framework’s subset declaration. Check the subset’s `applicability.types`, `paths`, `classes`, and `affects`, and the rule’s own `affects`. A class-level `applicable` value of true includes that class, false excludes it, and omission inherits subset membership.
-3. Read FRD/FRR document status and effective metadata (common or framework-specific), or theme status for KSI. Distinguish required, optional, and future adoption. Check obtain, maintain, optional-adoption, and grace dates, comments and warnings, and any entry or class effective date.
+3. For FRD and FRR, read `info.effective` or the applicable `info.<type>.effective`. Check obtain, maintain and grace dates, comments and warnings when present. An empty `effective` object supplies no dates. Determine applicability separately. For FRR and KSI, also check entry and class `effective_date` values.
 4. For FRR and KSI, resolve each field from the selected lowercase class entry in `varies_by_class`. A supplied field replaces the entire common value, including a list or object. Omitted fields inherit common content. Read the resulting statement, force, timeframes, supporting information, and artifacts together. Use dataset default artifacts only when present. Each applicable FRR class and each KSI class A–D requires an effective statement and force. [Worked examples and class metadata](README.md#class-specific-metadata)
 5. Preserve the force of the statement. MUST and MUST NOT are binding, SHOULD and SHOULD NOT allow justified exceptions, and MAY permits a choice. A secondary obligation can depend on taking that choice. For example, if a provider MAY do X and MUST do Y if it does X, Y is required only when the provider chooses X.
 6. For CTL, compare each B–D force with the class control list in `FRR.FRC.data.rev5.CSF.FRC-CSF-BSL` and each annual flag with the corresponding list in `FRR.IVV.data.rev5.CSF.IVV-CSF-AIA`. Both lists are at `varies_by_class.<class>.rev5_controls_list`. A false annual flag means the control is absent from that list. Preserve common and class-specific guidance and parameters. [Control IDs, enhancements, and assessment flags](README.md#rev5-control-metadata)

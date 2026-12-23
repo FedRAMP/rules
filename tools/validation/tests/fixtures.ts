@@ -50,13 +50,10 @@ export const subset = {
   description: "Service requirements.",
   applicability,
 };
-export const header = {
+const header = {
   name: "Example",
-  short_name: "FRD",
   web_name: "example",
   purpose: "Example.",
-  status: "stable",
-  effective: { is: "required" },
 };
 
 // Compact independent control set. The enhancement joins in C and D,
@@ -73,14 +70,12 @@ function sourceRule(name: string, b: string[], c: string[], d: string[]) {
   };
 }
 
-function processInfo(short_name: string) {
+function processInfo() {
   return {
     name: "Controls",
-    short_name,
     web_name: "controls",
     purpose: "Control lists.",
-    status: "stable",
-    effective: { is: "required" },
+    effective: {},
     rev5: {
       subsets: {
         CSF: {
@@ -105,11 +100,11 @@ export function rev5() {
   return {
     FRR: {
       FRC: {
-        info: processInfo("FRC"),
+        info: processInfo(),
         data: { rev5: { CSF: { "FRC-CSF-BSL": required } } },
       },
       IVV: {
-        info: processInfo("IVV"),
+        info: processInfo(),
         data: { rev5: { CSF: { "IVV-CSF-AIA": annual } } },
       },
     },
@@ -152,7 +147,7 @@ export function document() {
       },
     },
     FRD: {
-      info: { ...header, short_name: "FRD" },
+      info: { ...header, effective: {} },
       data: {
         all: {
           "FRD-ONE": {
@@ -167,18 +162,15 @@ export function document() {
     },
     FRR: {
       ABC: {
-        info: { ...header, short_name: "ABC", subsets: { DEF: subset } },
+        info: { ...header, effective: {}, subsets: { DEF: subset } },
         data: { all: { DEF: { "ABC-DEF-ONE": rule } } },
       },
       ...controls.FRR,
     },
     KSI: {
       ABC: {
-        id: "KSI-ABC",
         name: "Theme",
         web_name: "theme",
-        short_name: "ABC",
-        status: "stable",
         indicators: { "KSI-ABC-ONE": indicator },
       },
     },
