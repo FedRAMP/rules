@@ -7906,7 +7906,7 @@
               "affects": ["Providers"],
               "artifacts": {
                 "all": [
-                  "Evidence of significant change evaluation including a description fo the change, the determined type, and an explanation for the decision. At least one example must be provided for each type of change. Real examples are preferred but the provider may use fictitious examples as long as the example provides evidence of the decision making process."
+                  "Evidence of significant change evaluation including a description of the change, the determined type, and an explanation for the decision. At least one example must be provided for each type of change. Real examples are preferred but the provider may use fictitious examples as long as the example provides evidence of the decision making process."
                 ]
               },
               "schema": {
@@ -7915,6 +7915,11 @@
               },
               "controls": ["cm-4"],
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Minor typo fix.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/82"
+                },
                 {
                   "version": "2026.10.13.01",
                   "comment": "Updated control mappings: added cm-4."
