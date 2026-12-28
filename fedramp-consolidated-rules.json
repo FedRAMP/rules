@@ -1400,7 +1400,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1415,7 +1414,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1432,7 +1430,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "33",
@@ -1452,7 +1449,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1471,7 +1467,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": ["Email address to receive messages from FedRAMP"]
               },
@@ -1493,7 +1488,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "artifacts": {
                 "all": [
                   "Process, manual or automated, to notify FedRAMP of changes in the FedRAMP Security Inbox"
@@ -1540,7 +1534,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1554,7 +1547,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "33",
@@ -2281,7 +2273,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": ["How the summary will be delivered"]
               },
@@ -2321,7 +2312,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": [
                   "Most recent Ongoing Certification Report. If the report is not available, the provider MUST provide a sample report that includes all required information.",
@@ -2363,7 +2353,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": ["How to access the feedback mechanism."]
               },
@@ -2385,7 +2374,6 @@
               "force": "MUST NOT",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2404,7 +2392,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2421,7 +2408,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "timeframe_type": "months",
               "timeframe_num": 3,
               "updated": [
@@ -2439,7 +2425,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "controls": ["ca-7"],
               "updated": [
                 {
@@ -2485,7 +2470,6 @@
               },
               "affects": ["Providers"],
               "designation": "DVR",
-
               "timeframe_type": "months",
               "timeframe_num": 3,
               "controls": ["ca-7"],
@@ -2506,7 +2490,6 @@
               "force": "MUST NOT",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2520,7 +2503,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": ["URL to the registration page or calendar file."]
               },
@@ -2540,7 +2522,6 @@
               "force": "SHOULD NOT",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2554,7 +2535,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2568,7 +2548,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "timeframe_type": "bizdays",
               "timeframe_num_min": 3,
               "timeframe_num_max": 10,
@@ -2585,7 +2564,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2599,7 +2577,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2777,7 +2754,6 @@
               },
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2791,7 +2767,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2809,7 +2784,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2826,7 +2800,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "timeframe_type": "weeks",
               "timeframe_num": 2,
               "updated": [
@@ -2862,7 +2835,6 @@
               ],
               "affects": ["Providers"],
               "designation": "CAR",
-
               "artifacts": {
                 "all": ["Explanation of how to access this information."]
               },
@@ -2893,7 +2865,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": ["Explanation of how to access this information."]
               },
@@ -2929,7 +2900,6 @@
               ],
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": [
                   "Explanation of the supplied materials, including how to access and use them."
@@ -2951,7 +2921,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "examples": [
                 {
                   "id": "Tips on sensitive information in FedRAMP Certification Data",
@@ -2983,7 +2952,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "artifacts": {
                 "all": [
                   "Explanation of if and how this information is shared with other parties."
@@ -3030,7 +2998,6 @@
               },
               "affects": ["Providers"],
               "designation": "DVR",
-
               "schema": {
                 "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
@@ -3055,7 +3022,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
-
               "artifacts": {
                 "all": [
                   "Explanation of how FedRAMP can obtain this information."
@@ -3074,7 +3040,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
-
               "artifacts": {
                 "all": [
                   "Explanation of how the appropriate parties can obtain this log information."
@@ -3095,7 +3060,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3115,7 +3079,6 @@
               "force": "SHOULD NOT",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "33",
@@ -3135,7 +3098,6 @@
               "force": "MUST NOT",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "33",
@@ -3150,7 +3112,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": ["URL to the documentation for programmatic access."]
               },
@@ -3167,7 +3128,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "artifacts": {
                 "all": [
                   "URL or explanation how to access documentation of these features and capabilities."
@@ -3189,7 +3149,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3205,7 +3164,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "artifacts": {
                 "all": [
                   "URL or explanation of how to request these materials.",
@@ -3233,7 +3191,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "notification": [
                 {
                   "party": "FedRAMP",
@@ -3319,7 +3276,6 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "CAR",
-
               "artifacts": {
                 "all": [
                   "List of cryptographic modules used by default including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules."
@@ -3338,7 +3294,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
-
               "artifacts": {
                 "all": [
                   "List of cryptographic modules including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules."
@@ -3382,7 +3337,6 @@
               ],
               "affects": ["Providers"],
               "designation": "CAR",
-
               "artifacts": {
                 "all": [
                   "List of cryptographic modules including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules."
@@ -3513,7 +3467,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "34",
@@ -3542,7 +3495,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "controls": ["ca-2", "ca-2.1", "ca-2.2", "ca-7.1"],
               "updated": [
                 {
@@ -3586,7 +3538,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "schema": {
                 "name": "FedRAMP Certification Package Overview Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
@@ -3641,7 +3592,6 @@
               ],
               "affects": ["Providers"],
               "designation": "CAR",
-
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3679,7 +3629,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
-
               "updated": [
                 {
                   "version": "2026.07.14.01",
@@ -3785,7 +3734,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "34",
@@ -3799,7 +3747,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "34",
@@ -3815,7 +3762,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
-
               "updated": [
                 {
                   "version": "34",
@@ -3831,7 +3777,6 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "34",
@@ -3848,7 +3793,6 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "DVR",
-
               "updated": [
                 {
                   "version": "34",
@@ -7523,7 +7467,12 @@
                 }
               }
             },
-            "display_order": ["MKT-CSO-AGU", "MKT-CSO-PMI", "MKT-CSO-PML"]
+            "display_order": [
+              "MKT-CSO-AGU",
+              "MKT-CSO-PMI",
+              "MKT-CSO-PML",
+              "MKT-CSO-CSI"
+            ]
           },
           "FRP": {
             "name": "FedRAMP Responsibilities",
@@ -7675,6 +7624,30 @@
                 }
               ]
             },
+            "MKT-CSO-CSI": {
+              "name": "Consolidated Rules Implementation",
+              "statement": "Providers MUST also include the following information about their implementation of the FedRAMP Consolidated Rules with the information supplied for MKT-CSO-PMI (Public Marketplace Information), for each applicable ruleset:",
+              "following_information": [
+                "The number of MUST and MUST NOT rules that have been fully implemented",
+                "The date that all MUST and MUST NOT rules were fully implemented, or the target date for doing so",
+                "The number of SHOULD and SHOULD NOT rules that have been fully implemented",
+                "The date that all SHOULD and SHOULD NOT rules were fully implemented, or the target date for doing so (if applicable)",
+                "The number of MAY rules that have been fully implemented",
+                "The date that all MAY rules were fully implemented, or the target date for doing so (if applicable)"
+              ],
+              "notes": [
+                "Estimates are acceptable, especially if the exact implementation dates are not yet determined."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Added in v34 to track implementation of the FedRAMP Consolidated Rules."
+                }
+              ]
+            },
             "MKT-CSO-PMI": {
               "name": "Public Marketplace Information",
               "statement": "Providers MUST publicly share up-to-date information about the cloud service offering, in both human-readable and JSON formats, to ensure FedRAMP and GRC tools have to up-to-date information about the offering and that folks can find that information easily from the provider directly. The expected information includes at least the following information that is available and applicable:",
@@ -7695,7 +7668,9 @@
                     "Overview of documentation supplied by the provider for the cloud service offering",
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
-                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)"
+                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                    "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
+                    "Any additional information required by applicable FedRAMP Marketplace Listing rules"
                   ]
                 },
                 "b": {
@@ -7715,8 +7690,11 @@
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
                     "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                    "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
+                    "Any additional information required by applicable FedRAMP Marketplace Listing rules",
                     "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service"
+                    "Current FedRAMP Recognized independent assessment service",
+                    "Next scheduled independent assess start and planned end dates"
                   ]
                 },
                 "c": {
@@ -7736,8 +7714,11 @@
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
                     "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                    "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
+                    "Any additional information required by applicable FedRAMP Marketplace Listing rules",
                     "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service"
+                    "Current FedRAMP Recognized independent assessment service",
+                    "Next scheduled independent assess start and planned end dates"
                   ]
                 },
                 "d": {
@@ -7757,8 +7738,11 @@
                     "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
                     "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
                     "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                    "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
+                    "Any additional information required by applicable FedRAMP Marketplace Listing rules",
                     "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service"
+                    "Current FedRAMP Recognized independent assessment service",
+                    "Next scheduled independent assess start and planned end dates"
                   ]
                 }
               },
