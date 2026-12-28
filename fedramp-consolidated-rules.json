@@ -9097,11 +9097,11 @@
                 "Confirmation from the assessor the required information is supplied in the FedRAMP Certification Package without any serious gaps",
                 "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date"
               ],
-              "force": "MUST",
               "notes": [
                 "A full independent verification and validation is not mandatory for Basic Assurance Rules, but confirmation from the assessor is required to ensure that the provider supplied the necessary information without serious gaps.",
                 "Providers still benefit from full independent verification and validation of their implementation for many Basic Assurance Rules, and are encouraged to supply that information in their SDR if they have this performed."
               ],
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
@@ -9186,11 +9186,11 @@
                 "Confirmation from the assessor the required information is supplied in the FedRAMP Certification Package without any serious gaps",
                 "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date"
               ],
-              "force": "MUST",
               "notes": [
                 "A full independent verification and validation is not mandatory for Directly Verifiable Rules, but confirmation from the assessor is required to ensure that the provider supplied the necessary information without serious gaps.",
                 "Providers still benefit from full independent verification and validation of their implementation for many Directly Verifiable Rules, and are encouraged to supply that information in their SDR if they have this performed."
               ],
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
