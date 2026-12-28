@@ -7471,7 +7471,7 @@
               "MKT-CSO-AGU",
               "MKT-CSO-PMI",
               "MKT-CSO-PML",
-              "MKT-CSO-CSI"
+              "MKT-CSO-CRI"
             ]
           },
           "FRP": {
@@ -7624,7 +7624,7 @@
                 }
               ]
             },
-            "MKT-CSO-CSI": {
+            "MKT-CSO-CRI": {
               "name": "Consolidated Rules Implementation Status",
               "statement": "Providers MUST also include the following information about their implementation of the FedRAMP Consolidated Rules with the information supplied for MKT-CSO-PMI (Public Marketplace Information), for each applicable ruleset:",
               "following_information": [
