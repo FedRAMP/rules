@@ -1353,14 +1353,14 @@
               }
             },
             "display_order": [
-              "AFC-CSO-CRA",
-              "AFC-CSO-EMR",
               "AFC-CSO-INB",
-              "AFC-CSO-NOC",
               "AFC-CSO-RCV",
               "AFC-CSO-TFG",
+              "AFC-CSO-CRA",
               "AFC-CSO-ACK",
-              "AFC-CSO-IMA"
+              "AFC-CSO-IMA",
+              "AFC-CSO-EMR",
+              "AFC-CSO-NOC"
             ]
           },
           "FRP": {
@@ -1379,13 +1379,13 @@
               }
             },
             "display_order": [
-              "AFC-FRP-AOR",
-              "AFC-FRP-CDS",
-              "AFC-FRP-ERT",
-              "AFC-FRP-PNT",
-              "AFC-FRP-RQA",
-              "AFC-FRP-UFS",
               "AFC-FRP-VRE",
+              "AFC-FRP-UFS",
+              "AFC-FRP-CDS",
+              "AFC-FRP-RQA",
+              "AFC-FRP-ERT",
+              "AFC-FRP-AOR",
+              "AFC-FRP-PNT",
               "AFC-FRP-RPM"
             ]
           }
@@ -1742,14 +1742,14 @@
             },
             "display_order": [
               "AGU-AGC-AIP",
+              "AGU-AGC-LIA",
+              "AGU-AGC-WKG",
               "AGU-AGC-GRC",
               "AGU-AGC-NAA",
               "AGU-AGC-NAI",
               "AGU-AGC-NAR",
               "AGU-AGC-TPP",
-              "AGU-AGC-LIA",
-              "AGU-AGC-SIN",
-              "AGU-AGC-WKG"
+              "AGU-AGC-SIN"
             ]
           },
           "SPN": {
@@ -1781,14 +1781,14 @@
               }
             },
             "display_order": [
-              "AGU-USE-ABU",
               "AGU-USE-AFR",
-              "AGU-USE-NFC",
-              "AGU-USE-RCF",
+              "AGU-USE-ABU",
               "AGU-USE-RSG",
+              "AGU-USE-RIR",
+              "AGU-USE-RCF",
+              "AGU-USE-NFC",
               "AGU-USE-DSO",
               "AGU-USE-NPC",
-              "AGU-USE-RIR",
               "AGU-USE-ROR",
               "AGU-USE-CLA"
             ]
@@ -2160,7 +2160,7 @@
                 }
               }
             },
-            "display_order": ["CCM-AGM-ROR", "CCM-AGM-CSC"]
+            "display_order": ["CCM-AGM-CSC", "CCM-AGM-ROR"]
           },
           "OCR": {
             "name": "Ongoing Certification Reports",
@@ -2178,9 +2178,9 @@
               }
             },
             "display_order": [
-              "CCM-OCR-AFS",
               "CCM-OCR-AVL",
               "CCM-OCR-FBM",
+              "CCM-OCR-AFS",
               "CCM-OCR-LSI",
               "CCM-OCR-SOR",
               "CCM-OCR-RPS"
@@ -2203,14 +2203,14 @@
             },
             "display_order": [
               "CCM-QTR-MTG",
+              "CCM-QTR-ACT",
               "CCM-QTR-REG",
               "CCM-QTR-NID",
-              "CCM-QTR-ACT",
-              "CCM-QTR-RTR",
               "CCM-QTR-SAR",
+              "CCM-QTR-RTR",
               "CCM-QTR-RTP",
-              "CCM-QTR-SCR",
-              "CCM-QTR-SRR"
+              "CCM-QTR-SRR",
+              "CCM-QTR-SCR"
             ]
           }
         },
@@ -2635,14 +2635,14 @@
             },
             "display_order": [
               "CDS-CSO-AVR",
-              "CDS-CSO-CBF",
-              "CDS-CSO-FID",
-              "CDS-CSO-FRC",
-              "CDS-CSO-HAD",
-              "CDS-CSO-IRP",
-              "CDS-CSO-PSM",
               "CDS-CSO-RIS",
               "CDS-CSO-UTC",
+              "CDS-CSO-PSM",
+              "CDS-CSO-HAD",
+              "CDS-CSO-IRP",
+              "CDS-CSO-FID",
+              "CDS-CSO-CBF",
+              "CDS-CSO-FRC",
               "CDS-CSO-RPS"
             ]
           },
@@ -2662,14 +2662,14 @@
               }
             },
             "display_order": [
-              "CDS-TRC-AAI",
-              "CDS-TRC-ACL",
-              "CDS-TRC-PAC",
-              "CDS-TRC-USH",
               "CDS-TRC-NDA",
+              "CDS-TRC-NAA",
               "CDS-TRC-HMR",
+              "CDS-TRC-USH",
+              "CDS-TRC-PAC",
               "CDS-TRC-SSM",
-              "CDS-TRC-NAA"
+              "CDS-TRC-AAI",
+              "CDS-TRC-ACL"
             ]
           },
           "UTC": {
@@ -3430,7 +3430,7 @@
                 }
               }
             },
-            "display_order": ["CPO-CSO-MTD", "CPO-CSO-OSA", "CPO-CSO-OVR"]
+            "display_order": ["CPO-CSO-OVR", "CPO-CSO-OSA", "CPO-CSO-MTD"]
           }
         },
         "20x": {
@@ -3900,11 +3900,11 @@
               }
             },
             "display_order": [
+              "FRC-APP-MLF",
               "FRC-APP-AFC",
+              "FRC-APP-NTP",
               "FRC-APP-FCP",
               "FRC-APP-FIA",
-              "FRC-APP-MLF",
-              "FRC-APP-NTP",
               "FRC-APP-USA"
             ]
           },
@@ -3936,7 +3936,7 @@
                 }
               }
             },
-            "display_order": ["FRC-CCL-DCC", "FRC-CCL-UCC", "FRC-CCL-DNP"]
+            "display_order": ["FRC-CCL-UCC", "FRC-CCL-DCC", "FRC-CCL-DNP"]
           },
           "CLA": {
             "name": "20x Class A-Specific Provider Responsibilities",
@@ -3968,9 +3968,9 @@
             },
             "display_order": [
               "FRC-CSO-FCP",
+              "FRC-CSO-PKG",
               "FRC-CSO-JSN",
               "FRC-CSO-MRA",
-              "FRC-CSO-PKG",
               "FRC-CSO-POP"
             ]
           }
@@ -4118,7 +4118,7 @@
               "following_information": [
                 "FedRAMP Marketplace: MKT-CSO-PMI (Public Marketplace Information),",
                 "FedRAMP Marketplace: MKT-CSO-PML (Provider Marketplace Listing Requests)",
-                "FedRAMP Marketplace: MKT-IIP-AGU (Agency Use Cases)",
+                "FedRAMP Marketplace: MKT-CSO-AGU (Agency Use Cases)",
                 "FedRAMP Marketplace: MKT-IIP-DCP (Demonstrating Continuous Progress)"
               ],
               "force": "MUST",
@@ -5596,13 +5596,13 @@
               }
             },
             "display_order": [
-              "IEC-CSO-DPR",
               "IEC-CSO-EFR",
-              "IEC-CSO-FIR",
+              "IEC-CSO-EFI",
+              "IEC-CSO-DPR",
+              "IEC-CSO-AIR",
               "IEC-CSO-IIR",
               "IEC-CSO-OIR",
-              "IEC-CSO-AIR",
-              "IEC-CSO-EFI"
+              "IEC-CSO-FIR"
             ]
           },
           "FRP": {
@@ -6558,14 +6558,14 @@
               }
             },
             "display_order": [
-              "IVV-CSO-DUS",
               "IVV-CSO-FIA",
-              "IVV-CSO-ICP",
-              "IVV-CSO-SEE",
               "IVV-CSO-SEI",
+              "IVV-CSO-SEE",
+              "IVV-CSO-USR",
+              "IVV-CSO-DUS",
               "IVV-CSO-STE",
-              "IVV-CSO-RAA",
-              "IVV-CSO-USR"
+              "IVV-CSO-ICP",
+              "IVV-CSO-RAA"
             ]
           },
           "IAS": {
@@ -6584,13 +6584,13 @@
               }
             },
             "display_order": [
-              "IVV-IAS-OSA",
-              "IVV-IAS-SUM",
-              "IVV-IAS-VEF",
               "IVV-IAS-VIM",
-              "IVV-IAS-VIP",
+              "IVV-IAS-VEF",
               "IVV-IAS-EPX",
-              "IVV-IAS-SHA"
+              "IVV-IAS-SHA",
+              "IVV-IAS-SUM",
+              "IVV-IAS-OSA",
+              "IVV-IAS-VIP"
             ]
           }
         },
@@ -6648,10 +6648,10 @@
                 }
               },
               "display_order": [
-                "IVV-CSF-ACF",
-                "IVV-CSF-AIA",
                 "IVV-CSF-MCA",
-                "IVV-CSF-PCA"
+                "IVV-CSF-ACF",
+                "IVV-CSF-PCA",
+                "IVV-CSF-AIA"
               ]
             }
           }
@@ -7290,9 +7290,9 @@
               }
             },
             "display_order": [
-              "MAS-CSO-FLO",
               "MAS-CSO-IIR",
               "MAS-CSO-MDI",
+              "MAS-CSO-FLO",
               "MAS-CSO-TPR",
               "MAS-CSO-SUP"
             ]
@@ -7506,7 +7506,7 @@
               "stakeholder": "Advisors",
               "profiles": {}
             },
-            "display_order": ["MKT-CAS-LRQ", "MKT-CAS-RFR", "MKT-CAS-WEB"]
+            "display_order": ["MKT-CAS-WEB", "MKT-CAS-LRQ", "MKT-CAS-RFR"]
           },
           "CSO": {
             "name": "General Provider Responsibilities",
@@ -7523,7 +7523,7 @@
                 }
               }
             },
-            "display_order": ["MKT-CSO-PMI", "MKT-CSO-PML"]
+            "display_order": ["MKT-CSO-AGU", "MKT-CSO-PMI", "MKT-CSO-PML"]
           },
           "FRP": {
             "name": "FedRAMP Responsibilities",
@@ -7549,7 +7549,7 @@
               "stakeholder": "Assessors",
               "profiles": {}
             },
-            "display_order": ["MKT-IAS-LRQ", "MKT-IAS-OFR", "MKT-IAS-WEB"]
+            "display_order": ["MKT-IAS-OFR", "MKT-IAS-WEB", "MKT-IAS-LRQ"]
           },
           "IIP": {
             "name": "Provider Responsibilities for Initial Implementation Phase Listings",
@@ -7566,7 +7566,7 @@
                 }
               }
             },
-            "display_order": ["MKT-IIP-AGU", "MKT-IIP-DCP", "MKT-IIP-DLA"]
+            "display_order": ["MKT-IIP-DCP", "MKT-IIP-DLA"]
           }
         }
       },
@@ -7649,6 +7649,32 @@
             }
           },
           "CSO": {
+            "MKT-CSO-AGU": {
+              "name": "Agency Use Cases",
+              "statement": "Providers MUST demonstrate that a cloud service offering is intended for one of the following use cases:",
+              "following_information": [
+                "Direct Use: The product will be used directly by agency customers for integration into a federal information system that falls within the scope of 44 USC § 3506 and will receive an agency Authorization to Operate.",
+                "Indirect Use: The product will be included as a third-party information resource in other cloud service offerings that are directly used by agency customers."
+              ],
+              "notes": [
+                "FedRAMP will not list products or services that are outside the explicit statutory scope of FedRAMP; See MKT-FRP-SOF (Scope of FedRAMP).",
+                "Services used by private companies to meet other compliance requirements (such as CMMC) that do not also meet one of the above use cases are outside the scope of FedRAMP.",
+                "Providers address this rule in the Security Decision Record by supplying an explanation of how their cloud service offering fits into one of the specified use cases, or supplying evidence that it is being used or will be used in a direct or indirect use case."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "CAR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Moved from Provider Responsibilities for Initial Implementation Phase Listings (MKT-IIP-AGU) to clarify that this always applies for any cloud service provider in the FedRAMP Marketplace."
+                },
+                {
+                  "version": "2026.06.24.01",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
             "MKT-CSO-PMI": {
               "name": "Public Marketplace Information",
               "statement": "Providers MUST publicly share up-to-date information about the cloud service offering, in both human-readable and JSON formats, to ensure FedRAMP and GRC tools have to up-to-date information about the offering and that folks can find that information easily from the provider directly. The expected information includes at least the following information that is available and applicable:",
@@ -7890,27 +7916,6 @@
             }
           },
           "IIP": {
-            "MKT-IIP-AGU": {
-              "name": "Agency Use Cases",
-              "statement": "Providers MUST demonstrate that a cloud service offering is intended for one of the following use cases:",
-              "following_information": [
-                "Direct Use: The product will be used directly by agency customers for integration into a federal information system that falls within the scope of 44 USC § 3506 and will receive an agency Authorization to Operate.",
-                "Indirect Use: The product will be included as a third-party information resource in other cloud service offerings that are directly used by agency customers."
-              ],
-              "notes": [
-                "FedRAMP will not list products or services that are outside the explicit statutory scope of FedRAMP; See MKT-FRP-SOF (Scope of FedRAMP).",
-                "Services used by private companies to meet other compliance requirements (such as CMMC) that do not also meet one of the above use cases are outside the scope of FedRAMP."
-              ],
-              "force": "MUST",
-              "affects": ["Providers"],
-              "designation": "CAR",
-              "updated": [
-                {
-                  "version": "2026.06.24.01",
-                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
-                }
-              ]
-            },
             "MKT-IIP-DCP": {
               "name": "Demonstrating Continuous Progress",
               "statement": "Providers MUST demonstrate continuous progress towards a FedRAMP Certification, documented in their Trust Center or website and updated at least quarterly; progress is measured by the provider against documented goals and milestones.",
@@ -7966,9 +7971,9 @@
     },
     "REC": {
       "info": {
-        "name": "FedRAMP Recognition of Independent Assessment Services",
+        "name": "FedRAMP Recognition",
         "web_name": "fedramp-recognition",
-        "purpose": "The FedRAMP Recognition of independent assessment services rules explain the requirements for assessors to obtain and maintain FedRAMP Recognition in order to support the FedRAMP Certification process.",
+        "purpose": "The FedRAMP Recognition rules explain the requirements for assessment and cloud services to obtain and maintain FedRAMP Recognition for compliance with special FedRAMP requirements, such as independent assessment services that are formally recognized by FedRAMP as capable of performing a FedRAMP assessment.",
         "tag": "recognition",
         "effective": {
           "date": {
@@ -7988,7 +7993,7 @@
               "stakeholder": "FedRAMP",
               "profiles": {}
             },
-            "display_order": ["REC-FRP-FOC", "REC-FRP-DRD", "REC-FRP-RAO"]
+            "display_order": ["REC-FRP-RAO", "REC-FRP-FOC", "REC-FRP-DRD"]
           },
           "IAS": {
             "name": "General Assessor Responsibilities",
@@ -8000,17 +8005,17 @@
             "display_order": [
               "REC-IAS-ACC",
               "REC-IAS-ADA",
-              "REC-IAS-AFI",
+              "REC-IAS-PSC",
               "REC-IAS-ANR",
-              "REC-IAS-CAP",
+              "REC-IAS-RAS",
+              "REC-IAS-RAR",
+              "REC-IAS-PST",
+              "REC-IAS-RQU",
+              "REC-IAS-AFI",
               "REC-IAS-CFI",
               "REC-IAS-INV",
-              "REC-IAS-PSC",
-              "REC-IAS-PST",
-              "REC-IAS-RAR",
-              "REC-IAS-RAS",
-              "REC-IAS-RQU",
-              "REC-IAS-SEP"
+              "REC-IAS-SEP",
+              "REC-IAS-CAP"
             ]
           }
         }
@@ -8326,9 +8331,9 @@
               }
             },
             "display_order": [
-              "SCG-CSO-AUP",
               "SCG-CSO-RSC",
               "SCG-CSO-PUB",
+              "SCG-CSO-AUP",
               "SCG-CSO-SDF"
             ]
           },
@@ -8593,13 +8598,13 @@
             },
             "display_order": [
               "SCN-CSO-EVA",
-              "SCN-CSO-HIS",
-              "SCN-CSO-HRM",
+              "SCN-CSO-NOM",
               "SCN-CSO-INF",
-              "SCN-CSO-MAR",
+              "SCN-CSO-HRM",
               "SCN-CSO-ARI",
+              "SCN-CSO-HIS",
               "SCN-CSO-EMG",
-              "SCN-CSO-NOM"
+              "SCN-CSO-MAR"
             ]
           },
           "FRP": {
@@ -8652,12 +8657,12 @@
               }
             },
             "display_order": [
+              "SCN-TRF-TPR",
+              "SCN-TRF-NIP",
+              "SCN-TRF-NFP",
               "SCN-TRF-NAF",
               "SCN-TRF-NAV",
-              "SCN-TRF-NFP",
-              "SCN-TRF-NIP",
-              "SCN-TRF-UPD",
-              "SCN-TRF-TPR"
+              "SCN-TRF-UPD"
             ]
           }
         },
@@ -9241,7 +9246,7 @@
                   }
                 }
               },
-              "display_order": ["SDR-CSX-KMT", "SDR-CSX-KSI"]
+              "display_order": ["SDR-CSX-KSI", "SDR-CSX-KMT"]
             }
           }
         },
@@ -9514,14 +9519,14 @@
             },
             "display_order": [
               "VDR-CSO-DET",
-              "VDR-CSO-FAV",
               "VDR-CSO-RES",
+              "VDR-CSO-DFR",
               "VDR-CSO-ADT",
               "VDR-CSO-DAC",
-              "VDR-CSO-DFR",
-              "VDR-CSO-AKE",
+              "VDR-CSO-SIR",
               "VDR-CSO-MSP",
-              "VDR-CSO-SIR"
+              "VDR-CSO-AKE",
+              "VDR-CSO-FAV"
             ]
           },
           "TFR": {
@@ -9540,14 +9545,14 @@
               }
             },
             "display_order": [
-              "VDR-TFR-MVF",
-              "VDR-TFR-MVX",
               "VDR-TFR-NMV",
-              "VDR-TFR-KEV",
+              "VDR-TFR-MVF",
               "VDR-TFR-PCD",
               "VDR-TFR-PDD",
+              "VDR-TFR-MVX",
               "VDR-TFR-PSD",
               "VDR-TFR-PVR",
+              "VDR-TFR-KEV",
               "VDR-TFR-RMN"
             ]
           }
@@ -10311,13 +10316,13 @@
               }
             },
             "display_order": [
-              "VER-EVA-AIA",
-              "VER-EVA-EIR",
-              "VER-EVA-ELX",
-              "VER-EVA-EPA",
-              "VER-EVA-EFA",
+              "VER-EVA-GRV",
               "VER-EVA-EFP",
-              "VER-EVA-GRV"
+              "VER-EVA-EFA",
+              "VER-EVA-AIA",
+              "VER-EVA-ELX",
+              "VER-EVA-EIR",
+              "VER-EVA-EPA"
             ]
           },
           "FRP": {
@@ -10353,11 +10358,11 @@
               }
             },
             "display_order": [
-              "VER-RPT-AVI",
-              "VER-RPT-PER",
-              "VER-RPT-VDT",
               "VER-RPT-NID",
+              "VER-RPT-PER",
               "VER-RPT-HLO",
+              "VER-RPT-VDT",
+              "VER-RPT-AVI",
               "VER-RPT-RPD"
             ]
           },
@@ -10377,12 +10382,12 @@
               }
             },
             "display_order": [
-              "VER-TFR-MAV",
-              "VER-TFR-MHR",
               "VER-TFR-EVU",
-              "VER-TFR-IRI",
+              "VER-TFR-MHR",
               "VER-TFR-MRH",
-              "VER-TFR-NRI"
+              "VER-TFR-IRI",
+              "VER-TFR-NRI",
+              "VER-TFR-MAV"
             ]
           }
         }
