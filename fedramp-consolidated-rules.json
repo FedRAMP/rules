@@ -154,7 +154,7 @@
         },
         "FRD-BAR": {
           "term": "Basic Assurance Rule",
-          "definition": "A FedRAMP rule that requires a routine administrative action or practice for which provider acknowledgment and a brief explanation of how the rule is implemented provide sufficient assurance of compliance without requiring formal verification, validation, or independent assessment.",
+          "definition": "A FedRAMP rule that requires a routine administrative action or practice for which provider acknowledgment and a brief explanation of how the rule is implemented provides sufficient assurance of compliance without requiring formal verification, validation, or independent assessment.",
           "notes": [
             "For example, a rule that says to ensure a senior official is included in the event of something really bad happening is a basic assurance rule that might not require extensive procedures or documentation, it's just a thing that folks will make happen."
           ],
@@ -2439,6 +2439,7 @@
             },
             "CCM-QTR-MTG": {
               "name": "Quarterly Review Meeting",
+              "statement": "Providers MUST host a synchronous Quarterly Review every 3 months, open to all necessary parties, to review aspects of the most recent Ongoing Certification Reports that the provider determines are of the most relevance to agencies.",
               "varies_by_class": {
                 "b": {
                   "statement": "Providers SHOULD host a synchronous Quarterly Review every 3 months, open to all necessary parties, to review aspects of the most recent Ongoing Certification Reports that the provider determines are of the most relevance to agencies.",
@@ -2448,28 +2449,16 @@
                       "selected ordinal recurrence for the Ongoing Certification Report cycle if applicable OR explanation for why Ongoing Certification Reports are not being delivered."
                     ]
                   }
-                },
-                "c": {
-                  "statement": "Providers MUST host a synchronous Quarterly Review every 3 months, open to all necessary parties, to review aspects of the most recent Ongoing Certification Reports that the provider determines are of the most relevance to agencies.",
-                  "force": "MUST",
-                  "artifacts": {
-                    "all": [
-                      "selected ordinal recurrence for the Ongoing Certification Report cycle."
-                    ]
-                  }
-                },
-                "d": {
-                  "statement": "Providers MUST host a synchronous Quarterly Review every 3 months, open to all necessary parties, to review aspects of the most recent Ongoing Certification Reports that the provider determines are of the most relevance to agencies.",
-                  "force": "MUST",
-                  "artifacts": {
-                    "all": [
-                      "selected ordinal recurrence for the Ongoing Certification Report cycle."
-                    ]
-                  }
                 }
               },
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+              "artifacts": {
+                "all": [
+                  "selected ordinal recurrence for the Ongoing Certification Report cycle."
+                ]
+              },
               "timeframe_type": "months",
               "timeframe_num": 3,
               "controls": ["ca-7"],
@@ -2714,6 +2703,7 @@
           "CSO": {
             "CDS-CSO-AVR": {
               "name": "Availability Reporting",
+              "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers SHOULD maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service SHOULD be available even if the primary cloud service offering is unavailable.",
@@ -2723,37 +2713,14 @@
                   ],
                   "timeframe_type": "days",
                   "timeframe_num": 30
-                },
-                "b": {
-                  "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
-                  "force": "MUST",
-                  "notes": [
-                    "This service may be separate from the trust center."
-                  ],
-                  "timeframe_type": "days",
-                  "timeframe_num": 30
-                },
-                "c": {
-                  "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
-                  "force": "MUST",
-                  "notes": [
-                    "This service may be separate from the trust center."
-                  ],
-                  "timeframe_type": "days",
-                  "timeframe_num": 30
-                },
-                "d": {
-                  "statement": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable.",
-                  "force": "MUST",
-                  "notes": [
-                    "This service may be separate from the trust center."
-                  ],
-                  "timeframe_type": "days",
-                  "timeframe_num": 30
                 }
               },
+              "notes": ["This service may be separate from the trust center."],
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+              "timeframe_type": "days",
+              "timeframe_num": 30,
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2811,28 +2778,18 @@
             },
             "CDS-CSO-HAD": {
               "name": "Historical FedRAMP Certification Data",
+              "statement": "Providers MUST supply snapshots of FedRAMP Certification Data aligned to Ongoing Certification Reports to all necessary parties; these snapshots MUST be available for the duration of FedRAMP Certification.",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers MAY supply snapshots of FedRAMP Certification Data aligned to Ongoing Certification Reports to all necessary parties; these snapshots MAY be available for the duration of FedRAMP Certification.",
                   "force": "MAY"
-                },
-                "b": {
-                  "statement": "Providers MUST supply snapshots of FedRAMP Certification Data aligned to Ongoing Certification Reports to all necessary parties; these snapshots MUST be available for the duration of FedRAMP Certification.",
-                  "force": "MUST"
-                },
-                "c": {
-                  "statement": "Providers MUST supply snapshots of FedRAMP Certification Data aligned to Ongoing Certification Reports to all necessary parties; these snapshots MUST be available for the duration of FedRAMP Certification.",
-                  "force": "MUST"
-                },
-                "d": {
-                  "statement": "Providers MUST supply snapshots of FedRAMP Certification Data aligned to Ongoing Certification Reports to all necessary parties; these snapshots MUST be available for the duration of FedRAMP Certification.",
-                  "force": "MUST"
                 }
               },
               "notes": [
                 "This basically means just providing historical snapshots when available, but instead of every single change you can just show historical data from the last Ongoing Certification Report. It's useful for FedRAMP or customers to sometimes go back and look at what things looked like last year to compare to now and understand trends over time.",
                 "Historical snapshots do not need to be reconstructed for periods before the provider's first Ongoing Certification Report, but should be maintained for all subsequent Ongoing Certification Reports."
               ],
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
               "artifacts": {
@@ -2877,17 +2834,10 @@
             },
             "CDS-CSO-PSM": {
               "name": "Per-Service Certification Materials",
+              "statement": "Providers MAY supply per-service FedRAMP Certification materials.",
               "varies_by_class": {
                 "a": {
                   "applicable": false
-                },
-                "b": {
-                  "statement": "Providers MAY supply per-service FedRAMP Certification materials.",
-                  "force": "MAY"
-                },
-                "c": {
-                  "statement": "Providers MAY supply per-service FedRAMP Certification materials.",
-                  "force": "MAY"
                 },
                 "d": {
                   "statement": "Providers MUST supply per-service FedRAMP Certification materials.",
@@ -2898,6 +2848,7 @@
                 "Providers determine what they consider to be separate services, based on maximizing the customer experience for agencies who may only adopt some services and not others.",
                 "Providers are encouraged to provide a single comprehensive set of materials for all shared aspects of the service offering and only provide separate materials for unique aspects of each service to minimize the burden on providers and agencies."
               ],
+              "force": "MAY",
               "affects": ["Providers"],
               "designation": "DVR",
               "artifacts": {
@@ -2966,6 +2917,7 @@
             },
             "CDS-CSO-UTC": {
               "name": "Use Trust Centers",
+              "statement": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers MAY use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
@@ -2973,29 +2925,12 @@
                   "notes": [
                     "If a provider already uses a basic trust center service that isn't FedRAMP-compatible, it may continue to do so but should be aware of the limitations and plan to transition to a more advanced trust center that will support federal assurance requirements in the long run. Some sort of trust center is still necessary, please don't expect to just email security materials back and forth!"
                   ]
-                },
-                "b": {
-                  "statement": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
-                  "force": "MUST",
-                  "notes": [
-                    "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
-                  ]
-                },
-                "c": {
-                  "statement": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
-                  "force": "MUST",
-                  "notes": [
-                    "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
-                  ]
-                },
-                "d": {
-                  "statement": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties.",
-                  "force": "MUST",
-                  "notes": [
-                    "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
-                  ]
                 }
               },
+              "notes": [
+                "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+              ],
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
               "schema": {
@@ -3481,17 +3416,7 @@
             },
             "CPO-CSO-OSA": {
               "name": "Overall Summary of Assessment in Certification Package",
-              "varies_by_class": {
-                "b": {
-                  "statement": "Providers MUST also include the overall summary of their FedRAMP independent assessment, supplied by the assessor per IVV-IAS-OSA (Overall Summary of Assessment), in their Certification Package Overview."
-                },
-                "c": {
-                  "statement": "Providers MUST also include the overall summary of their FedRAMP independent assessment, supplied by the assessor per IVV-IAS-OSA (Overall Summary of Assessment), in their Certification Package Overview."
-                },
-                "d": {
-                  "statement": "Providers MUST also include the overall summary of their FedRAMP independent assessment, supplied by the assessor per IVV-IAS-OSA (Overall Summary of Assessment), in their Certification Package Overview."
-                }
-              },
+              "statement": "Providers MUST also include the overall summary of their FedRAMP independent assessment, supplied by the assessor per IVV-IAS-OSA (Overall Summary of Assessment), in their Certification Package Overview.",
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
@@ -3605,17 +3530,8 @@
           "CSF": {
             "CPO-CSF-CPM": {
               "name": "Certification Package Maintenance for Rev5",
+              "statement": "Providers MUST persistently maintain their FedRAMP Certification Package to ensure it is up to date and complete at least once every year.",
               "varies_by_class": {
-                "b": {
-                  "statement": "Providers MUST persistently maintain their FedRAMP Certification Package to ensure it is up to date and complete at least once every year.",
-                  "timeframe_type": "years",
-                  "timeframe_num": 1
-                },
-                "c": {
-                  "statement": "Providers MUST persistently maintain their FedRAMP Certification Package to ensure it is up to date and complete at least once every year.",
-                  "timeframe_type": "years",
-                  "timeframe_num": 1
-                },
                 "d": {
                   "statement": "Providers MUST persistently maintain their FedRAMP Certification Package to ensure it is up to date and complete at least once every six months.",
                   "timeframe_type": "months",
@@ -3629,6 +3545,8 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
+              "timeframe_type": "years",
+              "timeframe_num": 1,
               "updated": [
                 {
                   "version": "2026.07.14.01",
@@ -4023,23 +3941,13 @@
             },
             "FRC-APP-FIA": {
               "name": "Fresh Independent Assessment",
+              "statement": "Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.",
               "varies_by_class": {
                 "a": {
                   "applicable": false
-                },
-                "b": {
-                  "statement": "Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.",
-                  "force": "MUST"
-                },
-                "c": {
-                  "statement": "Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.",
-                  "force": "MUST"
-                },
-                "d": {
-                  "statement": "Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months.",
-                  "force": "MUST"
                 }
               },
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
               "timeframe_type": "months",
@@ -4417,26 +4325,16 @@
             },
             "FRC-CSX-VVR": {
               "name": "Automated Verification and Validation of FedRAMP Rules",
+              "statement": "Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.",
               "varies_by_class": {
                 "a": {
                   "applicable": false
-                },
-                "b": {
-                  "statement": "Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.",
-                  "force": "SHOULD"
-                },
-                "c": {
-                  "statement": "Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.",
-                  "force": "SHOULD"
-                },
-                "d": {
-                  "statement": "Providers SHOULD implement automated methods to persistently verify and validate the accuracy and completeness of the Security Decision Record for FedRAMP rules when applicable.",
-                  "force": "SHOULD"
                 }
               },
               "notes": [
                 "Different rules will be easy to automate for different providers, depending on the implementation, so FedRAMP generally leaves this implementation up to providers based on what makes the most sense for their own business and approach."
               ],
+              "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "CAR",
               "controls": ["si-6"],
@@ -5750,87 +5648,8 @@
             },
             "IEC-CSO-FIR": {
               "name": "Final Incident Reporting",
+              "statement": "Providers MUST responsibly notify all affected parties by providing a Final Incident Report once the incident has been resolved and recovery is complete, including final updates to all previously reported information.",
               "varies_by_class": {
-                "a": {
-                  "statement": "Providers MUST responsibly notify all affected parties by providing a Final Incident Report once the incident has been resolved and recovery is complete, including final updates to all previously reported information.",
-                  "pain_timeframes": {
-                    "1": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "2": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "3": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "4": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "5": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    }
-                  }
-                },
-                "b": {
-                  "statement": "Providers MUST responsibly notify all affected parties by providing a Final Incident Report once the incident has been resolved and recovery is complete, including final updates to all previously reported information.",
-                  "pain_timeframes": {
-                    "1": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "2": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "3": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "4": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    },
-                    "5": {
-                      "fir": {
-                        "timeframe_type": "bizdays",
-                        "timeframe_num": 3,
-                        "description": "Final Incident Report"
-                      }
-                    }
-                  }
-                },
                 "c": {
                   "statement": "Providers MUST responsibly notify all affected parties by providing a Final Incident Report once the incident has been resolved and recovery is complete, including final updates to all previously reported information.",
                   "pain_timeframes": {
@@ -5955,7 +5774,44 @@
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
                 }
-              ]
+              ],
+              "pain_timeframes": {
+                "1": {
+                  "fir": {
+                    "timeframe_type": "bizdays",
+                    "timeframe_num": 3,
+                    "description": "Final Incident Report"
+                  }
+                },
+                "2": {
+                  "fir": {
+                    "timeframe_type": "bizdays",
+                    "timeframe_num": 3,
+                    "description": "Final Incident Report"
+                  }
+                },
+                "3": {
+                  "fir": {
+                    "timeframe_type": "bizdays",
+                    "timeframe_num": 3,
+                    "description": "Final Incident Report"
+                  }
+                },
+                "4": {
+                  "fir": {
+                    "timeframe_type": "bizdays",
+                    "timeframe_num": 3,
+                    "description": "Final Incident Report"
+                  }
+                },
+                "5": {
+                  "fir": {
+                    "timeframe_type": "bizdays",
+                    "timeframe_num": 3,
+                    "description": "Final Incident Report"
+                  }
+                }
+              }
             },
             "IEC-CSO-IIR": {
               "name": "Initial Incident Reporting",
@@ -6619,17 +6475,7 @@
             },
             "IVV-CSO-FIA": {
               "name": "FedRAMP Independent Assessments",
-              "varies_by_class": {
-                "b": {
-                  "statement": "Providers MUST persistently complete an independent verification and validation assessment of all applicable FedRAMP rules with a FedRAMP Recognized independent assessment service OR FedRAMP at least once per year; this is a FedRAMP independent assessment."
-                },
-                "c": {
-                  "statement": "Providers MUST persistently complete an independent verification and validation assessment of all applicable FedRAMP rules with a FedRAMP Recognized independent assessment service OR FedRAMP at least once per year; this is a FedRAMP independent assessment."
-                },
-                "d": {
-                  "statement": "Providers MUST persistently complete an independent verification and validation assessment of all applicable FedRAMP rules with a FedRAMP Recognized independent assessment service OR FedRAMP at least once per year; this is a FedRAMP independent assessment."
-                }
-              },
+              "statement": "Providers MUST persistently complete an independent verification and validation assessment of all applicable FedRAMP rules with a FedRAMP Recognized independent assessment service OR FedRAMP at least once per year; this is a FedRAMP independent assessment.",
               "notes": [
                 "The first such completed assessment is typically called an \"initial assessment\" while following assessments are called \"annual assessments.\"",
                 "The specific requirements for independent verification and validation assessments are documented by the FedRAMP Certification Class and Type.",
@@ -6859,23 +6705,21 @@
           "CSX": {
             "IVV-CSX-AIA": {
               "name": "Annual Independent Assessments for 20x",
+              "statement": "Providers MUST include all Key Security Indicators in a FedRAMP independent assessment at least once per year.",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers MUST meet the expectations of their underlying alternative security framework as part of their persistent independent verification and validation assessment; a separate FedRAMP independent assessment is not necessary.",
                   "applicable": true
                 },
                 "b": {
-                  "statement": "Providers MUST include all Key Security Indicators in a FedRAMP independent assessment at least once per year.",
                   "timeframe_type": "years",
                   "timeframe_num": 1
                 },
                 "c": {
-                  "statement": "Providers MUST include all Key Security Indicators in a FedRAMP independent assessment at least once per year.",
                   "timeframe_type": "years",
                   "timeframe_num": 1
                 },
                 "d": {
-                  "statement": "Providers MUST include all Key Security Indicators in a FedRAMP independent assessment at least once per year.",
                   "timeframe_type": "years",
                   "timeframe_num": 1
                 }
@@ -7672,80 +7516,30 @@
                     "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
                     "Any additional information required by applicable FedRAMP Marketplace Listing rules"
                   ]
-                },
-                "b": {
-                  "following_information": [
-                    "FedRAMP ID (this will be assigned by FedRAMP)",
-                    "Service Model",
-                    "Deployment Model",
-                    "Business Category",
-                    "UEI Number (optional)",
-                    "Sales Contact Information",
-                    "Security Contact Information",
-                    "Product Website Link",
-                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
-                    "Overall Service Description",
-                    "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
-                    "Overview of documentation supplied by the provider for the cloud service offering",
-                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
-                    "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
-                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
-                    "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
-                    "Any additional information required by applicable FedRAMP Marketplace Listing rules",
-                    "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service",
-                    "Next scheduled independent assess start and planned end dates"
-                  ]
-                },
-                "c": {
-                  "following_information": [
-                    "FedRAMP ID (this will be assigned by FedRAMP)",
-                    "Service Model",
-                    "Deployment Model",
-                    "Business Category",
-                    "UEI Number (optional)",
-                    "Sales Contact Information",
-                    "Security Contact Information",
-                    "Product Website Link",
-                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
-                    "Overall Service Description",
-                    "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
-                    "Overview of documentation supplied by the provider for the cloud service offering",
-                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
-                    "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
-                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
-                    "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
-                    "Any additional information required by applicable FedRAMP Marketplace Listing rules",
-                    "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service",
-                    "Next scheduled independent assess start and planned end dates"
-                  ]
-                },
-                "d": {
-                  "following_information": [
-                    "FedRAMP ID (this will be assigned by FedRAMP)",
-                    "Service Model",
-                    "Deployment Model",
-                    "Business Category",
-                    "UEI Number (optional)",
-                    "Sales Contact Information",
-                    "Security Contact Information",
-                    "Product Website Link",
-                    "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
-                    "Overall Service Description",
-                    "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
-                    "Overview of documentation supplied by the provider for the cloud service offering",
-                    "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
-                    "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
-                    "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
-                    "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
-                    "Any additional information required by applicable FedRAMP Marketplace Listing rules",
-                    "Link to Secure Configuration Guidance",
-                    "Current FedRAMP Recognized independent assessment service",
-                    "Next scheduled independent assess start and planned end dates"
-                  ]
                 }
               },
+              "following_information": [
+                "FedRAMP ID (this will be assigned by FedRAMP)",
+                "Service Model",
+                "Deployment Model",
+                "Business Category",
+                "UEI Number (optional)",
+                "Sales Contact Information",
+                "Security Contact Information",
+                "Product Website Link",
+                "Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)",
+                "Overall Service Description",
+                "A detailed list of specific services that are included in the cloud service offering using clear feature or service names that align with standard public marketing materials that are complete enough for a potential customer to understand which services are included in the FedRAMP Minimum Assessment Scope without accessing underlying FedRAMP Certification Data.",
+                "Overview of documentation supplied by the provider for the cloud service offering",
+                "Link to Trust Center landing page that includes instructions on accessing information in the trust center",
+                "Target date for the release of the next Ongoing Certification Report required by CCM-OCR-AVL (Ongoing Certification Report Availability)",
+                "Target date for the next Quarterly Review Meeting required by CCM-QTR-MTG (Quarterly Review Meeting)",
+                "Baseline (i.e. CR26) and version of the FedRAMP Rules and Schemas (i.e. v34) used",
+                "Any additional information required by applicable FedRAMP Marketplace Listing rules",
+                "Link to Secure Configuration Guidance",
+                "Current FedRAMP Recognized independent assessment service",
+                "Next scheduled independent assess start and planned end dates"
+              ],
               "notes": [
                 "Generally, this information should be available on a public webpage or publicly shared in a FedRAMP-compatible trust center.",
                 "The JSON data for this rule will be consumed by FedRAMP and agency GRC tools using automation with web-based tools. Do not expect FedRAMP or your customers to download this data directly, it should be accessible for common web frameworks. FedRAMP strongly recommends that application engineering experts be involved in making public JSON data and the related information available in a way that can work with web-based applications."
@@ -9203,7 +8997,12 @@
                 }
               }
             },
-            "display_order": ["SDR-CSO-FRR", "SDR-CSO-MTD"]
+            "display_order": [
+              "SDR-CSO-CAR",
+              "SDR-CSO-DVR",
+              "SDR-CSO-BAR",
+              "SDR-CSO-MTD"
+            ]
           }
         },
         "20x": {
@@ -9267,9 +9066,33 @@
       "data": {
         "all": {
           "CSO": {
-            "SDR-CSO-FRR": {
-              "name": "FedRAMP Rules Record",
-              "statement": "Providers MUST supply a Security Decision Record, in both human-readable and JSON formats, that includes at least all of the following information for each applicable FedRAMP rule:",
+            "SDR-CSO-BAR": {
+              "name": "Recording Basic Assurance Rules",
+              "statement": "Providers MUST also include in their Security Decision Record at least all of the following information for each applicable FedRAMP Basic Assurance Rule:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both."
+                  ]
+                }
+              },
+              "following_information": [
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "This rule is new in v34 to create separate requirements for Basic Assurance Rules.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/94"
+                }
+              ]
+            },
+            "SDR-CSO-CAR": {
+              "name": "Recording Complex Assurance Rules",
+              "statement": "Providers MUST supply a Security Decision Record, in both human-readable and JSON formats, that includes at least all of the following information for each applicable FedRAMP Complex Assurance Rule:",
               "varies_by_class": {
                 "a": {
                   "following_information": [
@@ -9281,41 +9104,17 @@
                     "In general, providers should include a sufficiently detailed summary that reviewers will not need to dig into the related security framework materials to understand the related decisions - just saying \"see SOC 2 report\" is not particularly helpful.",
                     "Some rules are really straightforward though, and it's perfectly reasonable to provide a single sentence explaining a simple implementation or decision for a very simple rule."
                   ]
-                },
-                "b": {
-                  "following_information": [
-                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
-                    "Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.",
-                    "Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.",
-                    "Independent verification.",
-                    "Independent validation.",
-                    "Any responses or clarifications to the comments in the independent verification or validation.",
-                    "Rule-specific artifacts (if applicable)."
-                  ]
-                },
-                "c": {
-                  "following_information": [
-                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
-                    "Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.",
-                    "Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.",
-                    "Independent verification.",
-                    "Independent validation.",
-                    "Any responses or clarifications to the comments in the independent verification or validation.",
-                    "Rule-specific artifacts (if applicable)."
-                  ]
-                },
-                "d": {
-                  "following_information": [
-                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
-                    "Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.",
-                    "Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.",
-                    "Independent verification.",
-                    "Independent validation.",
-                    "Any responses or clarifications to the comments in the independent verification or validation.",
-                    "Rule-specific artifacts (if applicable)."
-                  ]
                 }
               },
+              "following_information": [
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
+                "Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.",
+                "Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.",
+                "Independent verification.",
+                "Independent validation.",
+                "Any responses or clarifications to the comments in the independent verification or validation.",
+                "Rule-specific artifacts (if applicable)."
+              ],
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
@@ -9325,6 +9124,11 @@
               },
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "This rule was renamed from SDR-CSO-FRR (FedRAMP Rules) and updated to apply only to Complex Assurance Rules - no other changes were made to the requirements themselves.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/94"
+                },
+                {
                   "version": "33",
                   "comment": "No material change, clarified that an explanation of the rule being implemented (instead of being followed) is necessary to align with standard wording and added a Class A variant.",
                   "issue": "https://github.com/FedRAMP/rules/issues/60"
@@ -9332,6 +9136,21 @@
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "SDR-CSO-DVR": {
+              "name": "Recording Directly Verifiable Rules",
+              "statement": "Providers MUST also include in their Security Decision Record at least all of the following information for each applicable FedRAMP Directly Verifiable Rule:",
+              "following_information": ["Version (of the SDR)"],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "This rule is new in v34 to create separate requirements for Directly Verifiable Rules.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/94"
                 }
               ]
             },
@@ -9365,7 +9184,7 @@
         "20x": {
           "CSX": {
             "SDR-CSX-KMT": {
-              "name": "Key Security Indicator Metrics",
+              "name": "Recording Key Security Indicator Metrics",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers MAY also include historical metrics in their Security Decision Record.",
@@ -9404,6 +9223,10 @@
               },
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Renamed for clarity and added context indicating this information should be included in the Security Decision Record."
+                },
+                {
                   "version": "2026.10.08.01",
                   "comment": "Changed MUST to SHOULD for Class B, added note, clarified persistent validation status should be included."
                 },
@@ -9414,8 +9237,8 @@
               ]
             },
             "SDR-CSX-KSI": {
-              "name": "Key Security Indicators",
-              "statement": "Providers MUST also include short and simple high-level summaries of at least the following for each applicable Key Security Indicator:",
+              "name": "Recording Key Security Indicators",
+              "statement": "Providers MUST also include short and simple high-level summaries in their Security Decision Record of at least the following for each applicable Key Security Indicator:",
               "following_information": [
                 "Explanation of measures (and their objectives) that demonstrate the Key Security Indicator, or an explanation of the reason and resulting risk to customers for not having measures available for that Key Security Indicator.",
                 "Explanation of the cycle for any measures that are implemented persistently (if applicable).",
@@ -9432,6 +9255,10 @@
               },
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Renamed for clarity and added context indicating this information should be included in the Security Decision Record."
+                },
+                {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
                 }
@@ -9442,8 +9269,8 @@
         "rev5": {
           "CSF": {
             "SDR-CSF-CTF": {
-              "name": "Rev5 Controls",
-              "statement": "Providers MUST also include short and simple high-level summaries of at least the following for each applicable Rev5 Control:",
+              "name": "Recording Rev5 Controls",
+              "statement": "Providers MUST also include short and simple high-level summaries in their Security Decision Record of at least the following for each applicable Rev5 Control:",
               "following_information": [
                 "Any organization-defined parameter values.",
                 "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
@@ -9459,6 +9286,10 @@
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Renamed for clarity and added context indicating this information should be included in the Security Decision Record."
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -9770,23 +9601,13 @@
             },
             "VDR-TFR-NMV": {
               "name": "Non-Machine Verification and Validation",
+              "statement": "Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.",
               "varies_by_class": {
                 "a": {
                   "applicable": false
-                },
-                "b": {
-                  "statement": "Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.",
-                  "force": "MUST"
-                },
-                "c": {
-                  "statement": "Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.",
-                  "force": "MUST"
-                },
-                "d": {
-                  "statement": "Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months.",
-                  "force": "MUST"
                 }
               },
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
               "timeframe_type": "months",
@@ -9805,15 +9626,8 @@
             },
             "VDR-TFR-PCD": {
               "name": "Persistently Complete Detection",
+              "statement": "Providers SHOULD persistently perform vulnerability detection on all information resources that are NOT likely to drift, at least once every 6 months.",
               "varies_by_class": {
-                "a": {
-                  "statement": "Providers SHOULD persistently perform vulnerability detection on all information resources that are NOT likely to drift, at least once every 6 months.",
-                  "timeframe_num": 6
-                },
-                "b": {
-                  "statement": "Providers SHOULD persistently perform vulnerability detection on all information resources that are NOT likely to drift, at least once every 6 months.",
-                  "timeframe_num": 6
-                },
                 "c": {
                   "statement": "Providers SHOULD persistently perform vulnerability detection on all information resources that are NOT likely to drift, at least once every month.",
                   "timeframe_num": 1
@@ -9827,6 +9641,7 @@
               "affects": ["Providers"],
               "designation": "CAR",
               "timeframe_type": "months",
+              "timeframe_num": 6,
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10171,6 +9986,7 @@
           "TFR": {
             "VDR-TFR-MVX": {
               "name": "Persistent Machine Verification and Validation for 20x",
+              "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every 3 days.",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers SHOULD verify and validate the status of machine-based information resources at least once every month.",
@@ -10183,22 +9999,13 @@
                   "force": "MUST",
                   "timeframe_type": "days",
                   "timeframe_num": 7
-                },
-                "c": {
-                  "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every 3 days.",
-                  "force": "MUST",
-                  "timeframe_type": "days",
-                  "timeframe_num": 3
-                },
-                "d": {
-                  "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every 3 days.",
-                  "force": "MUST",
-                  "timeframe_type": "days",
-                  "timeframe_num": 3
                 }
               },
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
+              "timeframe_type": "days",
+              "timeframe_num": 3,
               "updated": [
                 {
                   "version": "33",
@@ -10217,28 +10024,20 @@
           "TFR": {
             "VDR-TFR-MVF": {
               "name": "Persistent Machine Verification and Validation for Rev5",
+              "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every month.",
               "varies_by_class": {
                 "b": {
                   "statement": "Providers SHOULD verify and validate the status of machine-based information resources at least once every month.",
                   "force": "SHOULD",
                   "timeframe_type": "months",
                   "timeframe_num": 1
-                },
-                "c": {
-                  "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every month.",
-                  "force": "MUST",
-                  "timeframe_type": "months",
-                  "timeframe_num": 1
-                },
-                "d": {
-                  "statement": "Providers MUST verify and validate the status of machine-based information resources at least once every month.",
-                  "force": "MUST",
-                  "timeframe_type": "months",
-                  "timeframe_num": 1
                 }
               },
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "CAR",
+              "timeframe_type": "months",
+              "timeframe_num": 1,
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10746,20 +10545,14 @@
             },
             "VER-TFR-IRI": {
               "name": "Internet-Reachable Incidents",
+              "statement": "Providers SHOULD treat internet-reachable likely exploitable vulnerabilities where Potential Agency Impact N-rating > 3 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N3 or below.",
               "varies_by_class": {
                 "b": {
                   "statement": "Providers MAY treat internet-reachable likely exploitable vulnerabilities where Potential Agency Impact N-rating > 3 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N3 or below.",
                   "force": "MAY"
-                },
-                "c": {
-                  "statement": "Providers SHOULD treat internet-reachable likely exploitable vulnerabilities where Potential Agency Impact N-rating > 3 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N3 or below.",
-                  "force": "SHOULD"
-                },
-                "d": {
-                  "statement": "Providers SHOULD treat internet-reachable likely exploitable vulnerabilities where Potential Agency Impact N-rating > 3 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N3 or below.",
-                  "force": "SHOULD"
                 }
               },
+              "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
@@ -10844,20 +10637,14 @@
             },
             "VER-TFR-NRI": {
               "name": "Non-Internet-Reachable Incidents",
+              "statement": "Providers MAY treat likely exploitable vulnerabilities that are NOT internet-reachable where Potential Agency Impact N-rating = 5 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N4 or below.",
               "varies_by_class": {
-                "b": {
-                  "statement": "Providers MAY treat likely exploitable vulnerabilities that are NOT internet-reachable where Potential Agency Impact N-rating = 5 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N4 or below.",
-                  "force": "MAY"
-                },
-                "c": {
-                  "statement": "Providers MAY treat likely exploitable vulnerabilities that are NOT internet-reachable where Potential Agency Impact N-rating = 5 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N4 or below.",
-                  "force": "MAY"
-                },
                 "d": {
                   "statement": "Providers SHOULD treat likely exploitable vulnerabilities that are NOT internet-reachable where Potential Agency Impact N-rating = 5 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N4 or below.",
                   "force": "SHOULD"
                 }
               },
+              "force": "MAY",
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
