@@ -7625,7 +7625,7 @@
               ]
             },
             "MKT-CSO-CSI": {
-              "name": "Consolidated Rules Implementation",
+              "name": "Consolidated Rules Implementation Status",
               "statement": "Providers MUST also include the following information about their implementation of the FedRAMP Consolidated Rules with the information supplied for MKT-CSO-PMI (Public Marketplace Information), for each applicable ruleset:",
               "following_information": [
                 "The number of MUST and MUST NOT rules that have been fully implemented",
