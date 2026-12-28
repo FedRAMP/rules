@@ -546,6 +546,7 @@
         "definition": { "type": "string" },
         "notes": { "$ref": "#/$defs/notes" },
         "tag": { "type": "string" },
+        "acronym": { "type": "string" },
         "alts": { "type": "array", "items": { "type": "string" } },
         "common": { "type": "boolean" },
         "reference": { "type": "string" },
@@ -1039,8 +1040,8 @@
     },
     "frr_designation": {
       "type": "string",
-      "description": "FedRAMP rule designation as defined in FRD-BAR and FRD-DVR.",
-      "enum": ["BAR", "DVR"]
+      "description": "FedRAMP rule designation as defined in FRD-BAR, FRD-CAR, and FRD-DVR.",
+      "enum": ["BAR", "DVR", "CAR"]
     },
     "applicability_key": {
       "type": "string",

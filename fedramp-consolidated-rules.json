@@ -153,17 +153,40 @@
           ]
         },
         "FRD-BAR": {
-          "term": "Basic Administrative Rule (BAR)",
+          "term": "Basic Assurance Rule",
           "definition": "A FedRAMP rule that requires a routine administrative action or practice for which provider acknowledgment and a brief explanation of how the rule is implemented provide sufficient assurance of compliance without requiring formal verification, validation, or independent assessment.",
           "notes": [
-            "For example, a rule that says to ensure a senior official is included in the event of something really bad happening is a basic administrative rule that might not require extensive procedures or documentation, it's just a thing that folks will make happen."
+            "For example, a rule that says to ensure a senior official is included in the event of something really bad happening is a basic assurance rule that might not require extensive procedures or documentation, it's just a thing that folks will make happen."
           ],
           "tag": "Rule Designation",
+          "acronym": "BAR",
           "alts": [
-            "basic administrative rules",
-            "basic administrative rule",
+            "basic assurance rules",
+            "basic assurance rule",
             "BAR",
             "BARs"
+          ],
+          "updated": [
+            {
+              "version": "34",
+              "comment": "Creation of the FedRAMP Rule Designation system."
+            }
+          ]
+        },
+        "FRD-CAR": {
+          "term": "Complex Assurance Rule",
+          "definition": "A FedRAMP rule that requires the implementation of a practice whose complexity or significance warrants formal verification, validation, and independent assessment to provide sufficient assurance of compliance.",
+          "notes": [
+            "For example, a rule that requires a cloud service provider to continuously identify and remediate vulnerabilities involves multiple processes, technologies, and operational dependencies that must be independently assessed to determine whether the practice is appropriately implemented and operating effectively.",
+            "Providers, assessors, and agencies are expected to spend most of their time reviewing and considering the implementations of complex assurance rules."
+          ],
+          "tag": "Rule Designation",
+          "acronym": "CAR",
+          "alts": [
+            "complex assurance rules",
+            "complex assurance rule",
+            "CAR",
+            "CARs"
           ],
           "updated": [
             {
@@ -258,6 +281,7 @@
           "notes": [
             "The FedRAMP Minimum Assessment Scope defines the full scope of the cloud service offering from the perspective of a FedRAMP Certification."
           ],
+          "acronym": "CSO",
           "alts": ["cloud service offering", "cloud service offerings"],
           "updated": [
             {
@@ -331,12 +355,13 @@
           ]
         },
         "FRD-DVR": {
-          "term": "Directly Verifiable Rule (DVR)",
+          "term": "Directly Verifiable Rule",
           "definition": "A rule for which FedRAMP can directly determine compliance through direct routine program activities, communications, or observation of outcomes without requiring an independent assessment of the provider's implementation.",
           "notes": [
             "For example, a rule that requires a cloud service provider to acknowledge a message from FedRAMP will be directly verifiable by FedRAMP through observation of the acknowledgement."
           ],
           "tag": "Rule Designation",
+          "acronym": "DVR",
           "alts": [
             "directly verifiable rules",
             "directly verifiable rule",
@@ -417,9 +442,10 @@
           ]
         },
         "FRD-FIR": {
-          "term": "Final Incident Report (FIR)",
+          "term": "Final Incident Report",
           "definition": "A final report after recovery from an incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following FedRAMP Incident Evaluation and Communication rules.",
           "tag": "Incident",
+          "acronym": "FIR",
           "alts": [
             "final incident report",
             "final incident reports",
@@ -512,6 +538,7 @@
         "FRD-FSI": {
           "term": "FedRAMP Security Inbox",
           "definition": "An email address that follows the FedRAMP Security Inbox rules.",
+          "acronym": "FSI",
           "alts": ["security inbox", "security inboxes", "FSI"],
           "updated": [
             {
@@ -544,9 +571,10 @@
           ]
         },
         "FRD-IIR": {
-          "term": "Initial Incident Report (IIR)",
+          "term": "Initial Incident Report",
           "definition": "An initial report about an incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following FedRAMP Incident Evaluation and Communication rules.",
           "tag": "Incident",
+          "acronym": "IIR",
           "alts": [
             "initial incident report",
             "initial incident reports",
@@ -608,7 +636,7 @@
           ]
         },
         "FRD-IRV": {
-          "term": "Internet-Reachable Vulnerability (IRV)",
+          "term": "Internet-Reachable Vulnerability",
           "definition": "A vulnerability in a machine-based information resource that might be exploited or otherwise triggered by a payload originating from a source on the public internet.",
           "notes": [
             "This includes machine-based information resources that have no direct route to/from the internet but receive payloads or otherwise take action triggered by internet activity.",
@@ -616,6 +644,7 @@
             "The opposite of this is a Not Internet-reachable Vulnerability (NIRV)."
           ],
           "tag": "Vulnerability",
+          "acronym": "IRV",
           "alts": [
             "internet-reachable vulnerability",
             "internet-reachable vulnerabilities",
@@ -632,9 +661,10 @@
           ]
         },
         "FRD-KEV": {
-          "term": "Known Exploited Vulnerability (KEV)",
+          "term": "Known Exploited Vulnerability",
           "definition": "Has the meaning given in CISA Binding Operational Directive 26-04, which is any vulnerability identified in CISA's Known Exploited Vulnerabilities catalog.",
           "tag": "Vulnerability",
+          "acronym": "KEV",
           "alts": [
             "known exploited vulnerability",
             "known exploited vulnerabilities",
@@ -651,13 +681,14 @@
           ]
         },
         "FRD-LEV": {
-          "term": "Likely Exploitable Vulnerability (LEV)",
+          "term": "Likely Exploitable Vulnerability",
           "definition": "A vulnerability that is not fully mitigated AND is reachable by a likely threat actor; AND a likely threat actor with knowledge of the vulnerability would likely gain unauthorized access, cause harm, disrupt operations, or otherwise have an undesired adverse impact within the cloud service offering by exploiting the vulnerability.",
           "notes": [
             "At the absolute minimum, any vulnerability that an automated unauthenticated system can exploit over the internet is a likely exploitable vulnerability.",
             "The opposite of this is a Not Likely Exploitable Vulnerability (NLEV)."
           ],
           "tag": "Vulnerability",
+          "acronym": "LEV",
           "alts": [
             "likely exploitable vulnerability",
             "likely exploitable vulnerabilities",
@@ -690,6 +721,7 @@
           "notes": [
             "The Minimum Assessment Scope ruleset explains how to determine the Minimum Assessment Scope for a cloud service offering."
           ],
+          "acronym": "MAS",
           "alts": ["minimum assessment scope", "MAS"],
           "updated": [
             {
@@ -811,8 +843,9 @@
           ]
         },
         "FRD-OCR": {
-          "term": "Ongoing Certification Report (OCR)",
+          "term": "Ongoing Certification Report",
           "definition": "A regular report that is supplied by FedRAMP Certified cloud service providers to agency customers, following FedRAMP Collaborative Continuous Monitoring rules.",
+          "acronym": "OCR",
           "alts": ["ongoing certification report", "OCR", "OCRs"],
           "updated": [
             {
@@ -834,9 +867,10 @@
           ]
         },
         "FRD-OIR": {
-          "term": "Ongoing Incident Report (OIR)",
+          "term": "Ongoing Incident Report",
           "definition": "A recurring report about an ongoing incident that is supplied by FedRAMP Certified cloud service providers to FedRAMP and agency customers, following the FedRAMP Incident Evaluation and Communication rules.",
           "tag": "Incident",
+          "acronym": "OIR",
           "alts": [
             "ongoing incident report",
             "ongoing incident reports",
@@ -887,6 +921,7 @@
           "notes": [
             "Potential Agency Impact N-rating (PAIN) levels are defined in VER-EVA-EPA (Estimate Potential Agency Impact)"
           ],
+          "acronym": "PAI",
           "alts": [
             "potential agency impact",
             "potential agency impacts",
@@ -963,6 +998,7 @@
             "FedRAMP Consolidated Rules frequently refer to providers without using the full term \"cloud service provider\" or acronym \"CSP\"."
           ],
           "tag": "Stakeholder",
+          "acronym": "CSP",
           "alts": [
             "provider",
             "providers",
@@ -1065,8 +1101,9 @@
           ]
         },
         "FRD-SDR": {
-          "term": "Security Decision Record (SDR)",
+          "term": "Security Decision Record",
           "definition": "A persistently maintained, verified, and validated record of the security decisions made by a provider over the lifecycle of a cloud service offering. The Security Decision Record replaces the traditional System Security Plan and documents how applicable FedRAMP Practices are addressed, including implementation rationale, resulting customer risk, assessment findings, and supporting artifacts.",
+          "acronym": "SDR",
           "alts": [
             "security decision record",
             "security decision records",
@@ -1363,6 +1400,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1377,6 +1415,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1393,6 +1432,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "33",
@@ -1412,6 +1452,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1430,6 +1471,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": ["Email address to receive messages from FedRAMP"]
               },
@@ -1451,6 +1493,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "artifacts": {
                 "all": [
                   "Process, manual or automated, to notify FedRAMP of changes in the FedRAMP Security Inbox"
@@ -1497,6 +1540,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -1510,6 +1554,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "33",
@@ -2236,6 +2281,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": ["How the summary will be delivered"]
               },
@@ -2275,6 +2321,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": [
                   "Most recent Ongoing Certification Report. If the report is not available, the provider MUST provide a sample report that includes all required information.",
@@ -2316,6 +2363,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": ["How to access the feedback mechanism."]
               },
@@ -2337,6 +2385,7 @@
               "force": "MUST NOT",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2355,6 +2404,7 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2371,6 +2421,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "timeframe_type": "months",
               "timeframe_num": 3,
               "updated": [
@@ -2388,6 +2439,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "controls": ["ca-7"],
               "updated": [
                 {
@@ -2433,6 +2485,7 @@
               },
               "affects": ["Providers"],
               "designation": "DVR",
+
               "timeframe_type": "months",
               "timeframe_num": 3,
               "controls": ["ca-7"],
@@ -2453,6 +2506,7 @@
               "force": "MUST NOT",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2466,6 +2520,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": ["URL to the registration page or calendar file."]
               },
@@ -2485,6 +2540,7 @@
               "force": "SHOULD NOT",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2498,6 +2554,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2511,6 +2568,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "timeframe_type": "bizdays",
               "timeframe_num_min": 3,
               "timeframe_num_max": 10,
@@ -2527,6 +2585,7 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2540,6 +2599,7 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2717,6 +2777,7 @@
               },
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2729,7 +2790,8 @@
               "statement": "Providers MUST use automation to ensure information remains consistent between human-readable and machine-readable formats when FedRAMP Certification Data is provided in both formats.",
               "force": "MUST",
               "affects": ["Providers"],
-              "designation": "DVR",
+              "designation": "BAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2747,6 +2809,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -2763,6 +2826,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "timeframe_type": "weeks",
               "timeframe_num": 2,
               "updated": [
@@ -2797,6 +2861,8 @@
                 "Historical snapshots do not need to be reconstructed for periods before the provider's first Ongoing Certification Report, but should be maintained for all subsequent Ongoing Certification Reports."
               ],
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "artifacts": {
                 "all": ["Explanation of how to access this information."]
               },
@@ -2827,6 +2893,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": ["Explanation of how to access this information."]
               },
@@ -2862,6 +2929,7 @@
               ],
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": [
                   "Explanation of the supplied materials, including how to access and use them."
@@ -2883,6 +2951,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "examples": [
                 {
                   "id": "Tips on sensitive information in FedRAMP Certification Data",
@@ -2914,6 +2983,7 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "artifacts": {
                 "all": [
                   "Explanation of if and how this information is shared with other parties."
@@ -2960,6 +3030,7 @@
               },
               "affects": ["Providers"],
               "designation": "DVR",
+
               "schema": {
                 "name": "FedRAMP Certification Package Overview (FRC-CSO-PKG)",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
@@ -2983,6 +3054,8 @@
               "statement": "Trust centers MUST maintain an inventory and history of federal agency users or systems with access to FedRAMP Certification Data and MUST make this information available to FedRAMP upon request.",
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "artifacts": {
                 "all": [
                   "Explanation of how FedRAMP can obtain this information."
@@ -3000,6 +3073,8 @@
               "statement": "Trust centers MUST log access to FedRAMP Certification Data and store summaries of access for at least 6 months; such information, as it pertains to specific parties, SHOULD be made available upon request by those parties.",
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "artifacts": {
                 "all": [
                   "Explanation of how the appropriate parties can obtain this log information."
@@ -3020,6 +3095,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3038,6 +3114,8 @@
               ],
               "force": "SHOULD NOT",
               "affects": ["Providers"],
+              "designation": "BAR",
+
               "updated": [
                 {
                   "version": "33",
@@ -3057,6 +3135,7 @@
               "force": "MUST NOT",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "33",
@@ -3071,6 +3150,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": ["URL to the documentation for programmatic access."]
               },
@@ -3087,6 +3167,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "artifacts": {
                 "all": [
                   "URL or explanation how to access documentation of these features and capabilities."
@@ -3108,6 +3189,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3123,6 +3205,7 @@
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "artifacts": {
                 "all": [
                   "URL or explanation of how to request these materials.",
@@ -3150,6 +3233,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "notification": [
                 {
                   "party": "FedRAMP",
@@ -3234,6 +3318,8 @@
               "statement": "Providers SHOULD configure agency tenants by default to use cryptographic services that use cryptographic modules or update streams of cryptographic modules with active validations under the NIST Cryptographic Module Validation Program when such modules are available.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "artifacts": {
                 "all": [
                   "List of cryptographic modules used by default including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules."
@@ -3251,6 +3337,8 @@
               "statement": "Providers MUST document the cryptographic modules used in each service (or groups of services that use the same modules) where cryptographic services are used to protect federal customer data, including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules.",
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "artifacts": {
                 "all": [
                   "List of cryptographic modules including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules."
@@ -3293,6 +3381,8 @@
                 "Cryptographic modules include specific algorithms by definition; if an update stream of a cryptographic module adds new algorithms that were not previously validated then those algorithms can not be considered within the scope of update stream usage under these rules as they are new algorithms within the module that have never been validated."
               ],
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "artifacts": {
                 "all": [
                   "List of cryptographic modules including whether these modules are validated under the NIST Cryptographic Module Validation Program or are update streams of such modules."
@@ -3423,6 +3513,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "34",
@@ -3451,6 +3542,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "controls": ["ca-2", "ca-2.1", "ca-2.2", "ca-7.1"],
               "updated": [
                 {
@@ -3494,6 +3586,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "schema": {
                 "name": "FedRAMP Certification Package Overview Schema",
                 "url": "https://fedramp.gov/schemas/fedramp-certification-package-overview-schema-2026-06-24.json"
@@ -3547,6 +3640,8 @@
                 "This rule does not require or expect persistent human review of all materials in this cadence."
               ],
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -3583,6 +3678,8 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
+
               "updated": [
                 {
                   "version": "2026.07.14.01",
@@ -3688,6 +3785,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "34",
@@ -3701,6 +3799,7 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "34",
@@ -3716,6 +3815,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
+
               "updated": [
                 {
                   "version": "34",
@@ -3731,6 +3831,7 @@
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "34",
@@ -3747,6 +3848,7 @@
               "force": "MAY",
               "affects": ["Providers"],
               "designation": "DVR",
+
               "updated": [
                 {
                   "version": "34",
@@ -4328,6 +4430,7 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -4355,6 +4458,7 @@
                 }
               },
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["cm-2.2", "si-6"],
               "updated": [
                 {
@@ -4390,6 +4494,7 @@
                 "Different rules will be easy to automate for different providers, depending on the implementation, so FedRAMP generally leaves this implementation up to providers based on what makes the most sense for their own business and approach."
               ],
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["si-6"],
               "updated": [
                 {
@@ -5619,6 +5724,7 @@
               "danger": "Modern cloud services should not be reporting incidents by hand-crafting emails!",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -5654,6 +5760,7 @@
               ],
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "An incident log showing an example of one or more incidents being evaluated including the reason for the determination. The log can be from real incidents, simulated incidents, or a combination of sources."
@@ -5675,6 +5782,7 @@
               "statement": "Providers MUST promptly evaluate incidents to determine if they affect confidentiality or integrity of federal customer data or are likely to affect confidentiality or integrity of federal customer data; such incidents are FedRAMP Reportable Incidents and MUST be reported following the FedRAMP Incident Evaluation and Communication rules.",
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "An incident log showing an example of one or more incidents being evaluated including the reason for the determination. The log can be from real incidents, simulated incidents, or a combination of sources."
@@ -5697,7 +5805,7 @@
               ]
             },
             "IEC-CSO-FIR": {
-              "name": "Final Incident Report",
+              "name": "Final Incident Reporting",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers MUST responsibly notify all affected parties by providing a Final Incident Report once the incident has been resolved and recovery is complete, including final updates to all previously reported information.",
@@ -5906,7 +6014,7 @@
               ]
             },
             "IEC-CSO-IIR": {
-              "name": "Initial Incident Report",
+              "name": "Initial Incident Reporting",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers SHOULD responsibly notify all affected parties after identifying FedRAMP Reportable Incidents by providing an Initial Incident Report with as much of the following information that is available at the time of reporting and/or the current relevant status for each item:",
@@ -6158,7 +6266,7 @@
               ]
             },
             "IEC-CSO-OIR": {
-              "name": "Ongoing Incident Reports",
+              "name": "Ongoing Incident Reporting",
               "varies_by_class": {
                 "a": {
                   "statement": "Providers SHOULD responsibly notify all affected parties of ongoing activity as new information becomes available during incident response for FedRAMP Reportable Incidents, including updates (or lack of updates) to all previously reported information and as much of the following additional information that is available and/or the current relevant status for each item:",
@@ -6557,6 +6665,7 @@
               "statement": "Providers MUST document and explain the use of representative samples during verification and validation when using representative samples as allowed by IVV-CSO-USR (Use Representative Samples).",
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -7227,6 +7336,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "A machine readable output containing all required data of the permitted connections between components of the cloud service offering that are likely to handle federal customer data or likely to impact the confidentiality, integrity, or availability of federal customer data handled by the cloud service offering.",
@@ -7265,6 +7375,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "A machine readable output containing all required data of the components of the cloud service offering that are likely to handle federal customer data or likely to impact the confidentiality, integrity, or availability of federal customer data handled by the cloud service offering.",
@@ -7339,6 +7450,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "A machine readable output containing all required data of the third-party information resources of the cloud service offering that are likely to handle federal customer data or likely to impact the confidentiality, integrity, or availability of federal customer data handled by the cloud service offering.",
@@ -7791,6 +7903,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8063,6 +8176,7 @@
               "statement": "Assessors MUST treat deliverables prepared, performed, or submitted by personnel who do not meet required role qualifications as invalid for FedRAMP purposes.",
               "force": "MUST",
               "affects": ["Assessors"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8099,6 +8213,7 @@
               ],
               "force": "MUST",
               "affects": ["Assessors"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8148,6 +8263,7 @@
               ],
               "force": "MUST",
               "affects": ["Assessors"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -8163,6 +8279,7 @@
               ],
               "force": "MUST NOT",
               "affects": ["Assessors"],
+              "designation": "CAR",
               "timeframe_type": "years",
               "timeframe_num": 2,
               "updated": [
@@ -8298,6 +8415,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "URL to the human-readable data.",
@@ -8325,6 +8443,7 @@
               "statement": "Providers SHOULD set all settings to their recommended secure defaults for top-level administrative accounts and privileged accounts when initially provisioned.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "Explanation of how to access this information or explanation why this functionality is not available"
@@ -8344,6 +8463,7 @@
               "statement": "Providers SHOULD offer the capability to view and adjust security settings via an API or similar capability.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "Explanation of how to access this information or explanation why this functionality is not available"
@@ -8361,6 +8481,7 @@
               "statement": "Providers SHOULD offer the capability to compare all current settings for top-level administrative accounts and privileged accounts to the recommended secure defaults.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "Explanation of how to access this information or explanation why this functionality is not available"
@@ -8378,6 +8499,7 @@
               "statement": "Providers SHOULD offer the capability to export all security settings in a machine-readable format.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "Explanation of how to access this information or explanation why this functionality is not available"
@@ -8580,6 +8702,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "At least the most recent SCN notification including the date it was sent and the date the change was applied. Additional examples may be provided. If no SCN notifications have been sent then this artifact is not required."
@@ -8645,6 +8768,7 @@
               ],
               "force": "MAY",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["ir-4.2"],
               "updated": [
                 {
@@ -8669,6 +8793,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "Evidence of significant change evaluation including a description of the change, the determined type, and an explanation for the decision. At least one example must be provided for each type of change. Real examples are preferred but the provider may use fictitious examples as long as the example provides evidence of the decision making process."
@@ -9441,6 +9566,7 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["ra-5", "si-2.2", "si-3", "si-4.2", "si-4.5"],
               "updated": [
                 {
@@ -9458,6 +9584,7 @@
               "statement": "Providers SHOULD NOT deploy or otherwise activate new machine-based information resources with Known Exploited Vulnerabilities.",
               "force": "SHOULD NOT",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["ra-5", "si-5"],
               "updated": [
                 {
@@ -9480,6 +9607,7 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["ra-5"],
               "updated": [
                 {
@@ -9502,6 +9630,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": [
                 "au-5.2",
                 "au-6",
@@ -9595,6 +9724,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": [
                 "au-5.2",
                 "ir-4.11",
@@ -9641,6 +9771,7 @@
               "reference_url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -9668,6 +9799,7 @@
                 }
               },
               "affects": ["Providers"],
+              "designation": "CAR",
               "timeframe_type": "months",
               "timeframe_num": 3,
               "updated": [
@@ -9704,6 +9836,7 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "timeframe_type": "months",
               "updated": [
                 {
@@ -9738,6 +9871,7 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["si-4.22", "si-7", "si-7.1"],
               "updated": [
                 {
@@ -9772,6 +9906,7 @@
               },
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "timeframe_type": "days",
               "updated": [
                 {
@@ -10074,6 +10209,7 @@
                 }
               },
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "33",
@@ -10113,6 +10249,7 @@
                 }
               },
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10310,6 +10447,7 @@
               ],
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["ra-9"],
               "updated": [
                 {
@@ -10346,6 +10484,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10362,6 +10501,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10382,6 +10522,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "controls": ["ra-3"],
               "updated": [
                 {
@@ -10476,6 +10617,7 @@
               "statement": "Providers SHOULD include high-level overviews of ALL vulnerability detection and response activities conducted during this period for the cloud service offering; this includes vulnerability disclosure programs, bug bounty programs, penetration testing, assessments, etc.",
               "force": "SHOULD",
               "affects": ["Providers"],
+              "designation": "CAR",
               "updated": [
                 {
                   "version": "2026.06.24.01",
@@ -10562,6 +10704,7 @@
               ],
               "force": "MUST",
               "affects": ["Providers"],
+              "designation": "CAR",
               "artifacts": {
                 "all": [
                   "A recent vulnerability report or a sample vulnerability report"
