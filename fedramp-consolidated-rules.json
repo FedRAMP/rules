@@ -6475,7 +6475,14 @@
             },
             "IVV-CSO-FIA": {
               "name": "FedRAMP Independent Assessments",
-              "statement": "Providers MUST persistently complete an independent verification and validation assessment of all applicable FedRAMP rules with a FedRAMP Recognized independent assessment service OR FedRAMP at least once per year; this is a FedRAMP independent assessment.",
+              "statement": "Providers MUST persistently complete an independent verification and validation assessment with a FedRAMP Recognized independent assessment service OR FedRAMP at least once per year; this is a FedRAMP independent assessment that includes at least the following:",
+              "following_information": [
+                "Verification of all applicable FedRAMP Complex Assurance Rules",
+                "Validation of all applicable FedRAMP Complex Assurance Rules",
+                "Confirmation that all applicable FedRAMP Basic Assurance Rules are addressed appropriately",
+                "Confirmation that all applicable FedRAMP Directly Verifiable Rules are addressed appropriately",
+                "Confirmation that all supplied materials have been reviewed and approved by a human reviewer"
+              ],
               "notes": [
                 "The first such completed assessment is typically called an \"initial assessment\" while following assessments are called \"annual assessments.\"",
                 "The specific requirements for independent verification and validation assessments are documented by the FedRAMP Certification Class and Type.",
@@ -6489,6 +6496,11 @@
               "timeframe_num": 1,
               "controls": ["ca-2", "ca-2.1", "ca-2.2", "ca-7.1", "ca-7.4"],
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Updated to apply only to Complex Assurance Rules.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/94"
+                },
                 {
                   "version": "2026.10.13.01",
                   "comment": "Updated control mappings: added ca-2, ca-2.1, ca-2.2, ca-7.1, ca-7.4."
@@ -9072,14 +9084,24 @@
               "varies_by_class": {
                 "a": {
                   "following_information": [
-                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both."
+                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
+                    "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date"
                   ]
                 }
               },
               "following_information": [
-                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both."
+                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
+                "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date",
+                "Confirmation from the assessor the required information is supplied in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date"
               ],
               "force": "MUST",
+              "notes": [
+                "A full independent verification and validation is not mandatory for Basic Assurance Rules, but confirmation from the assessor is required to ensure that the provider supplied the necessary information without serious gaps.",
+                "Providers still benefit from full independent verification and validation of their implementation for many Basic Assurance Rules, and are encouraged to supply that information in their SDR if they have this performed."
+              ],
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
@@ -9096,8 +9118,10 @@
               "varies_by_class": {
                 "a": {
                   "following_information": [
+                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                     "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
-                    "Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable)."
+                    "Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable).",
+                    "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date"
                   ],
                   "notes": [
                     "Most rules are likely to be unique federal requirements and may not have direct equivalents in external security frameworks, but providers should still attempt to map external frameworks where it might be helpful (such as incident response activities which will be different from federal-specific requirements but still show alignment).",
@@ -9107,13 +9131,16 @@
                 }
               },
               "following_information": [
-                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
-                "Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.",
-                "Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.",
-                "Independent verification.",
-                "Independent validation.",
-                "Any responses or clarifications to the comments in the independent verification or validation.",
-                "Rule-specific artifacts (if applicable)."
+                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
+                "Verification by the provider that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official",
+                "Validation by the provider that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official",
+                "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date",
+                "Independent verification by a FedRAMP Recognized assessor",
+                "Independent validation by a FedRAMP Recognized assessor",
+                "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date",
+                "Any responses or clarifications to the comments in the independent verification or validation",
+                "Rule-specific artifacts (if applicable)"
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -9125,7 +9152,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "This rule was renamed from SDR-CSO-FRR (FedRAMP Rules) and updated to apply only to Complex Assurance Rules - no other changes were made to the requirements themselves.",
+                  "comment": "This rule was renamed from SDR-CSO-FRR (FedRAMP Rules), updated to apply only to Complex Assurance Rules, and modified to clarify which parts apply to the provider vs the assessor.",
                   "issue": "https://github.com/FedRAMP/rules/issues/94"
                 },
                 {
@@ -9142,8 +9169,28 @@
             "SDR-CSO-DVR": {
               "name": "Recording Directly Verifiable Rules",
               "statement": "Providers MUST also include in their Security Decision Record at least all of the following information for each applicable FedRAMP Directly Verifiable Rule:",
-              "following_information": ["Version (of the SDR)"],
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
+                    "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date"
+                  ]
+                }
+              },
+              "following_information": [
+                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
+                "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
+                "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date",
+                "Confirmation from the assessor the required information is supplied in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date"
+              ],
               "force": "MUST",
+              "notes": [
+                "A full independent verification and validation is not mandatory for Directly Verifiable Rules, but confirmation from the assessor is required to ensure that the provider supplied the necessary information without serious gaps.",
+                "Providers still benefit from full independent verification and validation of their implementation for many Directly Verifiable Rules, and are encouraged to supply that information in their SDR if they have this performed."
+              ],
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
