@@ -2294,7 +2294,8 @@
                     "Updated recommendations or best practices for security, configuration, usage, or similar aspects of the cloud service offering",
                     "A list of all agencies that are directly using the product",
                     "FedRAMP Reportable Incidents or an attestation that no such incidents occurred",
-                    "Lessons learned and changes planned or made as a result of FedRAMP Reportable Incidents (if such occurred)"
+                    "Lessons learned and changes planned or made as a result of FedRAMP Reportable Incidents (if such occurred)",
+                    "Confirmation that a qualified human at the provider has reviewed and approved these materials, including time and date"
                   ],
                   "applicable": true
                 }
@@ -2302,12 +2303,13 @@
               "following_information": [
                 "Changes to FedRAMP Certification Data",
                 "Planned changes to FedRAMP Certification Data during at least the next 3 months",
-                "Accepted vulnerabilities",
-                "Transformative changes",
                 "Updated recommendations or best practices for security, configuration, usage, or similar aspects of the cloud service offering",
                 "A list of all agencies that are directly using the product",
                 "FedRAMP Reportable Incidents or an attestation that no such incidents occurred",
-                "Lessons learned and changes planned or made as a result of FedRAMP Reportable Incidents (if such occurred)"
+                "Lessons learned and changes planned or made as a result of FedRAMP Reportable Incidents (if such occurred)",
+                "Confirmation that a qualified human at the provider has reviewed and approved these materials, including time and date",
+                "Accepted vulnerabilities",
+                "Transformative changes"
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -2328,7 +2330,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Renamed from Report Availability to Ongoing Certification Report Availability for clarity."
+                  "comment": "Renamed from Report Availability to Ongoing Certification Report Availability for clarity, added human review component."
                 },
                 {
                   "version": "2026.10.13.01",
@@ -3397,7 +3399,8 @@
                 "Date and time of last update (of the CPO)",
                 "Source of update (of the CPO)",
                 "FedRAMP Consolidated Rules info.meta.baseline used",
-                "FedRAMP Consolidated Rules info.version used"
+                "FedRAMP Consolidated Rules info.version used",
+                "Confirmation that a qualified human at the provider reviewed and approved narrative materials, including time and date"
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -3405,7 +3408,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Added info.meta.baseline and info.version of the FedRAMP Consolidated Rules used as required metadata, clarified that other attributes are for the CPO specifically.",
+                  "comment": "Added info.meta.baseline and info.version of the FedRAMP Consolidated Rules used as required metadata, clarified that other attributes are for the CPO specifically, clarified requirement for human review.",
                   "issue": "https://github.com/FedRAMP/rules/issues/78"
                 },
                 {
@@ -4210,11 +4213,16 @@
             },
             "FRC-CSO-MRA": {
               "name": "Maintain Responsibility and Accountability",
-              "statement": "Providers MUST maintain responsibility and accountability for the accuracy and completeness of all information in the FedRAMP Certification Package, especially when they engage a third party (such as an independent assessor, advisory service, or external tools) to supply information on their behalf.",
+              "statement": "Providers MUST maintain responsibility and accountability for the accuracy and completeness of all information in the FedRAMP Certification Package, especially when they engage a third party (such as an independent assessor, advisory service, external tools, or super intelligence) to supply information on their behalf; all narrative materials MUST be reviewed and approved by qualified humans prior to application for FedRAMP Certification and persistently thereafter.",
               "force": "MUST",
               "affects": ["Providers"],
-              "designation": "BAR",
+              "designation": "CAR",
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Added human reviewer requirements.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/95"
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -6481,7 +6489,7 @@
                 "Validation of all applicable FedRAMP Complex Assurance Rules",
                 "Confirmation that all applicable FedRAMP Basic Assurance Rules are addressed appropriately",
                 "Confirmation that all applicable FedRAMP Directly Verifiable Rules are addressed appropriately",
-                "Confirmation that all supplied materials have been reviewed and approved by a human reviewer"
+                "Confirmation that all narrative materials included in the assessment have been reviewed and approved by qualified human reviewers at the provider and assessor, including dates and times"
               ],
               "notes": [
                 "The first such completed assessment is typically called an \"initial assessment\" while following assessments are called \"annual assessments.\"",
@@ -6498,8 +6506,8 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Updated to apply only to Complex Assurance Rules.",
-                  "issue": "https://github.com/FedRAMP/rules/issues/94"
+                  "comment": "Updated to require confirmation of human review.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/95"
                 },
                 {
                   "version": "2026.10.13.01",
@@ -6619,7 +6627,7 @@
             },
             "IVV-IAS-OSA": {
               "name": "Overall Summary of Assessment",
-              "statement": "Assessors MUST supply the provider with an overall summary of the verification and validation assessment results, including any resulting failures or areas of dispute; this summary will be included by the provider in the FedRAMP Certification Package Overview for the cloud service offering.",
+              "statement": "Assessors MUST supply the provider with an overall summary of the verification and validation assessment results that has been reviewed and approved by a qualified human at the assessor, including any resulting failures or areas of dispute along with the date and time of the completed summary; this summary will be included by the provider in the FedRAMP Certification Package Overview for the cloud service offering.",
               "notes": [
                 "FedRAMP does not supply a template for this summary and encourages independent assessment services to optimize for the best customer experience in the creation of these materials."
               ],
@@ -6627,6 +6635,11 @@
               "affects": ["Assessors"],
               "designation": "DVR",
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Updated to require review and approval by a qualified human.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/95"
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -6648,7 +6661,17 @@
             },
             "IVV-IAS-SUM": {
               "name": "Assessment Summary",
-              "statement": "Assessors MUST supply the provider with a high-level summary of their assessment process and findings for each FedRAMP Practice; this summary will be included by the provider in the FedRAMP Security Decision Record for the cloud service offering.",
+              "statement": "Assessors MUST supply the provider with a high-level summary of their assessment process and findings for each FedRAMP Practice included in the assessment; this summary will be included by the provider in the FedRAMP Security Decision Record for the cloud service offering. This per-Practice summary MUST include at least the following information:",
+              "following_information": [
+                "Date or period of the assessment",
+                "Brief explanation of how the assessor evaluated the FedRAMP Practice, including the evidence examined, any testing performed, and any representative samples used",
+                "For Basic Assurance Rules and Directly Verifiable Rules, confirmation that the provider supplied the required information in the FedRAMP Certification Package without serious gaps, or an explanation of any serious gaps identified",
+                "For Complex Assurance Rules, Key Security Indicators, and Rev5 Controls, the results of independent verification, including whether the measures implemented match those documented by the provider",
+                "For Complex Assurance Rules, Key Security Indicators, and Rev5 Controls, the results of independent validation, including whether the measures achieve their intended outcomes",
+                "Any limitations that prevented the assessor from reaching a conclusion and the reasons for those limitations",
+                "Any failures or areas of dispute and the evidence supporting the assessor's findings",
+                "Confirmation that a qualified human at the assessor reviewed and approved this summary and the other narrative materials for this FedRAMP Practice, including the time and date of approval"
+              ],
               "notes": [
                 "FedRAMP does not require a separate Security Assessment Plan or Security Assessment Report for FedRAMP 20x or FedRAMP Rev5 Certifications; this information is expected to be included in the Security Decision Record by the cloud service provider."
               ],
@@ -6657,6 +6680,10 @@
               "designation": "DVR",
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Clarified the expectations for this assessment summary."
+                },
+                {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
                 }
@@ -6664,15 +6691,19 @@
             },
             "IVV-IAS-VEF": {
               "name": "Validate Effectiveness",
-              "statement": "Assessors MUST validate the effectiveness of the implemented measures to ensure they have the intended outcome for meeting FedRAMP Practices.",
+              "statement": "Assessors MUST validate whether the measures implemented by the provider achieve the intended security outcomes of each Complex Assurance Rule, Key Security Indicator, and Rev5 Control included in the assessment.",
               "notes": [
-                "This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots."
+                "Validation requires examining objective evidence that the implemented measures operate effectively under the conditions in which they are intended to operate. Don't simply review documentation or screenshots."
               ],
               "force": "MUST",
               "affects": ["Assessors"],
               "designation": "BAR",
               "controls": [],
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Updated wording to limit the mandatory assessment to applicable FedRAMP practices."
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -6681,14 +6712,18 @@
             },
             "IVV-IAS-VIM": {
               "name": "Verify Implementation",
-              "statement": "Assessors MUST verify that the measures implemented by the cloud service offering matches the measures they documented to meet FedRAMP Practices.",
+              "statement": "Assessors MUST verify whether the measures implemented by the provider match those documented by the provider and meet the requirements of each Complex Assurance Rule, Key Security Indicator, and Rev5 Control included in the assessment.",
               "notes": [
-                "This requires reviewing the actual measures themselves at a technical level, such as reviewing underlying code as appropriate; don't simply review documentation or screenshots."
+                "Verification requires examining the actual implementation of the measures, including underlying configurations, code, and other technical evidence as appropriate. Reviewing documentation or screenshots alone is insufficient."
               ],
               "force": "MUST",
               "affects": ["Assessors"],
               "designation": "BAR",
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Updated wording to limit the mandatory assessment to applicable FedRAMP practices."
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -9086,19 +9121,22 @@
                   "following_information": [
                     "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                     "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
-                    "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date"
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
+                  ],
+                  "notes": [
+                    "Although it is not a requirement, Class A providers still benefit from independent verification and validation by a FedRAMP Recognized assessor, and are encouraged to supply information about that assessment in their SDR if they have this performed."
                   ]
                 }
               },
               "following_information": [
                 "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                 "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
-                "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date",
-                "Confirmation from the assessor the required information is supplied in the FedRAMP Certification Package without any serious gaps",
-                "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date"
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Confirmation from the assessor whether the required information is supplied in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
               ],
               "notes": [
-                "A full independent verification and validation is not mandatory for Basic Assurance Rules, but confirmation from the assessor is required to ensure that the provider supplied the necessary information without serious gaps.",
+                "A full independent verification and validation is not mandatory for Basic Assurance Rules, but review and confirmation from the assessor is required to ensure that the provider knows if there are gaps in the necessary information.",
                 "Providers still benefit from full independent verification and validation of their implementation for many Basic Assurance Rules, and are encouraged to supply that information in their SDR if they have this performed."
               ],
               "force": "MUST",
@@ -9121,7 +9159,7 @@
                     "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                     "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
                     "Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable).",
-                    "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date"
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
                   ],
                   "notes": [
                     "Most rules are likely to be unique federal requirements and may not have direct equivalents in external security frameworks, but providers should still attempt to map external frameworks where it might be helpful (such as incident response activities which will be different from federal-specific requirements but still show alignment).",
@@ -9135,10 +9173,10 @@
                 "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
                 "Verification by the provider that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official",
                 "Validation by the provider that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official",
-                "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date",
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
                 "Independent verification by a FedRAMP Recognized assessor",
                 "Independent validation by a FedRAMP Recognized assessor",
-                "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date",
                 "Any responses or clarifications to the comments in the independent verification or validation",
                 "Rule-specific artifacts (if applicable)"
               ],
@@ -9174,7 +9212,11 @@
                   "following_information": [
                     "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                     "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
-                    "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date"
+                    "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
+                  ],
+                  "notes": [
+                    "Although it is not a requirement, Class A providers still benefit from independent verification and validation by a FedRAMP Recognized assessor, and are encouraged to supply information about that assessment in their SDR if they have this performed."
                   ]
                 }
               },
@@ -9182,12 +9224,12 @@
                 "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                 "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
                 "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
-                "Confirmation that a human reviewer at the provider has reviewed and approved this information, including time and date",
-                "Confirmation from the assessor the required information is supplied in the FedRAMP Certification Package without any serious gaps",
-                "Confirmation from the assessor that a human reviewer at the assessor reviewed and approved this information, including time and date"
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Confirmation from the assessor whether the required information is supplied in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
               ],
               "notes": [
-                "A full independent verification and validation is not mandatory for Directly Verifiable Rules, but confirmation from the assessor is required to ensure that the provider supplied the necessary information without serious gaps.",
+                "A full independent verification and validation is not mandatory for Basic Assurance Rules, but review and confirmation from the assessor is required to ensure that the provider knows if there are gaps in the necessary information.",
                 "Providers still benefit from full independent verification and validation of their implementation for many Directly Verifiable Rules, and are encouraged to supply that information in their SDR if they have this performed."
               ],
               "force": "MUST",
@@ -9286,12 +9328,30 @@
             "SDR-CSX-KSI": {
               "name": "Recording Key Security Indicators",
               "statement": "Providers MUST also include short and simple high-level summaries in their Security Decision Record of at least the following for each applicable Key Security Indicator:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                    "Explanation of measures (and their objectives) that demonstrate the Key Security Indicator, or an explanation of the reason and resulting risk to customers for not having measures available for that Key Security Indicator.",
+                    "Explanation of the cycle for any measures that are implemented persistently (if applicable).",
+                    "Verification that the measures demonstrate the Key Security Indicator, or that the reason for not having them is accepted.",
+                    "Verification that the automation in place is accurate and sufficient to demonstrate appropriate measures for the Key Security Indicator, or that automation is not necessary for each measure.",
+                    "Validation that the measures are accurately produced and are in place and working as intended, or that the reason for not having them is valid.",
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
+                  ]
+                }
+              },
               "following_information": [
+                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                 "Explanation of measures (and their objectives) that demonstrate the Key Security Indicator, or an explanation of the reason and resulting risk to customers for not having measures available for that Key Security Indicator.",
                 "Explanation of the cycle for any measures that are implemented persistently (if applicable).",
                 "Verification that the measures demonstrate the Key Security Indicator, or that the reason for not having them is accepted.",
                 "Verification that the automation in place is accurate and sufficient to demonstrate appropriate measures for the Key Security Indicator, or that automation is not necessary for each measure.",
-                "Validation that the measures are accurately produced and are in place and working as intended, or that the reason for not having them is valid."
+                "Validation that the measures are accurately produced and are in place and working as intended, or that the reason for not having them is valid.",
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Independent verification by a FedRAMP Recognized assessor",
+                "Independent validation by a FedRAMP Recognized assessor",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -9303,7 +9363,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Renamed for clarity and added context indicating this information should be included in the Security Decision Record."
+                  "comment": "Renamed for clarity, added context indicating this information should be included in the Security Decision Record, added confirmation by human reviewers."
                 },
                 {
                   "version": "2026.06.24.01",
@@ -9319,15 +9379,17 @@
               "name": "Recording Rev5 Controls",
               "statement": "Providers MUST also include short and simple high-level summaries in their Security Decision Record of at least the following for each applicable Rev5 Control:",
               "following_information": [
-                "Any organization-defined parameter values.",
-                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
-                "The mechanisms or activities that address the control, including inheritance from another cloud service offering if applicable.",
-                "The verification that is in place to ensure the implementation is appropriate for the control.",
-                "The validation that is in place to ensure the implementation is working as intended.",
-                "Independent verification.",
-                "Independent validation.",
-                "Any responses or clarifications to the comments in the independent verification or validation.",
-                "Control-specific artifacts (if applicable)."
+                "Any organization-defined parameter values",
+                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable",
+                "The mechanisms or activities that address the control, including inheritance from another cloud service offering if applicable",
+                "The verification that is in place to ensure the implementation is appropriate for the control",
+                "The validation that is in place to ensure the implementation is working as intended",
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Independent verification by a FedRAMP Recognized assessor",
+                "Independent validation by a FedRAMP Recognized assessor",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date",
+                "Any responses or clarifications to the comments in the independent verification or validation",
+                "Control-specific artifacts (if applicable)"
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -9335,7 +9397,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Renamed for clarity and added context indicating this information should be included in the Security Decision Record."
+                  "comment": "Renamed for clarity, added context indicating this information should be included in the Security Decision Record, added human review requirements."
                 },
                 {
                   "version": "2026.06.24.01",
