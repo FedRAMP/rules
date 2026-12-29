@@ -39,6 +39,7 @@ export interface DefinitionEntry {
   definition: string;
   notes?: string[];
   tag?: string;
+  acronym?: string;
   alts: string[];
   common?: boolean;
   reference?: string;
@@ -125,7 +126,7 @@ export type Requirement = {
   effective_date?: EffectiveDates;
   corrective_actions?: string[];
   affects: AffectedParty[];
-  designation?: "BAR" | "DVR";
+  designation?: "BAR" | "DVR" | "CAR";
   artifacts?: Artifacts;
   schema?: RuleSchemaReference;
   examples?: Array<{ id: string; key_tests: string[]; examples: string[] }>;

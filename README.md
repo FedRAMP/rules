@@ -51,9 +51,6 @@ For example, `FRR.AFC.info.subsets.CSO.applicability` contains these fields.
 ```
 
 Each rule's `affects` array must contain only its subset's stakeholder.
-Rules for `Agency Providers`, `Providers`, `Advisors`, or `Assessors` may include
-`designation` with the value `BAR` (see `FRD-BAR`) or `DVR` (see `FRD-DVR`).
-Rules for `Agencies`, `FedRAMP`, or `Everyone` must omit `designation`.
 
 | Type | Permitted paths | Allowed classes per path |
 | --- | --- | --- |
@@ -71,6 +68,41 @@ overlay covers 20x D and A-130 G only for participants in the relevant pilot.
 For example, `FRR.FRC.info.subsets.APS.applicability.profiles.Rev5.Agency`
 lists B, C and D. That subset has no Program path. After selecting a path,
 apply any [rule overrides](#frr-class-applicability).
+
+## FRR Designations And Human Review
+
+Rules for `Agency Providers`, `Providers`, `Advisors`, or `Assessors` may include
+`designation` at the rule level. Rules for `Agencies`, `FedRAMP`, or `Everyone`
+must omit it. A designation describes the assurance expected for the rule.
+It does not change the rule's applicability or force.
+
+For each applicable provider rule, use its designation to find the corresponding
+Security Decision Record (SDR) requirements under `FRR.SDR.data.all.CSO`. For
+example, `SDR-CSO-CAR` explains how to record CARs. Its own designation is
+`DVR` because the act of recording them is directly verifiable.
+
+| Designation | Definition in `FRD.data.all` | SDR rule | Assurance for Classes B–D |
+| --- | --- | --- | --- |
+| `BAR` | Basic Assurance Rule (`FRD-BAR`) | `SDR-CSO-BAR` | Provider acknowledgment and a brief explanation of implementation. |
+| `DVR` | Directly Verifiable Rule (`FRD-DVR`) | `SDR-CSO-DVR` | Supporting artifacts or links, including samples for rules that have yet to be triggered. |
+| `CAR` | Complex Assurance Rule (`FRD-CAR`) | `SDR-CSO-CAR` | The provider and independent assessor each verify and validate the implementation. |
+
+`FRC-CSO-MRA` requires qualified humans to review and approve all narrative
+materials before application and persistently thereafter. For all three
+designations, the provider records the implementation status and explanation
+in the SDR and confirms when a qualified human reviewed and approved the
+information. Classes B–D also require this confirmation from the assessor.
+Each confirmation includes the date and time of approval.
+
+For BARs and DVRs in Classes B–D, the assessor also confirms whether the
+provider supplied accessible, complete information without serious gaps.
+See `IVV-CSO-FIA` for assessment scope and `IVV-IAS-SUM` for reporting.
+
+Read the review requirements in the rule's `statement` and
+[`following_information` for the selected class](#frr-and-ksi-overrides).
+For 20x Class A, each of the three SDR rules replaces the common list with
+`varies_by_class.a.following_information`, retaining provider approval and
+omitting mandatory assessor approval.
 
 ## FRR Display Order
 

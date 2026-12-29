@@ -4,6 +4,7 @@ import { renderText } from "../src";
 import { subsetIdentity, declarations } from "../src/checks/subsets";
 import { audience, applicability } from "../src/checks/applicability";
 import { membership } from "../src/fedramp/applicability";
+import { contentFor } from "../src/fedramp/content";
 import {
   index,
   check,
@@ -249,13 +250,39 @@ test("a rule must agree with each covering declaration's stakeholder", () => {
 test("FRR designations are optional and limited to four stakeholders", () => {
   const valid = compileTarget({ $defs: schema.$defs, $ref: "#/$defs/frr_requirement" }, () => {});
   const eligible = ["Agency Providers", "Providers", "Advisors", "Assessors"];
+  const designations = ["BAR", "DVR", "CAR"];
   for (const stakeholder of [...eligible, "Agencies", "FedRAMP", "Everyone"]) {
     const member = { ...rule, affects: [stakeholder] };
     expect(valid(member)).toBe(true);
-    for (const designation of ["BAR", "DVR"])
+    for (const designation of designations)
       expect(valid({ ...member, designation })).toBe(eligible.includes(stakeholder));
   }
-  expect(valid({ ...rule, affects: ["Providers", "Agencies"], designation: "BAR" })).toBe(false);
+  for (const designation of designations)
+    expect(valid({ ...rule, affects: ["Providers", "Agencies"], designation })).toBe(false);
+  expect(valid({ ...rule, designation: "UNKNOWN" })).toBe(false);
+  expect(valid({ ...rule, varies_by_class: { a: { designation: "CAR" } } })).toBe(false);
+});
+
+test("class-specific human review requirements preserve designation and applicability", () => {
+  const provider = "Date and time of approval by a qualified human at the provider";
+  const assessor = "Date and time of approval by a qualified human at the assessor";
+  const records = group(program("A", "B"), undefined, {
+    ...rule,
+    statement: "Providers MUST record the following for each applicable Complex Assurance Rule:",
+    designation: "DVR",
+    following_information: [provider, assessor],
+    varies_by_class: { a: { following_information: [provider] } },
+  });
+  const resolved = contentFor(records.rules[0]!);
+  expect(resolved.classes).toEqual(["A", "B"]);
+  expect(resolved.forClass("A").fields).toMatchObject({
+    designation: "DVR",
+    following_information: [provider],
+  });
+  expect(resolved.forClass("B").fields).toMatchObject({
+    designation: "DVR",
+    following_information: [provider, assessor],
+  });
 });
 
 test("a designation cannot bypass the subset stakeholder", async () => {

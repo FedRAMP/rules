@@ -154,7 +154,7 @@
         },
         "FRD-BAR": {
           "term": "Basic Assurance Rule",
-          "definition": "A FedRAMP rule that requires a routine administrative action or practice for which provider acknowledgment and a brief explanation of how the rule is implemented provides sufficient assurance of compliance without requiring formal verification, validation, or independent assessment.",
+          "definition": "A FedRAMP rule that requires a routine administrative action or practice for which provider acknowledgment and a brief explanation of how the rule is implemented provides sufficient assurance of compliance without requiring formal verification, validation, or complete independent verification and validation.",
           "notes": [
             "For example, a rule that says to ensure a senior official is included in the event of something really bad happening is a basic assurance rule that might not require extensive procedures or documentation, it's just a thing that folks will make happen."
           ],
@@ -356,7 +356,7 @@
         },
         "FRD-DVR": {
           "term": "Directly Verifiable Rule",
-          "definition": "A rule for which FedRAMP can directly determine compliance through direct routine program activities, communications, or observation of outcomes without requiring an independent assessment of the provider's implementation.",
+          "definition": "A rule for which FedRAMP can directly determine compliance through direct routine program activities, communications, or observation of outcomes without requiring formal verification, validation, or complete independent verification and validation.",
           "notes": [
             "For example, a rule that requires a cloud service provider to acknowledge a message from FedRAMP will be directly verifiable by FedRAMP through observation of the acknowledgement."
           ],
@@ -6506,7 +6506,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Updated to require confirmation of human review.",
+                  "comment": "Updated to require confirmation of human review and clarify scope for new rules designations.",
                   "issue": "https://github.com/FedRAMP/rules/issues/95"
                 },
                 {
@@ -6551,7 +6551,7 @@
             },
             "IVV-CSO-SEE": {
               "name": "Supply Evidence of Effectiveness",
-              "statement": "Providers MUST supply evidence to all necessary assessors of the effectiveness of the measures that have been implemented to meet FedRAMP Practices; this evidence is the result of validation.",
+              "statement": "Providers MUST supply applicable evidence to all necessary assessors of the effectiveness of the measures that have been implemented to meet applicable FedRAMP Practices; this evidence is the result of validation.",
               "notes": [
                 "For example, after verifying that firewalls are configured to block traffic following IVV-CSO-SEI (Supply Evidence of Implementation), the provider would validate that traffic is actually being blocked and supply evidence of that validation to assessors (such as by allowing them to see metrics on the traffic that is blocked vs not)."
               ],
@@ -6560,6 +6560,10 @@
               "designation": "DVR",
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Added applicable twice to prevent misreading this as requiring all evidence and practices regardless of applicability."
+                },
+                {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
                 }
@@ -6567,7 +6571,7 @@
             },
             "IVV-CSO-SEI": {
               "name": "Supply Evidence of Implementation",
-              "statement": "Providers MUST supply evidence to all necessary assessors of the implementation of the measures that have been documented to meet FedRAMP Practices; this evidence is the result of verification.",
+              "statement": "Providers MUST supply applicable evidence to all necessary assessors of the implementation of the measures that have been documented to meet applicable FedRAMP Practices; this evidence is the result of verification.",
               "notes": [
                 "For example, if the documentation says that firewall rules are used to block traffic then the cloud service provider would verify that firewall rules are in place to block traffic and supply that evidence to assessors (preferably by allowing them to see how firewall configurations are deployed from a source of truth)."
               ],
@@ -6575,6 +6579,10 @@
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Added applicable twice to prevent misreading this as requiring all evidence and practices regardless of applicability."
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -9132,7 +9140,7 @@
                 "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
                 "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
                 "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
-                "Confirmation from the assessor whether the required information is supplied in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor whether the required information is supplied, accessible, and complete in the FedRAMP Certification Package without any serious gaps",
                 "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
               ],
               "notes": [
@@ -9225,11 +9233,11 @@
                 "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
                 "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
                 "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
-                "Confirmation from the assessor whether the required information is supplied in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor whether the required information is supplied, accessible, and complete in the FedRAMP Certification Package without any serious gaps",
                 "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
               ],
               "notes": [
-                "A full independent verification and validation is not mandatory for Basic Assurance Rules, but review and confirmation from the assessor is required to ensure that the provider knows if there are gaps in the necessary information.",
+                "A full independent verification and validation is not mandatory for Directly Verifiable Rules, but review and confirmation from the assessor is required to ensure that the provider knows if there are gaps in the necessary information.",
                 "Providers still benefit from full independent verification and validation of their implementation for many Directly Verifiable Rules, and are encouraged to supply that information in their SDR if they have this performed."
               ],
               "force": "MUST",
