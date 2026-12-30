@@ -3,6 +3,8 @@ import { resolve } from "node:path";
 import { unregistered } from "../../validation/tests/registration";
 import { offlineChecks } from "./offline";
 import "./enrichment.test";
+import "./explore-build.test";
+import "./explore-model.test";
 import "./integration.test";
 import "./links.test";
 import "./full.test";

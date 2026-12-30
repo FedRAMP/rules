@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rules Explorer · FedRAMP</title>
+  <link rel="icon" href="data:,">
+  <style>/* INLINE_STYLE */</style>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header>
+    <div class="wrap masthead">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M3 7Q10 5 18 10Q26 5 33 7V29Q26 27 18 32Q10 27 3 29Z M18 10V32"/>
+          <path stroke="#73dbcc" d="M7 13Q10 12.8 14 15M7 18Q10 17.8 14 20M22 15Q26 12.8 29 13M22 20Q26 17.8 29 18"/>
+        </svg>
+        <div><span>FedRAMP</span><h1>Rules Explorer</h1></div>
+      </div>
+      <div class="version"><strong id="version"></strong> <span id="date"></span></div>
+      <a id="revision" title="View this commit on GitHub"></a>
+      <button id="changelog" disabled><span data-icon="history"></span> Changelog</button>
+    </div>
+  </header>
+
+  <div id="toolbar" hidden>
+    <div class="wrap tools">
+      <div class="switch scope" role="group" aria-label="Records">
+        <button id="changes" aria-pressed="true">Changes <span></span></button>
+        <button id="all" aria-pressed="false">All <span></span></button>
+      </div>
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="query" type="search" placeholder="Search rules, definitions, IDs and changes" aria-label="Search rules, definitions, IDs and changes" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="switch views" role="group" aria-label="Display">
+        <button id="list" aria-pressed="true"><span data-icon="list"></span> List</button>
+        <button id="graph" aria-pressed="false"><span data-icon="graph"></span> Graph</button>
+      </div>
+      <button class="mobile" id="filters-button" aria-expanded="false" aria-controls="filters"><span data-icon="filter"></span> Filters</button>
+      <div id="filters">
+        <span class="filter-icon"><span data-icon="filter"></span></span>
+        <select id="kind" aria-label="Record type">
+          <option value="">All types</option><option value="FRR">Rules</option><option value="FRD">Definitions</option>
+        </select>
+        <select id="audience" aria-label="Audience"><option value="">All audiences</option></select>
+        <select id="profile" aria-label="Provider profile"><option value="">All profiles</option></select>
+        <select id="path" aria-label="Certification path">
+          <option value="">All paths</option><option>Program</option><option value="Agency">Agency</option>
+        </select>
+        <select id="force" aria-label="Force">
+          <option value="">All forces</option><option>MUST</option><option>MUST NOT</option>
+          <option>SHOULD</option><option>SHOULD NOT</option><option>MAY</option>
+        </select>
+        <select id="designation" aria-label="Designation"><option value="">All designations</option></select>
+        <button id="reset"><span data-icon="reset"></span> Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap" id="results" tabindex="-1">
+    <div id="status" role="status">Loading the working version…</div>
+    <div id="workspace" hidden>
+      <nav id="outline" aria-label="On this page">
+        <button id="browse" aria-expanded="false" aria-controls="groups"><span data-icon="list"></span> Browse results <span data-icon="down"></span></button>
+        <div id="groups"></div>
+      </nav>
+      <div id="content"></div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span id="summary" aria-live="polite"></span>
+    <a id="download" download hidden>Download enriched JSON <span data-icon="download"></span></a>
+    <a href="#toolbar">Back to top ↑</a>
+  </footer>
+  <dialog aria-labelledby="panel-title">
+    <div class="panel-head"><strong id="panel-title"></strong><button id="close" aria-label="Close"><span data-icon="close"></span></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <noscript>This explorer needs JavaScript to load the rules.</noscript>
+  <script type="module">
+    /* INLINE_MODEL */
+    /* INLINE_GRAPH */
+    /* INLINE_APP */
+  </script>
+</body>
+</html>

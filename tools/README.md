@@ -28,6 +28,7 @@ Run the commands below from `tools/` with the pin active. Prefix them with `mise
 | --- | --- |
 | [configs/](configs/) | Repository input paths for [reports and exports](configs/rules.json) and [validation](configs/validation.json) |
 | [rules/](rules/) | Load and validate production data, traverse rules and resolve class content for both commands |
+| [explore/](explore/) | Build the [Rules Explorer](#rules-explorer) for the current checkout |
 | [reports/](reports/) | Text report commands and formatting. [report.ts](report.ts) is the command entry point. |
 | [export-profile.ts](export-profile.ts) | Public JSON exporter. Its path is recorded in the generated metadata. |
 | [validation/](validation/) | Independently installable validator with its own [source](validation/src/), [test suite](validation/tests/) and [packaged data](validation/data/) |
@@ -77,6 +78,44 @@ bun run release:build --out "$work/release"
 ```
 
 The last command makes a separate, versioned distribution with loose files, notes and verification results. Use a new destination each time. [Offline release guide](docs/releases.md#local-checks)
+
+## Rules Explorer
+
+After [setup](#setup), run these commands from `tools/` and open
+[the local explorer](http://127.0.0.1:8731/). Rebuild and refresh after edits.
+
+```sh
+bun run explore:build
+python3 -m http.server 8731 --bind 127.0.0.1 --directory ../dist/explore
+```
+
+**Changes** shows current rules and definitions with an `updated` entry matching
+`info.version`, plus current IDs named in that version’s consolidated `rules`
+bullets in [CHANGELOG.yml](../CHANGELOG.yml). **Changelog only** marks the
+second group when there is no matching record update. Open **Changelog** to
+read all the bullets, including references to removed IDs. Until that entry
+exists, the explorer uses record updates alone. Unrecorded edits can be absent.
+
+**All** searches the entire current collection. Press `/` to search, or open
+a record ID to share a link with the current filters. A provider profile
+selects class-specific rules and wording. The change comment belongs to the
+record as a whole. Audience, path, force and designation filters apply to
+rules. Use the type filter to hide definitions. **Graph** connects the visible
+records through citations, matching terms and rule designations. **Connections**
+also lists links outside the results.
+
+The build combines the page, CSS and browser JavaScript into a single
+`index.html` in the ignored `dist/explore/` directory. It writes a manifest and
+[minified enriched exports](#enriched-json) for the consolidated data and each
+declared provider profile. The browser loads the consolidated file first and
+fetches profiles as needed. Serve that directory over HTTP.
+
+For one-time setup on `FedRAMP/rules-tmp`, choose **GitHub Actions** under
+**Settings → Pages → Build and deployment → Source**. The
+[Rules Explorer workflow](../.github/workflows/explore.yml) publishes that
+directory on each push to `main`. This public working copy uses the exporter’s
+schema and control checks. The separate validation and release workflows
+continue to report source issues independently.
 
 ## Provider profile and definitions JSON
 

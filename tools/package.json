@@ -24,6 +24,7 @@
     "repair": "bun --no-install ./validation/src/cli.ts repair --interactive --config ./configs/validation.json",
     "typecheck": "tsc --noEmit",
     "report": "bun run report.ts",
+    "explore:build": "bun --no-install --no-env-file ./explore/build.ts",
     "release:build": "bun --no-install --no-env-file ./release/cli.ts build",
     "release:prepare": "bun --no-install --no-env-file ./release/cli.ts prepare",
     "release:verify": "bun --no-install --no-env-file ./release/cli.ts verify",
