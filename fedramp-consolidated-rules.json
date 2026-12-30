@@ -154,7 +154,7 @@
         },
         "FRD-BAR": {
           "term": "Basic Assurance Rule",
-          "definition": "A FedRAMP rule that requires a routine administrative action or practice for which provider acknowledgment and a brief explanation of how the rule is implemented provides sufficient assurance of compliance without requiring formal verification, validation, or complete independent verification and validation.",
+          "definition": "A FedRAMP rule that requires a routine administrative action or practice for which provider acknowledgment and a brief explanation of how the rule is implemented provides sufficient assurance without requiring formal verification, validation, or complete independent verification and validation.",
           "notes": [
             "For example, a rule that says to ensure a senior official is included in the event of something really bad happening is a basic assurance rule that might not require extensive procedures or documentation, it's just a thing that folks will make happen."
           ],
@@ -175,7 +175,7 @@
         },
         "FRD-CAR": {
           "term": "Complex Assurance Rule",
-          "definition": "A FedRAMP rule that requires the implementation of a practice whose complexity or significance warrants formal verification, validation, and independent assessment to provide sufficient assurance of compliance.",
+          "definition": "A FedRAMP rule that requires the implementation of a practice whose complexity or significance warrants formal verification, validation, and independent assessment to provide sufficient assurance.",
           "notes": [
             "For example, a rule that requires a cloud service provider to continuously identify and remediate vulnerabilities involves multiple processes, technologies, and operational dependencies that must be independently assessed to determine whether the practice is appropriately implemented and operating effectively.",
             "Providers, assessors, and agencies are expected to spend most of their time reviewing and considering the implementations of complex assurance rules."
@@ -356,7 +356,7 @@
         },
         "FRD-DVR": {
           "term": "Directly Verifiable Rule",
-          "definition": "A rule for which FedRAMP can directly determine compliance through direct routine program activities, communications, or observation of outcomes without requiring formal verification, validation, or complete independent verification and validation.",
+          "definition": "A rule for which FedRAMP can directly review through direct routine program activities, communications, or observation of outcomes without requiring formal verification, validation, or complete independent verification and validation.",
           "notes": [
             "For example, a rule that requires a cloud service provider to acknowledge a message from FedRAMP will be directly verifiable by FedRAMP through observation of the acknowledgement."
           ],
@@ -1340,7 +1340,7 @@
       "info": {
         "name": "Addressing FedRAMP Communication",
         "web_name": "addressing-fedramp-communication",
-        "purpose": "The Addressing FedRAMP Communication rules (formerly FedRAMP Security Inbox) ensure FedRAMP can reliably contact the security and compliance staff responsible for every FedRAMP-authorized cloud service offering. These rules also set expectations for urgent communications, response time testing, and routing important messages separately from general support or customer service channels.",
+        "purpose": "The Addressing FedRAMP Communication rules (formerly FedRAMP Security Inbox) ensure FedRAMP can reliably contact the security and assurance staff responsible for every FedRAMP-authorized cloud service offering. These rules also set expectations for urgent communications, response time testing, and routing important messages separately from general support or customer service channels.",
         "tag": "assurance",
         "effective": {
           "date": {
@@ -2599,7 +2599,7 @@
       "info": {
         "name": "Certification Data Sharing",
         "web_name": "certification-data-sharing",
-        "purpose": "The Certification Data Sharing rules allow providers to store and share FedRAMP Certification Data through the platform they choose as long as it follows FedRAMP rules for access, accuracy, and transparency. This helps customers and the public review consistent, current security and compliance information while recognizing that the information usually remains the provider's intellectual property and is not federal information.",
+        "purpose": "The Certification Data Sharing rules allow providers to store and share FedRAMP Certification Data through the platform they choose as long as it follows FedRAMP rules for access, accuracy, and transparency. This helps customers and the public review consistent, current security and assurance information while recognizing that the information usually remains the provider's intellectual property and is not federal information.",
         "tag": "boundary",
         "subsets": {
           "CSO": {
@@ -3716,12 +3716,12 @@
               "name": "Track Implementation Status",
               "statement": "Providers MUST track the Implementation Status of all FedRAMP Practices using the following designations:",
               "following_information": [
-                "Complete: The practice is appropriately implemented in a way that the provider can demonstrate that the expected security or compliance capabilities are in place and are complete. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses.",
-                "Partial: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or compliance capabilities are in place AND the provider has an assurance improvement plan to strengthen the implementation.",
-                "Limited: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or compliance capabilities are in place but the provider does NOT intend to improve the implementation.",
+                "Complete: The practice is appropriately implemented in a way that the provider can demonstrate that the expected security or assurance capabilities are in place and are complete. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses.",
+                "Partial: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place AND the provider has an assurance improvement plan to strengthen the implementation.",
+                "Limited: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place but the provider does NOT intend to improve the implementation.",
                 "Planned: The provider has an assurance improvement plan to implement the practice in the future.",
                 "Deferred: The provider intends to implement the practice in the future but has not yet developed an assurance improvement plan.",
-                "Rejected: The provider explicitly declines to implement the practice or any alternative that would provide the expected security or compliance capabilities."
+                "Rejected: The provider explicitly declines to implement the practice or any alternative that would provide the expected security or assurance capabilities."
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -4226,7 +4226,7 @@
               "name": "External Assessment Materials",
               "statement": "Providers MUST supply the following materials from their alternative security framework assessment to all necessary parties:",
               "following_information": [
-                "SOC 2 Type II: Complete report, bridge or gap letter (if applicable), verified audit engagement documentation, estimated schedule for upcoming report, supplemental compliance evidence (if applicable)",
+                "SOC 2 Type II: Complete report, bridge or gap letter (if applicable), verified audit engagement documentation, estimated schedule for upcoming report, supplemental assurance evidence (if applicable)",
                 "FedRAMP Ready: Readiness Assessment Report, Security Assessment Plan, and any other materials required by FedRAMP.",
                 "GovRAMP: Readiness Assessment Report, Security Assessment Plan, and any other materials required by GovRAMP."
               ],
@@ -4234,6 +4234,10 @@
               "affects": ["Providers"],
               "designation": "DVR",
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Changed compliance to assurance for consistency."
+                },
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
