@@ -3649,10 +3649,23 @@
       "data": {
         "all": {
           "MFC": {
+            "ECR-MFC-ICR": {
+              "name": "Immediate Compliance with ECR Rules",
+              "statement": "Providers MUST immediately comply with the ECR ruleset beginning January 1, 2027, regardless of any other dates or grace periods specified for adoption in any FedRAMP rules or websites or whatever; this requirement takes precedence over any conflicting dates or grace periods.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
             "ECR-MFC-FMO": {
               "name": "Follow Rules to Maintain FedRAMP Certification",
-              "statement": "Providers MUST follow applicable FedRAMP Rules to maintain an existing FedRAMP Certification, based on the effective maintain dates for each rule.",
-              "force": "MUST",
+              "statement": "Providers SHOULD follow applicable FedRAMP Rules to maintain an existing FedRAMP Certification, based on the effective maintain dates for each rule.",
+              "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "BAR",
               "updated": [
@@ -3664,8 +3677,8 @@
             },
             "ECR-MFC-PIG": {
               "name": "Partial Implementation Grace Period",
-              "statement": "Providers MAY partially address applicable FedRAMP Rules during the grace period if they supply a corrective action plan to fully address the rules by the end of the grace period.",
-              "force": "MAY",
+              "statement": "Providers MUST supply a corrective action plan to fully address the rules by the end of the grace period IF they have not fully addressed applicable rules by the obtain or maintain date.",
+              "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
               "updated": [
