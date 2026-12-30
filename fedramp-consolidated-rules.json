@@ -660,6 +660,18 @@
             }
           ]
         },
+        "FRD-IST": {
+          "term": "Implementation Status (Of FedRAMP Practices)",
+          "definition": "A classification that describes the extent to which a FedRAMP Practice has been implemented, the provider's intent to address any remaining gaps, and whether an assurance improvement plan is in place to do so; approved status designations are documented in ECR-CSO-TIS (Track Implementation Status).",
+          "alts": ["implementation status"],
+          "updated": [
+            {
+              "version": "34",
+              "comment": "Added in v34 to standardize implementation status options across all practices.",
+              "issue": "https://github.com/FedRAMP/rules/issues/96"
+            }
+          ]
+        },
         "FRD-KEV": {
           "term": "Known Exploited Vulnerability",
           "definition": "Has the meaning given in CISA Binding Operational Directive 26-04, which is any vulnerability identified in CISA's Known Exploited Vulnerabilities catalog.",
@@ -1304,12 +1316,16 @@
         },
         "FRD-VUL": {
           "term": "Vulnerability",
-          "definition": "Has the meaning given to \"security vulnerability\" in 6 USC § 650 (25), which is \"any attribute of hardware, software, process, or procedure that could enable or facilitate the defeat of [...] management, operational, and technical controls used to protect against an unauthorized effort to adversely affect the confidentiality, integrity, and availability of an information system or its information.\" This includes gaps in Rev5 Controls and 20x Key Security Indicators, software vulnerabilities, misconfigurations, exposures, weak credentials, insecure services, and all other such potential weaknesses in protection (intentional or unintentional).",
+          "definition": "Has the meaning given to \"security vulnerability\" in 6 USC § 650 (25), which is \"any attribute of hardware, software, process, or procedure that could enable or facilitate the defeat of [...] management, operational, and technical controls used to protect against an unauthorized effort to adversely affect the confidentiality, integrity, and availability of an information system or its information.\" This includes gaps in Rev5 Controls and 20x Key Security Indicators, FedRAMP Rules, software vulnerabilities, misconfigurations, exposures, weak credentials, insecure services, and all other such potential weaknesses in protection (intentional or unintentional).",
           "tag": "Vulnerability",
           "alts": ["vulnerability", "vulnerabilities"],
           "reference": "6 USC § 650 (25)",
           "reference_url": "https://www.govinfo.gov/app/details/USCODE-2024-title6/USCODE-2024-title6-chap1-subchapXVIII-sec650",
           "updated": [
+            {
+              "version": "34",
+              "comment": "Clarified that a gap in a FedRAMP Rule is included in the definition of a vulnerability."
+            },
             {
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
@@ -3572,6 +3588,23 @@
         "purpose": "This ruleset establishes enforcement expectations and mechanisms for the FedRAMP Consolidated Rules.",
         "tag": "core",
         "subsets": {
+          "CSO": {
+            "name": "General Provider Responsibilities",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
+            "applicability": {
+              "stakeholder": "Providers",
+              "profiles": {
+                "20x": {
+                  "Program": ["A", "B", "C", "D"]
+                },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["ECR-CSO-ICR", "ECR-CSO-GAV", "ECR-CSO-TIS"]
+          },
           "MFC": {
             "name": "Maintaining FedRAMP Certification",
             "description": "These rules apply to providers maintaining an existing FedRAMP 20x or Rev5 Certification under the FedRAMP Consolidated Rules.",
@@ -3648,8 +3681,25 @@
       },
       "data": {
         "all": {
-          "MFC": {
-            "ECR-MFC-ICR": {
+          "CSO": {
+            "ECR-CSO-GAV": {
+              "name": "Gaps Are Vulnerabilities",
+              "statement": "Providers MUST treat implementation gaps or weaknesses in the implementation of any applicable FedRAMP Practice as vulnerabilities, including at least:",
+              "following_information": [
+                "Any MUST or MUST NOT rule that is not Implemented",
+                "Any SHOULD or SHOULD NOT rule that is not addressed"
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-CSO-ICR": {
               "name": "Immediate Compliance with ECR Rules",
               "statement": "Providers MUST immediately comply with the ECR ruleset beginning January 1, 2027, regardless of any other dates or grace periods specified for adoption in any FedRAMP rules or websites or whatever; this requirement takes precedence over any conflicting dates or grace periods.",
               "force": "MUST",
@@ -3662,9 +3712,33 @@
                 }
               ]
             },
+            "ECR-CSO-TIS": {
+              "name": "Track Implementation Status",
+              "statement": "Providers MUST track the Implementation Status of all FedRAMP Practices using the following designations:",
+              "following_information": [
+                "Complete: The practice is appropriately implemented in a way that the provider can demonstrate that the expected security or compliance capabilities are in place and are complete. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses.",
+                "Partial: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or compliance capabilities are in place AND the provider has an assurance improvement plan to strengthen the implementation.",
+                "Limited: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or compliance capabilities are in place but the provider does NOT intend to improve the implementation.",
+                "Planned: The provider has an assurance improvement plan to implement the practice in the future.",
+                "Deferred: The provider intends to implement the practice in the future but has not yet developed an assurance improvement plan.",
+                "Rejected: The provider explicitly declines to implement the practice or any alternative that would provide the expected security or compliance capabilities."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            }
+          },
+          "MFC": {
             "ECR-MFC-FMO": {
               "name": "Follow Rules to Maintain FedRAMP Certification",
-              "statement": "Providers SHOULD follow applicable FedRAMP Rules to maintain an existing FedRAMP Certification, based on the effective maintain dates for each rule.",
+              "statement": "Providers SHOULD follow all applicable FedRAMP Rules to maintain an existing FedRAMP Certification, based on the effective maintain dates for each rule.",
               "force": "SHOULD",
               "affects": ["Providers"],
               "designation": "BAR",
@@ -3677,7 +3751,7 @@
             },
             "ECR-MFC-PIG": {
               "name": "Partial Implementation Grace Period",
-              "statement": "Providers MUST supply a corrective action plan to fully address the rules by the end of the grace period IF they have not fully addressed applicable rules by the obtain or maintain date.",
+              "statement": "Providers MUST supply an assurance improvement plan to fully address the rules by the end of the grace period IF they have not fully addressed applicable rules by the obtain or maintain date.",
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
@@ -9140,8 +9214,8 @@
               "varies_by_class": {
                 "a": {
                   "following_information": [
-                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
-                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
+                    "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
+                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not fully implementing the rule; partial or alternative implementations must include both",
                     "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
                   ],
                   "notes": [
@@ -9150,8 +9224,8 @@
                 }
               },
               "following_information": [
-                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
-                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
+                "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not fully implementing the rule; partial or alternative implementations must include both",
                 "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
                 "Confirmation from the assessor whether the required information is supplied, accessible, and complete in the FedRAMP Certification Package without any serious gaps",
                 "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
@@ -9177,8 +9251,8 @@
               "varies_by_class": {
                 "a": {
                   "following_information": [
-                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
-                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
+                    "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
+                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not fully implementing the rule; partial or alternative implementations must include both.",
                     "Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable).",
                     "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
                   ],
@@ -9190,10 +9264,10 @@
                 }
               },
               "following_information": [
-                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
-                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
-                "Verification by the provider that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official",
-                "Validation by the provider that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official",
+                "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not fully implementing the rule; partial or alternative implementations must include both",
+                "Verification by the provider that the implementation is appropriate for the rule, or that the reason for not fully implementing is accepted by a senior official",
+                "Validation by the provider that the implementation is in place and working as intended, or that the reason for not fully implementing is accepted by a senior official",
                 "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
                 "Independent verification by a FedRAMP Recognized assessor",
                 "Independent validation by a FedRAMP Recognized assessor",
@@ -9231,8 +9305,8 @@
               "varies_by_class": {
                 "a": {
                   "following_information": [
-                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
-                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.",
+                    "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
+                    "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not fully implementing the rule; partial or alternative implementations must include both.",
                     "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
                     "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
                   ],
@@ -9242,8 +9316,8 @@
                 }
               },
               "following_information": [
-                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
-                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both",
+                "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
+                "Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not fully implementing the rule; partial or alternative implementations must include both",
                 "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
                 "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
                 "Confirmation from the assessor whether the required information is supplied, accessible, and complete in the FedRAMP Certification Package without any serious gaps",
@@ -9352,7 +9426,7 @@
               "varies_by_class": {
                 "a": {
                   "following_information": [
-                    "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                    "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
                     "Explanation of measures (and their objectives) that demonstrate the Key Security Indicator, or an explanation of the reason and resulting risk to customers for not having measures available for that Key Security Indicator.",
                     "Explanation of the cycle for any measures that are implemented persistently (if applicable).",
                     "Verification that the measures demonstrate the Key Security Indicator, or that the reason for not having them is accepted.",
@@ -9363,7 +9437,7 @@
                 }
               },
               "following_information": [
-                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable.",
+                "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
                 "Explanation of measures (and their objectives) that demonstrate the Key Security Indicator, or an explanation of the reason and resulting risk to customers for not having measures available for that Key Security Indicator.",
                 "Explanation of the cycle for any measures that are implemented persistently (if applicable).",
                 "Verification that the measures demonstrate the Key Security Indicator, or that the reason for not having them is accepted.",
@@ -9401,7 +9475,7 @@
               "statement": "Providers MUST also include short and simple high-level summaries in their Security Decision Record of at least the following for each applicable Rev5 Control:",
               "following_information": [
                 "Any organization-defined parameter values",
-                "Implementation status, one of Implemented, Partially Implemented, Planned, Alternative Implementation, or Not Applicable",
+                "Implementation Status, per ECR-CSO-TIS (Track Implementation Status)",
                 "The mechanisms or activities that address the control, including inheritance from another cloud service offering if applicable",
                 "The verification that is in place to ensure the implementation is appropriate for the control",
                 "The validation that is in place to ensure the implementation is working as intended",
