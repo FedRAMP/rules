@@ -189,18 +189,26 @@ test("duplicate labels, blank constrained strings and distinct punctuation posit
 test("class references in supporting arrays identify the exact element, even without a statement", () => {
   const d = document();
   const prose = ["Class B only.", "Class A only."];
+  const categories = [
+    { name: "Class B", description: "Class A only." },
+    { name: "Class A", description: "Class B only." },
+  ];
   for (const item of [d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"], d.KSI.ABC.indicators["KSI-ABC-ONE"]])
     Object.assign(item, {
       notes: prose,
+      following_categories: categories,
       varies_by_class: {
-        b: { notes: prose, following_information: prose, following_information_bullets: prose },
+        b: { notes: prose, following_information: prose, following_categories: categories },
       },
     });
   expect(classMentions(schema)(index(d)).map((i) => i.at.pointer)).toEqual(
     ["/FRR/ABC/data/all/DEF/ABC-DEF-ONE", "/KSI/ABC/indicators/KSI-ABC-ONE"].flatMap((p) =>
-      ["notes", "following_information", "following_information_bullets"].map(
-        (k) => p + "/varies_by_class/b/" + k + "/1",
-      ),
+      [
+        "notes/1",
+        "following_information/1",
+        "following_categories/0/description",
+        "following_categories/1/name",
+      ].map((path) => p + "/varies_by_class/b/" + path),
     ),
   );
 });

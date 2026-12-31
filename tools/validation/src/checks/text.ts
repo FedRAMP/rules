@@ -1,5 +1,5 @@
 import type { Diagnostic } from "../core/types";
-import type { RecordCheck } from "../fedramp/records";
+import { fields, type RecordCheck } from "../fedramp/records";
 import { enumeration, escapePattern } from "../fedramp/vocabulary";
 
 // Punctuation inside URLs and email addresses is part of the address.
@@ -104,10 +104,17 @@ export function classMentions(schema: unknown): RecordCheck {
             });
         }
         inspect(variant.fields.statement, "/statement");
-        for (const key of ["notes", "following_information", "following_information_bullets"]) {
+        for (const key of ["notes", "following_information"]) {
           const list = variant.fields[key];
           if (Array.isArray(list)) list.forEach((text, i) => inspect(text, "/" + key + "/" + i));
         }
+        const categories = variant.fields.following_categories;
+        if (Array.isArray(categories))
+          categories.forEach((category, i) => {
+            const { name, description } = fields(category);
+            inspect(name, `/following_categories/${i}/name`);
+            inspect(description, `/following_categories/${i}/description`);
+          });
       }
     return issues;
   };

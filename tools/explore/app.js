@@ -63,6 +63,10 @@ function fieldLabel(key) {
 }
 function detail(value, key = "") {
   if (Array.isArray(value)) {
+    if (key === "following_categories") {
+      return "<dl>" + value.map(({ name, description }) =>
+        `<dt>${rich(name)}</dt><dd>${rich(description)}</dd>`).join("") + "</dl>";
+    }
     const tag = key === "following_information" ? "ol" : "ul";
     return `<${tag}>${value.map(v => `<li>${detail(v)}</li>`).join("")}</${tag}>`;
   }
@@ -87,7 +91,7 @@ function metadata(record) {
   }
   const skip = new Set(["updated", "enriched", "term", "name", "definition", "statement", "tag",
     "affects", "designation", "force", "varies_by_class", "applicable", "common",
-    "following_information", "following_information_bullets"]);
+    ...Object.keys(statementListLabels)]);
   for (const { classes, content } of variants.length ? variants : [{ content: raw }]) {
     const fields = Object.entries(content).filter(([k, v]) => !skip.has(k) && (!Array.isArray(v) || v.length));
     if (!fields.length) continue;
@@ -145,19 +149,12 @@ function statements(record) {
   const groups = Map.groupBy(record.variants, v => v.content.statement + "\n" + v.content.force);
   return [...groups.values()].map(variants => {
     const { statement, force } = variants[0].content;
-    const label = classLabel(variants.flatMap(v => v.classes).sort());
-    let body = (groups.size > 1 ? `<p class="classes">${h(label)} · ${h(force)}</p>` : "") +
+    const classScope = classLabel(variants.flatMap(v => v.classes).sort());
+    let body = (groups.size > 1 ? `<p class="classes">${h(classScope)} · ${h(force)}</p>` : "") +
       `<p class="statement">${rich(statement)}</p>`;
-    // Keep each list with the statement it completes, even when classes
-    // share a statement but replace the list.
-    for (const key of ["following_information", "following_information_bullets"]) {
-      const lists = Map.groupBy(variants, v => JSON.stringify(v.content[key]));
-      for (const items of lists.values()) {
-        const list = items[0].content[key];
-        if (!list?.length) continue;
-        const scope = lists.size > 1 ? classLabel(items.flatMap(v => v.classes).sort()) + " · " : "";
-        body += `<details class="support"><summary>${h(scope)}Supporting list (${list.length})</summary>${detail(list, key)}</details>`;
-      }
+    for (const { key, label, classes, items } of statementLists(variants)) {
+      const scope = classes.length ? classLabel(classes) + " · " : "";
+      body += `<details class="support"><summary>${h(scope)}${label} (${items.length})</summary>${detail(items, key)}</details>`;
     }
     return body;
   }).join("");

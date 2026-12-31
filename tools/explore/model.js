@@ -1,3 +1,12 @@
+// Object property order can differ across classes. List order is significant.
+function contentKey(content) {
+  return JSON.stringify(content, (_, value) =>
+    value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(k => [k, value[k]]))
+      : value
+  );
+}
+
 // The build resolves applicability per rule. Here each class replaces whole
 // fields, including lists and objects. A provider export is already resolved.
 function explorerVariants(raw, paths, selectedClass) {
@@ -8,15 +17,28 @@ function explorerVariants(raw, paths, selectedClass) {
   const grouped = new Map();
   for (const name of classes) {
     const { applicable, ...content } = { ...common, ...varies_by_class[name.toLowerCase()] };
-    const key = JSON.stringify(content, (_, value) =>
-      value && typeof value === "object" && !Array.isArray(value)
-        ? Object.fromEntries(Object.keys(value).sort().map(k => [k, value[k]]))
-        : value
-    );
+    const key = contentKey(content);
     if (!grouped.has(key)) grouped.set(key, { classes: [], content });
     grouped.get(key).classes.push(name);
   }
   return [...grouped.values()];
+}
+
+const statementListLabels = { following_information: "Supporting list", following_categories: "Categories" };
+
+// Classes can share a statement while replacing one of the lists it introduces.
+export function statementLists(variants) {
+  const lists = [];
+  for (const [key, label] of Object.entries(statementListLabels)) {
+    const groups = Map.groupBy(variants, v => contentKey(v.content[key]));
+    for (const group of groups.values()) {
+      const items = group[0].content[key];
+      if (!items?.length) continue;
+      const classes = groups.size > 1 ? group.flatMap(v => v.classes).sort() : [];
+      lists.push({ key, label, classes, items });
+    }
+  }
+  return lists;
 }
 
 // Index displayed content and the current change only. Older comments are

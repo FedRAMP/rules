@@ -28,14 +28,36 @@ Use `bun tools/export-profile.ts` from the repository root with `definitions`, `
 
 ## Changelog generation
 
-By default, return a branch changelog in chat as separate Markdown and YAML blocks. An explicit request to edit `CHANGELOG.yml` authorizes updating the file. When editing it, review the existing entries, combine duplicates or superseded changes, and preserve existing release boundaries unless the request changes them.
+**Use FULL by default.** Describe what changed for someone upgrading from the previous release to the reviewed tip. Return separate Markdown and YAML blocks in chat. Edit `CHANGELOG.yml` only on explicit request. The review mode and permission to edit are independent.
 
-1. Capture the full tip with `git rev-parse HEAD`. Look up each version separately in `CHANGELOG.yml`. Use the filename without `.json` as the dataset key. For `fedramp-consolidated-rules`, use `info.meta.baseline` + `.v` + `info.version`. For overlays such as `20x-phase4-pilot-rules` and `draft-enforcement-rules`, use `info.meta.overlay_name` + `.v` + `info.version`. Use that version's `commit` as the last reviewed revision. Check it with `git merge-base --is-ancestor "$commit" "$tip"`, then review `git diff "$commit" "$tip"` and `git log "$commit..$tip"`. If the checkpoint equals the tip, there are no new commits. Keep working-tree changes separate unless requested.
-   - For a first entry without a checkpoint, compare `git diff main...HEAD` and inspect `git log main..HEAD`. Refresh a missing or stale base when possible. State which ref you used if a refresh is unavailable. If a saved checkpoint becomes unavailable or is no longer an ancestor after a rebase, explain the issue and reconcile the existing entry against the branch diff before replacing it.
-   - Merge new findings into that version's existing summaries and credits. Revise superseded bullets and remove reverted changes. Keep overlay-specific requirements and credits in their own dataset entries. Record the full reviewed tip in each updated entry's `commit`, even when the last change to that file was earlier. Leave historical releases unchanged. The checkpoint marks review progress. It does not establish when a record first appeared.
-2. Parse both revisions of the JSON and schema. Summarize the final effect of the branch. For an individual record, begin with its ID and name and use the latest relevant `updated` comment. For the working version use that file's `info.last_updated`. For older two-digit versions match the full release name in the same dataset's changelog section and use its `last_updated`. For historical identifiers consult the original dataset at the matching revision. A date in a legacy ID gives chronology only. Leave the update date unknown if it cannot be verified. If the history is over a week old or misses the change, summarize from the diff and append “(the `updated` array was not updated for this change)” when that is accurate.
-3. Read issues referenced in commits and follow source or credit links to the originating discussion. Link the issue and credit the identifiable reporter with their handle and a link to their comment. Omit uncertain attribution.
-4. Group shared wording, schema-wide changes, and minor corrections. If more than five records change their `controls` arrays, give the number of records and summarize the mapping changes. Omit mechanical term additions, related-ID additions, reference changes, and routine version/date bumps.
+Capture `tip=$(git rev-parse HEAD)` once. Keep uncommitted changes separate unless requested. Review each dataset independently, using its filename without `.json` as the changelog key. Read the version at the captured tip. Combine `info.meta.baseline` for consolidated rules or `info.meta.overlay_name` for overlays with `.v` and `info.version`.
+
+### FULL review
+
+Rebuild the current version's summaries and credits from scratch, even if its `commit` equals the tip. Choose the starting point separately for each dataset.
+
+- **Previous release available.** Set `previous` to the preceding release name in the same dataset's history. Resolve `base=$(git rev-parse --verify "refs/tags/$previous^{commit}")` or use an equivalent verified release revision. Check the dataset identity and version there. Compare `git diff "$base" "$tip"` and inspect `git log "$base..$tip"`. Include work before the version bump and the bump commit itself. For example, comparing CR26.v33 to the v34 tip captures the introduction of MKT-CSO-PMI. Starting at the first v34 snapshot would miss it.
+- **Confirmed first version.** Treat the dataset as absent at the start. Summarize its complete final contents and scope. Trace its history from creation, including the opening commit. Review shared schema and tooling only for changes relevant to that dataset.
+- **Unverified history.** Missing history alone does not establish a first version. A review checkpoint, moving tag or branch point cannot establish a release boundary. If the previous release cannot be verified, report the gap and leave that entry unchanged. Never silently switch to INCREMENTAL.
+
+Use existing bullets to check for omissions and attribution. Retain only claims supported by the comparison. Remove stale bullets and credits even when a whole category becomes empty.
+
+### INCREMENTAL review
+
+Use only on explicit request. Read `commit` from the matching dataset and version. Verify it with `git merge-base --is-ancestor "$commit" "$tip"`. If the checkpoint is missing, unavailable or no longer an ancestor, explain why and use FULL for that dataset. If it equals the tip, report no new commits.
+
+Otherwise review `git diff "$commit" "$tip"` and `git log "$commit..$tip"`. Reconcile the changes with the existing summaries and credits. Check affected items against the FULL starting point to remove reversions and combine repeated edits. Preserve unaffected findings.
+
+### What to include
+
+- Parse the JSON and validate each available endpoint against the schema from that revision. Record release names, `info.last_updated` dates and full commit IDs separately from the changelog bullets. Report unavailable or failed validation and leave an incomplete entry's checkpoint unchanged.
+- Use the endpoint comparison to decide what belongs for rules, definitions, indicators, controls, schema, tooling and tests. Omit experiments that disappeared, fully reverted changes and intermediate designs, even if an `updated` comment or existing bullet still mentions them. For a chain of renames, report only the original and final names. For mergers or splits, check `supersedes` against both snapshots and identify all final successors.
+- Assign each change and its credits to the dataset where it survives. Label pilot-specific content and draft proposals clearly. A proposal introduced in consolidated rules and moved to the enforcement draft during the same version belongs only in the draft entry.
+- Use commit history to trace issues and contributors, including work before a move into a new dataset. Read relevant issues and follow credit links to the original discussion. Link the issue and credit identifiable reporters by handle and comment link. Omit uncertain attribution and credits tied solely to discarded changes.
+- Begin an individual record summary with its ID and name. Use its latest relevant `updated` comment when it agrees with the diff. For older two-digit versions, match the full release name in that dataset's changelog to obtain `last_updated`. For legacy identifiers, consult the original dataset. Leave unverified dates unknown. If the history is over a week old or misses the change, summarize from the diff. Append “(the `updated` array was not updated for this change)” only for a substantive record change missing from its history.
+- Group shared wording and minor corrections. Report schema-only changes once in `schema`, including field renames across records. Neither schema-only changes nor mechanical restructuring require individual `updated` entries or missing-history warnings. If more than five records change their `controls` arrays, give the count and summarize the mapping changes. Omit mechanical term additions, related-ID additions, reference changes and routine version/date bumps.
+
+In both modes, set each completed entry's `commit` to the full reviewed tip, even when its dataset last changed earlier. Preserve previous versions, unrelated entries and existing release flags unless explicitly asked to change them. When editing the file, include applicable tooling summaries in `tooling`.
 
 ### Markdown output
 

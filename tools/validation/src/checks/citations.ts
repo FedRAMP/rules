@@ -13,7 +13,7 @@ function named(pointer: string) {
   );
   return (
     content !== pointer &&
-    /^(?:statement|notes\/\d+|following_information(?:_bullets)?\/\d+|notification\/\d+\/(?:target|name|notes\/\d+))$/.test(
+    /^(?:statement|notes\/\d+|following_information\/\d+|following_categories\/\d+\/(?:name|description)|notification\/\d+\/(?:target|name|notes\/\d+))$/.test(
       content,
     )
   );

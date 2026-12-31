@@ -30,6 +30,8 @@ IDs are object keys. Read the entire entry and its enclosing metadata.
 
 For example, `jq -e '.FRR.AFC.data.all.FRP["AFC-FRP-VRE"]' fedramp-consolidated-rules.json` retrieves the complete rule. Use the dataset's definition where a term is defined.
 
+Read FRR and KSI [supporting lists](README.md#supporting-lists) with the statement. Preserve the order of `following_information` strings and keep each `following_categories` name with its description. Use the statement to determine whether to choose one category or consider several. A category named for a class does not set applicability.
+
 Read [`notes`](README.md#notes) as an ordered array of one or more strings on definitions, rules, individual notifications, and indicators. The field is optional. A class-specific `notes` array replaces the common array in full. Keep notification notes with their own notification.
 
 ## Interpret a rule

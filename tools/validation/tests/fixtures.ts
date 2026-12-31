@@ -22,6 +22,7 @@ export const rule = {
   name: "Delivery",
   statement: content.statement,
   varies_by_class: undefined,
+  following_categories: undefined,
   notes: undefined,
   force: content.force,
   affects: ["Providers"],
@@ -39,6 +40,7 @@ export const indicator = {
   statement: content.statement,
   controls: [],
   updated,
+  following_categories: undefined,
   force: content.force,
 };
 export type Profiles = Record<string, Record<string, string[]>>;

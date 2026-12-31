@@ -1573,10 +1573,19 @@
             "AFC-FRP-CDS": {
               "name": "Criticality Designators",
               "statement": "FedRAMP MUST convey the criticality of the message in the subject line, IF the message requires an elevated reaction, using one of the following designators:",
-              "following_information": [
-                "**Emergency:** There is a potential incident or crisis such that FedRAMP requires an extremely urgent reaction; emergency messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in administrative action.",
-                "**Emergency Test:** FedRAMP requires an extremely urgent reaction to confirm the functionality and effectiveness of the FedRAMP Security Inbox; emergency test messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in administrative action.",
-                "**Important:** There is an important issue that FedRAMP requires the cloud service provider to address; important messages will contain reasonable timeframes for reaction and failure to meet these timeframes may result in administrative action."
+              "following_categories": [
+                {
+                  "name": "Emergency",
+                  "description": "There is a potential incident or crisis such that FedRAMP requires an extremely urgent reaction; emergency messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in administrative action."
+                },
+                {
+                  "name": "Emergency Test",
+                  "description": "FedRAMP requires an extremely urgent reaction to confirm the functionality and effectiveness of the FedRAMP Security Inbox; emergency test messages will contain aggressive timeframes for reaction and failure to meet these timeframes will result in administrative action."
+                },
+                {
+                  "name": "Important",
+                  "description": "There is an important issue that FedRAMP requires the cloud service provider to address; important messages will contain reasonable timeframes for reaction and failure to meet these timeframes may result in administrative action."
+                }
               ],
               "notes": [
                 "Messages sent by FedRAMP without one of these designators are considered general communications and do not require an elevated reaction; these may be resolved in the normal course of business by the cloud service provider."
@@ -1622,11 +1631,23 @@
             "AFC-FRP-ERT": {
               "name": "Elevated Reaction Timeframes",
               "statement": "FedRAMP MUST clearly specify the expected timeframe for completing required actions in the body of messages that require an elevated reaction; timeframes for actions will vary depending on the situation but the default timeframes to provide an estimated resolution time for Emergency and Emergency Test designated messages will be as follows:",
-              "following_information": [
-                "**Class D:** within 12 hours",
-                "**Class C:** by 3:00 p.m. Eastern Time on the 2nd business day",
-                "**Class B:** by 3:00 p.m. Eastern Time on the 3rd business day",
-                "**Class A:** by 3:00 p.m. Eastern Time on the 5th business day"
+              "following_categories": [
+                {
+                  "name": "Class D",
+                  "description": "Within 12 hours"
+                },
+                {
+                  "name": "Class C",
+                  "description": "By 3:00 p.m. Eastern Time on the 2nd business day"
+                },
+                {
+                  "name": "Class B",
+                  "description": "By 3:00 p.m. Eastern Time on the 3rd business day"
+                },
+                {
+                  "name": "Class A",
+                  "description": "By 3:00 p.m. Eastern Time on the 5th business day"
+                }
               ],
               "notes": [
                 "FedRAMP Class D Certified cloud service providers are expected to address Emergency messages (including tests) from FedRAMP with a reaction time appropriate to operating a service where failure to react rapidly might have a severe or debilitating customer effect on the U.S. Government; some Emergency messages may require faster reaction and all such messages should be addressed as quickly as possible."
@@ -3982,10 +4003,19 @@
             "FRC-CLA-EAM": {
               "name": "External Assessment Materials",
               "statement": "Providers MUST supply the following materials from their alternative security framework assessment to all necessary parties:",
-              "following_information": [
-                "SOC 2 Type II: Complete report, bridge or gap letter (if applicable), verified audit engagement documentation, estimated schedule for upcoming report, supplemental assurance evidence (if applicable)",
-                "FedRAMP Ready: Readiness Assessment Report, Security Assessment Plan, and any other materials required by FedRAMP.",
-                "GovRAMP: Readiness Assessment Report, Security Assessment Plan, and any other materials required by GovRAMP."
+              "following_categories": [
+                {
+                  "name": "SOC 2 Type II",
+                  "description": "Complete report, bridge or gap letter (if applicable), verified audit engagement documentation, estimated schedule for upcoming report, supplemental assurance evidence (if applicable)"
+                },
+                {
+                  "name": "FedRAMP Ready",
+                  "description": "Readiness Assessment Report, Security Assessment Plan, and any other materials required by FedRAMP."
+                },
+                {
+                  "name": "GovRAMP",
+                  "description": "Readiness Assessment Report, Security Assessment Plan, and any other materials required by GovRAMP."
+                }
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -5446,12 +5476,27 @@
             "IEC-CSO-EFI": {
               "name": "Estimate Federal Impact",
               "statement": "Providers SHOULD promptly estimate the likely adverse impact of an incident on agency customers to assign a Potential Agency Impact N-rating; this step is called Incident Rating.",
-              "following_information_bullets": [
-                "**N1** for a likely minimal customer effect on 1 or more agencies.",
-                "**N2** for a likely narrow customer effect on 1 or more agencies.",
-                "**N3** for a likely disruptive customer effect on 1 agency.",
-                "**N4** for a likely debilitating customer effect on 1 agency or a likely disruptive customer effect on more than 1 agency.",
-                "**N5** for a likely debilitating customer effect on more than 1 agency."
+              "following_categories": [
+                {
+                  "name": "N1",
+                  "description": "A likely minimal customer effect on 1 or more agencies."
+                },
+                {
+                  "name": "N2",
+                  "description": "A likely narrow customer effect on 1 or more agencies."
+                },
+                {
+                  "name": "N3",
+                  "description": "A likely disruptive customer effect on 1 agency."
+                },
+                {
+                  "name": "N4",
+                  "description": "A likely debilitating customer effect on 1 agency or a likely disruptive customer effect on more than 1 agency."
+                },
+                {
+                  "name": "N5",
+                  "description": "A likely debilitating customer effect on more than 1 agency."
+                }
               ],
               "notes": [
                 "All incidents must be assigned a default PAIN-5 as required by IEC-CSO-DPR (Default PAIN Rating) if this step is not completed."
@@ -7355,9 +7400,15 @@
             "MKT-CSO-AGU": {
               "name": "Agency Use Cases",
               "statement": "Providers MUST demonstrate that a cloud service offering is intended for one of the following use cases:",
-              "following_information": [
-                "Direct Use: The product will be used directly by agency customers for integration into a federal information system that falls within the scope of 44 USC § 3506 and will receive an agency Authorization to Operate.",
-                "Indirect Use: The product will be included as a third-party information resource in other cloud service offerings that are directly used by agency customers."
+              "following_categories": [
+                {
+                  "name": "Direct Use",
+                  "description": "The product will be used directly by agency customers for integration into a federal information system that falls within the scope of 44 USC § 3506 and will receive an agency Authorization to Operate."
+                },
+                {
+                  "name": "Indirect Use",
+                  "description": "The product will be included as a third-party information resource in other cloud service offerings that are directly used by agency customers."
+                }
               ],
               "notes": [
                 "FedRAMP will not list products or services that are outside the explicit statutory scope of FedRAMP; See MKT-FRP-SOF (Scope of FedRAMP).",
@@ -7906,14 +7957,35 @@
             "REC-IAS-PST": {
               "name": "Performance Standards",
               "statement": "Assessors MUST meet FedRAMP performance standards for assessor deliverables to support independent, risk-based reviews by FedRAMP and federal agencies, including at least:",
-              "following_information": [
-                "Complete Assessment Packages: Supplies complete and thoroughly prepared documents on the first submission.",
-                "Deliverable Quality: Ensures documentation content is clear, complete, concise, and consistent.",
-                "Deliverable Format: Follows applicable FedRAMP rules.",
-                "Timeliness and Responsiveness: Delivers documents on time according to the schedule agreed to by the federal government, provider, and assessor.",
-                "Testing Accuracy and Completeness: Ensures accurate and complete testing of a cloud service offering in accordance with ISO 17020 and FedRAMP security rules.",
-                "Assessment Integrity: Submits independent assessments of provider security implementations that are not influenced by provider demands.",
-                "Chain of Custody: Preserves the integrity and chain of custody of assessor-authored documents and provider-supplied evidence used in FedRAMP assessments."
+              "following_categories": [
+                {
+                  "name": "Complete Assessment Packages",
+                  "description": "Supplies complete and thoroughly prepared documents on the first submission."
+                },
+                {
+                  "name": "Deliverable Quality",
+                  "description": "Ensures documentation content is clear, complete, concise, and consistent."
+                },
+                {
+                  "name": "Deliverable Format",
+                  "description": "Follows applicable FedRAMP rules."
+                },
+                {
+                  "name": "Timeliness and Responsiveness",
+                  "description": "Delivers documents on time according to the schedule agreed to by the federal government, provider, and assessor."
+                },
+                {
+                  "name": "Testing Accuracy and Completeness",
+                  "description": "Ensures accurate and complete testing of a cloud service offering in accordance with ISO 17020 and FedRAMP security rules."
+                },
+                {
+                  "name": "Assessment Integrity",
+                  "description": "Submits independent assessments of provider security implementations that are not influenced by provider demands."
+                },
+                {
+                  "name": "Chain of Custody",
+                  "description": "Preserves the integrity and chain of custody of assessor-authored documents and provider-supplied evidence used in FedRAMP assessments."
+                }
               ],
               "force": "MUST",
               "affects": ["Assessors"],
@@ -10235,15 +10307,39 @@
             "VER-EVA-EFA": {
               "name": "Evaluation Factors",
               "statement": "Providers SHOULD consider at least the following factors when considering the context of the cloud service offering to evaluate detected vulnerabilities:",
-              "following_information": [
-                "**Criticality**: How important are the systems or information that might be impacted by the vulnerability?",
-                "**Reachability**: How might a threat actor reach the vulnerability and how likely is that?",
-                "**Exploitability**: How easy is it for a threat actor to exploit the vulnerability and how likely is that?",
-                "**Detectability**: How easy is it for a threat actor to become aware of the vulnerability and how likely is that?",
-                "**Prevalence**: How much of the cloud service offering is affected by the vulnerability?",
-                "**Privilege**: How much privileged authority or access is granted or can be gained from exploiting the vulnerability?",
-                "**Proximate Vulnerabilities**: How does this vulnerability interact with previously detected vulnerabilities, especially partially or fully mitigated vulnerabilities?",
-                "**Known Threats**: How might already known threats leverage the vulnerability and how likely is that?"
+              "following_categories": [
+                {
+                  "name": "Criticality",
+                  "description": "How important are the systems or information that might be impacted by the vulnerability?"
+                },
+                {
+                  "name": "Reachability",
+                  "description": "How might a threat actor reach the vulnerability and how likely is that?"
+                },
+                {
+                  "name": "Exploitability",
+                  "description": "How easy is it for a threat actor to exploit the vulnerability and how likely is that?"
+                },
+                {
+                  "name": "Detectability",
+                  "description": "How easy is it for a threat actor to become aware of the vulnerability and how likely is that?"
+                },
+                {
+                  "name": "Prevalence",
+                  "description": "How much of the cloud service offering is affected by the vulnerability?"
+                },
+                {
+                  "name": "Privilege",
+                  "description": "How much privileged authority or access is granted or can be gained from exploiting the vulnerability?"
+                },
+                {
+                  "name": "Proximate Vulnerabilities",
+                  "description": "How does this vulnerability interact with previously detected vulnerabilities, especially partially or fully mitigated vulnerabilities?"
+                },
+                {
+                  "name": "Known Threats",
+                  "description": "How might already known threats leverage the vulnerability and how likely is that?"
+                }
               ],
               "force": "SHOULD",
               "affects": ["Providers"],
@@ -10312,13 +10408,31 @@
             "VER-EVA-EPA": {
               "name": "Estimate Potential Agency Impact",
               "statement": "Providers MUST evaluate detected vulnerabilities, considering the context of the cloud service offering, to estimate the likely potential agency impact of exploitation on government customers AND assign one of the following Potential Agency Impact N-ratings (PAIN):",
-              "following_information_bullets": [
-                "**N0**: Exploitation is extremely unlikely to have any adverse effects on agencies that use the cloud service offering.",
-                "**N1**: Exploitation could be expected to have minimal customer effects on one or more agencies that use the cloud service offering.",
-                "**N2**: Exploitation could be expected to have narrow customer effects on one or more agencies that use the cloud service offering.",
-                "**N3**: Exploitation could be expected to have a disruptive customer effect on one agency that uses the cloud service offering.",
-                "**N4**: Exploitation could be expected to have a debilitating customer effect on one agency that uses the cloud service offering OR a disruptive customer effect on more than one federal agency that uses the cloud service offering.",
-                "**N5**: Exploitation could be expected to have a debilitating customer effect on more than one agency that uses the cloud service offering."
+              "following_categories": [
+                {
+                  "name": "N0",
+                  "description": "Exploitation is extremely unlikely to have any adverse effects on agencies that use the cloud service offering."
+                },
+                {
+                  "name": "N1",
+                  "description": "Exploitation could be expected to have minimal customer effects on one or more agencies that use the cloud service offering."
+                },
+                {
+                  "name": "N2",
+                  "description": "Exploitation could be expected to have narrow customer effects on one or more agencies that use the cloud service offering."
+                },
+                {
+                  "name": "N3",
+                  "description": "Exploitation could be expected to have a disruptive customer effect on one agency that uses the cloud service offering."
+                },
+                {
+                  "name": "N4",
+                  "description": "Exploitation could be expected to have a debilitating customer effect on one agency that uses the cloud service offering OR a disruptive customer effect on more than one federal agency that uses the cloud service offering."
+                },
+                {
+                  "name": "N5",
+                  "description": "Exploitation could be expected to have a debilitating customer effect on more than one agency that uses the cloud service offering."
+                }
               ],
               "force": "MUST",
               "affects": ["Providers"],

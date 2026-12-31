@@ -106,6 +106,11 @@ rules. Use the type filter to hide definitions. **Graph** connects the visible
 records through citations, matching terms and rule designations. **Connections**
 also lists links outside the results.
 
+Expand **Supporting list** for `following_information` or **Categories** for
+the ordered names and descriptions in `following_categories`. The explorer
+shows [each list](../README.md#supporting-lists) with its statement and labels
+the classes when they use different lists.
+
 The build combines the page, CSS and browser JavaScript into a single
 `index.html` in the ignored `dist/explore/` directory. It writes a manifest and
 [minified enriched exports](#enriched-json) for the consolidated data and each
@@ -211,6 +216,18 @@ The overall report counts processes, populated subsets, rules, indicators and co
 Use the current file's `info.version` for each new `updated` entry. Combine changes into one comment per version, preserve links and keep the newest entries first. Modern two-digit versions sort numerically, followed by dated history by date and sequence. Review identifiers whose order cannot be determined. Only the maintainer increments the version.
 
 The [history check](validation/src/checks/history.ts) checks duplicate versions, ordering and two-digit versions later than the file’s `info.version`. The schema governs accepted identifiers. For dates, use the [dataset and release lookup](../README.md#update-history). A legacy identifier can establish ordering without establishing the date a particular change was made. Use the [changelog instructions](AGENTS-TOOLS.md#changelog-generation) when comparing revisions.
+
+## Changelog reviews
+
+Ask the agent for a [changelog review](AGENTS-TOOLS.md#changelog-generation). **FULL** is the default. It rebuilds each current entry from the previous release to the latest commit, keeping only changes that survive. For a new dataset it describes the complete first version. **INCREMENTAL** starts at the saved review checkpoint and reconciles new changes with the existing entry.
+
+| Example request | Result |
+| --- | --- |
+| “Generate the changelog for this branch.” | FULL review in chat, even if the checkpoint is current. |
+| “Do a FULL review of CR26.v34 and update its entry in `CHANGELOG.yml`.” | Replace only that version's entry in the file. |
+| “Give me an INCREMENTAL changelog review for the enforcement draft.” | Review the draft since its checkpoint and report in chat. |
+
+Both modes return Markdown and YAML in chat by default. Ask explicitly to edit `CHANGELOG.yml`. Record schema-only changes in the changelog's `schema` section without adding per-record `updated` entries.
 
 ## Fixes
 

@@ -56,10 +56,12 @@ arrays. Contributors use `@handle` syntax. Empty categories use `[]`. Unknown
 fields, duplicate YAML keys, duplicate versions, and incorrect ordering fail.
 
 The optional `commit` field stores the full 40-character lowercase Git SHA
-through which the entry has been reviewed. On the next update to that version,
-review changes since that commit and advance the checkpoint as described in
-[Changelog generation](../AGENTS-TOOLS.md#changelog-generation). Publication
-still uses the commit selected by the workflow.
+through which the entry has been reviewed. The default **FULL** review rebuilds
+the entry from the previous release snapshot to the reviewed tip, even when
+the checkpoint already matches the tip. Only an explicitly requested
+**INCREMENTAL** review starts at the checkpoint. Both modes record the
+reviewed tip as described in [Changelog generation](../AGENTS-TOOLS.md#changelog-generation).
+Publication still uses the commit selected by the workflow.
 
 Use `release: false` while preparing the next version and `release: true`
 when ready to publish. Keep editing the same draft until publication.

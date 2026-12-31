@@ -93,6 +93,42 @@ test("notes are optional nonempty string arrays in stored and effective content"
   }
 });
 
+test("rules and indicators use ordered name and description pairs for categories", async () => {
+  const effective = compileTarget(
+    { $defs: schema.$defs, $ref: "#/$defs/effective_rule_content" },
+    () => {},
+  );
+  const category = { name: "Urgent", description: "Respond immediately." };
+  const ksi = "/KSI/ABC/indicators/KSI-ABC-ONE";
+  const paths = [parent, parent + "/varies_by_class/a", ksi, ksi + "/varies_by_class/b"];
+  for (const [fields, code, suffix] of [
+    [{ following_categories: [category] }],
+    [{ following_categories: [] }, "minItems", ""],
+    [{ following_categories: [category, category] }, "uniqueItems", ""],
+    [{ following_categories: ["Urgent"] }, "type", "/0"],
+    [{ following_categories: [{ name: "Urgent" }] }, "required", "/0"],
+    [{ following_categories: [{ description: "Now." }] }, "required", "/0"],
+    [{ following_categories: [{ ...category, name: " " }] }, "pattern", "/0/name"],
+    [{ following_categories: [{ ...category, description: "" }] }, "pattern", "/0/description"],
+    [{ following_categories: [{ ...category, id: 1 }] }, "additionalProperties", "/0/id"],
+    [{ following_information_bullets: ["Old."] }, "additionalProperties", ""],
+  ] as const) {
+    const d = document();
+    Object.assign(member(d), fields, { varies_by_class: { a: fields } });
+    Object.assign(indicator(d), fields, { varies_by_class: { b: fields } });
+    const { result } = await check(d);
+    if (!code) expect(result.findings).toEqual([]);
+    const errors = result.findings.flatMap((f) =>
+      f.checkId === "schema.validate" ? [f] : (f.schemaErrors ?? []),
+    );
+    const field = Object.keys(fields)[0];
+    expect(errors.map((f) => [f.at.pointer, f.code]).sort()).toEqual(
+      code ? paths.map((path) => [path + "/" + field + suffix, code]).sort() : [],
+    );
+    expect(effective({ ...content, ...fields })).toBe(!code);
+  }
+});
+
 test("empty effective objects keep the shared or paired framework structure", async () => {
   const d = document();
   const info = d.FRR.ABC.info;

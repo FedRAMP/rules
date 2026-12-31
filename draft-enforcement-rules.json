@@ -235,13 +235,31 @@
             "ECR-CSO-TIS": {
               "name": "Track Implementation Status",
               "statement": "Providers MUST track the Implementation Status of all FedRAMP Practices using the following designations:",
-              "following_information": [
-                "Robust: The practice is comprehensively implemented in a way that the provider can demonstrate that the expected security or assurance capabilities are in place and will be continuously maintained and improved without a need for formal assurance improvement plans. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses.",
-                "Progressing: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place AND the provider is following an assurance improvement plan to strengthen the implementation.",
-                "Limited: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place but the provider does NOT intend to improve the implementation.",
-                "Planned: The provider has an assurance improvement plan to implement the practice in the future.",
-                "Deferred: The provider intends to implement the practice in the future but has not yet developed an assurance improvement plan.",
-                "Rejected: The provider explicitly declines to implement the practice or any alternative that would provide the expected security or assurance capabilities."
+              "following_categories": [
+                {
+                  "name": "Robust",
+                  "description": "The practice is comprehensively implemented in a way that the provider can demonstrate that the expected security or assurance capabilities are in place and will be continuously maintained and improved without a need for formal assurance improvement plans. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses."
+                },
+                {
+                  "name": "Progressing",
+                  "description": "The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place AND the provider is following an assurance improvement plan to strengthen the implementation."
+                },
+                {
+                  "name": "Limited",
+                  "description": "The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place but the provider does NOT intend to improve the implementation."
+                },
+                {
+                  "name": "Planned",
+                  "description": "The provider has an assurance improvement plan to implement the practice in the future."
+                },
+                {
+                  "name": "Deferred",
+                  "description": "The provider intends to implement the practice in the future but has not yet developed an assurance improvement plan."
+                },
+                {
+                  "name": "Rejected",
+                  "description": "The provider explicitly declines to implement the practice or any alternative that would provide the expected security or assurance capabilities."
+                }
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -259,12 +277,27 @@
             "ECR-FRP-CAS": {
               "name": "CR26 Assurance Status",
               "statement": "FedRAMP MUST determine the overall Consolidated Rules for 2026 assurance status for each FedRAMP Certified offering, based on the effective dates for obtaining a FedRAMP Certification, using the following categories:",
-              "following_information": [
-                "Minimal: All applicable FedRAMP Rules are fully addressed.",
-                "Basic: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an implementation status of Robust, Progressing, Limited, or Planned.",
-                "Standard: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust or Progressing, AND the majority of applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust, Progressing, Limited, or Planned.",
-                "Advanced: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust or Progressing.",
-                "Enhanced: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust."
+              "following_categories": [
+                {
+                  "name": "Minimal",
+                  "description": "All applicable FedRAMP Rules are fully addressed."
+                },
+                {
+                  "name": "Basic",
+                  "description": "All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an implementation status of Robust, Progressing, Limited, or Planned."
+                },
+                {
+                  "name": "Standard",
+                  "description": "All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust or Progressing, AND the majority of applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust, Progressing, Limited, or Planned."
+                },
+                {
+                  "name": "Advanced",
+                  "description": "All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust or Progressing."
+                },
+                {
+                  "name": "Enhanced",
+                  "description": "All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust."
+                }
               ],
               "notes": [
                 "The CR26 Assurance Status explicitly identifies overall CR26 implementation regardless of the effective maintain dates, allowing a comprehensive comparison across all FedRAMP Certified offerings to determine their overall CR26 adoption."

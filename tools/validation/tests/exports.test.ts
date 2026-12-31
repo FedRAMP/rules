@@ -120,7 +120,7 @@ test("actual class inclusion, exclusion, replacement, dates and defaults survive
   });
 });
 
-test("downloads preserve ordered notes and replace the entire list for a class", () => {
+test("downloads preserve ordered notes and categories and replace each list in full", () => {
   const d = document();
   Object.assign(d.FRD.data.all["FRD-ONE"], { notes: ["Meaning."] });
   const notification = {
@@ -130,7 +130,16 @@ test("downloads preserve ordered notes and replace the entire list for a class",
     name: "Report",
     notes: ["Contact."],
   };
-  const common = { notes: ["First.", "Second."], varies_by_class: { b: { notes: ["Local."] } } };
+  const categories = [
+    { name: "Urgent", description: "Act now." },
+    { name: "Routine", description: "Act within a week." },
+  ];
+  const local = [{ name: "Routine", description: "Act within a day." }];
+  const common = {
+    notes: ["First.", "Second."],
+    following_categories: categories,
+    varies_by_class: { b: { notes: ["Local."], following_categories: local } },
+  };
   Object.assign(d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"], common, { notification: [notification] });
   Object.assign(d.KSI.ABC.indicators["KSI-ABC-ONE"], common);
   expect(projection(d).FRD.data.all["FRD-ONE"].notes).toEqual(["Meaning."]);
@@ -140,6 +149,7 @@ test("downloads preserve ordered notes and replace the entire list for a class",
     expect(rule.notification).toEqual([notification]);
     for (const entry of [rule, out.KSI.ABC.indicators["KSI-ABC-ONE"]]) {
       expect(entry.notes).toEqual(key === "a" ? ["First.", "Second."] : ["Local."]);
+      expect(entry.following_categories).toEqual(key === "a" ? categories : local);
       expect(entry).not.toHaveProperty("note");
     }
   }

@@ -132,6 +132,45 @@ When adding, removing, moving or renaming a rule, update each affected list.
 You can reorder the IDs freely. Display order has no effect on applicability
 or force. Run [the source checks](tools/README.md#checks) to verify membership.
 
+## Supporting Lists
+
+FRR rules and KSI indicators can include two kinds of lists with the
+`statement`. Preserve the order of each list in source data and exports.
+
+- Use `following_information` for strings such as steps, required fields or
+  checklist items. For example, `MKT-CSO-PMI` lists marketplace information.
+- Use `following_categories` when each item has a name and an explanation.
+  Supply one or more distinct objects, each with only `name` and `description`.
+  Both strings must contain non-whitespace text. Put the label in `name`
+  without Markdown bolding or a trailing separator.
+
+For example, these are the first two evaluation factors in
+`FRR.VER.data.all.EVA.VER-EVA-EFA.following_categories`.
+
+```json
+{
+  "following_categories": [
+    {
+      "name": "Criticality",
+      "description": "How important are the systems or information that might be impacted by the vulnerability?"
+    },
+    {
+      "name": "Reachability",
+      "description": "How might a threat actor reach the vulnerability and how likely is that?"
+    }
+  ]
+}
+```
+
+Read the statement to determine how to use the categories. `VER-EVA-EFA`
+asks providers to consider all listed factors. `VER-EVA-EPA` requires them
+to assign one rating. Class names in `AFC-FRP-ERT` label timeframes and
+do not change applicability.
+
+Each list inherits independently. A [class override](#frr-and-ksi-overrides)
+replaces the entire list for that field. The same rules apply to overlays.
+The schema rejects the retired `following_information_bullets` field.
+
 ## Notes
 
 FRD definitions, FRR rules, individual FRR notifications, and KSI indicators

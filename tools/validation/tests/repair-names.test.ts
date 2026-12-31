@@ -108,7 +108,7 @@ test("renaming a rule updates definition and indicator prose, including class ar
     statement: before,
     notes: [before],
     following_information: [before],
-    following_information_bullets: [before],
+    following_categories: [{ name: before, description: before }],
   };
   Object.assign(d.KSI.ABC.indicators["KSI-ABC-ONE"], prose, { varies_by_class: { a: prose } });
   const validate = citations(schema);
@@ -116,7 +116,7 @@ test("renaming a rule updates definition and indicator prose, including class ar
   d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"].name = "New Name";
   const local = index(d);
   const issues = validate(local);
-  expect(issues).toHaveLength(10);
+  expect(issues).toHaveLength(12);
   expect(issues.every((i) => i.code === "citation-name")).toBe(true);
   const review: Review[] = [];
   const edits = planNames(local, [...mentions(local)], review, schema);

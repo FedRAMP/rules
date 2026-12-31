@@ -1239,15 +1239,35 @@
     ]
   },
   {
-    "id": "class-following-information-bullets",
+    "id": "class-following-categories",
     "select": "class-statement",
-    "edit": [{ "op": "set", "path": "/following_information_bullets", "value": ["See Class A."] }],
+    "edit": [
+      {
+        "op": "set",
+        "path": "/following_categories",
+        "value": [{ "name": "Timing", "description": "See Class A." }]
+      }
+    ],
     "expect": [
       {
         "checkId": "fedramp.class-mentions",
         "code": "wrong-class",
         "severity": "error",
-        "path": "/following_information_bullets/0"
+        "path": "/following_categories/0/description"
+      }
+    ]
+  },
+  {
+    "id": "missing-category-description",
+    "select": "rule",
+    "edit": [{ "op": "set", "path": "/following_categories", "value": [{ "name": "Timing" }] }],
+    "expect": [
+      {
+        "checkId": "schema.validate",
+        "code": "required",
+        "severity": "error",
+        "path": "/following_categories/0",
+        "expected": "description"
       }
     ]
   },

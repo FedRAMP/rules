@@ -76,7 +76,7 @@ export type ContentClassKey = "a" | "b" | "c" | "d";
 export interface ClassContent {
   statement?: string;
   following_information?: string[];
-  following_information_bullets?: string[];
+  following_categories?: Array<{ name: string; description: string }>;
   rev5_controls_list?: Record<string, string[]>;
   notes?: string[];
   force?: Force;
@@ -117,8 +117,6 @@ export interface RuleNotification {
 
 export type Requirement = {
   name: string;
-  following_information?: string[];
-  following_information_bullets?: string[];
   danger?: string;
   reference?: string;
   reference_url?: string;

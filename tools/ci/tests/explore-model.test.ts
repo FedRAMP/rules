@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 
 // Exercise the same plain JavaScript that is embedded in the page.
-const { createModel, filterRecords } = require("../../explore/model.js");
+const { createModel, filterRecords, statementLists } = require("../../explore/model.js");
 
 const ids = (rows: { id: string }[]) => rows.map((row) => row.id);
 
@@ -113,6 +113,28 @@ test("explorer groups identical resolved content and matches path and force in t
   expect(ids(filterRecords(model, { audience: "Assessors" }))).toEqual([
     "FRD-BAR", "FRD-AGE", "FRD-NEW", "ABC-DEF-THR",
   ]);
+});
+
+test("explorer keeps ordered categories with their statement and scopes only replaced lists", () => {
+  const { data, manifest } = fixture();
+  const rule = data.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
+  const categories = [
+    { name: "Urgent", description: "Within hours" },
+    { name: "Routine", description: "Within days" },
+  ];
+  Object.assign(rule, { following_information: ["Send evidence."], following_categories: categories });
+  Object.assign(rule.varies_by_class.a, rule.varies_by_class.b, { following_categories: [categories[1]] });
+  Object.assign(rule.varies_by_class.c, {
+    notes: ["Other metadata."],
+    following_categories: categories.map(({ name, description }) => ({ description, name })),
+  });
+  const model = createModel(data, manifest);
+  expect(statementLists(model.byId.get("ABC-DEF-ONE").variants)).toEqual([
+    { key: "following_information", label: "Supporting list", classes: [], items: ["Send evidence."] },
+    { key: "following_categories", label: "Categories", classes: ["A"], items: [categories[1]] },
+    { key: "following_categories", label: "Categories", classes: ["B", "C"], items: categories },
+  ]);
+  expect(ids(filterRecords(model, { query: "urgent hours" }))).toEqual(["ABC-DEF-ONE"]);
 });
 
 test("explorer searches current text and metadata without older or inapplicable wording", () => {

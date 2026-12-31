@@ -15,13 +15,13 @@ test("exact, nested and stale names, qualifications and repeated mentions in var
   const fields = {
     notes: [phrase + " (if applicable)"],
     following_information: [phrase],
-    following_information_bullets: [phrase],
+    following_categories: [{ name: "Example", description: phrase }],
   };
   Object.assign(r, { notes: [phrase, phrase], varies_by_class: { a: fields } });
   expect(validate(index(d))).toEqual([]);
   fields.notes[0] = phrase + " (Old Name)";
   fields.following_information[0] = "ABC-DEF-ONE (Old Name)";
-  fields.following_information_bullets[0] = "KSI-ABC-ONE and KSI-ABC-ONE (Old)";
+  fields.following_categories[0]!.description = "KSI-ABC-ONE and KSI-ABC-ONE (Old)";
   const issues = validate(index(d));
   expect(issues.map((i) => i.expected)).toEqual([
     phrase,
@@ -34,6 +34,21 @@ test("exact, nested and stale names, qualifications and repeated mentions in var
     at: { pointer: parent + "/varies_by_class/a/following_information/0" },
     related: [{ pointer: parent + "/name" }],
   });
+  expect(issues.slice(2).map((i) => i.at.pointer)).toEqual(
+    Array(2).fill(parent + "/varies_by_class/a/following_categories/0/description"),
+  );
+});
+
+test("common categories locate stale names and unknown IDs in their own fields", () => {
+  const d = document();
+  Object.assign(d.KSI.ABC.indicators["KSI-ABC-ONE"], {
+    following_categories: [{ name: "ABC-DEF-ONE (Old)", description: "See XYZ-XYZ-OLD." }],
+  });
+  const path = "/KSI/ABC/indicators/KSI-ABC-ONE/following_categories/0/";
+  expect(validate(index(d))).toMatchObject([
+    { code: "citation-name", expected: "ABC-DEF-ONE (Delivery)", at: { pointer: path + "name" } },
+    { code: "unknown-citation", actual: "XYZ-XYZ-OLD", at: { pointer: path + "description" } },
+  ]);
 });
 
 test("notification names, targets and notes need names, address strings are literal", () => {
