@@ -547,6 +547,20 @@
             }
           ]
         },
+        "FRD-FUA": {
+          "term": "Fully Address (FedRAMP Practices)",
+          "definition": "Applicable FedRAMP Practices have a documented Implementation Status and all required explanations based on the Implementation Status.",
+          "notes": [
+            "Implementation Status requirements are listed in ECR-CSO-TIS (Track Implementation Status) and ECR-CSO-EIS (Explain Implementation Status)."
+          ],
+          "alts": ["fully address", "fully addressed"],
+          "updated": [
+            {
+              "version": "34",
+              "comment": "Added in v34 to standardize implementation status options across all practices."
+            }
+          ]
+        },
         "FRD-HAN": {
           "term": "Handle",
           "definition": "Has the plain language meaning inclusive of any possible action taken with information, such as access, collect, control, create, display, disclose, disseminate, dispose, maintain, manipulate, process, receive, review, store, transmit, use... etc.",
@@ -3603,7 +3617,30 @@
                 }
               }
             },
-            "display_order": ["ECR-CSO-ICR", "ECR-CSO-GAV", "ECR-CSO-TIS"]
+            "display_order": [
+              "ECR-CSO-ICR",
+              "ECR-CSO-GAV",
+              "ECR-CSO-TIS",
+              "ECR-CSO-EIS",
+              "ECR-CSO-PIG"
+            ]
+          },
+          "FRP": {
+            "name": "FedRAMP Responsibilities",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
+            "applicability": {
+              "stakeholder": "FedRAMP",
+              "profiles": {
+                "20x": {
+                  "Program": ["A", "B", "C", "D"]
+                },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["ECR-FRP-CAS"]
           },
           "MFC": {
             "name": "Maintaining FedRAMP Certification",
@@ -3620,7 +3657,7 @@
                 }
               }
             },
-            "display_order": ["ECR-MFC-FMO", "ECR-MFC-PIG"]
+            "display_order": ["ECR-MFC-FMO", "ECR-MFC-PAP"]
           },
           "OFC": {
             "name": "Obtaining FedRAMP Certification",
@@ -3637,7 +3674,7 @@
                 }
               }
             },
-            "display_order": ["ECR-OFC-FRO"]
+            "display_order": ["ECR-OFC-FRO", "ECR-OFC-IAP"]
           },
           "ORF": {
             "name": "Obtaining Rev5 FedRAMP Certification Before Closing",
@@ -3682,6 +3719,26 @@
       "data": {
         "all": {
           "CSO": {
+            "ECR-CSO-EIS": {
+              "name": "Explain Implementation Status",
+              "statement": "Providers MUST explain the Implementation Status of all FedRAMP Practices by providing the following information:",
+              "following_information": [
+                "this is a placeholder that needs to be tuned, including the statement above",
+                "A detailed explanation of how the practice has been implemented.",
+                "Any assurance improvement plans related to the practice.",
+                "If applicable, reasons for deferring or rejecting the implementation of the practice."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            },
             "ECR-CSO-GAV": {
               "name": "Gaps Are Vulnerabilities",
               "statement": "Providers MUST treat implementation gaps or weaknesses in the implementation of any applicable FedRAMP Practice as vulnerabilities, including at least:",
@@ -3712,12 +3769,25 @@
                 }
               ]
             },
+            "ECR-CSO-PIG": {
+              "name": "Partial Implementation Grace Period",
+              "statement": "Providers MUST supply an assurance improvement plan to fully address the rules by the end of the grace period IF they have not fully addressed applicable rules by the obtain or maintain date.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
             "ECR-CSO-TIS": {
               "name": "Track Implementation Status",
               "statement": "Providers MUST track the Implementation Status of all FedRAMP Practices using the following designations:",
               "following_information": [
-                "Complete: The practice is appropriately implemented in a way that the provider can demonstrate that the expected security or assurance capabilities are in place and are complete. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses.",
-                "Partial: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place AND the provider has an assurance improvement plan to strengthen the implementation.",
+                "Robust: The practice is comprehensively implemented in a way that the provider can demonstrate that the expected security or assurance capabilities are in place and will be continuously maintained and improved without a need for formal assurance improvement plans. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses.",
+                "Progressing: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place AND the provider is following an assurance improvement plan to strengthen the implementation.",
                 "Limited: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place but the provider does NOT intend to improve the implementation.",
                 "Planned: The provider has an assurance improvement plan to implement the practice in the future.",
                 "Deferred: The provider intends to implement the practice in the future but has not yet developed an assurance improvement plan.",
@@ -3731,6 +3801,30 @@
                   "version": "34",
                   "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset.",
                   "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            }
+          },
+          "FRP": {
+            "ECR-FRP-CAS": {
+              "name": "CR26 Assurance Status",
+              "statement": "FedRAMP MUST determine the overall Consolidated Rules for 2026 assurance status for each FedRAMP Certified offering, based on the effective dates for obtaining a FedRAMP Certification, using the following categories:",
+              "following_information": [
+                "Minimal: All applicable FedRAMP Rules are fully addressed.",
+                "Basic: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an implementation status of Robust, Progressing, Limited, or Planned.",
+                "Standard: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust or Progressing, AND the majority of applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust, Progressing, Limited, or Planned.",
+                "Advanced: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust or Progressing.",
+                "Enhanced: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust."
+              ],
+              "notes": [
+                "The CR26 Assurance Status explicitly identifies overall CR26 implementation regardless of the effective maintain dates, allowing a comprehensive comparison across all FedRAMP Certified offerings to determine their overall CR26 adoption."
+              ],
+              "force": "MUST",
+              "affects": ["FedRAMP"],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
                 }
               ]
             }
@@ -3749,9 +3843,9 @@
                 }
               ]
             },
-            "ECR-MFC-PIG": {
-              "name": "Partial Implementation Grace Period",
-              "statement": "Providers MUST supply an assurance improvement plan to fully address the rules by the end of the grace period IF they have not fully addressed applicable rules by the obtain or maintain date.",
+            "ECR-MFC-PAP": {
+              "name": "Persistently Address Practices",
+              "statement": "Providers MUST fully address all applicable FedRAMP Practices persistently (as required in applicable FedRAMP Practices) to maintain FedRAMP Certification.",
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
@@ -3766,7 +3860,20 @@
           "OFC": {
             "ECR-OFC-FRO": {
               "name": "Follow Rules to Obtain FedRAMP Certification",
-              "statement": "Providers MUST follow applicable FedRAMP Rules to obtain a new FedRAMP Certification, based on the effective obtain dates for each rule.",
+              "statement": "Providers SHOULD follow applicable FedRAMP Rules to obtain a new FedRAMP Certification, based on the effective obtain dates for each rule.",
+              "force": "SHOULD",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-OFC-IAP": {
+              "name": "Initially Address Practices",
+              "statement": "Providers MUST fully address all applicable FedRAMP Practices (as required in applicable FedRAMP Practices) to apply for a FedRAMP Certification.",
               "force": "MUST",
               "affects": ["Providers"],
               "designation": "BAR",
