@@ -690,6 +690,25 @@
           "uniqueItems": true
         },
         "updated": { "$ref": "#/$defs/updated_list" },
+        "supersedes": {
+          "description": "Historical rules replaced or incorporated into this rule and removed as standalone rules. Each entry identifies a rule by its ID and official name in the last version in which it appeared independently. Supersession does not imply that every previous requirement was retained unchanged.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["last_version", "id", "name"],
+            "properties": {
+              "last_version": {
+                "description": "The last version in which the rule appeared as a standalone rule under this ID and name.",
+                "$ref": "#/$defs/history_version"
+              },
+              "id": { "$ref": "#/$defs/frr_requirement_id" },
+              "name": { "type": "string", "pattern": "\\S" }
+            },
+            "additionalProperties": false
+          }
+        },
         "rev5_controls_list": { "$ref": "#/$defs/rev5_controls_list" },
         "pain_timeframes": { "$ref": "#/$defs/pain_timeframes" }
       },

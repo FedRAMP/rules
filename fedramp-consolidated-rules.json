@@ -400,6 +400,11 @@
           ],
           "updated": [
             {
+              "version": "34",
+              "comment": "Replaced corrective action with administrative action to clarify that the action is taken by FedRAMP.",
+              "issue": "https://github.com/FedRAMP/rules/issues/76"
+            },
+            {
               "version": "2026.06.24.01",
               "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
             }
@@ -1388,7 +1393,7 @@
               "AFC-FRP-CDS",
               "AFC-FRP-RQA",
               "AFC-FRP-ERT",
-              "AFC-FRP-AOR",
+              "AFC-FRP-EAA",
               "AFC-FRP-PNT",
               "AFC-FRP-RPM"
             ]
@@ -1565,23 +1570,6 @@
             }
           },
           "FRP": {
-            "AFC-FRP-AOR": {
-              "name": "Explain Administrative Actions",
-              "statement": "FedRAMP MUST clearly specify the administrative actions that will result from failure to complete the required actions in the body of messages that require an elevated reaction; such actions may vary from negative ratings in the FedRAMP Marketplace to suspension of FedRAMP Certification depending on the severity of the event.",
-              "force": "MUST",
-              "affects": ["FedRAMP"],
-              "updated": [
-                {
-                  "version": "34",
-                  "comment": "Renamed from AFC-FRP-COR (Explain Corrective Actions) to AFC-FRP-AOR (Explain Administrative Actions) and reworded to clarify that FedRAMP takes administrative action.",
-                  "issue": "https://github.com/FedRAMP/rules/issues/76"
-                },
-                {
-                  "version": "2026.06.24.01",
-                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
-                }
-              ]
-            },
             "AFC-FRP-CDS": {
               "name": "Criticality Designators",
               "statement": "FedRAMP MUST convey the criticality of the message in the subject line, IF the message requires an elevated reaction, using one of the following designators:",
@@ -1597,8 +1585,37 @@
               "affects": ["FedRAMP"],
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Replaced corrective action with administrative action to clarify that the action is taken by FedRAMP.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/76"
+                },
+                {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ]
+            },
+            "AFC-FRP-EAA": {
+              "name": "Explain Administrative Actions",
+              "statement": "FedRAMP MUST clearly specify the administrative actions that will result from failure to complete the required actions in the body of messages that require an elevated reaction; such actions may vary from negative ratings in the FedRAMP Marketplace to suspension of FedRAMP Certification depending on the severity of the event.",
+              "force": "MUST",
+              "affects": ["FedRAMP"],
+              "updated": [
+                {
+                  "version": "34",
+                  "comment": "Renamed from AFC-FRP-COR (Explain Corrective Actions) to AFC-FRP-EAA (Explain Administrative Actions) and reworded to clarify that FedRAMP takes administrative action.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/76"
+                },
+                {
+                  "version": "2026.06.24.01",
+                  "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "AFC-FRP-COR",
+                  "name": "Explain Corrective Actions"
                 }
               ]
             },
@@ -5606,6 +5623,10 @@
               "controls": ["ir-5"],
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Renamed from Final Incident Report to Final Incident Reporting."
+                },
+                {
                   "version": "2026.10.13.01",
                   "comment": "Updated control mappings: added ir-5."
                 },
@@ -5895,6 +5916,10 @@
               "controls": ["au-5.2", "ir-5"],
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Renamed from Initial Incident Report to Initial Incident Reporting."
+                },
+                {
                   "version": "2026.10.13.01",
                   "comment": "Updated control mappings: added au-5.2, ir-5."
                 },
@@ -6134,6 +6159,10 @@
               ],
               "controls": ["ir-5"],
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Renamed from Ongoing Incident Reports to Ongoing Incident Reporting."
+                },
                 {
                   "version": "2026.10.13.01",
                   "comment": "Updated control mappings: added ir-5."
@@ -7347,6 +7376,13 @@
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
                 }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "MKT-IIP-AGU",
+                  "name": "Agency Use Cases"
+                }
               ]
             },
             "MKT-CSO-PMI": {
@@ -7399,7 +7435,8 @@
               ],
               "notes": [
                 "Generally, this information should be available on a public webpage or publicly shared in a FedRAMP-compatible trust center.",
-                "The JSON data for this rule will be consumed by FedRAMP and agency GRC tools using automation with web-based tools. Do not expect FedRAMP or your customers to download this data directly, it should be accessible for common web frameworks. FedRAMP strongly recommends that application engineering experts be involved in making public JSON data and the related information available in a way that can work with web-based applications."
+                "The JSON data for this rule will be consumed by FedRAMP and agency GRC tools using automation with web-based tools. Do not expect FedRAMP or your customers to download this data directly, it should be accessible for common web frameworks. FedRAMP strongly recommends that application engineering experts be involved in making public JSON data and the related information available in a way that can work with web-based applications.",
+                "FedRAMP is actively enforcing this rule at the time of requesting an update to a Marketplace Listing - providers should proactively ensure that all required information is publicly available and up-to-date."
               ],
               "force": "MUST",
               "affects": ["Providers"],
@@ -7417,7 +7454,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Moved from CDS-CSO-PUB to Marketplace rules to clarify that this requirement is for FedRAMP Marketplace listing information and GRC tool information and should not be deferred until the CDS rules are required. Added details from former CDS-CSO-SVC (Detailed Service List), CCM-OCR-NRD (Next Report Date), and CCM-QTR-NRD (Next Quarterly Review Date) into the requirements so that those rules could be eliminated.",
+                  "comment": "Moved from CDS-CSO-PUB to Marketplace rules to clarify that this requirement is for FedRAMP Marketplace listing information and GRC tool information and should not be deferred until the CDS rules are required. Added details from 4 other rules so those rules could be eliminated.",
                   "issue": "https://github.com/FedRAMP/rules/issues/79"
                 },
                 {
@@ -7432,6 +7469,33 @@
                 {
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
+                }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "CDS-CSO-PUB",
+                  "name": "Public Information"
+                },
+                {
+                  "last_version": "33",
+                  "id": "CDS-CSO-SVC",
+                  "name": "Public Service List"
+                },
+                {
+                  "last_version": "33",
+                  "id": "CCM-OCR-NRD",
+                  "name": "Next Report Date"
+                },
+                {
+                  "last_version": "33",
+                  "id": "CCM-QTR-NRD",
+                  "name": "Next Review Date"
+                },
+                {
+                  "last_version": "33",
+                  "id": "MKT-CSO-MLR",
+                  "name": "Marketplace Listing Requirements"
                 }
               ]
             },
@@ -7586,7 +7650,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Clarified administrative action applies two years after FedRAMP Certification.",
+                  "comment": "Clarified that administrative action applies two years after initial marketplace listing.",
                   "issue": "https://github.com/FedRAMP/rules/issues/75"
                 },
                 {
@@ -8958,6 +9022,13 @@
                   "comment": "This rule is new in v34 to create separate requirements for Basic Assurance Rules.",
                   "issue": "https://github.com/FedRAMP/rules/issues/94"
                 }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "SDR-CSO-FRR",
+                  "name": "FedRAMP Rules"
+                }
               ]
             },
             "SDR-CSO-CAR": {
@@ -9012,6 +9083,13 @@
                   "version": "2026.06.24.01",
                   "comment": "Official launch of the FedRAMP Consolidated Rules for 2026."
                 }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "SDR-CSO-FRR",
+                  "name": "FedRAMP Rules"
+                }
               ]
             },
             "SDR-CSO-DVR": {
@@ -9050,6 +9128,13 @@
                   "version": "34",
                   "comment": "This rule is new in v34 to create separate requirements for Directly Verifiable Rules.",
                   "issue": "https://github.com/FedRAMP/rules/issues/94"
+                }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "SDR-CSO-FRR",
+                  "name": "FedRAMP Rules"
                 }
               ]
             },
@@ -9123,7 +9208,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Renamed for clarity and added context indicating this information should be included in the Security Decision Record."
+                  "comment": "Renamed from Key Security Indicator Metrics to Recording Key Security Indicator Metrics to clarify that the rule covers historical metrics in the Security Decision Record."
                 },
                 {
                   "version": "2026.10.08.01",
@@ -9173,7 +9258,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Renamed for clarity, added context indicating this information should be included in the Security Decision Record, added confirmation by human reviewers."
+                  "comment": "Renamed from Key Security Indicators to Recording Key Security Indicators. Clarified that providers include indicator summaries in the Security Decision Record. Added implementation status and confirmation of human review and approval."
                 },
                 {
                   "version": "2026.06.24.01",
@@ -9207,7 +9292,7 @@
               "updated": [
                 {
                   "version": "34",
-                  "comment": "Renamed for clarity, added context indicating this information should be included in the Security Decision Record, added human review requirements."
+                  "comment": "Renamed from Rev5 Controls to Recording Rev5 Controls. Clarified that providers include control summaries in the Security Decision Record. Added confirmation of human review and approval by both the provider and the assessor."
                 },
                 {
                   "version": "2026.06.24.01",
@@ -9390,6 +9475,10 @@
               ],
               "updated": [
                 {
+                  "version": "34",
+                  "comment": "Renamed from Vulnerability Detection to Vulnerability Detection Expectations."
+                },
+                {
                   "version": "2026.10.13.01",
                   "comment": "Updated control mappings: added au-5.2, au-6, ca-8, ca-8.1, ca-8.2, ra-5, ra-5.2, ra-5.3, ra-5.4, si-2, si-3, si-4.1, si-4.12, si-4.18, si-4.22, si-5.1."
                 },
@@ -9473,6 +9562,10 @@
                 "si-3"
               ],
               "updated": [
+                {
+                  "version": "34",
+                  "comment": "Renamed from Vulnerability Response to Vulnerability Response Expectations."
+                },
                 {
                   "version": "2026.10.13.01",
                   "comment": "Updated control mappings: added au-5.2, ir-4.11, ir-9.3, ra-7, si-2, si-3."

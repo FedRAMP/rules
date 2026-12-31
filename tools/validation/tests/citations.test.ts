@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { citations } from "../src/checks/citations";
+import { compileTarget } from "../src/core/schema";
 import { check, document, index, schema } from "./fixtures";
 
 const parent = "/FRR/ABC/data/all/DEF/ABC-DEF-ONE";
@@ -74,6 +75,37 @@ test("schema titles and flow strings require existence only, history stays out",
   expect(validate(index(d))).toMatchObject([
     { code: "unknown-citation", actual: retired, at: { pointer: parent + "/schema/name" } },
   ]);
+});
+
+test("supersedes records historical rules without making retired IDs valid citations", async () => {
+  const d = document();
+  d.info.version = "34";
+  const prior = { last_version: "33", id: "XYZ-DEF-OLD", name: "Earlier Rule" };
+  const other = { ...prior, id: "XYZ-DEF-TWO", name: "Second Rule" };
+  Object.assign(rule(d), { supersedes: [prior, other] });
+  expect((await check(d)).result.findings).toEqual([]);
+  Object.assign(rule(d), { notes: [prior.id] });
+  expect(validate(index(d))).toMatchObject([
+    { code: "unknown-citation", actual: prior.id, at: { pointer: parent + "/notes/0" } },
+  ]);
+});
+
+test("supersedes requires complete, distinct historical rule entries", () => {
+  const valid = compileTarget({ $defs: schema.$defs, $ref: "#/$defs/frr_requirement" }, () => {});
+  const current = rule(document());
+  const prior = { last_version: "2026.06.24.01", id: "XYZ-DEF-OLD", name: "Earlier Rule" };
+  expect(valid(current)).toBe(true);
+  expect(valid({ ...current, supersedes: [prior] })).toBe(true);
+  for (const supersedes of [
+    [],
+    [prior, prior],
+    [{ version: "33", id: prior.id, name: prior.name }],
+    [{ ...prior, last_version: "v33" }],
+    [{ ...prior, id: "KSI-DEF-OLD" }],
+    [{ ...prior, name: " " }],
+    [{ ...prior, extra: true }],
+  ])
+    expect(valid({ ...current, supersedes }), JSON.stringify(supersedes)).toBe(false);
 });
 
 test("current FRR and KSI citations resolve locally, then in the configured base only", async () => {

@@ -806,6 +806,27 @@
     "pass": ["fedramp.citations", "fedramp.history"]
   },
   {
+    "id": "superseded-rule",
+    "select": "untimed",
+    "edit": [
+      {
+        "op": "set",
+        "path": "/supersedes",
+        "value": [{ "last_version": "01", "id": "$unknown", "name": "Earlier Rule" }]
+      }
+    ],
+    "expect": [],
+    "pass": ["schema.validate", "fedramp.citations"]
+  },
+  {
+    "id": "empty-supersedes",
+    "select": "rule",
+    "edit": [{ "op": "set", "path": "/supersedes", "value": [] }],
+    "expect": [
+      { "checkId": "schema.validate", "code": "minItems", "severity": "error", "path": "/supersedes" }
+    ]
+  },
+  {
     "id": "missing-controls",
     "select": "controls",
     "edit": [{ "op": "remove", "path": "/CTL" }],

@@ -124,7 +124,7 @@ export type Requirement = {
   reference_url?: string;
   reference_url_web_name?: string;
   effective_date?: EffectiveDates;
-  corrective_actions?: string[];
+  administrative_actions?: string[];
   affects: AffectedParty[];
   designation?: "BAR" | "DVR" | "CAR";
   artifacts?: Artifacts;
@@ -133,6 +133,7 @@ export type Requirement = {
   notification?: RuleNotification[];
   controls?: string[];
   updated: UpdatedEntry[];
+  supersedes?: Array<{ last_version: string; id: string; name: string }>;
 } & ClassContent & { varies_by_class?: RequirementByClass };
 
 export type KsiIndicator = ClassContent & {

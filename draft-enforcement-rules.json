@@ -534,6 +534,13 @@
                   "comment": "Copied from CR26.v34 for review of implementation status requirements.",
                   "issue": "https://github.com/FedRAMP/rules/issues/96"
                 }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "SDR-CSO-FRR",
+                  "name": "FedRAMP Rules"
+                }
               ]
             },
             "SDR-CSO-CAR": {
@@ -577,6 +584,13 @@
                   "comment": "Copied from CR26.v34 for review of implementation status requirements.",
                   "issue": "https://github.com/FedRAMP/rules/issues/96"
                 }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "SDR-CSO-FRR",
+                  "name": "FedRAMP Rules"
+                }
               ]
             },
             "SDR-CSO-DVR": {
@@ -613,6 +627,13 @@
                   "version": "01",
                   "comment": "Copied from CR26.v34 for review of implementation status requirements.",
                   "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ],
+              "supersedes": [
+                {
+                  "last_version": "33",
+                  "id": "SDR-CSO-FRR",
+                  "name": "FedRAMP Rules"
                 }
               ]
             }
