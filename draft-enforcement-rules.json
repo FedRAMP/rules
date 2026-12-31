@@ -1,0 +1,701 @@
+{
+  "info": {
+    "title": "Draft Enforcement Rules (Overlay)",
+    "description": "Do not use this overlay! This overlay contains draft enforcement rules that are not finalized. The overlay is intended to store work in progress rules that will be published as part of an RFC. Rules will be integrated into the consolidated baseline when finalized after the RFC.",
+    "version": "01",
+    "last_updated": "2027-01-05",
+    "meta": {
+      "generated": false,
+      "baseline": "CR26",
+      "overlay": true,
+      "overlay_name": "ECR",
+      "source": "https://github.com/FedRAMP/rules/blob/main/draft-enforcement-rules.json",
+      "profiles": { "20x": ["a", "b", "c"], "rev5": ["b", "c", "d"] }
+    }
+  },
+  "FRD": {
+    "info": {
+      "name": "FedRAMP Definitions",
+      "web_name": "definitions",
+      "purpose": "FedRAMP Definitions establish a shared understanding for terms when the plain-language meaning is not precise enough to support consistent use across the rules. When a defined term appears in a rule, the definition is a critical part of that rule and must be followed precisely, even if the term is commonly used differently elsewhere; when no definition exists, the plain-language meaning is expected.",
+      "effective": {}
+    },
+    "data": {
+      "all": {
+        "FRD-FUA": {
+          "term": "Fully Address (FedRAMP Practices)",
+          "definition": "Applicable FedRAMP Practices have a documented Implementation Status and all required explanations based on the Implementation Status.",
+          "notes": [
+            "Implementation Status requirements are listed in ECR-CSO-TIS (Track Implementation Status) and ECR-CSO-EIS (Explain Implementation Status)."
+          ],
+          "alts": ["fully address", "fully addressed"],
+          "updated": [
+            {
+              "version": "01",
+              "comment": "Added to standardize implementation status options across all practices."
+            }
+          ]
+        },
+        "FRD-IST": {
+          "term": "Implementation Status (Of FedRAMP Practices)",
+          "definition": "A classification that describes the extent to which a FedRAMP Practice has been implemented, the provider's intent to address any remaining gaps, and whether an assurance improvement plan is in place to do so; approved status designations are documented in ECR-CSO-TIS (Track Implementation Status).",
+          "alts": ["implementation status"],
+          "updated": [
+            {
+              "version": "01",
+              "comment": "Added to standardize implementation status options across all practices.",
+              "issue": "https://github.com/FedRAMP/rules/issues/96"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "FRR": {
+    "ECR": {
+      "info": {
+        "name": "Enforcing Consolidated Rules",
+        "web_name": "enforcing-consolidated-rules",
+        "purpose": "This ruleset establishes enforcement expectations and mechanisms for the FedRAMP Consolidated Rules.",
+        "tag": "core",
+        "subsets": {
+          "CSO": {
+            "name": "General Provider Responsibilities",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
+            "applicability": {
+              "stakeholder": "Providers",
+              "profiles": {
+                "20x": { "Program": ["A", "B", "C", "D"] },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": [
+              "ECR-CSO-ICR",
+              "ECR-CSO-GAV",
+              "ECR-CSO-TIS",
+              "ECR-CSO-EIS",
+              "ECR-CSO-PIG"
+            ]
+          },
+          "FRP": {
+            "name": "FedRAMP Responsibilities",
+            "description": "These rules explain how FedRAMP will manage and oversee the implementation of this ruleset.",
+            "applicability": {
+              "stakeholder": "FedRAMP",
+              "profiles": {
+                "20x": { "Program": ["A", "B", "C", "D"] },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["ECR-FRP-CAS"]
+          },
+          "MFC": {
+            "name": "Maintaining FedRAMP Certification",
+            "description": "These rules apply to providers maintaining an existing FedRAMP 20x or Rev5 Certification under the FedRAMP Consolidated Rules.",
+            "applicability": {
+              "stakeholder": "Providers",
+              "profiles": {
+                "20x": { "Program": ["A", "B", "C", "D"] },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["ECR-MFC-FMO", "ECR-MFC-PAP"]
+          },
+          "OFC": {
+            "name": "Obtaining FedRAMP Certification",
+            "description": "These rules apply to providers obtaining a new FedRAMP 20x or Rev5 Certification under the FedRAMP Consolidated Rules.",
+            "applicability": {
+              "stakeholder": "Providers",
+              "profiles": {
+                "20x": { "Program": ["A", "B", "C", "D"] },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["ECR-OFC-FRO", "ECR-OFC-IAP"]
+          },
+          "ORF": {
+            "name": "Obtaining Rev5 FedRAMP Certification Before Closing",
+            "description": "These rules also apply to providers obtaining a new FedRAMP Rev5 Certification before applications close under the FedRAMP Consolidated Rules.",
+            "applicability": {
+              "stakeholder": "Providers",
+              "profiles": {
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["ECR-ORF-DED", "ECR-ORF-LAR", "ECR-ORF-PIG"]
+          }
+        },
+        "20x": {
+          "effective": {
+            "date": {
+              "obtain": "2026-07-04",
+              "maintain": "2027-01-01",
+              "grace": {
+                "default": "2027-01-01",
+                "until_next_assessment": false
+              }
+            }
+          }
+        },
+        "rev5": {
+          "effective": {
+            "date": {
+              "obtain": "2027-01-01",
+              "maintain": "2027-01-01",
+              "grace": {
+                "default": "2027-01-01",
+                "until_next_assessment": false
+              }
+            }
+          }
+        }
+      },
+      "data": {
+        "all": {
+          "CSO": {
+            "ECR-CSO-EIS": {
+              "name": "Explain Implementation Status",
+              "statement": "Providers MUST explain the Implementation Status of all FedRAMP Practices by providing the following information:",
+              "following_information": [
+                "this is a placeholder that needs to be tuned, including the statement above",
+                "A detailed explanation of how the practice has been implemented.",
+                "Any assurance improvement plans related to the practice.",
+                "If applicable, reasons for deferring or rejecting the implementation of the practice."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            },
+            "ECR-CSO-GAV": {
+              "name": "Gaps Are Vulnerabilities",
+              "statement": "Providers MUST treat implementation gaps or weaknesses in the implementation of any applicable FedRAMP Practice as vulnerabilities, including at least:",
+              "following_information": [
+                "Update this to clarify robust/etc.",
+                "Any MUST or MUST NOT rule that is not Implemented",
+                "Any SHOULD or SHOULD NOT rule that is not addressed"
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-CSO-ICR": {
+              "name": "Immediate Compliance with ECR Rules",
+              "statement": "Providers MUST immediately comply with the ECR ruleset beginning January 1, 2027, regardless of any other dates or grace periods specified for adoption in any FedRAMP rules or websites or whatever; this requirement takes precedence over any conflicting dates or grace periods.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-CSO-PIG": {
+              "name": "Partial Implementation Grace Period",
+              "statement": "Providers MUST supply an assurance improvement plan to fully address the rules by the end of the grace period IF they have not fully addressed applicable rules by the obtain or maintain date.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-CSO-TIS": {
+              "name": "Track Implementation Status",
+              "statement": "Providers MUST track the Implementation Status of all FedRAMP Practices using the following designations:",
+              "following_information": [
+                "Robust: The practice is comprehensively implemented in a way that the provider can demonstrate that the expected security or assurance capabilities are in place and will be continuously maintained and improved without a need for formal assurance improvement plans. This status includes historical Implemented, Fully Implemented, or Alternative Implementation statuses.",
+                "Progressing: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place AND the provider is following an assurance improvement plan to strengthen the implementation.",
+                "Limited: The practice has been partially implemented in a way that the provider can demonstrate some of the expected security or assurance capabilities are in place but the provider does NOT intend to improve the implementation.",
+                "Planned: The provider has an assurance improvement plan to implement the practice in the future.",
+                "Deferred: The provider intends to implement the practice in the future but has not yet developed an assurance improvement plan.",
+                "Rejected: The provider explicitly declines to implement the practice or any alternative that would provide the expected security or assurance capabilities."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            }
+          },
+          "FRP": {
+            "ECR-FRP-CAS": {
+              "name": "CR26 Assurance Status",
+              "statement": "FedRAMP MUST determine the overall Consolidated Rules for 2026 assurance status for each FedRAMP Certified offering, based on the effective dates for obtaining a FedRAMP Certification, using the following categories:",
+              "following_information": [
+                "Minimal: All applicable FedRAMP Rules are fully addressed.",
+                "Basic: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an implementation status of Robust, Progressing, Limited, or Planned.",
+                "Standard: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust or Progressing, AND the majority of applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust, Progressing, Limited, or Planned.",
+                "Advanced: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust or Progressing.",
+                "Enhanced: All applicable FedRAMP Rules are fully addressed, AND all applicable MUST and MUST NOT rules have an Implementation Status of Robust, AND all applicable SHOULD and SHOULD NOT rules have an Implementation Status of Robust."
+              ],
+              "notes": [
+                "The CR26 Assurance Status explicitly identifies overall CR26 implementation regardless of the effective maintain dates, allowing a comprehensive comparison across all FedRAMP Certified offerings to determine their overall CR26 adoption."
+              ],
+              "force": "MUST",
+              "affects": ["FedRAMP"],
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            }
+          },
+          "MFC": {
+            "ECR-MFC-FMO": {
+              "name": "Follow Rules to Maintain FedRAMP Certification",
+              "statement": "Providers SHOULD follow all applicable FedRAMP Rules to maintain an existing FedRAMP Certification, based on the effective maintain dates for each rule.",
+              "force": "SHOULD",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-MFC-PAP": {
+              "name": "Persistently Address Practices",
+              "statement": "Providers MUST fully address all applicable FedRAMP Practices persistently (as required in applicable FedRAMP Practices) to maintain FedRAMP Certification.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            }
+          },
+          "OFC": {
+            "ECR-OFC-FRO": {
+              "name": "Follow Rules to Obtain FedRAMP Certification",
+              "statement": "Providers SHOULD follow applicable FedRAMP Rules to obtain a new FedRAMP Certification, based on the effective obtain dates for each rule.",
+              "force": "SHOULD",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-OFC-IAP": {
+              "name": "Initially Address Practices",
+              "statement": "Providers MUST fully address all applicable FedRAMP Practices (as required in applicable FedRAMP Practices) to apply for a FedRAMP Certification.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "BAR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            }
+          },
+          "ORF": {
+            "ECR-ORF-DED": {
+              "name": "Final Deadline for Rev5 Applications",
+              "statement": "Providers MUST apply to obtain a new FedRAMP Rev5 Certification by 2pm Eastern on June 11, 2027; applications after this deadline will not be accepted by FedRAMP without a Late Application Exemption.",
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-ORF-LAR": {
+              "name": "Late Application Request for Rev5",
+              "statement": "Providers MAY request an exemption to apply for a FedRAMP Rev5 Certification after the final deadline by submitting a Late Application Request form before 2pm Eastern on May 21, 2027; FedRAMP will consider these requests on a case-by-case basis based on urgent agency need for the offering.",
+              "notes": [
+                "Do not expect FedRAMP to grant a Late Application Exemption for Rev5 applications without a compelling agency need and minimal additional delay."
+              ],
+              "force": "MAY",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            },
+            "ECR-ORF-PIG": {
+              "name": "Partial Implementation Grace Period for Rev5 Applications",
+              "statement": "Providers MAY partially address a small number of applicable FedRAMP Rules if they supply an assurance improvement plan to fully address the rules by August 27, 2027.",
+              "notes": [
+                "This grace period is intended for providers who were stuck in a change freeze during an agency-mandated review period and need additional time to comply with certain FedRAMP Rules.",
+                "Small is unspecified; be reasonable and FedRAMP will be reasonable."
+              ],
+              "force": "MAY",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Initial establishment of the Enforcing Consolidated Rules ruleset."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "MKT": {
+      "info": {
+        "name": "Marketplace Listing",
+        "web_name": "marketplace-listing",
+        "purpose": "The Marketplace Listing rules define how FedRAMP decides which cloud service offerings, assessors, and advisors may be listed in the FedRAMP Marketplace. These rules help agencies and other customers rely on the Marketplace as a consistent source of eligible services and supporting organizations, while requiring listed organizations to supply accurate, accessible, and machine-readable information.",
+        "tag": "core",
+        "effective": {},
+        "subsets": {
+          "CSO": {
+            "name": "General Provider Responsibilities",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
+            "applicability": {
+              "stakeholder": "Providers",
+              "profiles": {
+                "20x": { "Program": ["A", "B", "C", "D"] },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["MKT-CSO-CRI"]
+          }
+        }
+      },
+      "data": {
+        "all": {
+          "CSO": {
+            "MKT-CSO-CRI": {
+              "name": "Consolidated Rules Implementation Status",
+              "statement": "Providers MUST also include the following information about their implementation of the FedRAMP Consolidated Rules with the information supplied for MKT-CSO-PMI (Public Marketplace Information), for each applicable ruleset:",
+              "following_information": [
+                "The number of MUST and MUST NOT rules that have been fully implemented",
+                "The date that all MUST and MUST NOT rules were fully implemented, or the target date for doing so",
+                "The number of SHOULD and SHOULD NOT rules that have been fully implemented",
+                "The date that all SHOULD and SHOULD NOT rules were fully implemented, or the target date for doing so (if applicable)",
+                "The number of MAY rules that have been fully implemented",
+                "The date that all MAY rules were fully implemented, or the target date for doing so (if applicable)"
+              ],
+              "notes": [
+                "Estimates are acceptable, especially if the exact implementation dates are not yet determined."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Added to track implementation of the FedRAMP Consolidated Rules."
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "SDR": {
+      "info": {
+        "name": "Security Decision Record",
+        "web_name": "security-decision-record",
+        "purpose": "The Security Decision Record replaced a traditional System Security Plan with a persistently maintained, verified, and validated record of the security decisions made by the cloud service provider over the lifecycle of their cloud service offering.",
+        "tag": "materials",
+        "subsets": {
+          "CSO": {
+            "name": "General Provider Responsibilities",
+            "description": "These rules are to be addressed by cloud service providers obtaining and maintaining any applicable FedRAMP Certification.",
+            "applicability": {
+              "stakeholder": "Providers",
+              "profiles": {
+                "20x": { "Program": ["A", "B", "C", "D"] },
+                "Rev5": {
+                  "Program": ["B", "C", "D"],
+                  "Agency": ["B", "C", "D"]
+                }
+              }
+            },
+            "display_order": ["SDR-CSO-CAR", "SDR-CSO-DVR", "SDR-CSO-BAR"]
+          }
+        },
+        "20x": {
+          "effective": {},
+          "subsets": {
+            "CSX": {
+              "name": "20x-Specific Provider Responsibilities",
+              "description": "These rules apply to providers for FedRAMP 20x Certifications.",
+              "applicability": {
+                "stakeholder": "Providers",
+                "profiles": { "20x": { "Program": ["A", "B", "C", "D"] } }
+              },
+              "display_order": ["SDR-CSX-KSI"]
+            }
+          }
+        },
+        "rev5": {
+          "effective": {},
+          "subsets": {
+            "CSF": {
+              "name": "Rev5-Specific Provider Responsibilities",
+              "description": "These rules apply to providers for FedRAMP Rev5 Certifications.",
+              "applicability": {
+                "stakeholder": "Providers",
+                "profiles": {
+                  "Rev5": {
+                    "Program": ["B", "C", "D"],
+                    "Agency": ["B", "C", "D"]
+                  }
+                }
+              },
+              "display_order": ["SDR-CSF-CTF"]
+            }
+          }
+        }
+      },
+      "data": {
+        "all": {
+          "CSO": {
+            "SDR-CSO-BAR": {
+              "name": "Recording Basic Assurance Rules",
+              "statement": "Providers MUST also include in their Security Decision Record at least all of the following information for each applicable FedRAMP Basic Assurance Rule:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "official Implementation Status and the required explanation based on status (update this later)",
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
+                  ],
+                  "notes": [
+                    "Although it is not a requirement, Class A providers still benefit from independent verification and validation by a FedRAMP Recognized assessor, and are encouraged to supply information about that assessment in their SDR if they have this performed."
+                  ]
+                }
+              },
+              "following_information": [
+                "official Implementation Status and the required explanation based on status (update this later)",
+                "Confirmation from the assessor whether the required information is supplied, accessible, and complete in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
+              ],
+              "notes": [
+                "A full independent verification and validation is not mandatory for Basic Assurance Rules, but review and confirmation from the assessor is required to ensure that the provider knows if there are gaps in the necessary information.",
+                "Providers still benefit from full independent verification and validation of their implementation for many Basic Assurance Rules, and are encouraged to supply that information in their SDR if they have this performed."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Copied from CR26.v34 for review of implementation status requirements.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            },
+            "SDR-CSO-CAR": {
+              "name": "Recording Complex Assurance Rules",
+              "statement": "Providers MUST supply a Security Decision Record, in both human-readable and JSON formats, that includes at least all of the following information for each applicable FedRAMP Complex Assurance Rule:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "official Implementation Status and the required explanation based on status (update this later)",
+                    "Any time a supporting document is referenced, they must be linked with a fully resolvable URI that takes the reader directly to supporting documentation in external security framework materials or supporting policies (if applicable).",
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
+                  ],
+                  "notes": [
+                    "Most rules are likely to be unique federal requirements and may not have direct equivalents in external security frameworks, but providers should still attempt to map external frameworks where it might be helpful (such as incident response activities which will be different from federal-specific requirements but still show alignment).",
+                    "In general, providers should include a sufficiently detailed summary that reviewers will not need to dig into the related security framework materials to understand the related decisions - just saying \"see SOC 2 report\" is not particularly helpful.",
+                    "Some rules are really straightforward though, and it's perfectly reasonable to provide a single sentence explaining a simple implementation or decision for a very simple rule."
+                  ]
+                }
+              },
+              "following_information": [
+                "official Implementation Status and the required explanation based on status (update this later)",
+                "Verification by the provider that the implementation is appropriate for the rule, or that the reason for not fully implementing is accepted by a senior official",
+                "Validation by the provider that the implementation is in place and working as intended, or that the reason for not fully implementing is accepted by a senior official",
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Independent verification by a FedRAMP Recognized assessor",
+                "Independent validation by a FedRAMP Recognized assessor",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date",
+                "Any responses or clarifications to the comments in the independent verification or validation",
+                "Rule-specific artifacts (if applicable)"
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "schema": {
+                "name": "FedRAMP Security Decision Record Schema",
+                "url": "https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json"
+              },
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Copied from CR26.v34 for review of implementation status requirements.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            },
+            "SDR-CSO-DVR": {
+              "name": "Recording Directly Verifiable Rules",
+              "statement": "Providers MUST also include in their Security Decision Record at least all of the following information for each applicable FedRAMP Directly Verifiable Rule:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "official Implementation Status and the required explanation based on status (update this later)",
+                    "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
+                  ],
+                  "notes": [
+                    "Although it is not a requirement, Class A providers still benefit from independent verification and validation by a FedRAMP Recognized assessor, and are encouraged to supply information about that assessment in their SDR if they have this performed."
+                  ]
+                }
+              },
+              "following_information": [
+                "official Implementation Status and the required explanation based on status (update this later)",
+                "The required artifacts or links to the artifacts necessary to demonstrate that the rule has been implemented, including samples for any rule that has not yet been triggered",
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Confirmation from the assessor whether the required information is supplied, accessible, and complete in the FedRAMP Certification Package without any serious gaps",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
+              ],
+              "notes": [
+                "A full independent verification and validation is not mandatory for Directly Verifiable Rules, but review and confirmation from the assessor is required to ensure that the provider knows if there are gaps in the necessary information.",
+                "Providers still benefit from full independent verification and validation of their implementation for many Directly Verifiable Rules, and are encouraged to supply that information in their SDR if they have this performed."
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Copied from CR26.v34 for review of implementation status requirements.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            }
+          }
+        },
+        "20x": {
+          "CSX": {
+            "SDR-CSX-KSI": {
+              "name": "Recording Key Security Indicators",
+              "statement": "Providers MUST also include short and simple high-level summaries in their Security Decision Record of at least the following for each applicable Key Security Indicator:",
+              "varies_by_class": {
+                "a": {
+                  "following_information": [
+                    "official Implementation Status and the required explanation based on status (update this later)",
+                    "Explanation of the cycle for any measures that are implemented persistently (if applicable).",
+                    "Verification that the measures demonstrate the Key Security Indicator, or that the reason for not having them is accepted.",
+                    "Verification that the automation in place is accurate and sufficient to demonstrate appropriate measures for the Key Security Indicator, or that automation is not necessary for each measure.",
+                    "Validation that the measures are accurately produced and are in place and working as intended, or that the reason for not having them is valid.",
+                    "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date"
+                  ]
+                }
+              },
+              "following_information": [
+                "official Implementation Status and the required explanation based on status (update this later)",
+                "Explanation of the cycle for any measures that are implemented persistently (if applicable).",
+                "Verification that the measures demonstrate the Key Security Indicator, or that the reason for not having them is accepted.",
+                "Verification that the automation in place is accurate and sufficient to demonstrate appropriate measures for the Key Security Indicator, or that automation is not necessary for each measure.",
+                "Validation that the measures are accurately produced and are in place and working as intended, or that the reason for not having them is valid.",
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Independent verification by a FedRAMP Recognized assessor",
+                "Independent validation by a FedRAMP Recognized assessor",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date"
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "schema": {
+                "name": "FedRAMP Security Decision Record Schema",
+                "url": "https://fedramp.gov/schemas/fedramp-security-decision-record-schema-2026-06-24.json"
+              },
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Copied from CR26.v34 for review of implementation status requirements.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            }
+          }
+        },
+        "rev5": {
+          "CSF": {
+            "SDR-CSF-CTF": {
+              "name": "Recording Rev5 Controls",
+              "statement": "Providers MUST also include short and simple high-level summaries in their Security Decision Record of at least the following for each applicable Rev5 Control:",
+              "following_information": [
+                "Any organization-defined parameter values",
+                "official Implementation Status and the required explanation based on status (update this later)",
+                "The mechanisms or activities that address the control, including inheritance from another cloud service offering if applicable",
+                "The verification that is in place to ensure the implementation is appropriate for the control",
+                "The validation that is in place to ensure the implementation is working as intended",
+                "Confirmation that a qualified human at the provider has reviewed and approved this information, including time and date",
+                "Independent verification by a FedRAMP Recognized assessor",
+                "Independent validation by a FedRAMP Recognized assessor",
+                "Confirmation from the assessor that a qualified human at the assessor reviewed and approved this information, including time and date",
+                "Any responses or clarifications to the comments in the independent verification or validation",
+                "Control-specific artifacts (if applicable)"
+              ],
+              "force": "MUST",
+              "affects": ["Providers"],
+              "designation": "DVR",
+              "updated": [
+                {
+                  "version": "01",
+                  "comment": "Copied from CR26.v34 for review of implementation status requirements.",
+                  "issue": "https://github.com/FedRAMP/rules/issues/96"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "KSI": {}
+}

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { RunResult, runOutputs, runTools } from "fedramp-rules-validation";
 import { strictJSON } from "fedramp-rules-validation/distribution";
-import config from "../configs/validation.json";
+import { readConfig } from "../validation/src/core/config";
 import { selected as additionalIds, type Extra } from "./full";
 import { sourceCheckIds } from "../validation/src/suites/rules";
 import { outputCheckIds } from "../validation/src/suites/outputs";
@@ -58,7 +58,7 @@ function inputs(result: RunResult, version: string) {
   return result.inputs;
 }
 
-function tools(report: Omit<All, "suite">) {
+function tools(report: Omit<All, "suite">, config: ReturnType<typeof readConfig>) {
   const jobs = jobPlan(config.toolsProject, config.toolsTests);
   requireValue(
     complete(
@@ -166,19 +166,20 @@ export function check(bytes: Buffer, suite: string) {
   const sources = inputs(baseline, version);
   const selected = ids(baseline.selected);
   const actual = sources.filter((s) => s.role === "consolidated" || s.role === "overlay");
-  const expected = config.sources.filter((s) => combined || s.role === "consolidated");
+  const config = readConfig(join(import.meta.dir, "../configs/validation.json"), !combined);
+  const expected = config.sources;
   requireValue(
     actual.length === expected.length &&
       complete(ids(sourceCheckIds), baseline.selected) &&
       selected.has("schema.validate") &&
       actual.every(
         (s) =>
-          expected.some((e) => s.sourceId === e.id && s.role === e.role) &&
+          expected.some((e) => s.sourceId === e.id && s.role === e.role && s.base === e.base) &&
           complete(selected, s.completed),
       ),
     "Incomplete source checks",
   );
-  if (report.suite !== "outputs") tools(report);
+  if (report.suite !== "outputs") tools(report, config);
   const out = report.suite === "outputs" ? report : report.outputs;
   requireValue(
     out?.suite === "outputs" &&

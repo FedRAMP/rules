@@ -12,6 +12,10 @@ Use upstream `main` for the latest source, a branch checkout for its proposed ch
   canonical rules dataset. It contains dataset metadata (`info`), FedRAMP
   Definitions (`FRD`), FedRAMP Rules (`FRR`), Key Security Indicators (`KSI`),
   and control metadata, guidance, and parameters (`CTL`, an optional schema section).
+- [draft-enforcement-rules.json](draft-enforcement-rules.json) contains proposals
+  for public comment. The draft has no effect on current requirements.
+- [20x-phase4-pilot-rules.json](20x-phase4-pilot-rules.json) applies only to
+  participants in the relevant pilot.
 - [schemas/fedramp-consolidated-rules.schema.json](schemas/fedramp-consolidated-rules.schema.json)
   defines the dataset's expected structure, required fields, and allowed values.
 
@@ -121,8 +125,8 @@ includes this field.
 A shared declaration can span multiple data buckets. For example,
 `FRR.VDR.info.subsets.TFR.display_order` includes rules from `data.all.TFR`,
 `data.20x.TFR` and `data.rev5.TFR`. Provider exports keep only the IDs in
-the selected profile and preserve their relative order. The Phase 4 overlay
-lists only its own rules.
+the selected profile and preserve their relative order. Each overlay lists
+only its own rules.
 
 When adding, removing, moving or renaming a rule, update each affected list.
 You can reorder the IDs freely. Display order has no effect on applicability
@@ -133,7 +137,7 @@ or force. Run [the source checks](tools/README.md#checks) to verify membership.
 FRD definitions, FRR rules, individual FRR notifications, and KSI indicators
 use an optional `notes` array of strings. Omit the field when there are no
 notes. The schema rejects the old `note` field, empty arrays, and scalar values.
-The same format applies to the Phase 4 overlay and JSON exports.
+The same format applies to overlays and JSON exports.
 
 Read the notes in order. In FRR and KSI, a class inherits the common notes
 unless it supplies its own array. In this example, Class A gets one note and
@@ -263,8 +267,8 @@ such as `"2026.06.24.01"`. Current entries use the dataset's two-digit
 For the working version, read the dataset's `info.last_updated`. For an older
 release, match its full name in the correct section of the
 [changelog](CHANGELOG.yml) or read the original dataset at that revision.
-Consolidated rules use the baseline, as in `CR26.v34`. The pilot-specific
-overlay uses its own name, as in `20xP4.v01`. A dataset date can be later
+Consolidated rules use the baseline, as in `CR26.v34`. Overlays use their
+own names, as in `20xP4.v01` and `ECR.v01`. A dataset date can be later
 than an individual change. [History validation](tools/README.md#update-history)
 orders numeric versions first, then dated history by date and sequence.
 

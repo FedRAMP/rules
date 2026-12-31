@@ -4,6 +4,7 @@
   "outputBase": "..",
   "toolsProject": "../tsconfig.json",
   "toolsTests": "../ci/tests/suite.test.ts",
+  "discoverOverlays": "consolidated",
   "sources": [
     {
       "id": "consolidated",

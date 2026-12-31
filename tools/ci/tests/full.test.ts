@@ -1,5 +1,8 @@
 import { expect, test } from "bun:test";
+import { readdirSync } from "node:fs";
+import { join, resolve } from "node:path";
 import * as zlib from "node:zlib";
+import { readConfig } from "../../validation/src/core/config";
 import {
   makeArchive,
   readArchive,
@@ -8,6 +11,22 @@ import {
 } from "../../validation/src/outputs/archive";
 import { inventory, selected, type Extra } from "../full";
 import { checkExtra } from "../report";
+
+test("the repository validates every root JSON file and only releases consolidated rules", () => {
+  const root = resolve(import.meta.dir, "../../..");
+  const config = join(root, "tools/configs/validation.json");
+  const files = readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+    .map((entry) => join(root, entry.name))
+    .sort();
+  const { sources } = readConfig(config);
+  expect(sources.map((source) => source.path).sort()).toEqual(files);
+  expect(readConfig(config, true).sources).toEqual([
+    { id: "consolidated", role: "consolidated", path: join(root, rulesFile) },
+  ]);
+  for (const source of sources.slice(1))
+    expect(source).toMatchObject({ role: "overlay", base: "consolidated" });
+});
 
 test("the full ZIP must contain every expected path and exact source bytes", () => {
   const version = "CR26.v35";

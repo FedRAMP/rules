@@ -23,7 +23,7 @@ export function offlineChecks() {
     }, 60_000);
   }
 
-  test("consolidated and pilot rules pass source validation", async () => {
+  test("consolidated rules and all overlays pass source validation", async () => {
     const report = await sources();
     const diagnostics = renderText(report);
     if (diagnostics) process.stderr.write(diagnostics + "\n");

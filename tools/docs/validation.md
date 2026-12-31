@@ -59,7 +59,7 @@ The checker resolves public HTTP(S) targets without credentials or proxies, pins
 | Component | Contract |
 | --- | --- |
 | [Inputs](../validation/src/core/runner.ts) | Parse each configured input once per session. Detect duplicate keys and keep the original locations. Share compiled validators and preserve independent checks when a dependency is missing. |
-| [Source checks](../validation/src/suites/rules.ts) | Check both datasets independently. Consolidated lookups stay within the consolidated dataset. Pilot lookups prefer local entries before inheriting base records. |
+| [Source checks](../validation/src/suites/rules.ts) | Check each dataset independently. Consolidated lookups stay within the consolidated dataset. Each overlay checks local entries first, then its consolidated base. |
 | [Production code](../rules/) | Reports and exports share traversal, class resolution and selection. Match type, class and audience within a single compatible declaration. A class override replaces the whole field, including lists. |
 | [Output checks](../validation/src/suites/outputs.ts) | Run the actual exporter in a temporary project. Compare its outputs using independent [record indexes](../validation/src/fedramp/) and [profile expectations](../validation/src/outputs/profiles.ts). Scope exports and release history to the consolidated dataset. |
 | [Tools suite](../validation/src/suites/tools.ts) | Combine explicit test entry points, compiler results, controlled edits and seeded cases. The shared `all` run adds the output workload. |
@@ -95,6 +95,10 @@ The original inputs always receive schema validation. For mutations, include `sc
 The optional `toolsTests` setting names an explicit host Bun test entry point relative to the configuration. Only the tools and combined passes run it. Omit it for standalone consumers. Use trusted configurations for these passes because host tests execute code.
 
 [configs/validation.json](../configs/validation.json) names the schema, sources, optional ordering policy and host compiler project. These paths resolve beside the config. `outputBase` sets the base for relative `--project`, `--build` and `--keep-build` values. This checkout sets it to `..` so builds resolve from `tools/`. Without it, installed consumers retain config-relative paths. The default project is the parent of that base. Pass an absolute project path for a different layout.
+
+The optional `discoverOverlays` setting names a configured consolidated source ID. This checkout uses `"discoverOverlays": "consolidated"` to scan the directory containing that source. Each additional regular `.json` file becomes an independent overlay, in filename order, with its full filename as its ID. Explicit sources keep their IDs and remain required, including `phase4`. The scan skips the configuration, schema, ordering policy, subdirectories and symbolic links. Omit the setting to validate only explicitly listed sources.
+
+Discovery runs before parsing, so invalid JSON and missing overlay flags produce diagnostics. CI verifies the same source inventory when checking combined reports. Consolidated-only checks and release preparation skip discovery.
 
 [configs/rules.json](../configs/rules.json) points the production commands at the consolidated file and schema. Release preparation verifies both configurations against those inputs. Only the selected consolidated history contributes to candidate identity. Keep the YAML file parseable.
 

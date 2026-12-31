@@ -43,10 +43,12 @@ Each Bun project keeps its own package manifest, lock and TypeScript configurati
 
 Use `bun test` or `bun run test` for offline work. Both show each test and its timing as it runs. Use `bun run test:all` for the structured offline report and `bun run test:full` to reproduce the [main and PR workload](../.github/workflows/check.yml).
 
+Source checks discover every regular `.json` file in the repository root, including untracked files. Keep generated reports and scratch JSON in a subdirectory or outside the checkout. Each overlay can reference the consolidated rules and its own entries. The [discovery settings](docs/validation.md#configuration-and-packaging) keep overlays separate from exports and releases.
+
 | Command | Scope |
 | --- | --- |
-| `bun run check` (also `check:rules`) | Check the configured consolidated source, then the pilot-specific overlay. Validate schema, semantics, citations, controls, history, ID order and formatting. |
-| `bun test` or `bun run test` | Run the Bun tests, both TypeScript checks, both source validations, the validator catalog and generated cases, and export and release checks. |
+| `bun run check` (also `check:rules`) | Check the consolidated source and each overlay. Validate schema, semantics, citations, controls, history, ID order and formatting. |
+| `bun test` or `bun run test` | Run the Bun tests, both TypeScript checks, all source validations, the validator catalog and generated cases, and export and release checks. |
 | `bun run test:unit` | Run local Bun tests, including `ci/tests/integration.test.ts`. Skip the validator integration and portability tests, typechecks and aggregate suite entry points. |
 | `bun run test:tools` | Typecheck both projects, run the explicit tests and packed consumer, catalog and short seeded pass. The source result remains separately visible. |
 | `bun run test:exports` | Check definitions, provider profiles, enriched exports and unsupported requests. |
@@ -56,7 +58,7 @@ Use `bun test` or `bun run test` for offline work. Both show each test and its t
 | `bun run test:all` | Run the same offline checks with explicit test entry points, completion checks and a combined report. Output checks share a temporary build. The host tests use a separate disposable release candidate. |
 | `bun run test:full` | Include the offline workload, 48 generated cases, complete ZIP inventory, Git comparison, live links and workflow lint. |
 | `bun run test:integration` | Check sources and compare consolidated content, version and planned date with a Git revision. |
-| `bun run test:links` | Check sources and inspect links in both datasets. This sends unauthenticated HTTP requests to public addresses. |
+| `bun run test:links` | Check sources and inspect links in all datasets. This sends unauthenticated HTTP requests to public addresses. |
 
 For [full validation](docs/validation.md#full-validation) use a Git clone with main history, mise and curl on PATH. `mise install` provides actionlint 1.7.12 and ShellCheck 0.11.0. The two focused commands run just the indicated extra checks alongside the source checks.
 
@@ -212,7 +214,7 @@ The [history check](validation/src/checks/history.ts) checks duplicate versions,
 
 ## Fixes
 
-Run `bun run repair` from `tools/` to check the consolidated rules and Phase 4 overlay. Only `y` or `yes` approves a change. Enter defaults to no.
+Run `bun run repair` from `tools/` to check the consolidated rules and all overlays. Only `y` or `yes` approves a change. Enter defaults to no.
 
 1. Review the proposed ID, citation, ordering and formatting fixes. Answer `Apply these changes in place? [y/N]` to apply them together or cancel. This step is skipped when those fixes are unnecessary.
 2. If timeframe errors or warnings remain, choose whether to review them. Each finding uses the same display as `bun run check`. Review the statement, the affected record or class and the proposed fields. Answer `y` to save that fix immediately or `n` to skip it and continue. Declining the review leaves earlier fixes in place.
@@ -225,6 +227,7 @@ Use `--preview` to inspect the initial plan without a prompt. Repeat `--source <
 bun run repair
 bun run repair --preview
 bun run repair order --source phase4
+bun run repair --preview --source draft-enforcement-rules.json
 ```
 
 To export changed files separately without a prompt, specify the operation, each source and a new output directory. For example, with a configuration pointing to independent copies, run

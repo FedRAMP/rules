@@ -1,6 +1,6 @@
-import { statSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { child, object, type Snapshot } from "./json";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { child, object, parse, type Snapshot } from "./json";
 import type { Failure } from "./types";
 
 type Source = { id: string; role: "consolidated" | "overlay"; path: string; base?: string };
@@ -29,6 +29,20 @@ function identity(path: string) {
   return path;
 }
 
+// CI and test fixtures need the same inventory as the runner, without
+// loading the actual datasets or treating a report as its own proof.
+export function readConfig(file: string, consolidatedOnly = false): Config {
+  const { snapshot, errors, duplicates } = parse("config", readFileSync(file));
+  const failures: Failure[] = [];
+  const config = snapshot && configure(file, snapshot, failures, undefined, consolidatedOnly);
+  if (!config || errors.length || duplicates.length)
+    throw new Error(
+      "Invalid validation configuration: " +
+        JSON.stringify([...errors, ...duplicates, ...failures]),
+    );
+  return config;
+}
+
 export function configure(
   file: string,
   config: Snapshot,
@@ -50,7 +64,15 @@ export function configure(
   }
   for (const key of Object.keys(value)) {
     if (
-      !["schema", "ordering", "outputBase", "toolsProject", "toolsTests", "sources"].includes(key)
+      ![
+        "schema",
+        "ordering",
+        "outputBase",
+        "toolsProject",
+        "toolsTests",
+        "sources",
+        "discoverOverlays",
+      ].includes(key)
     ) {
       invalid(child("", key), `Unknown option ${key}. The rules suite has a fixed check list.`);
     }
@@ -115,6 +137,37 @@ export function configure(
   }
   const bases = sources.filter((s) => s.role === "consolidated");
   const overlays = sources.filter((s) => s.role === "overlay");
+  // Explicit inputs retain their IDs and are still required if missing.
+  // Discover by filename alone so malformed JSON reaches normal validation.
+  if (!consolidatedOnly && value.discoverOverlays !== undefined) {
+    const pointer = "/discoverOverlays";
+    const base = bases.find((s) => s.id === value.discoverOverlays);
+    if (!base) {
+      invalid(pointer, "Name the consolidated source whose directory contains the overlays.");
+    } else {
+      const directory = dirname(base.path);
+      const configured = new Set([resolve(file), schema, ordering, ...sources.map((s) => s.path)]);
+      let names: string[] = [];
+      try {
+        names = readdirSync(directory, { withFileTypes: true })
+          .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
+          .map((entry) => entry.name)
+          .sort();
+      } catch (error) {
+        invalid(
+          pointer,
+          `Cannot list overlays beside ${base.id} (${(error as NodeJS.ErrnoException).code}).`,
+        );
+      }
+      for (const id of names) {
+        const name = join(directory, id);
+        if (configured.has(name)) continue;
+        if (ids.has(id))
+          invalid(pointer, `Duplicate input id ${id}. Configure this overlay explicitly.`);
+        overlays.push({ id, role: "overlay", base: base.id, path: path(name, id, pointer) });
+      }
+    }
+  }
   for (const source of overlays) {
     if (!bases.some((s) => s.id === source.base)) {
       invalid(
