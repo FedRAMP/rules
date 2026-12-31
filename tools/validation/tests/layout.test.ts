@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import policy from "../order-config.json";
+import policy from "../data/order-config.json";
 import { renderText, runRules } from "../src";
 import { history } from "../src/checks/history";
 import { layout } from "../src/checks/layout";
@@ -21,6 +21,7 @@ const modern = updates(
 
 test("one chronology check per record across collections, numeric then legacy dates and sequences", async () => {
   const d = document();
+  d.info.version = "12";
   const entries = [
     d.FRD.data.all["FRD-ONE"],
     d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"],
@@ -43,6 +44,7 @@ test("one chronology check per record across collections, numeric then legacy da
 
 test("report repeated entries together without losing ties and flag unranked legacy versions", async () => {
   const d = document();
+  d.info.version = "12";
   const entry = d.FRD.data.all["FRD-ONE"];
   entry.updated = updates("11", "11", "11", "03");
   const stored = index(d);
@@ -89,7 +91,14 @@ test("property order follows supplied references through maps, arrays, patterns 
     ["/a/~1~0/0", ["second", "first"]],
     ["/raw/AX", ["second", "first"]],
   ]);
-  const subset = { name: "Test", applicability: { classes: [], types: [] }, description: "Test" };
+  const applicability = {
+    profiles: { "20x": { Program: ["A"] } },
+    stakeholder: "Providers",
+  };
+  const subset = { name: "Test", applicability, description: "Test" };
+  const order = ["stakeholder", "profiles"];
+  expect(schema.$defs.frr_subset_applicability.required).toEqual(order);
+  expect(Object.keys(schema.$defs.frr_subset_applicability.properties)).toEqual(order);
   expect(
     layout(
       schema,
@@ -193,6 +202,7 @@ test("only source formatting warns, original text stays unchanged and policy fai
 
 test("unknown chronology cannot hide an independent inversion of known versions", async () => {
   const d = document();
+  d.info.version = "12";
   for (const [unknown, code] of [
     ["2026.0.1.1-wip-preview", "unorderable-version"],
     ["oops", "anyOf"],
@@ -203,4 +213,22 @@ test("unknown chronology cannot hide an independent inversion of known versions"
       { code },
     ]);
   }
+});
+
+test("history compares every numeric version with its own source and leaves dated entries alone", async () => {
+  const base = document(),
+    pilot = document(true);
+  base.info.version = "10";
+  const history = updates("10", "09", "01", "2026.09.13.02");
+  base.FRD.data.all["FRD-ONE"].updated = pilot.FRD.data.all["FRD-ONE"].updated = history;
+  const { result } = await check(base, pilot);
+  expect(result.findings).toMatchObject(
+    ["10", "09"].map((actual, i) => ({
+      code: "future-version",
+      actual,
+      recordId: "FRD-ONE",
+      at: { sourceId: "extra", pointer: "/FRD/data/all/FRD-ONE/updated/" + i + "/version" },
+      related: [{ sourceId: "extra", pointer: "/info/version" }],
+    })),
+  );
 });

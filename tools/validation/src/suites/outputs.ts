@@ -8,9 +8,11 @@ import { fields, recordsFor } from "../fedramp/records";
 import { artifacts, checkGenerator, outcomes } from "../outputs/artifacts";
 import { build, sha } from "../outputs/build";
 import { differences } from "../outputs/compare";
+import { expectedEnriched } from "../outputs/enrichment";
 import { expected, projectionNumbers, requests, type Request } from "../outputs/profiles";
+import type { Entry } from "../outputs/history";
 import type { agreement, changelog } from "../outputs/changelog";
-import { openOutputInputs } from "./rules";
+import { openOutputInputs, openRules } from "./rules";
 
 export type OutputSuite = "exports" | "release" | "outputs";
 export type OutputOptions = { project?: string; build?: string; keepBuild?: string };
@@ -20,12 +22,14 @@ const checks = {
   "exports.generator": ["20I"],
   "exports.definitions": ["20H", "20I"],
   "exports.providers": ["9A", "20B", "20C", "20D", "20E", "20F", "20G", "20I", "20J"],
+  "exports.enriched": ["20I"],
   "release.changelog": ["25A", "25C", "25D"],
   "release.agreement": ["25C", "26B"],
   "release.boundaries": ["25B"],
   "release.pairs": ["26C", "27A", "27B", "27C", "27D"],
 };
 type Id = keyof typeof checks;
+export const outputCheckIds = Object.keys(checks) as Id[];
 type Report = RunResult & {
   completed: string[];
   unavailable: { checkId: string; reason: string }[];
@@ -43,14 +47,15 @@ export async function verifyOutputs(
   options: OutputOptions,
   baseline: Baseline,
 ) {
-  const base = dirname(resolve(configPath));
+  // Keep project and build paths stable when a host groups its configs in a subdirectory.
+  const base = baseline.session?.outputBase ?? dirname(resolve(configPath));
   const project = resolve(base, options.project ?? "..");
   const release = suite !== "exports";
   const exports = suite !== "release";
   const files = new Map<string, string>();
   files.set("changelog", join(project, "CHANGELOG.yml"));
   files.set("build", "Local build");
-  const selected = (Object.keys(checks) as Id[]).filter(
+  const selected = outputCheckIds.filter(
     (id) => suite === "outputs" || id.startsWith(suite + "."),
   );
   const result: Report = {
@@ -102,18 +107,18 @@ export async function verifyOutputs(
   }
   let cleanup: (() => void) | undefined;
   try {
-    let consolidated: string | undefined;
+    let consolidated: Entry[] | undefined;
     let log: ReturnType<typeof changelog> | undefined;
     let history: ReturnType<typeof agreement> | undefined;
     if (release) {
       try {
-        const { changelog } = await import("../outputs/changelog");
+        const { changelog, section } = await import("../outputs/changelog");
         const logBytes = readFileSync(files.get("changelog")!);
         log = changelog(logBytes, () => result.schemaCompiles++);
         // Report the file hash, but tie reuse only to the section passed to the rollup (25A).
         if (log.snapshot && !log.issues.length) {
-          consolidated = JSON.stringify(log.snapshot.value);
-          result.fingerprints.changelog = sha(consolidated);
+          consolidated = fields(log.snapshot.value)[section] as Entry[];
+          result.fingerprints.changelog = sha(JSON.stringify(log.snapshot.value));
         }
         result.inputs.push({
           sourceId: "changelog",
@@ -160,7 +165,7 @@ export async function verifyOutputs(
     if (options.build) dir = resolve(base, options.build);
     else {
       result.builds++;
-      const local = build(
+      const local = await build(
         {
           project,
           source,
@@ -202,14 +207,20 @@ export async function verifyOutputs(
         });
         const records = recordsFor(source, schema.value);
         function compare(request: Request) {
-          const id = request.profile ? "exports.providers" : "exports.definitions";
+          const id = request.enriched
+            ? "exports.enriched"
+            : request.profile
+              ? "exports.providers"
+              : "exports.definitions";
           attempt(id, () => {
             const actual = downloads!.get(request.name);
             if (!actual) return block(id, "Invalid JSON for " + request.name);
             report(
               id,
               differences(
-                expected(records, request.profile),
+                request.enriched
+                  ? expectedEnriched(records, request.profile)
+                  : expected(records, request.profile),
                 actual,
                 projectionNumbers(records.source, request.profile),
               ),
@@ -219,6 +230,7 @@ export async function verifyOutputs(
         for (const request of plan) if (request.supported) compare(request);
         complete("exports.providers");
         complete("exports.definitions");
+        complete("exports.enriched");
       }
     }
     if (release) {
@@ -292,7 +304,10 @@ export async function runOutputs(
   options: OutputOptions = {},
 ) {
   outputOptions(suite, options);
-  const baseline = await openOutputInputs(configPath, suite !== "release");
+  const baseline =
+    suite === "outputs"
+      ? await openRules(configPath, true)
+      : await openOutputInputs(configPath, suite === "exports");
   const { result, files } = await verifyOutputs(configPath, suite, options, baseline);
   return {
     result: {

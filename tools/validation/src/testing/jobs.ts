@@ -46,10 +46,10 @@ export function executeJob(id: string, cmd: string[], cwd: string, config?: stri
     const plain = stripVTControlCharacters(log);
     const exit = child.exitCode;
     const skipped = /^\s*[1-9]\d* (skip|todo)$/m.test(plain);
-    const complete =
-      id !== "tools.tests" || (!skipped && /Ran [1-9]\d* tests? across /.test(plain));
+    const tests = id === "tools.tests" || id === "tools.project-tests";
+    const complete = !tests || (!skipped && /Ran [1-9]\d* tests? across /.test(plain));
     const clean = exit === 0 && complete;
-    const assertion = id === "tools.tests" && exit === 1 && complete && assertionsOnly(plain);
+    const assertion = tests && exit === 1 && complete && assertionsOnly(plain);
     const lines: string[] = [];
     let frame = false;
     for (const line of plain.split(/\r?\n/)) {
@@ -91,8 +91,7 @@ export function executeJob(id: string, cmd: string[], cwd: string, config?: stri
 
 // Compiler and Bun tests have independent outcomes. Neither gates loading
 // sources or the mutation pass. No shell scripts, globs or test discovery.
-export function toolJobs(config: string, toolsProject?: string) {
-  const cwd = resolve(import.meta.dir, "../..");
+export function compilerPlan(toolsProject?: string) {
   const compiler = [
     process.execPath,
     "--no-install",
@@ -101,13 +100,23 @@ export function toolJobs(config: string, toolsProject?: string) {
     "--pretty",
     "false",
   ];
-  return [
-    executeJob("tools.typecheck", compiler, cwd),
-    // 23A. A package-only compiler misses the host exporter and reports.
-    // Other consumers need no sibling checkout or host project.
-    ...(toolsProject
-      ? [executeJob("tools.project-typecheck", [...compiler, "--project", toolsProject], cwd)]
-      : []),
-    executeJob("tools.tests", [process.execPath, "test", "./tests/suite.test.ts"], cwd, config),
-  ];
+  const plan = new Map<string, string[]>([["tools.typecheck", compiler]]);
+  // 23A. A package-only compiler misses the host exporter and reports.
+  // Other consumers need no sibling checkout or host project.
+  if (toolsProject) plan.set("tools.project-typecheck", [...compiler, "--project", toolsProject]);
+  return plan;
+}
+
+export function jobPlan(toolsProject?: string, toolsTests?: string) {
+  const plan = compilerPlan(toolsProject);
+  plan.set("tools.tests", [process.execPath, "test", "./tests/suite.test.ts"]);
+  if (toolsTests) plan.set("tools.project-tests", [process.execPath, "test", toolsTests]);
+  return plan;
+}
+
+export function toolJobs(config: string, toolsProject?: string, toolsTests?: string) {
+  const cwd = resolve(import.meta.dir, "../..");
+  return [...jobPlan(toolsProject, toolsTests)].map(([id, cmd]) =>
+    executeJob(id, cmd, cwd, cmd[1] === "test" ? config : undefined),
+  );
 }

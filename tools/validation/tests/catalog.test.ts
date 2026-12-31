@@ -3,13 +3,13 @@ import { config } from "./project";
 import { openRules } from "../src/suites/rules";
 import { runTools, options } from "../src/suites/tools";
 import { catalog, independent } from "../src/testing/catalog";
-import { derive, golden } from "../src/testing/schema";
+import { derive } from "../src/testing/schema";
 import { generation } from "../src/testing/fuzz";
 import { selections } from "../src/testing/select";
 
 test("each registered check has both clean and adverse evidence", async () => {
   const { result, session } = await openRules(config);
-  const recipes = [...independent(), ...golden().cases];
+  const recipes = [...independent(), ...derive(session!.schema!.value)];
   expect(new Set(recipes.map((r) => r.id)).size).toBe(recipes.length);
   expect(new Set(recipes.flatMap((r) => r.pass ?? []))).toEqual(new Set(result.selected));
   expect(new Set(recipes.flatMap((r) => r.expect.map((e) => e.checkId)))).toEqual(
@@ -73,7 +73,8 @@ test("missed, spurious, unrelated, unavailable and unselectable cases have disti
 
 test("random access replays the same minimal edits from different budgets", async () => {
   const seed = 194;
-  const generate = generation(golden().cases);
+  const { session } = await openRules(config);
+  const generate = generation(derive(session!.schema!.value));
   const chosen = generate(seed, 6);
   expect(chosen).toEqual(generate(seed, 6));
   expect(chosen).not.toEqual(generate(seed + 1, 6));
@@ -95,17 +96,32 @@ test("random access replays the same minimal edits from different budgets", asyn
     expect(() => options("fuzz", input)).toThrow();
   expect(() => options("tools", { budget: 0 })).toThrow();
   expect(() => options("all", { only: "fuzz-6" })).toThrow();
-  expect(() => options("catalog", { approve: "anything" })).toThrow();
 });
 
 test("a refreshed version pattern controls successful boundary generation", async () => {
   const { session } = await openRules(config);
   const schema = JSON.parse(session!.schema!.text);
   schema.$defs.rules_version.pattern = "^(?!35)[0-9]{2}$";
-  const generate = generation(derive(schema, "candidate").cases);
+  const generate = generation(derive(schema));
   const versions = Array.from({ length: 120 }, (_, i) => generate(20261222, i).recipe)
     .filter((r) => r.edit[0]?.path === "/version")
     .map((r) => r.edit[0]?.value);
   expect(versions.length).toBeGreaterThan(0);
   expect(versions).not.toContain("35");
+});
+
+test("schema annotations leave generated cases unchanged, including required title and description", async () => {
+  const { session } = await openRules(config);
+  const schema = JSON.parse(session!.schema!.text);
+  const original = derive(schema);
+  schema.title = "Documentation";
+  schema.$comment = "Example";
+  schema.properties.info.properties.description.description = "New wording";
+  expect(derive(schema)).toEqual(original);
+  expect(original.map((c) => c.id)).toEqual(
+    expect.arrayContaining([
+      "schema-required-metadata-title",
+      "schema-required-metadata-description",
+    ]),
+  );
 });

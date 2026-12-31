@@ -9,6 +9,7 @@ import {
   readFileSync,
   renameSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -16,7 +17,7 @@ import { join, resolve } from "node:path";
 import { schemaPath, orderingPath, sources } from "./project";
 import { files } from "../package.json";
 import { generation } from "../src/testing/fuzz";
-import { golden } from "../src/testing/schema";
+import { derive } from "../src/testing/schema";
 import { independent } from "../src/testing/catalog";
 
 function isolated() {
@@ -26,7 +27,8 @@ function isolated() {
   const path = (name: string) => join(root, name);
   const read = (name: string) => readFileSync(path(name), "utf8");
   const write = (name: string, data: string) => writeFileSync(path(name), data);
-  for (const name of [...files.filter((n) => n !== "tests"), "package.json", "node_modules"])
+  symlinkSync(join(pkg, "node_modules"), path("node_modules"), "dir");
+  for (const name of [...files.filter((n) => n !== "tests"), "package.json"])
     cpSync(join(pkg, name), path(name), {
       recursive: true,
       verbatimSymlinks: true,
@@ -79,7 +81,7 @@ test("a missed seeded defect fails the real CLI and replays independently of the
   const { root, path, read, write, cli, cleanup } = isolated();
   try {
     const seed = 17;
-    const recipes = [...independent(), ...golden().cases];
+    const recipes = [...independent(), ...derive(JSON.parse(read("schema.json")))];
     const generate = generation(recipes);
     const index = Array.from({ length: 16 }, (_, i) => i).find(
       (i) => generate(seed, i).recipe.expect[0]?.code === "force-mismatch",
@@ -102,7 +104,7 @@ test("a missed seeded defect fails the real CLI and replays independently of the
     expect(repeat.checks.cases[0].missed[0].code).toBe("force-mismatch");
     expect(repeat.baseline).toEqual(failure.baseline);
     expect(repeat.baseline.inputs.find((i: { role: string }) => i.role === "schema").sha256).toBe(
-      golden().sha256,
+      createHash("sha256").update(read("schema.json")).digest("hex"),
     );
     // Real jobs in a separate package with a tiny explicit test entry point.
     // No recursive invocation of the development test suite.
@@ -159,11 +161,10 @@ test("a missed seeded defect fails the real CLI and replays independently of the
   }
 }, 60000);
 
-test("schema preview, exact approval, stale manual decisions, and repeat acceptance on independent copies", () => {
+test("derived schema tests track the supplied contract while independent cases still fail", () => {
   const { read, write, cli, cleanup } = isolated();
   try {
-    const manual = read("test-failures.json");
-    const before = read("schema-golden.json");
+    const manual = read("data/test-failures.json");
     const candidate = JSON.parse(read("schema.json"));
     delete candidate.properties.info.properties.last_updated.format;
     candidate.$defs.force_enum.enum.push("$future");
@@ -174,51 +175,27 @@ test("schema preview, exact approval, stale manual decisions, and repeat accepta
     const bytes = JSON.stringify(candidate);
     const sha = createHash("sha256").update(bytes).digest("hex");
     write("schema.json", bytes);
-    const routine = cli("catalog", "--case", "schema-format-metadata");
-    expect(routine.status).toBe(1);
-    expect(routine.drift).toBe(true);
-    expect(routine.checks.counts.missed).toBe(1);
     const preview = cli("schema");
+    expect(preview.status).toBe(1);
     expect(preview.schema.current).toBe(sha);
-    expect(preview.schema.changes.map((d: { kind: string }) => d.kind)).toEqual(
-      expect.arrayContaining(["added", "removed", "changed"]),
-    );
-    expect(preview.schema.affected).toContain("schema-format-metadata");
-    expect(preview.review).toContain("name-and-force");
+    const cases = preview.schema.cases.map((c: { id: string }) => c.id);
+    expect(cases).not.toContain("schema-format-metadata");
+    expect(cases).not.toContain("schema-required-rule-name");
+    expect(preview.review).toEqual(["name-and-force"]);
     expect(preview.replay[0].command).toContain(" schema ");
-    expect(preview.replay[0].command).not.toContain("accept");
     expect(preview.checks.counts.failures).toBe(0);
-    expect(cli("schema", "--accept", "0".repeat(64)).status).toBe(2);
-    expect(read("schema-golden.json")).toBe(before);
-    const accepted = cli("schema", "--accept", sha);
-    expect(accepted.accepted).toBe(true);
-    expect(accepted.status).toBe(1);
-    expect(accepted.review).toContain("name-and-force");
-    const after = read("schema-golden.json");
-    expect(after).not.toBe(before);
-    expect(JSON.parse(after).sha256).toBe(sha);
-    expect(after).not.toContain("schema-format-metadata");
-    expect(cli("schema", "--accept", sha).accepted).toBe(false);
-    expect(read("schema-golden.json")).toBe(after);
-    expect(read("test-failures.json")).toBe(manual);
+    expect(read("data/test-failures.json")).toBe(manual);
     expect(read("schema.json")).toBe(bytes);
     const fresh = cli("catalog");
-    expect(fresh.drift).toBe(false);
     expect(fresh.checks.counts.missed).toBe(1);
     expect(
       fresh.checks.cases
         .filter((c: { missed?: unknown }) => c.missed)
         .map((c: { id: string }) => c.id),
     ).toEqual(["name-and-force"]);
-    const malformed = JSON.parse(manual);
-    malformed[0].pass = ["unknown"];
-    write("test-failures.json", JSON.stringify(malformed));
-    const shifted = bytes + "\n";
-    write("schema.json", shifted);
-    const blocked = cli("schema", "--accept", createHash("sha256").update(shifted).digest("hex"));
-    expect(blocked.status).toBe(2);
-    expect(blocked.accepted).toBeUndefined();
-    expect(read("schema-golden.json")).toBe(after);
+    expect(fresh.checks.cases.map((c: { id: string }) => c.id)).not.toContain(
+      "schema-format-metadata",
+    );
   } finally {
     cleanup();
   }

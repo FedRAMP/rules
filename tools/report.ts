@@ -1,4 +1,4 @@
-import { runReport } from "./src/reports";
+import { runReport } from "./reports";
 
 try {
   console.log(runReport(process.argv.slice(2)));

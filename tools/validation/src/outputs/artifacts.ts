@@ -4,7 +4,8 @@ import { decode } from "../core/inputs";
 import { object, type Snapshot } from "../core/json";
 import type { Diagnostic, InputResult, RunResult } from "../core/types";
 import { fields } from "../fedramp/records";
-import { archive, sha } from "./build";
+import { archive, base } from "./archive";
+import { sha } from "./build";
 import { generator, type Request } from "./profiles";
 
 export function artifacts(dir: string, files: Map<string, string>, report: RunResult) {
@@ -67,9 +68,10 @@ export function artifacts(dir: string, files: Map<string, string>, report: RunRe
       if (zipped) {
         // Identify downloads by basename at any depth. Other ZIP members
         // need no inventory or location checks (27B, 27D).
-        const profile = /^fedramp-providers-(.+)-class-(.+)-rules$/.exec(name);
+        const profile = /^fedramp-providers-(.+)-class-(.+)-rules(-enriched)?$/.exec(name);
         if (name === "fedramp-definitions") name = "definitions";
-        else if (profile) name = profile[1] + "-" + profile[2];
+        else if (name === base + "-enriched") name = "consolidated-enriched";
+        else if (profile) name = profile[1] + "-" + profile[2] + (profile[3] ?? "");
         else continue;
       }
       if (result.has(name)) throw new Error("Ambiguous output for " + name);

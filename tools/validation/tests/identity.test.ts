@@ -13,7 +13,7 @@ test("one immutable index per snapshot permits repeated suffixes and independent
   expect(Object.isFrozen(records.rules)).toBe(true);
   expect(Object.isFrozen(records.source)).toBe(true);
   expect(Object.isFrozen(records.source.at("/FRR/ABC/info"))).toBe(true);
-  const overlay = document();
+  const overlay = document(true);
   overlay.FRR.ABC.data.all.DEF["ABC-DEF-ONE"].name = "Replacement";
   const { result } = await check(data, overlay);
   expect(result.findings).toEqual([]);
@@ -21,7 +21,7 @@ test("one immutable index per snapshot permits repeated suffixes and independent
 });
 
 test("report all local locations of an ID and an exact display name across collections", async () => {
-  const data = document();
+  const data = document(true);
   const definition = data.FRD.data.all["FRD-ONE"];
   const buckets = {
     "20x": { "FRD-ONE": { ...definition, term: "Term 2" } },

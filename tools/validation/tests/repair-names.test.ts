@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { citationMentions } from "../src/checks/citations";
+import { citationMentions, citations } from "../src/checks/citations";
 import { planNames, type Review } from "../src/repairs/names";
 import { document, index, schema } from "./fixtures";
 
@@ -98,4 +98,29 @@ test("never expand a target name containing another ID recursively", () => {
       expect(review.length).toBeGreaterThan(0);
     }
   }
+});
+
+test("renaming a rule updates definition and indicator prose, including class arrays", () => {
+  const d = document();
+  const before = "See ABC-DEF-ONE (Delivery).";
+  Object.assign(d.FRD.data.all["FRD-ONE"], { definition: before, notes: [before] });
+  const prose = {
+    statement: before,
+    notes: [before],
+    following_information: [before],
+    following_categories: [{ name: before, description: before }],
+  };
+  Object.assign(d.KSI.ABC.indicators["KSI-ABC-ONE"], prose, { varies_by_class: { a: prose } });
+  const validate = citations(schema);
+  expect(validate(index(d))).toEqual([]);
+  d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"].name = "New Name";
+  const local = index(d);
+  const issues = validate(local);
+  expect(issues).toHaveLength(12);
+  expect(issues.every((i) => i.code === "citation-name")).toBe(true);
+  const review: Review[] = [];
+  const edits = planNames(local, [...mentions(local)], review, schema);
+  expect(review).toEqual([]);
+  expect(edits.map((e) => e.at.pointer)).toEqual(issues.map((i) => i.at.pointer));
+  expect(edits.every((e) => e.after === "See ABC-DEF-ONE (New Name).")).toBe(true);
 });

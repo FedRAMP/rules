@@ -1,43 +1,11 @@
-import { isDeepStrictEqual } from "node:util";
-import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { child, object } from "../core/json";
 import { get, type Recipe, type Edit } from "./cases";
-import { resource } from "./catalog";
 
 type Derived = Recipe & { constraint: string };
-export type Golden = {
-  sha256: string;
-  constraints: Record<string, unknown>;
-  cases: Derived[];
-};
-const file = "schema-golden.json";
-export const golden = () => resource<Golden>(file);
 
-// Store constraints, not validator outputs. Retain object member order under
-// properties because the layout check uses that order (16A).
-function constraints(schema: unknown) {
-  const result: Record<string, unknown> = {};
-  function walk(value: unknown, path: string) {
-    if (object(value)) {
-      if (!Object.keys(value).length) result[path] = {};
-      for (const [key, item] of Object.entries(value)) {
-        const pointer = child(path, key);
-        if (key === "properties" && object(item)) result[pointer] = Object.keys(item);
-        if (["const", "enum", "required"].includes(key) && !path.endsWith("/properties"))
-          result[pointer] = item;
-        else walk(item, pointer);
-      }
-    } else if (Array.isArray(value) && value.length)
-      value.forEach((v, i) => walk(v, child(path, i)));
-    else result[path] = value;
-  }
-  walk(schema, "");
-  return result;
-}
-
-export function derive(schema: unknown, sha256: string): Golden {
+// Generate mutations from the active contract. Descriptive annotations never
+// enter the cases, but properties named title or description remain testable.
+export function derive(schema: unknown): Derived[] {
   const cases: Derived[] = [];
   const defs = "/$defs/";
   const ctl = "/properties/CTL/additionalProperties/additionalProperties";
@@ -104,9 +72,10 @@ export function derive(schema: unknown, sha256: string): Golden {
         );
       }
   }
-  for (const [def, select, path] of [
+  for (const [def, select, path, label] of [
     ["affected_party", "rule", "/affects/0"],
-    ["certification_type", "provider", "/types/0"],
+    ["affected_party", "provider", "/stakeholder", "stakeholder"],
+    ["frr_designation", "provider-rule", "/designation"],
     ["notification_method", "notification", "/method"],
     ["notification_party", "notification", "/party"],
     ["force_enum", "common", "/force"],
@@ -117,7 +86,15 @@ export function derive(schema: unknown, sha256: string): Golden {
     if (!Array.isArray(values)) continue;
     let invalid = "outside vocabulary";
     while (values.includes(invalid)) invalid += "!";
-    add(constraint, "enum-" + slug(def), select, set(path, invalid), "enum", path, values);
+    add(
+      constraint,
+      "enum-" + (label ?? slug(def)),
+      select,
+      set(path, invalid),
+      "enum",
+      path,
+      values,
+    );
   }
   for (const [constraint, label, select, path] of [
     [defs + "frr_data_subset_name/pattern", "subset", "subset-map", "/{key}"],
@@ -150,36 +127,115 @@ export function derive(schema: unknown, sha256: string): Golden {
     } else
       add(constraint, "pattern-" + label, select, set(path, invalid), "pattern", path, { pattern });
   }
-  for (const [key, vocabulary] of [
-    ["types", "certification_type"],
-    ["paths", "certification_path"],
-  ]) {
-    const constraint =
-      defs +
-      "frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/properties/" +
-      key +
-      "/const";
-    const allowed = get(schema, constraint);
-    const choices = get(schema, defs + vocabulary + "/enum");
-    if (Array.isArray(allowed) && Array.isArray(choices)) {
-      const other = choices.find((v) => !allowed.includes(v));
+  const map = defs + "frr_subset_profiles";
+  const suffixMap =
+    defs +
+    "frr_info_subsets/patternProperties/X$/allOf/1/properties/applicability/properties/profiles";
+  const at = "/applicability/profiles";
+  if (get(schema, suffixMap + "/required/0") === "20x")
+    add(
+      suffixMap + "/required",
+      "suffix-required-20x",
+      "x-subset",
+      set(at, {}),
+      "required",
+      at,
+      "20x",
+    );
+  if (get(schema, map + "/additionalProperties") === false)
+    add(
+      map + "/additionalProperties",
+      "profile-extra-type",
+      "profile-map",
+      set("/unknown", {}),
+      "additionalProperties",
+    );
+  const types = get(schema, map + "/properties");
+  const pathNames = get(schema, defs + "certification_path/enum");
+  const allClasses = get(schema, defs + "class_name/enum");
+  // Replace the whole type so every combination can be tested on a
+  // consolidated declaration, even without an installed pilot document.
+  for (const type of Object.keys(object(types) ? types : {})) {
+    const node = child(map + "/properties", type);
+    const target = child("", type);
+    const paths = get(schema, node + "/properties");
+    if (!object(paths)) continue;
+    const label = "profile-" + slug(type);
+    if (get(schema, node + "/minProperties") === 1)
       add(
-        constraint,
-        "suffix-" + key,
-        "x-subset",
-        set("/applicability/" + key, other ? [other] : []),
-        "const",
+        node + "/minProperties",
+        label + "-empty",
+        "profile-map",
+        set(target, {}),
+        "minProperties",
+      );
+    const [first] = Object.keys(paths);
+    if (!first) continue;
+    const allowed = get(schema, child(node + "/properties", first) + "/items/enum");
+    if (Array.isArray(allowed) && allowed.length) {
+      if (get(schema, node + "/additionalProperties") === false && Array.isArray(pathNames)) {
+        const invalid = pathNames.find((p) => !Object.hasOwn(paths, p)) ?? "unknown";
+        add(
+          node + "/additionalProperties",
+          label + "-wrong-path",
+          "profile-map",
+          set(target, { [invalid]: [allowed[0]] }),
+          "additionalProperties",
+          child(target, invalid),
+        );
+      }
+      if (
+        get(schema, suffixMap + "/additionalProperties") === false &&
+        get(schema, child(suffixMap + "/properties", type)) === undefined
+      )
+        add(
+          suffixMap + "/additionalProperties",
+          "suffix-forbids-" + slug(type),
+          "x-subset",
+          set(at + target, { [first]: [allowed[0]] }),
+          "additionalProperties",
+        );
+    }
+    for (const path of Object.keys(paths)) {
+      const array = child(node + "/properties", path);
+      const values = get(schema, array + "/items/enum");
+      if (!Array.isArray(values) || !values.length) continue;
+      const id = label + "-" + slug(path);
+      const pointer = child(target, path);
+      const replace = (names: string[]) => set(target, { [path]: names });
+      if (get(schema, array + "/minItems") === 1)
+        add(array + "/minItems", id + "-empty", "profile-map", replace([]), "minItems", pointer);
+      if (get(schema, array + "/uniqueItems") === true)
+        add(
+          array + "/uniqueItems",
+          id + "-duplicate",
+          "profile-map",
+          replace([values[0], values[0]]),
+          "uniqueItems",
+          pointer,
+        );
+      const invalid =
+        Array.isArray(allClasses) && allClasses.find((name) => !values.includes(name));
+      add(
+        array + "/items/enum",
+        id + "-class",
+        "profile-map",
+        replace([invalid || "unknown"]),
+        "enum",
+        pointer + "/0",
+        values,
       );
     }
   }
   for (const [node, select, path] of [
     [rule, "rule", ""],
+    [app, "subset", "/applicability"],
     [defs + "class_content", "indicator-force", "/varies_by_class/a"],
     [defs + "classData", "control", "/varies_by_class/b"],
   ] as const) {
     const constraint = node + "/additionalProperties";
     if (get(schema, constraint) === false) {
-      const name = path ? "applicable" : "unknown_field";
+      const name = path.startsWith("/varies_by_class/") ? "applicable" : "unknown_field";
       if (!get(schema, node + "/properties/" + name))
         add(
           constraint,
@@ -235,9 +291,9 @@ export function derive(schema: unknown, sha256: string): Golden {
       set("/timeframe_num_min", get(schema, amount)),
       "exclusiveMinimum",
     );
-  const audience = app + "/properties/affects/minItems";
-  if (Number(get(schema, audience)) > 0)
-    add(audience, "empty-audience", "subset", set("/applicability/affects", []), "minItems");
+  const notifications = rule + "/properties/notification/minItems";
+  if (Number(get(schema, notifications)) > 0)
+    add(notifications, "empty-notifications", "rule", set("/notification", []), "minItems");
   if (get(schema, list + "/uniqueItems") === true)
     add(
       list + "/uniqueItems",
@@ -262,56 +318,5 @@ export function derive(schema: unknown, sha256: string): Golden {
         "format",
       );
   }
-  return { sha256, constraints: constraints(schema), cases };
-}
-
-function diff(before: Record<string, unknown>, after: Record<string, unknown>) {
-  const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].sort();
-  return keys
-    .filter((k) => !isDeepStrictEqual(before[k], after[k]))
-    .map((path) => ({
-      path,
-      kind: !Object.hasOwn(before, path)
-        ? "added"
-        : !Object.hasOwn(after, path)
-          ? "removed"
-          : "changed",
-      before: before[path],
-      after: after[path],
-    }));
-}
-export function preview(old: Golden, next: Golden) {
-  const byId = (g: Golden) => Object.fromEntries(g.cases.map((c) => [c.id, c]));
-  const changes = diff(old.constraints, next.constraints);
-  const recipes = diff(byId(old), byId(next));
-  const affected = new Set(recipes.map((r) => r.path));
-  for (const c of [...old.cases, ...next.cases])
-    if (changes.some((d) => d.path === c.constraint || d.path.startsWith(c.constraint + "/")))
-      affected.add(c.id);
-  return {
-    previous: old.sha256,
-    current: next.sha256,
-    changes,
-    recipes,
-    affected: [...affected].sort(),
-  };
-}
-
-// Acceptance is a separate explicit operation. The destination is fixed
-// within the package. Replace a file atomically, never follow a write link.
-export function accept(next: Golden, approved: string) {
-  if (!/^[a-f0-9]{64}$/.test(approved) || next.sha256 !== approved)
-    throw new Error("Preview again and approve the exact schema SHA-256.");
-  const path = fileURLToPath(new URL("../../" + file, import.meta.url));
-  const bytes = JSON.stringify(next, null, 2) + "\n";
-  if (readFileSync(path, "utf8") === bytes) return false;
-  const tmp = mkdtempSync(join(dirname(path), ".schema-"));
-  try {
-    const copy = join(tmp, file);
-    writeFileSync(copy, bytes, { flag: "wx" });
-    renameSync(copy, path);
-    return true;
-  } finally {
-    rmSync(tmp, { recursive: true, force: true });
-  }
+  return cases;
 }

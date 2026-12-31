@@ -4,8 +4,8 @@ import { compile } from "../core/schema";
 import type { Diagnostic, Location } from "../core/types";
 import { fields } from "../fedramp/records";
 
+import { qualified, versionKey, compareVersions } from "./history";
 export const section = "fedramp-consolidated-rules";
-const prefix = "/" + section;
 const notes = { type: "array", items: { type: "string", pattern: "\\S" } };
 const contract = {
   type: "object",
@@ -19,8 +19,16 @@ const contract = {
         required: ["version", "last_updated", "release", "rules", "schema"],
         additionalProperties: false,
         properties: {
-          version: { type: "string", pattern: "^(?:[A-Za-z0-9][A-Za-z0-9_-]*\\.v)?[0-9]{2}$" },
-          last_updated: { type: "string", format: "date", pattern: "^(?!0000-)" },
+          version: {
+            type: "string",
+            pattern:
+              "^(?:(?:[A-Za-z0-9][A-Za-z0-9_-]*\\.v)?[0-9]{2}|2026\\.[0-9]{2}\\.[0-9]{2}(?:\\.[0-9]{2,})?)$",
+          },
+          last_updated: {
+            type: "string",
+            format: "date",
+            pattern: "^(?!0000-)",
+          },
           release: { type: "boolean" },
           rules: notes,
           schema: notes,
@@ -75,13 +83,15 @@ export function changelog(bytes: Uint8Array, onCompile: () => void) {
       message,
       severity: "error",
       related: first && [first],
-      correction: "Correct the consolidated changelog entry and rerun verification.",
+      correction: "Correct the changelog entry and rerun verification.",
     });
   }
   for (const error of doc.errors) invalid(location("", error.pos[0]), "yaml", error.message);
   // Check the original YAML stream before JSON serialization can escape an
   // illegal character and make the local rollup accept a different input.
-  for (const match of text.matchAll(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f\ufffe\uffff]/gu))
+  for (const match of text.matchAll(
+    /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f\ufffe\uffff]/gu,
+  ))
     invalid(location("", match.index), "yaml", "Non-printable character in YAML source.");
   function read(node: unknown, path: string): unknown {
     const at = location(path, isNode(node) ? node.range?.[0] : 0);
@@ -145,18 +155,21 @@ export function changelog(bytes: Uint8Array, onCompile: () => void) {
     value,
     containers: [],
     strings: [],
-    at: (pointer, key) => (key && keys.get(pointer)) || locations.get(pointer) || location(pointer),
+    at: (pointer, key) =>
+      (key && keys.get(pointer)) || locations.get(pointer) || location(pointer),
   };
   issues.push(...compile(contract, onCompile)(snapshot));
   return { issues, snapshot };
 }
 
 export function agreement(log: Snapshot, source: Snapshot) {
+  const prefix = "/" + section;
   const issues: Diagnostic[] = [];
   const info = fields(fields(source.value).info);
   const baseline = fields(info.meta).baseline;
   const entries = fields(log.value)[section];
-  if (!Array.isArray(entries) || !entries.length || typeof baseline !== "string") return { issues };
+  if (!Array.isArray(entries) || !entries.length || typeof baseline !== "string")
+    return { issues };
   const seen = new Map<string, Location>();
   const pending: string[] = [];
   let previous: string | undefined;
@@ -167,9 +180,7 @@ export function agreement(log: Snapshot, source: Snapshot) {
     const path = child(prefix, index);
     const at = log.at(path + "/version");
     const version =
-      typeof row.version === "string" && /^[0-9]{2}$/.test(row.version)
-        ? baseline + ".v" + row.version
-        : row.version;
+      typeof row.version === "string" ? qualified(baseline, row.version) : row.version;
     if (!index) {
       for (const [field, expected, actual] of [
         ["version", baseline + ".v" + info.version, version],
@@ -183,26 +194,34 @@ export function agreement(log: Snapshot, source: Snapshot) {
             code: "current-" + field,
             expected,
             actual,
-            message: "Newest changelog entry disagrees with the consolidated source.",
+            message: "Newest changelog entry disagrees with the dataset source.",
             correction: "Reconcile the release name and date with dataset metadata.",
           });
       }
     }
     if (typeof row.release !== "boolean") usable = false;
     if (index && row.release === true) boundary = true;
-    if (typeof version !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9_-]*\.v[0-9]{2}$/.test(version)) {
+    try {
+      if (typeof version !== "string") throw new Error("Expected a release name.");
+      const key = versionKey(version);
+      if (key.baseline === "20xP4" || (key.date && key.date !== row.last_updated))
+        throw new Error("Wrong dataset or date for " + version);
+    } catch (error) {
       usable = false;
+      issues.push({
+        at,
+        severity: "error",
+        code: "history-version",
+        actual: version,
+        message: String(error),
+        correction: "Use the correct dataset and date.",
+      });
       continue;
     }
+    if (typeof version !== "string") continue;
     if (!boundary) pending.push(version);
     const earlier = seen.get(version);
-    // Two-digit minors within each baseline have the same numeric and
-    // lexical order. Compare baselines separately from the delimiter.
-    const before = (a: string, b: string) =>
-      a.slice(0, -4) === b.slice(0, -4)
-        ? Number(a.slice(-2)) > Number(b.slice(-2))
-        : a.slice(0, -4) > b.slice(0, -4);
-    if (earlier || (previous && !before(previous, version))) {
+    if (earlier || (previous && compareVersions(previous, version) <= 0)) {
       issues.push({
         at,
         related: [earlier ?? seen.get(previous!)!],
@@ -210,7 +229,7 @@ export function agreement(log: Snapshot, source: Snapshot) {
         code: earlier ? "duplicate-version" : "version-order",
         actual: version,
         expected: earlier ? "unique version" : "older than " + previous,
-        message: "Consolidated versions must be unique and newest first.",
+        message: "Versions must be unique and newest first.",
         correction: "Combine duplicate entries and order versions newest first.",
       });
     }

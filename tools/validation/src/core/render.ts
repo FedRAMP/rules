@@ -68,6 +68,30 @@ function duration(value: unknown) {
   return safe(String(amount)) + " " + (amount === 1 ? unit.replace(/s$/, "") : unit);
 }
 
+// Only the standalone rules command reports a clean run. Other suites embed
+// renderText as a diagnostics section and omit it when there are no findings.
+export function renderRules(report: Report, elapsedMs: number, options: TextOptions = {}) {
+  const { result, files } = report;
+  if (result.status !== 0 || result.findings.length) return renderText(report, options);
+
+  const { lines, summary, line, action, file, dim } = terminal(files, options);
+  const sources = result.inputs.filter((i) => i.role === "consolidated" || i.role === "overlay");
+  const ms = Math.round(elapsedMs);
+  summary([
+    action("Rules validation passed"),
+    count(sources.length, "source"),
+    "0 errors",
+    "0 warnings",
+    ms < 1000 ? ms + " ms" : (ms / 1000).toFixed(2) + " s",
+  ]);
+  for (const source of sources) {
+    const checks = source.completed.length + "/" + count(result.selected.length, "check");
+    line(2, checks + "  " + file(source.sourceId));
+  }
+  line(2, dim("Checked JSON, schema, IDs, rules, citations, controls, history and formatting."));
+  return lines.join("\n");
+}
+
 export function renderText({ result, files }: Report, options: TextOptions = {}) {
   const {
     lines,

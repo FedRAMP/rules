@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { linkSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { linkSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { renderText, runRules } from "../src/index";
 import { parse, object } from "../src/core/json";
 import { run, type SourceCheck } from "../src/core/runner";
+import { openRules } from "../src/suites/rules";
 
-import { rev5, pretty } from "./fixtures";
+import { document, rev5, pretty } from "./fixtures";
 import { schemaPath } from "./project";
 const { $defs } = await Bun.file(schemaPath).json();
 let dir: string;
@@ -33,15 +34,14 @@ beforeEach(async () => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-function cli(format: "json" | "text" | "both") {
+function cli(format?: "json" | "text" | "both") {
   return Bun.spawnSync([
     process.execPath,
     resolve(import.meta.dir, "../src/cli.ts"),
     "rules",
     "--config",
     file,
-    "--format",
-    format,
+    ...(format ? ["--format", format] : []),
   ]);
 }
 
@@ -58,7 +58,16 @@ test("dual output preserves the exact structured and human reports and process s
     const report = await runRules(file);
     expect(p.exitCode).toBe(status);
     expect(JSON.parse(p.stdout.toString())).toEqual(report.result);
-    expect(p.stderr.toString().trimEnd()).toBe(renderText(report));
+    const text = p.stderr.toString().trimEnd();
+    if (status === 0) {
+      expect(text).toMatch(
+        /^Rules validation passed · 2 sources · 0 errors · 0 warnings · (\d+ ms|\d+\.\d{2} s)\n/,
+      );
+      const total = report.result.selected.length;
+      expect(text.match(new RegExp(`${total}/${total} checks`, "g"))).toHaveLength(2);
+      expect(text).toContain("input");
+      expect(text).toContain("pilot");
+    } else expect(text).toBe(renderText(report));
   }
 });
 
@@ -102,7 +111,12 @@ const misplaced = {
     ABC: {
       info: {
         subsets: {
-          DEF: { applicability: { affects: ["FedRAMP"], types: [], paths: [], classes: [] } },
+          DEF: {
+            applicability: {
+              stakeholder: "FedRAMP",
+              profiles: {},
+            },
+          },
         },
       },
       data: { all: { DEF: { "XYZ-QRS-T12": member } } },
@@ -111,7 +125,7 @@ const misplaced = {
   },
 };
 
-test("a consolidated-only run is quiet, consumes explicit inputs and ignores other files", async () => {
+test("the default summary counts only configured rule sources and leaves stdout empty", async () => {
   await write("config", { ...config, sources: [base] });
   await write("pilot", "{");
   const report = await runRules(file);
@@ -123,9 +137,88 @@ test("a consolidated-only run is quiet, consumes explicit inputs and ignores oth
   ]);
   expect(report.result.status).toBe(0);
   expect(renderText(report)).toBe("");
-  const p = cli("text");
+  const p = cli();
   expect(p.exitCode).toBe(0);
-  expect(p.stdout.length + p.stderr.length).toBe(0);
+  expect(p.stdout.length).toBe(0);
+  const text = p.stderr.toString();
+  expect(text).toContain("Rules validation passed · 1 source ·");
+  expect(text).toContain("input");
+  expect(text).not.toContain("pilot");
+  expect(text).toContain("Checked JSON, schema");
+  expect(text).not.toContain("\x1b");
+});
+
+test("sibling JSON discovery keeps explicit IDs, independent scopes and stable order", async () => {
+  mkdirSync(join(dir, "data"));
+  mkdirSync(join(dir, "data/nested.json"));
+  await write("data/nested.json/ignored.json", "{");
+  await write("data/ignored.txt", "{");
+  await write("data/base.json", document());
+  await write("data/pilot.json", document(true));
+  await write("data/z.json", document(true));
+  const draft = document(true);
+  draft.FRD.data.all["FRD-ONE"].definition = "See ABC-DEF-ONE (Delivery).";
+  Reflect.deleteProperty(draft.FRR, "ABC");
+  await write("data/draft.json", draft);
+  const settings = {
+    schema: schemaPath,
+    sources: [
+      { ...overlay, path: "data/pilot.json" },
+      { ...base, path: "data/base.json" },
+    ],
+  };
+  await write("config", settings);
+  expect((await runRules(file)).result.inputs.slice(3).map((i) => i.sourceId)).toEqual([
+    "main",
+    "extra",
+  ]);
+  await write("config", { ...settings, discoverOverlays: "main" });
+  const { result } = await runRules(file);
+  expect(result.status).toBe(0);
+  expect(result.inputs.slice(3).map((i) => i.sourceId)).toEqual([
+    "main",
+    "extra",
+    "draft.json",
+    "z.json",
+  ]);
+  for (const input of result.inputs.slice(4)) {
+    expect(input).toMatchObject({ role: "overlay", base: "main", reads: 1, parses: 1 });
+    expect(input.completed).toEqual(result.selected);
+  }
+  // A sibling overlay cannot supply a missing citation target.
+  const main = document();
+  Reflect.deleteProperty(main.FRR, "ABC");
+  await write("data/base.json", main);
+  expect((await runRules(file)).result.findings).toMatchObject([
+    { at: { sourceId: "draft.json" }, code: "unknown-citation" },
+  ]);
+});
+
+test("malformed and mislabeled discoveries are reported but never enter release inputs", async () => {
+  await write("config", { ...config, discoverOverlays: "main" });
+  await write("bad.json", "{");
+  await write("wrong.json", document());
+  const { result } = await runRules(file);
+  expect(result.status).toBe(2);
+  expect(result.findings.map((f) => [f.at.sourceId, f.code])).toEqual([
+    ["bad.json", "syntax"],
+    ["wrong.json", "source-overlay"],
+  ]);
+  const release = await openRules(file, true);
+  expect(release.result.status).toBe(0);
+  expect([...release.session!.sources.keys()]).toEqual(["main"]);
+});
+
+test("discovery rejects an unavailable directory, duplicate file or conflicting source ID", async () => {
+  const settings = { ...config, discoverOverlays: "main" };
+  await write("config", { ...settings, sources: [{ ...base, path: "absent/input" }] });
+  expect((await runRules(file)).result.failures[0]?.message).toContain("Cannot list overlays");
+  await write("config", { ...settings, sources: [base, { ...overlay, id: "new.json" }] });
+  await write("new.json", {});
+  expect((await runRules(file)).result.failures[0]?.message).toContain("Duplicate input id");
+  await write("config", settings);
+  linkSync(join(dir, "input"), join(dir, "alias.json"));
+  expect((await runRules(file)).result.failures[0]?.message).toContain("different files");
 });
 
 test("reject ambiguous identities, invalid base links and unregistered check selections", async () => {
@@ -136,6 +229,8 @@ test("reject ambiguous identities, invalid base links and unregistered check sel
     { ...config, sources: [{ ...base, base: base.id }] },
     { ...config, sources: [{ ...base, checks: ["missing"] }] },
     { ...config, checks: ["missing"] },
+    { ...config, discoverOverlays: "extra" },
+    { ...config, discoverOverlays: true },
     { ...config, sources: [] },
   ]) {
     await write("config", value);

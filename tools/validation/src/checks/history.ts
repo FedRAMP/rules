@@ -16,6 +16,7 @@ function rank(version: string): number | undefined {
 
 export const history: RecordCheck = ({ source, definitions, rules, indicators, controls }) => {
   const issues: Diagnostic[] = [];
+  const current = fields(fields(source.value).info).version;
   for (const record of [...definitions, ...rules, ...indicators, ...controls]) {
     const list = record.fields.updated;
     if (!Array.isArray(list)) continue;
@@ -26,6 +27,22 @@ export const history: RecordCheck = ({ source, definitions, rules, indicators, c
       const version = fields(entry).version;
       if (typeof version !== "string") continue;
       const pointer = path + "/" + i + "/version";
+      if (
+        typeof current === "string" &&
+        /^\d{2}$/.test(current) &&
+        /^\d{2}$/.test(version) &&
+        Number(version) > Number(current)
+      )
+        issues.push({
+          code: "future-version",
+          severity: "error",
+          at: source.at(pointer),
+          related: [source.at("/info/version")],
+          expected: "version at or before " + current,
+          actual: version,
+          message: record.id + " has an update later than this document’s version.",
+          correction: "Confirm the release of this update and correct its version.",
+        });
       const sites = seen.get(version) ?? [];
       sites.push(pointer);
       seen.set(version, sites);

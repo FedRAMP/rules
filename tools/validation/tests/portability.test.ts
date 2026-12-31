@@ -138,10 +138,10 @@ function edit(
   type Groups = Record<string, Record<string, { name?: string }>>;
   const document: { FRR: Record<string, { data: Record<string, Groups> }> } = JSON.parse(text);
   const used = new Set<string>();
-  // A rename must not break a citation, resolve a dangling one or move an
-  // existing finding. Inspect decoded strings so JSON escapes cannot hide IDs.
+  // Leave the original display order in place to exercise the membership
+  // diagnostics. Avoid unrelated citations and changes to existing findings.
   const current = JSON.stringify([document, ...otherSources], (key, value) =>
-    key === "updated" ? undefined : value,
+    key === "updated" || key === "display_order" ? undefined : value,
   );
   const occurrences = new Map<string, number>();
   for (const [id, segment] of current.matchAll(/\b[A-Z]{3}-([A-Z]{3})-[A-Z0-9]{3}\b/g)) {
@@ -202,6 +202,7 @@ function edit(
   };
   return {
     text: before + JSON.stringify(recordId) + text.slice(start + key.length + 2),
+    originalId: key,
     finding: {
       checkId: "fedramp.id-placement",
       code: "misplaced-rule",
@@ -278,11 +279,16 @@ test("clean, real and edited inputs agree across repository and installed API an
         "json.parse",
         "json.duplicate-key",
         "schema.validate",
+        "fedramp.source-metadata",
+        "fedramp.web-names",
+        "fedramp.destinations",
+        "fedramp.control-references",
         "fedramp.id-placement",
         "fedramp.unique-ids",
         "fedramp.unique-names",
         "fedramp.subset-identity",
         "fedramp.declarations",
+        "fedramp.display-order",
         "fedramp.audience",
         "fedramp.applicability",
         "fedramp.completeness",
@@ -390,7 +396,19 @@ test("clean, real and edited inputs agree across repository and installed API an
     expect(delta).toHaveLength(1);
     expect(delta[0]).toMatchObject(modified.finding);
     expect(delta[0]!.related).toBeUndefined();
-    expect(failure.findings.filter((f) => !delta.includes(f))).toEqual(baseline.findings);
+    const order = failure.findings.filter(
+      (f) =>
+        f.checkId === "fedramp.display-order" &&
+        f.at.sourceId === configured[index]!.id &&
+        (f.recordId === modified.originalId || f.recordId === modified.finding.recordId),
+    );
+    expect(order).toMatchObject([
+      { code: "missing-display-order-id", recordId: modified.finding.recordId },
+      { code: "unexpected-display-order-id", recordId: modified.originalId },
+    ]);
+    expect(failure.findings.filter((f) => !delta.includes(f) && !order.includes(f))).toEqual(
+      baseline.findings,
+    );
     const { err } = invoke(cwd, [bin, "rules", "--config", consumerConfig], 1);
     expect(err).toContain(modified.finding.at.pointer);
     expect(err).toContain(modified.finding.expected.subset);
@@ -448,9 +466,11 @@ test("clean, real and edited inputs agree across repository and installed API an
     expect(readFileSync(copies[index + 2]!, "utf8")).toBe(modified.text);
     // Preserve a positive proof even when new checks expose existing errors.
     const cleanConfig = join(root, "clean-config.json");
-    const clean = await pretty(document());
+    const main = await pretty(document());
+    const pilot = await pretty(document(true));
     const cleanSources = configured.map((s, i) => {
       const path = join(root, `clean-${i}.json`);
+      const clean = s.role === "overlay" ? pilot : main;
       writeFileSync(path, clean);
       writeFileSync(copies[i + 2]!, clean);
       return { ...s, path };

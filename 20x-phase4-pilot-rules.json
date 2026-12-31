@@ -85,11 +85,32 @@
             "name": "General Agency Provider Responsibilities",
             "description": "These rules apply to agency providers in the Class G pilot.",
             "applicability": {
-              "types": ["A-130"],
-              "paths": ["Agency"],
-              "classes": ["G"],
-              "affects": ["Agency Providers"]
-            }
+              "stakeholder": "Agency Providers",
+              "profiles": {
+                "A-130": {
+                  "Agency": ["G"]
+                }
+              }
+            },
+            "display_order": [
+              "APO-AGP-ADS",
+              "APO-AGP-AFC",
+              "APO-AGP-ATO",
+              "APO-AGP-AUN",
+              "APO-AGP-IMP",
+              "APO-AGP-MKT",
+              "APO-AGP-PFR",
+              "APO-AGP-POI",
+              "APO-AGP-SCG",
+              "APO-AGP-ATU",
+              "APO-AGP-CCR",
+              "APO-AGP-TCN",
+              "APO-AGP-RIS",
+              "APO-AGP-CCM",
+              "APO-AGP-FRA",
+              "APO-AGP-IOR",
+              "APO-AGP-TCW"
+            ]
           }
         },
         "20x": {
@@ -358,11 +379,14 @@
               "name": "20x-Specific Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["Providers"]
-              }
+                "stakeholder": "Providers",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["CDS-CSX-API"]
             }
           }
         },
@@ -402,11 +426,14 @@
               "name": "Cloud Service Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP Certifications.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["Providers"]
-              }
+                "stakeholder": "Providers",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["CMU-CSO-PQS"]
             }
           }
         },
@@ -450,21 +477,27 @@
               "name": "20x Class D-Specific Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP 20x Class D Certifications in the Phase 4 Pilot.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["Providers"]
-              }
+                "stakeholder": "Providers",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["FRC-CLD-CCH", "FRC-CLD-PCD", "FRC-CLD-CTP"]
             },
             "FRA": {
               "name": "FedRAMP Responsibilities",
               "description": "These rules apply to FedRAMP when setting expectations for specific cloud service providers.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["FedRAMP"]
-              }
+                "stakeholder": "FedRAMP",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["FRC-FRA-FOD"]
             }
           }
         },
@@ -544,11 +577,14 @@
               "name": "20x-Specific Provider Responsibilities",
               "description": "These rules apply to providers for FedRAMP 20x Certifications in the Phase 4 Pilot.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["Providers"]
-              }
+                "stakeholder": "Providers",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["SDR-CSX-KMT"]
             }
           }
         },
@@ -593,11 +629,14 @@
               "name": "Timeframes",
               "description": "These rules apply to timeframes for vulnerability detection and response.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["Providers"]
-              }
+                "stakeholder": "Providers",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["VDR-TFR-MVX"]
             }
           }
         },
@@ -639,21 +678,27 @@
               "name": "Evaluation",
               "description": "These rules apply to the evaluation of vulnerabilities.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["Providers"]
-              }
+                "stakeholder": "Providers",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["VER-EVA-IOC"]
             },
             "TFR": {
               "name": "Timeframes",
               "description": "These rules apply to timeframes for vulnerability detection and response.",
               "applicability": {
-                "types": ["20x"],
-                "paths": ["Program"],
-                "classes": ["D"],
-                "affects": ["Providers"]
-              }
+                "stakeholder": "Providers",
+                "profiles": {
+                  "20x": {
+                    "Program": ["D"]
+                  }
+                }
+              },
+              "display_order": ["VER-TFR-MRH"]
             }
           }
         },
@@ -733,9 +778,9 @@
       "name": "Identity and Access Management",
       "web_name": "identity-and-access-management",
       "indicators": {
-        "KSI-IAM-MST": {
-          "name": "Monitoring Suitability",
-          "statement": "Privileged and high risk information resources have their access, privileges, suitability, and activities persistently reviewed and evaluated.",
+        "KSI-IAM-MPI": {
+          "name": "Managing Personnel Identities",
+          "statement": "The background and identity of personnel is persistently verified and validated, based on their privileges and assigned roles.",
           "controls": [],
           "updated": [
             {
@@ -758,9 +803,9 @@
             }
           }
         },
-        "KSI-IAM-MPI": {
-          "name": "Managing Personnel Identities",
-          "statement": "The background and identity of personnel is persistently verified and validated, based on their privileges and assigned roles.",
+        "KSI-IAM-MST": {
+          "name": "Monitoring Suitability",
+          "statement": "Privileged and high risk information resources have their access, privileges, suitability, and activities persistently reviewed and evaluated.",
           "controls": [],
           "updated": [
             {
@@ -814,9 +859,9 @@
             }
           }
         },
-        "KSI-PIY-RFP": {
-          "name": "Reviewing Foreign Persons",
-          "statement": "Foreign persons able to direct or decide matters affecting the cloud service offering are persistently reviewed.",
+        "KSI-PIY-MFD": {
+          "name": "Maintaining FOCI Determinations or Mitigations",
+          "statement": "Foreign ownership, control, or influence determinations and/or mitigation agreements, issued by U.S. government agencies covering the entity that operates the cloud service offering, are persistently reviewed and maintained.",
           "controls": [],
           "updated": [
             {
@@ -864,9 +909,9 @@
             }
           }
         },
-        "KSI-PIY-MFD": {
-          "name": "Maintaining FOCI Determinations or Mitigations",
-          "statement": "Foreign ownership, control, or influence determinations and/or mitigation agreements, issued by U.S. government agencies covering the entity that operates the cloud service offering, are persistently reviewed and maintained.",
+        "KSI-PIY-RFP": {
+          "name": "Reviewing Foreign Persons",
+          "statement": "Foreign persons able to direct or decide matters affecting the cloud service offering are persistently reviewed.",
           "controls": [],
           "updated": [
             {

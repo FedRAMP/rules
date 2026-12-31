@@ -5,8 +5,8 @@ import { get, type Recipe } from "./cases";
 // Each generated counterexample already consists of a single field edit.
 export function generation(recipes: readonly Recipe[]) {
   // Stratified so even a short pass samples all families, including successes.
-  // Never require a retired schema constraint after an explicit refresh.
-  const approved = new Set(recipes.map((r) => r.id));
+  // Only sample schema constraints present in the configured contract.
+  const available = new Set(recipes.map((r) => r.id));
   const names = recipes.filter((r) =>
     ["schema-required-rule-name", "schema-required-indicator-name"].includes(r.id),
   );
@@ -53,7 +53,7 @@ export function generation(recipes: readonly Recipe[]) {
     const year = 2000 + 4 * (n % 25);
     const families = [
       names.length ? () => ({ ...names[n % names.length]!, id }) : undefined,
-      approved.has("schema-enum-affected-party")
+      available.has("schema-enum-affected-party")
         ? () => change("rule", "/affects/0", "Unknown " + n, schema, "enum")
         : undefined,
       () =>
@@ -73,10 +73,10 @@ export function generation(recipes: readonly Recipe[]) {
           "fedramp.timeframes",
           "timeframe-mismatch",
         ),
-      approved.has("schema-format-metadata")
+      available.has("schema-format-metadata")
         ? () => change("metadata", "/last_updated", year + "-02-29", schema)
         : undefined,
-      approved.has("schema-format-metadata")
+      available.has("schema-format-metadata")
         ? () => change("metadata", "/last_updated", year + 1 + "-02-29", schema, "format")
         : undefined,
       () =>
@@ -98,7 +98,7 @@ export function generation(recipes: readonly Recipe[]) {
           "repeated-space",
           "/notes/0",
         ),
-      approved.has("schema-boolean")
+      available.has("schema-boolean")
         ? () => change("control", "/assess_yearly_by_class/b", n, schema, "type")
         : undefined,
       versions.length

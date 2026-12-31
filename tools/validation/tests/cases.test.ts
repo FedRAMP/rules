@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { config } from "./project";
 import { openRules } from "../src/suites/rules";
 import { parse } from "../src/core/json";
-import { mutate, trial, assess, delta, type Recipe } from "../src/testing/cases";
+import { mutate, trial, assess, delta, scope, type Recipe } from "../src/testing/cases";
 import { recordsFor } from "../src/fedramp/records";
 
 test("a real isolated edit must add exactly the intended defect", async () => {
@@ -32,6 +32,11 @@ test("a real isolated edit must add exactly the intended defect", async () => {
       },
     ],
   };
+  expect([...scope(recipe)]).toEqual(["fedramp.timeframes"]);
+  expect([...scope({ ...recipe, pass: ["schema.validate"] })]).toEqual([
+    "fedramp.timeframes",
+    "schema.validate",
+  ]);
   const first = await trial(base, sample, recipe);
   expect(first.missed).toEqual([]);
   expect(first.unexpected).toEqual([]);

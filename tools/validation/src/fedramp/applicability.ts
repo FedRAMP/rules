@@ -5,15 +5,15 @@ export function framework(scope: string) {
 }
 
 export function wrongScope(declaration: Declaration) {
-  const { scope } = declaration;
-  return scope !== "all" && declaration.dimensions.types.some((type) => type !== framework(scope));
+  const { scope, dimensions } = declaration;
+  return scope !== "all" && dimensions.profileTypes.some((type) => type !== framework(scope));
 }
 
 export function covers(declaration: Declaration, bucket: string) {
-  const { types } = declaration.dimensions;
+  const { profileTypes } = declaration.dimensions;
   return (
     !wrongScope(declaration) &&
-    (bucket === "all" || !types.length || types.includes(framework(bucket)))
+    (bucket === "all" || !profileTypes.length || profileTypes.includes(framework(bucket)))
   );
 }
 
@@ -26,58 +26,59 @@ function resolve(rule: Rule) {
     if (fields.applicable === false) excluded.add(id.toUpperCase());
   }
 
-  // Preserve each declaration as a unit (20C). Only the completeness check
-  // uses the union of classes. It never supplies a type, path or audience.
-  const inherited = new Set<string>();
-  const choices: (Declaration["dimensions"] & {
-    readonly declaration: Declaration;
-    readonly inherited: readonly string[];
-  })[] = [];
-  for (const declaration of declarations) {
-    if (!covers(declaration, bucket)) continue;
-    const d = declaration.dimensions;
-    const types = d.types.filter((type) => bucket === "all" || type === framework(bucket));
-    for (const name of d.classes) inherited.add(name);
-    const classes = [...new Set([...d.classes, ...added])].filter((name) => !excluded.has(name));
-    choices.push(
-      Object.freeze({
+  // Keep the declaration even when it is class independent or exclusions
+  // remove every path. Audience and completeness still need that evidence.
+  const choices = declarations
+    .filter((d) => covers(d, bucket))
+    .map((declaration) => {
+      const paths = declaration.dimensions.profiles.filter(
+        (p) => bucket === "all" || p.type === framework(bucket),
+      );
+      const inherited = [...new Set(paths.flatMap((p) => p.classes))];
+      const profiles = paths.flatMap(({ type, path, classes, allowed }) => {
+        const selected = new Set(classes);
+        for (const name of added) if (allowed.includes(name)) selected.add(name);
+        for (const name of excluded) selected.delete(name);
+        return selected.size
+          ? [Object.freeze({ declaration, type, path, classes: Object.freeze([...selected]) })]
+          : [];
+      });
+      return Object.freeze({
         declaration,
-        ...d,
-        types: Object.freeze(types),
-        classes: Object.freeze(classes),
-        inherited: d.classes,
-      }),
-    );
-  }
-  const classes = [...new Set([...inherited, ...added])].filter((name) => !excluded.has(name));
+        inherited: Object.freeze(inherited),
+        profiles: Object.freeze(profiles),
+      });
+    });
+
+  const inherited = [...new Set(choices.flatMap((c) => c.inherited))];
+  const profiles = choices.flatMap((c) => c.profiles);
+  const classes = [...new Set(profiles.flatMap((p) => p.classes))];
   const { parties } = rule;
   const agreement =
     parties.length === 1 &&
-    choices.every(({ affects }) => affects.length === 1 && affects[0] === parties[0]);
-  // Removing a true flag must not lose a type/path/class combination, even
-  // if another declaration already grants that class on a different path.
+    choices.every(({ declaration }) => declaration.dimensions.stakeholder === parties[0]);
+
+  // An inclusion is redundant only if every resulting combination was
+  // already supplied by a covering declaration on that exact type and path.
   const redundant = [...added].filter(
     (name) =>
-      inherited.has(name) &&
-      choices.every((c) =>
-        c.types.every((type) =>
-          c.paths.every((path) =>
-            choices.some(
-              (d) => d.types.includes(type) && d.paths.includes(path) && d.inherited.includes(name),
+      inherited.includes(name) &&
+      profiles.every(
+        ({ type, path, classes }) =>
+          !classes.includes(name) ||
+          choices.some(({ declaration }) =>
+            declaration.dimensions.profiles.some(
+              (p) => p.type === type && p.path === path && p.classes.includes(name),
             ),
           ),
-        ),
       ),
-  );
-  const profiles = choices.filter(
-    (c) => agreement && c.classListKnown && c.types.length && c.paths.length && c.classes.length,
   );
   return Object.freeze({
     choices: Object.freeze(choices),
-    inherited: Object.freeze([...inherited]),
+    inherited: Object.freeze(inherited),
     redundant: Object.freeze(redundant),
     classes: Object.freeze(classes),
-    profiles: Object.freeze(profiles),
+    profiles: Object.freeze(agreement ? profiles : []),
     agreement,
     parties,
   });

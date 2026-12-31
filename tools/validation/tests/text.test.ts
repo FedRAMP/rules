@@ -46,13 +46,13 @@ test("empty strings do not duplicate schema and wording findings", async () => {
   ]);
 });
 
-test("only class-specific statements must refer exclusively to their own class", () => {
+test("class-specific statements must refer exclusively to their own class", () => {
   const d = document();
   const check = classMentions(schema);
   const rule = d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"];
   rule.statement = "Class A and Class B MUST act.";
   Object.assign(rule, {
-    varies_by_class: { b: { statement: "Class B MUST act.", notes: ["Class C"] } },
+    varies_by_class: { b: { statement: "Class B MUST act.", notes: ["Class B"] } },
   });
   expect(check(index(d))).toEqual([]);
   Object.assign(rule, {
@@ -109,9 +109,32 @@ test("definitions accept an optional common boolean and reject both legacy flags
   ]);
 });
 
+test("only exact repeats within one alts array point back to the first alias", async () => {
+  const base = document(),
+    overlay = document(true);
+  for (const source of [base, overlay])
+    Object.assign(source.FRD.data.all["FRD-ONE"], { alts: ["Term", "term"] });
+  expect((await check(base, overlay)).result.findings).toEqual([]);
+
+  Object.assign(overlay.FRD.data.all["FRD-ONE"], { alts: ["Term", "term", "Term", "Term"] });
+  const { result } = await check(base, overlay);
+  const path = "/FRD/data/all/FRD-ONE/alts/";
+  expect(result.findings).toMatchObject(
+    [2, 3].map((i) => ({
+      checkId: "fedramp.glossary",
+      code: "duplicate-alias",
+      severity: "error",
+      recordId: "FRD-ONE",
+      at: { sourceId: "extra", pointer: path + i },
+      related: [{ sourceId: "extra", pointer: path + 0 }],
+      actual: "Term",
+    })),
+  );
+});
+
 test("common terms still participate in alias lookup and overlay ambiguity checks", async () => {
   const base = document(),
-    overlay = document();
+    overlay = document(true);
   const def = base.FRD.data.all["FRD-ONE"];
   Object.assign(def, { alts: ["impact level", "Impact Level"], common: true });
   const other = { ...def, term: "Impact Level", alts: [] };
@@ -130,7 +153,7 @@ test("common terms still participate in alias lookup and overlay ambiguity check
     },
   ]);
   Object.assign(base.FRD.data.all, { "FRD-TWO": other });
-  const empty = document();
+  const empty = document(true);
   Reflect.deleteProperty(empty.FRD.data.all, "FRD-ONE");
   expect((await check(base, empty)).result.findings).toMatchObject([
     { code: "ambiguous-definition", at: { sourceId: "main" } },
@@ -161,4 +184,31 @@ test("duplicate labels, blank constrained strings and distinct punctuation posit
     varies_by_class: { b: { statement: "Providers in Classes B–D MUST act." } },
   });
   expect(classMentions(schema)(index(d))).toMatchObject([{ code: "wrong-class", actual: ["D"] }]);
+});
+
+test("class references in supporting arrays identify the exact element, even without a statement", () => {
+  const d = document();
+  const prose = ["Class B only.", "Class A only."];
+  const categories = [
+    { name: "Class B", description: "Class A only." },
+    { name: "Class A", description: "Class B only." },
+  ];
+  for (const item of [d.FRR.ABC.data.all.DEF["ABC-DEF-ONE"], d.KSI.ABC.indicators["KSI-ABC-ONE"]])
+    Object.assign(item, {
+      notes: prose,
+      following_categories: categories,
+      varies_by_class: {
+        b: { notes: prose, following_information: prose, following_categories: categories },
+      },
+    });
+  expect(classMentions(schema)(index(d)).map((i) => i.at.pointer)).toEqual(
+    ["/FRR/ABC/data/all/DEF/ABC-DEF-ONE", "/KSI/ABC/indicators/KSI-ABC-ONE"].flatMap((p) =>
+      [
+        "notes/1",
+        "following_information/1",
+        "following_categories/0/description",
+        "following_categories/1/name",
+      ].map((path) => p + "/varies_by_class/b/" + path),
+    ),
+  );
 });

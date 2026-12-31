@@ -15,7 +15,7 @@ import { generation } from "./fuzz";
 import { selections } from "./select";
 
 export function resource<T>(name: string): T {
-  const file = new URL("../../" + name, import.meta.url);
+  const file = new URL("../../data/" + name, import.meta.url);
   const parsed = parse(name, readFileSync(file));
   if (!parsed.snapshot)
     throw new Error(

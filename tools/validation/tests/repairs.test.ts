@@ -113,7 +113,7 @@ test("ID candidates preserve issue links, exact historical text and manual citat
     notes: [`See ${old} (Delivery).`],
     updated: history,
   });
-  const pilot = document();
+  const pilot = document(true);
   Reflect.deleteProperty(group(pilot), aligned);
   Object.assign(group(pilot), {
     "ABC-DEF-TWO": {
@@ -151,7 +151,7 @@ test("ID candidates preserve issue links, exact historical text and manual citat
 
 test("name repair selects local and inherited targets for full phrases and leaves literals alone", async () => {
   const d = document(),
-    pilot = document();
+    pilot = document(true);
   const record = group(pilot)[aligned];
   record.name = "Local (New)";
   Reflect.deleteProperty(pilot.KSI.ABC.indicators, "KSI-ABC-ONE");
@@ -191,6 +191,9 @@ test("name repair selects local and inherited targets for full phrases and leave
 
 test("order candidates preserve all values and unconfigured sequences across collections", async () => {
   const d = document();
+  d.info.version = "11";
+  Object.assign(group(d), { "ABC-DEF-AAA": { ...group(d)[aligned], name: "Second" } });
+  d.FRR.ABC.info.subsets.DEF.display_order = [aligned, "ABC-DEF-AAA"];
   const definition = d.FRD.data.all["FRD-ONE"];
   Object.assign(definition, { alts: ["Zulu", "Alpha", "Zulu"] });
   const records = [
@@ -222,6 +225,8 @@ test("order candidates preserve all values and unconfigured sequences across col
   const actual = JSON.parse(text[0]!);
   expect(actual).toEqual(JSON.parse(JSON.stringify(d)));
   expect(Object.keys(actual.FRR)).toEqual(["ABC", "FRC", "IVV"]);
+  expect(Object.keys(group(actual))).toEqual(["ABC-DEF-AAA", aligned]);
+  expect(actual.FRR.ABC.info.subsets.DEF.display_order).toEqual([aligned, "ABC-DEF-AAA"]);
   expect(Object.keys(actual.CTL.AC["AC-01"].updated[0])).toEqual(["version", "comment", "issue"]);
 });
 
@@ -514,7 +519,7 @@ function interactive(config: string, answer: string, ...args: string[]) {
 }
 
 test("show the proposed repairs first and require a positive answer before writing", async () => {
-  const pilot = document();
+  const pilot = document(true);
   const { version, ...rest } = pilot.info;
   pilot.info = { version, ...rest };
   await copies([misplaced().d, pilot], async ({ config, paths, root }) => {
@@ -539,7 +544,7 @@ test("show the proposed repairs first and require a positive answer before writi
     expect(result.mode).toBe("in-place");
     expect(result.candidates).toMatchObject([{ updated: true }, { updated: true }]);
     expect(group(JSON.parse(read(paths[0]!)))[aligned].updated[0]?.comment).toContain(event);
-    expect(read(paths[1]!)).toBe(await pretty(document()));
+    expect(read(paths[1]!)).toBe(await pretty(document(true)));
     expect(readdirSync(root)).toEqual(files);
     const stats = paths.map((p) => statSync(p).ino);
     const repeat = interactive(config, "y\n");
@@ -605,7 +610,7 @@ test("a linked source prevents replacing either file", async () => {
 test("default repairs precede an independent timeframe review with the check renderer", async () => {
   const { d, rule } = misplaced();
   rule.statement = "Providers MUST keep the past 30 days of records.";
-  const pilot = document();
+  const pilot = document(true);
   group(pilot)[aligned].statement = "Providers MUST respond within two business days.";
   await copies([d, pilot], async ({ config, paths }) => {
     const original = paths.map(read);
@@ -813,7 +818,7 @@ test("the CLI shows unselected citation locations and rejects implicit writes or
   const { d, rule } = misplaced();
   rule.updated = [{ version: "01", comment: "Previous XYZ-ABC-OLD." }];
   const source = (await pretty(d)).replace("Previous", "\\u0050revious");
-  const pilot = document();
+  const pilot = document(true);
   Reflect.deleteProperty(group(pilot), aligned);
   Object.assign(pilot.FRR.ABC.info, { flows: [old] });
   await copies([source, pilot], async ({ config, root, paths }) => {
@@ -856,4 +861,18 @@ test("the CLI shows unselected citation locations and rejects implicit writes or
     expect(read(join(output, "1-main.json"))).toContain("\\u0050revious XYZ-ABC-OLD. " + event);
     expect(read(paths[0]!)).toBe(source);
   });
+});
+
+test("order sorts indicator IDs inside a theme and preserves the complete entries", async () => {
+  const d = document();
+  const one = d.KSI.ABC.indicators["KSI-ABC-ONE"];
+  const two = { ...one, name: "Second" };
+  Object.assign(d.KSI.ABC, { indicators: { "KSI-ABC-TWO": two, "KSI-ABC-ONE": one } });
+  const { result, text } = await exercise([d], "order");
+  expect(result.candidates[0]!.edits).toMatchObject([
+    { kind: "id-order", at: { pointer: "/KSI/ABC/indicators" } },
+  ]);
+  const sorted = JSON.parse(text[0]!).KSI.ABC.indicators;
+  expect(Object.keys(sorted)).toEqual(["KSI-ABC-ONE", "KSI-ABC-TWO"]);
+  expect(sorted).toEqual(d.KSI.ABC.indicators);
 });

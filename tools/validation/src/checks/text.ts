@@ -1,5 +1,5 @@
 import type { Diagnostic } from "../core/types";
-import type { RecordCheck } from "../fedramp/records";
+import { fields, type RecordCheck } from "../fedramp/records";
 import { enumeration, escapePattern } from "../fedramp/vocabulary";
 
 // Punctuation inside URLs and email addresses is part of the address.
@@ -80,27 +80,40 @@ export function classMentions(schema: unknown): RecordCheck {
     const issues: Diagnostic[] = [];
     for (const entry of [...rules, ...indicators])
       for (const variant of entry.variants) {
-        const { statement } = variant.fields;
-        if (typeof statement !== "string") continue;
-        const expected = variant.id.toUpperCase();
-        const wrong = [...statement.matchAll(pattern)]
-          // A lone lowercase article in "give each class a deadline" is ambiguous.
-          .filter(
-            (m) =>
-              m[1] !== "a" ||
-              /^\s+(?:MUST|SHOULD|MAY)\b/.test(statement.slice(m.index + m[0].length)),
-          )
-          .flatMap((m) => m[1]!.toUpperCase().split(/[,\s–—/&\-]+/))
-          .filter((name) => name && !["OR", "AND", "THROUGH", "TO", expected].includes(name));
-        if (wrong.length)
-          issues.push({
-            at: source.at(variant.pointer + "/statement"),
-            code: "wrong-class",
-            severity: "error",
-            actual: [...new Set(wrong)],
-            expected,
-            message: `${entry.id} mentions another class in “${statement}”.`,
-            correction: `Describe only Class ${expected} in this override.`,
+        function inspect(statement: unknown, path: string) {
+          if (typeof statement !== "string") return;
+          const expected = variant.id.toUpperCase();
+          const wrong = [...statement.matchAll(pattern)]
+            // A lone lowercase article in "give each class a deadline" is ambiguous.
+            .filter(
+              (m) =>
+                m[1] !== "a" ||
+                /^\s+(?:MUST|SHOULD|MAY)\b/.test(statement.slice(m.index + m[0].length)),
+            )
+            .flatMap((m) => m[1]!.toUpperCase().split(/[,\s–—/&\-]+/))
+            .filter((name) => name && !["OR", "AND", "THROUGH", "TO", expected].includes(name));
+          if (wrong.length)
+            issues.push({
+              at: source.at(variant.pointer + path),
+              code: "wrong-class",
+              severity: "error",
+              actual: [...new Set(wrong)],
+              expected,
+              message: `${entry.id} mentions another class in “${statement}”.`,
+              correction: `Describe only Class ${expected} in this override.`,
+            });
+        }
+        inspect(variant.fields.statement, "/statement");
+        for (const key of ["notes", "following_information"]) {
+          const list = variant.fields[key];
+          if (Array.isArray(list)) list.forEach((text, i) => inspect(text, "/" + key + "/" + i));
+        }
+        const categories = variant.fields.following_categories;
+        if (Array.isArray(categories))
+          categories.forEach((category, i) => {
+            const { name, description } = fields(category);
+            inspect(name, `/following_categories/${i}/name`);
+            inspect(description, `/following_categories/${i}/description`);
           });
       }
     return issues;

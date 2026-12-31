@@ -12,7 +12,14 @@ export type Profile = {
   key: string;
   frameworks: readonly string[];
 };
-export type Request = { name: string; profile?: Profile; supported: boolean };
+// Without a provider profile, the plain request exports definitions and the
+// enriched request exports the complete consolidated document.
+export type Request = {
+  name: string;
+  profile?: Profile;
+  supported: boolean;
+  enriched?: boolean;
+};
 
 // The schema supplies the request vocabulary. Only the consolidated document
 // can turn a request into a download (20A). Normalize case before membership.
@@ -54,6 +61,10 @@ export function requests(source: unknown, schema: unknown): Request[] {
     )
       throw new Error("Unrecognized profile in /info/meta/profiles/" + framework + ".");
   }
+  const providers = result.filter((request) => request.profile);
+  result.push({ name: "consolidated-enriched", supported: true, enriched: true });
+  for (const request of providers)
+    result.push({ ...request, name: request.name + "-enriched", enriched: true });
   const names = new Set<string>();
   for (const { name } of result) {
     if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(name) || names.has(name))
@@ -67,21 +78,28 @@ type Data = Record<string, Record<string, Record<string, Fields>>>;
 
 function processes(records: Records, { framework, type, key, frameworks }: Profile) {
   const name = key.toUpperCase();
-  const selected = new Map<string, { data: Data; used: Set<Declaration> }>();
+  const selected = new Map<string, { data: Data; used: Map<Declaration, Set<string>> }>();
   for (const rule of records.rules) {
     const { bucket, process, subset } = rule.group;
     if (bucket !== "all" && bucket !== framework) continue;
-    // Phase 2 indexes and resolvers are independent of tools/src and the
+    // Validation indexes and resolvers are independent of tools/rules and the
     // exporter. Each choice retains its own audience, paths, type and class.
     const choices = membership(rule).profiles.filter(
       (choice) =>
-        choice.affects[0] === "Providers" &&
-        choice.types.includes(type) &&
+        choice.declaration.dimensions.stakeholder === "Providers" &&
+        choice.type === type &&
         choice.classes.includes(name),
     );
     if (!choices.length) continue;
-    const entry = selected.get(process) ?? { data: {} as Data, used: new Set<Declaration>() };
-    for (const choice of choices) entry.used.add(choice.declaration);
+    const entry = selected.get(process) ?? {
+      data: {} as Data,
+      used: new Map<Declaration, Set<string>>(),
+    };
+    for (const { declaration, path } of choices) {
+      const paths = entry.used.get(declaration) ?? new Set<string>();
+      paths.add(path);
+      entry.used.set(declaration, paths);
+    }
     const groups = (entry.data[bucket] ??= {});
     (groups[subset] ??= {})[rule.id] = contentFor(rule).forClass(name).fields;
     selected.set(process, entry);
@@ -94,11 +112,23 @@ function processes(records: Records, { framework, type, key, frameworks }: Profi
     function scope(header: Fields, bucket: string) {
       if (!header.subsets) return header;
       const subsets: Record<string, unknown> = {};
-      for (const d of used) {
+      for (const [d, selectedPaths] of used) {
         if (d.scope !== bucket) continue;
+        const order = d.fields.display_order;
+        if (!Array.isArray(order)) throw new Error("Missing display_order at " + d.pointer);
+        const { stakeholder, profiles } = d.dimensions;
+        const paths = profiles
+          .filter((p) => p.type === type && selectedPaths.has(p.path))
+          .map((p) => p.path);
         subsets[d.id] = {
           ...d.fields,
-          applicability: { ...fields(d.fields.applicability), types: [type], classes: [name] },
+          applicability: {
+            stakeholder,
+            profiles: { [type]: Object.fromEntries(paths.map((path) => [path, [name]])) },
+          },
+          display_order: order.filter((id) =>
+            Object.values(data).some((groups) => Object.hasOwn(groups[d.id] ?? {}, id)),
+          ),
         };
       }
       return { ...header, subsets };

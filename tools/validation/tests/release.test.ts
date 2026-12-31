@@ -2,6 +2,8 @@ import { expect, test } from "bun:test";
 import { document } from "./fixtures";
 import { agreement, boundaries, changelog, section } from "../src/outputs/changelog";
 import { differences } from "../src/outputs/compare";
+import { rollup, renderNotes } from "../src/outputs/history";
+import { compact } from "../src/outputs/archive";
 import { parse } from "../src/core/json";
 
 const encode = (v: unknown) => Buffer.from(JSON.stringify(v));
@@ -133,4 +135,29 @@ test("reject encoding errors, unquoted dates, mistyped notes and unresolved fiel
     const edited = "%YAML 1.2\n---\n" + valid.replace(from, String(to));
     expect(changelog(Buffer.from(edited), () => {}).issues.map((i) => i.code)).toContain(code);
   }
+});
+
+test("only consolidated entries contribute to release notes and evidence", () => {
+  const entries = [
+    { ...first, version: "04", contributors: ["@Alice"], tooling: ["Internal change"] },
+    { ...first, version: "03", contributors: ["@alice", "@Bob"] },
+    { ...first, version: "02", release: true, rules: ["Previous release"] },
+  ];
+  const expected = log(entries).snapshot!.value;
+  const other = { version: "20xP4.v01", rules: null, contributors: ["@Elsewhere"] };
+  const result = changelog(encode({ unrelated: [other], [section]: entries }), () => {});
+  expect(result.issues).toEqual([]);
+  expect(result.snapshot!.value).toEqual(expected);
+  const included = rollup(entries, "Test");
+  expect(included.map((e) => e.version)).toEqual(["Test.v04", "Test.v03"]);
+  const notes = renderNotes(included);
+  expect(notes).toContain("@Alice, @Bob");
+  expect(notes).not.toMatch(/Elsewhere|Previous release|Internal change|20xP4/);
+});
+
+test("compact copies preserve JSON tokens even beyond JavaScript number precision", () => {
+  const text = String.raw`[ 9007199254740993, "a b \" c", 1.20e+33 ]`;
+  expect(compact(Buffer.from(text)).toString()).toBe(
+    String.raw`[9007199254740993,"a b \" c",1.20e+33]`,
+  );
 });

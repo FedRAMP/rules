@@ -1,7 +1,7 @@
 import { child } from "../core/json";
 import type { Diagnostic } from "../core/types";
 import { covers, framework, wrongScope } from "../fedramp/applicability";
-import type { Declaration, RecordCheck } from "../fedramp/records";
+import type { Declaration, Entry, RecordCheck } from "../fedramp/records";
 
 type Field = "id" | "name" | "description";
 
@@ -87,11 +87,11 @@ export const declarations: RecordCheck = ({ declarations, groups, source }) => {
         issues.push({
           code: "uncovered-bucket",
           severity: "error",
-          at: source.at(pointer, true),
-          related: group.declarations.map((d) => source.at(d.pointer + "/applicability/types")),
+          at: source.at(group.declarations[0]!.pointer + "/applicability/profiles"),
+          related: [source.at(pointer, true)],
           message: "The common declaration does not cover the data framework.",
           expected: framework(bucket),
-          actual: group.declarations.map((d) => d.dimensions.types),
+          actual: group.declarations[0]!.dimensions.profileTypes,
           correction: "Check the data bucket or supply a compatible declaration in this process.",
         });
       }
@@ -103,9 +103,9 @@ export const declarations: RecordCheck = ({ declarations, groups, source }) => {
       issues.push({
         code: "framework-mismatch",
         severity: "error",
-        at: source.at(pointer + "/applicability/types"),
+        at: source.at(pointer + "/applicability/profiles"),
         expected: framework(scope),
-        actual: declaration.dimensions.types,
+        actual: declaration.dimensions.profileTypes,
         message: `Subset ${id} declares a type outside its ${scope} scope.`,
         correction: "Correct the type or move the declaration to its matching scope.",
       });
@@ -117,6 +117,58 @@ export const declarations: RecordCheck = ({ declarations, groups, source }) => {
         message: `Subset ${id} has no rules in its declared scope.`,
         correction: "Check whether the declaration is still needed or a rule was filed elsewhere.",
       });
+  }
+  return issues;
+};
+
+// A shared declaration can cover several data buckets. Use the local groups
+// themselves, never ID prefixes, visible citations or the order of the keys.
+export const displayOrder: RecordCheck = ({ declarations, groups, source }) => {
+  const members = new Map<Declaration, Map<string, Entry>>();
+  for (const d of declarations) members.set(d, new Map());
+  for (const group of groups) {
+    for (const d of group.declarations) {
+      if (!covers(d, group.bucket)) continue;
+      const expected = members.get(d)!;
+      for (const rule of group.members) expected.set(rule.id, rule);
+    }
+  }
+
+  const issues: Diagnostic[] = [];
+  for (const [d, expected] of members) {
+    const order = d.fields.display_order;
+    // The schema checks presence, shape and uniqueness. A framework mismatch
+    // is reported separately and leaves no reliable scope for comparison.
+    if (!Array.isArray(order) || wrongScope(d)) continue;
+    const pointer = d.pointer + "/display_order";
+    const listed = new Set(order);
+    for (const [id, rule] of expected) {
+      if (!rule.isObject || listed.has(id)) continue;
+      issues.push({
+        code: "missing-display-order-id",
+        severity: "error",
+        recordId: id,
+        at: source.at(pointer),
+        related: [source.at(rule.pointer, true)],
+        message: `The display order for ${d.process}.${d.id} omits ${id}.`,
+        expected: id,
+        actual: "missing",
+        correction: `Add ${id} at the intended position in display_order.`,
+      });
+    }
+    for (const [index, id] of order.entries()) {
+      if (typeof id !== "string" || expected.has(id)) continue;
+      issues.push({
+        code: "unexpected-display-order-id",
+        severity: "error",
+        recordId: id,
+        at: source.at(child(pointer, index)),
+        message: `${id} is outside the ${d.process}.${d.id} subset covered by this declaration.`,
+        expected: [...expected.keys()],
+        actual: id,
+        correction: "Remove this ID or correct it to match a rule in this subset.",
+      });
+    }
   }
   return issues;
 };

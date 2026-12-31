@@ -1,79 +1,83 @@
-import { resolveClassContent } from "./src/class-content";
-import { collectControlMetadataIssues } from "./src/control-metadata";
-import { collectProfile } from "./src/reports/profile";
-import { loadRulesDocument } from "./src/rules";
-import { validateSchema } from "./src/schema-validation";
+import { resolveClassContent } from "./rules/class-content";
+import { collectControlMetadataIssues } from "./rules/control-metadata";
+import { enrich } from "./rules/enrichment";
+import { collectProfile, type SelectedPaths } from "./rules/profile";
+import { loadRulesDocument } from "./rules/load";
+import { validateSchema } from "./rules/schema-validation";
 import type {
-  CertificationType,
+  CertificationPath,
   ClassName,
   ContentClassKey,
   DatasetMeta,
   FrrSubsetDefinition,
   RulesDocument,
-} from "./src/types";
+} from "./rules/types";
 
-const usage = "Usage: bun export-profile.ts <definitions | 20x A-C | rev5 B-D>";
+const usage =
+  "Usage: bun export-profile.ts <definitions | (20x A-C | rev5 B-D) [--enriched] | consolidated --enriched>";
 
 function scopedSubsets(
   subsets: Record<string, FrrSubsetDefinition> | undefined,
-  selected: Set<string>,
-  type: CertificationType,
+  selected: SelectedPaths,
+  ids: ReadonlySet<string>,
+  type: "20x" | "Rev5",
   className: ClassName,
 ) {
   if (!subsets) return {};
-  return {
-    subsets: Object.fromEntries(
-      Object.entries(subsets)
-        .filter(([id]) => selected.has(id))
-        .map(([id, subset]) => [
-          id,
-          {
-            ...subset,
-            applicability: {
-              ...subset.applicability,
-              types: [type],
-              classes: [className],
-            },
-          },
-        ]),
-    ),
-  };
+  const scoped: Record<string, FrrSubsetDefinition> = {};
+  for (const [id, subset] of Object.entries(subsets)) {
+    const selectedPaths = selected.get(subset);
+    if (!selectedPaths) continue;
+    const { stakeholder, profiles } = subset.applicability;
+    // A later rule can add a path. Keep the declaration's order.
+    const declared = Object.keys(profiles[type]!) as CertificationPath[];
+    const paths = declared.filter((path) => selectedPaths.has(path));
+    const narrowed = Object.fromEntries(paths.map((path) => [path, [className]]));
+    scoped[id] = {
+      ...subset,
+      applicability: {
+        stakeholder,
+        profiles: { [type]: narrowed },
+      },
+      display_order: subset.display_order.filter((rule) => ids.has(rule)),
+    };
+  }
+  return { subsets: scoped };
 }
 
 function providerRules(
   document: RulesDocument,
-  type: CertificationType,
+  type: "20x" | "Rev5",
   key: ContentClassKey,
 ) {
   const className = key.toUpperCase() as ClassName;
+  const selected: SelectedPaths = new Map();
   const ids = new Set(
-    collectProfile(document, type, className).map((rule) => rule.id),
+    collectProfile(document, type, className, selected).map((rule) => rule.id),
   );
   const framework = type === "Rev5" ? "rev5" : "20x";
   const result = [];
   for (const [id, ruleset] of Object.entries(document.FRR)) {
     const data: typeof ruleset.data = {};
-    const selected = new Set<string>();
     for (const scope of ["all", framework] as const) {
       for (const [subset, rules] of Object.entries(ruleset.data[scope] ?? {})) {
         for (const [ruleId, rule] of Object.entries(rules)) {
           if (!ids.has(ruleId)) continue;
           const bucket = (data[scope] ??= {});
           (bucket[subset] ??= {})[ruleId] = resolveClassContent(rule, key);
-          selected.add(subset);
         }
       }
     }
-    if (!selected.size) continue;
-    const { "20x": twentyX, rev5, ...common } = ruleset.info;
+    if (!Object.keys(data).length) continue;
+    const { "20x": twentyX, rev5, "A-130": pilot, ...common } = ruleset.info;
     const specific = type === "Rev5" ? rev5 : twentyX;
     const info = {
       ...common,
-      ...scopedSubsets(common.subsets, selected, type, className),
+      ...scopedSubsets(common.subsets, selected, ids, type, className),
       ...(specific && {
         [framework]: {
           ...specific,
-          ...scopedSubsets(specific.subsets, selected, type, className),
+          ...scopedSubsets(specific.subsets, selected, ids, type, className),
         },
       }),
     };
@@ -133,13 +137,25 @@ function generatedMetadata(
 }
 
 function exportProfile(args: string[]) {
-  const [type, key] = args.map((value) => value.toLowerCase());
-  if (type === "definitions" && args.length === 1) {
+  const options = args.map((value) => value.toLowerCase());
+  const flag = options.indexOf("--enriched");
+  const enriched = flag !== -1;
+  if (enriched) options.splice(flag, 1);
+  const [type, key] = options;
+  if (type === "definitions" && options.length === 1 && !enriched) {
     const { info, FRD } = loadValidatedRules();
     return { info: generatedMetadata(info, {}), FRD };
   }
+  if (type === "consolidated" && options.length === 1 && enriched) {
+    const document = loadValidatedRules();
+    const { info } = document;
+    return enrich(document, {
+      ...document,
+      info: { ...info, ...generatedMetadata(info, info.meta.profiles) },
+    });
+  }
   if (
-    args.length !== 2 ||
+    options.length !== 2 ||
     (type !== "20x" && type !== "rev5") ||
     (key !== "a" && key !== "b" && key !== "c" && key !== "d") ||
     (type === "rev5" && key === "a") ||
@@ -148,7 +164,7 @@ function exportProfile(args: string[]) {
     throw new Error(usage);
 
   const document = loadValidatedRules();
-  if (!document.info.meta.profiles[type]?.includes(key))
+  if (!document.info.meta.profiles[type]?.some((value) => value.toLowerCase() === key))
     throw new Error(
       `The source does not contain a ${type} Class ${key.toUpperCase()} profile.`,
     );
@@ -161,8 +177,10 @@ function exportProfile(args: string[]) {
     }),
   };
   const FRR = providerRules(document, type === "rev5" ? "Rev5" : "20x", key);
-  if (type === "rev5" && key !== "a")
-    return { info, FRR, CTL: profileControls(document, key) };
+  if (type === "rev5" && key !== "a") {
+    const profile = { info, FRR, CTL: profileControls(document, key) };
+    return enriched ? enrich(document, profile) : profile;
+  }
 
   const KSI = Object.fromEntries(
     Object.entries(document.KSI).map(([id, theme]) => [
@@ -178,7 +196,8 @@ function exportProfile(args: string[]) {
       },
     ]),
   );
-  return { info, FRR, KSI };
+  const profile = { info, FRR, KSI };
+  return enriched ? enrich(document, profile) : profile;
 }
 
 try {

@@ -13,7 +13,7 @@ export const completeness: RecordCheck = ({ source, rules, indicators }) => {
     // classes must be supplied. Local structural checks still run.
     if (
       "group" in record &&
-      !membership(record).choices.some((c) => c.classListKnown) &&
+      !membership(record).choices.some((c) => c.declaration.dimensions.profilesKnown) &&
       !content.classes.length
     )
       continue;

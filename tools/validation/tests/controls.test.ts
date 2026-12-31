@@ -33,7 +33,9 @@ test("require both sources and CTL together and independently, on consolidated d
   Reflect.deleteProperty(d.FRR, "FRC");
   Reflect.deleteProperty(d.FRR, "IVV");
   expect(
-    (await check(d, d)).result.findings.map((f) => [f.at.sourceId, f.code, f.expected]),
+    (
+      await check(d, { ...d, info: { ...d.info, meta: { ...d.info.meta, overlay: true } } })
+    ).result.findings.map((f) => [f.at.sourceId, f.code, f.expected]),
   ).toEqual([
     ["main", "missing-controls", "CTL"],
     ["main", "missing-control-source", "/FRR/FRC/data/rev5/CSF/FRC-CSF-BSL"],

@@ -197,7 +197,7 @@ export function assess(sample: Sample, recipe: Recipe, changes: Finding[]) {
 export function scope(recipe: Recipe) {
   const ids = new Set([...recipe.expect.map((e) => e.checkId), ...(recipe.pass ?? [])]);
   if (!ids.size) throw new Error("Case has no expectations: " + recipe.id);
-  if ([...ids].some((id) => id.startsWith("fedramp."))) ids.add("schema.validate");
+  // Schema interactions opt in through expect or pass, just like other checks.
   return ids;
 }
 

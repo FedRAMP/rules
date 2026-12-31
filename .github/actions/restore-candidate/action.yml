@@ -22,7 +22,7 @@ runs:
         }
         mkdir "$RUNNER_TEMP/candidate"
     - name: Download this run's candidate outside the checkout
-      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
         artifact-ids: ${{ inputs.artifact-id }}
         merge-multiple: true
@@ -31,6 +31,7 @@ runs:
       shell: bash
       env:
         CANDIDATE_DIGEST: ${{ inputs.digest }}
+      working-directory: tools
       run: |
-        python3 -I -B tools/release/candidate.py check "$RUNNER_TEMP/candidate" \
+        bun run --silent release:check --build "$RUNNER_TEMP/candidate" \
           --commit "$GITHUB_SHA" --digest "$CANDIDATE_DIGEST"

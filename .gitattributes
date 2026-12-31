@@ -1,0 +1,4 @@
+# Extra rules datasets stay available from the repository by direct link.
+# Exclude them from source archives as well as the built distribution.
+/*-rules.json export-ignore
+/fedramp-consolidated-rules.json -export-ignore

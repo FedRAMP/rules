@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   prepare:
+    if: ${{ github.repository == 'FedRAMP/rules-tmp' && github.repository_id == '1508746336' }}
     name: Prepare Rules Release
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -37,16 +38,15 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup-tools
-      # Retain legacy discovery until the handoff has passed on Actions.
-      - name: Run Release Helper Tests
-        run: python3 -B -m unittest discover -s tools/release -p "test_*.py"
       - name: Prepare once without publication credentials
         id: build
         shell: bash
+        working-directory: tools
         run: |
-          digest=$(python3 -I -B tools/release/candidate.py prepare "$RUNNER_TEMP/candidate" --commit "$GITHUB_SHA")
+          digest=$(bun run --silent release:prepare --out "$RUNNER_TEMP/candidate" --commit "$GITHUB_SHA")
           [[ $digest =~ ^[a-f0-9]{64}$ ]]
           echo "Candidate SHA-256 $digest"
+          sha256sum "$RUNNER_TEMP/candidate/"*.zip
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - name: Save candidate for verification
         id: upload
@@ -72,7 +72,7 @@ jobs:
         with:
           artifact-id: ${{ needs.prepare.outputs.candidate }}
           digest: ${{ needs.prepare.outputs.digest }}
-      - name: Verify exports and release against the prepared ZIP
+      - name: Validate all consolidated rules and verify the prepared ZIP
         uses: ./.github/actions/run-check
         with:
           command: test:outputs
@@ -83,12 +83,13 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE_REPLACE: ${{ inputs.force_replace }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I -B tools/release/consume.py preview
+        working-directory: tools
+        run: bun --no-install --no-env-file ./release/github.ts preview
 
   publish:
     name: Publish Rules Release and Update Tags
     needs: [prepare, verify]
-    if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
+    if: ${{ github.repository == 'FedRAMP/rules-tmp' && github.repository_id == '1508746336' && !inputs.dry_run && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -99,8 +100,6 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - uses: ./.github/actions/setup-tools
-        with:
-          python-only: "true"
       - uses: ./.github/actions/restore-candidate
         with:
           artifact-id: ${{ needs.prepare.outputs.candidate }}
@@ -111,4 +110,5 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           FORCE_REPLACE: ${{ inputs.force_replace }}
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I -B tools/release/consume.py publish
+        working-directory: tools
+        run: bun --no-install --no-env-file ./release/github.ts publish

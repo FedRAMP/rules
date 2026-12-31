@@ -11,6 +11,7 @@ runs:
   using: composite
   steps:
     - name: Run package command
+      id: run
       shell: bash
       working-directory: tools
       env:
@@ -20,17 +21,19 @@ runs:
       run: bash "$GITHUB_ACTION_PATH/run.sh"
     - name: Upload complete diagnostics
       id: report
-      if: ${{ always() }}
+      if: ${{ always() && steps.run.outputs.report != '' }}
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: checks-${{ github.job }}-${{ github.run_attempt }}
-        path: ${{ runner.temp }}/validation-report/
-        if-no-files-found: error
+        name: checks-${{ github.job }}-${{ github.run_attempt }}-${{ steps.run.outputs.report }}
+        path: ${{ runner.temp }}/${{ steps.run.outputs.report }}/
+        if-no-files-found: ignore
         retention-days: 14
     - name: Show the beginning of the report
-      if: ${{ always() }}
+      if: ${{ always() && steps.run.outputs.report != '' }}
       shell: bash
       env:
+        REPORT_DIR: ${{ runner.temp }}/${{ steps.run.outputs.report }}
         REPORT_URL: ${{ steps.report.outputs.artifact-url }}
         COMMAND: ${{ inputs.command }}
-      run: python3 -I -B "$GITHUB_ACTION_PATH/summary.py" >> "$GITHUB_STEP_SUMMARY"
+      working-directory: tools
+      run: bun --no-install --no-env-file ./ci/report.ts summary >> "$GITHUB_STEP_SUMMARY"

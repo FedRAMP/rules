@@ -1,6 +1,18 @@
 import { expect, test } from "bun:test";
 import { renderText } from "../src";
+import { renderRules } from "../src/core/render";
 import { check, document } from "./fixtures";
+
+test("the clean rules summary fits narrow terminals and escapes filenames", async () => {
+  const report = await check(document());
+  report.files.set("main", "rules\x1b[31m.json");
+  const width = 48;
+  const plain = renderRules(report, 1234, { width });
+  expect(plain).toContain("1.23 s");
+  expect(plain).toContain("rules\\u001b[31m.json");
+  for (const line of plain.split("\n")) expect(Bun.stringWidth(line)).toBeLessThanOrEqual(width);
+  expect(Bun.stripANSI(renderRules(report, 1234, { width, color: true }))).toBe(plain);
+});
 
 test("the human report locates every issue, even when only the first ordering difference is shown", async () => {
   const d = document();
@@ -53,6 +65,7 @@ test("matching timeframe warnings share evidence while preserving both class loc
   const report = await check(d);
   expect(report.result.status).toBe(0);
   const text = renderText(report);
+  expect(renderRules(report, 123)).toBe(text);
   expect(text).toContain("Warnings (2)");
   expect(text).toContain("/varies_by_class/a/statement");
   expect(text).toContain("/varies_by_class/b/statement");

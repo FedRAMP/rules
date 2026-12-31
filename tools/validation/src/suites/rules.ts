@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import type { Finding } from "../core/types";
 import { object, parts } from "../core/json";
 import { run, type SourceCheck } from "../core/runner";
+import { inputChecks } from "../core/inputs";
 
 import type { RecordCheck, Records } from "../fedramp/records";
 
@@ -78,6 +79,27 @@ const schemaCheck: SourceCheck = {
 
 const checks: SourceCheck[] = [
   schemaCheck,
+  {
+    id: "fedramp.source-metadata",
+    scope: "source",
+    requires: ["snapshot"],
+    decisions: ["1A"],
+    async prepare() {
+      const { metadata } = await import("../checks/metadata");
+      return (source, { role }) => metadata(source, role);
+    },
+  },
+  indexed("fedramp.web-names", ["6C"], async () => (await import("../checks/metadata")).webNames),
+  indexed(
+    "fedramp.destinations",
+    ["5D", "19B"],
+    async () => (await import("../checks/destinations")).destinations,
+  ),
+  indexed(
+    "fedramp.control-references",
+    ["13A"],
+    async () => (await import("../checks/controls")).controlReferences,
+  ),
   indexed(
     "fedramp.id-placement",
     ["6D", "13G"],
@@ -102,6 +124,11 @@ const checks: SourceCheck[] = [
     "fedramp.declarations",
     ["8A", "8B", "8F", "20C"],
     async () => (await import("../checks/subsets")).declarations,
+  ),
+  indexed(
+    "fedramp.display-order",
+    ["8A", "8B", "20C"],
+    async () => (await import("../checks/subsets")).displayOrder,
   ),
   indexed(
     "fedramp.audience",
@@ -225,6 +252,7 @@ function reconcile(findings: Finding[]) {
       .map((f) => key(f)),
   );
   const blank = new Map<string, Finding>();
+  const invalidDestinations = new Map<string, Finding>();
   const malformed = new Set(
     findings
       .filter(
@@ -242,7 +270,6 @@ function reconcile(findings: Finding[]) {
       ),
   );
   const missing = new Map<string, Finding>();
-  const constants = new Map<string, Finding>();
   const audiences = new Map<string, Finding>();
   const misplaced = new Map<string, Finding>();
   function group(owner: Finding, schema: Finding) {
@@ -252,16 +279,18 @@ function reconcile(findings: Finding[]) {
   for (const f of findings) {
     if (
       f.checkId === "schema.validate" &&
-      ((f.code === "required" && f.expected === "affects") ||
-        (f.code === "minItems" && f.at.pointer.endsWith("/affects")))
+      (f.code === "enum" || f.code === "type") &&
+      f.at.pointer.endsWith("/applicability/stakeholder")
     )
       audiences.set(key(f), f);
+    if (f.checkId === "schema.validate" && f.code === "required" && f.expected === "stakeholder")
+      audiences.set(key(f, f.at.pointer + "/stakeholder"), f);
     if (f.code === "blank-string") blank.set(key(f), f);
+    if (f.code === "invalid-destination") invalidDestinations.set(key(f), f);
     if (f.code === "missing-content") {
       const record = key(f, f.at.pointer.split("/varies_by_class/")[0]);
       if (!missing.has(record)) missing.set(record, f);
     }
-    if (f.checkId === "schema.validate" && f.code === "const") constants.set(key(f), f);
     if (f.checkId === "fedramp.id-placement" && f.at.pointer.startsWith("/KSI/") && f.recordId)
       misplaced.set(key(f), f);
   }
@@ -280,11 +309,24 @@ function reconcile(findings: Finding[]) {
     const empty = blank.get(key(f));
     if (
       empty &&
-      ["minLength", "missing-keyword", "format", "pattern", "enum", "anyOf", "const"].includes(
-        f.code,
-      )
+      [
+        "minLength",
+        "missing-keyword",
+        "format",
+        "pattern",
+        "enum",
+        "anyOf",
+        "const",
+        "invalid-web-name",
+        "invalid-destination",
+      ].includes(f.code)
     )
       return f.checkId === "schema.validate" ? group(empty, f) : false;
+    // Keep the method-specific correction and all failed schema constraints.
+    if (f.checkId === "schema.validate" && (f.code === "pattern" || f.code === "format")) {
+      const destination = invalidDestinations.get(key(f));
+      if (destination) return group(destination, f);
+    }
     if (
       f.code === "ambiguous-definition" &&
       duplicateTitles.has(JSON.stringify([f.at, ...(f.related ?? [])]))
@@ -303,20 +345,6 @@ function reconcile(findings: Finding[]) {
       new RegExp(f.expected.pattern, "u").test(f.actual.replace(/^[^-]+-/, "KSI-"))
     )
       return group(placement, f);
-    // 7D's schema constraint can already require exactly the local type.
-    if (f.code === "framework-mismatch") {
-      const schema = constants.get(key(f));
-      if (
-        schema &&
-        Array.isArray(schema.expected) &&
-        schema.expected.length === 1 &&
-        schema.expected[0] === f.expected
-      ) {
-        schema.actual = f.actual;
-        schema.correction = f.correction;
-        return false;
-      }
-    }
     // Prefer the exact missing classes to the common/override alternatives.
     const content = missing.get(key(f));
     if (
@@ -353,16 +381,17 @@ function recordId(pointer: string) {
   }
 }
 
-const defaultOrdering = fileURLToPath(new URL("../../order-config.json", import.meta.url));
+const defaultOrdering = fileURLToPath(new URL("../../data/order-config.json", import.meta.url));
 
-// Output verification uses the normal source prerequisites, without pilot
-// lookups, editorial checks or a second schema pass in the combined run.
+// Focused export and pair tests use their own prerequisites. Candidate
+// preparation and the complete outputs suite use every consolidated rule.
 export async function openOutputInputs(configPath: string, exports: boolean) {
   const needed = new Set(["schema.validate"]);
   if (exports) {
     for (const id of [
       "fedramp.unique-ids",
       "fedramp.declarations",
+      "fedramp.display-order",
       "fedramp.audience",
       "fedramp.applicability",
       "fedramp.completeness",
@@ -386,8 +415,10 @@ export function openRepairInputs(configPath: string) {
   return run(configPath, "repair", [schemaCheck], defaultOrdering);
 }
 
-export async function openRules(configPath: string) {
-  const report = await run(configPath, "rules", checks, defaultOrdering);
+export const sourceCheckIds = [...inputChecks, ...checks].map((check) => check.id);
+
+export async function openRules(configPath: string, consolidatedOnly = false) {
+  const report = await run(configPath, "rules", checks, defaultOrdering, consolidatedOnly);
   report.result.findings = finalize(report.result.findings);
   return report;
 }
@@ -397,6 +428,15 @@ export function finalize(raw: Finding[]) {
   for (const finding of findings) {
     const id = recordId(finding.at.pointer);
     if (id) finding.recordId = id;
+    if (
+      finding.checkId === "schema.validate" &&
+      finding.code === "false schema" &&
+      finding.at.pointer.endsWith("/designation")
+    ) {
+      finding.message = "This rule's stakeholder does not allow a designation.";
+      finding.expected = "omitted";
+      finding.correction = "Remove designation from this rule.";
+    }
   }
   return findings;
 }

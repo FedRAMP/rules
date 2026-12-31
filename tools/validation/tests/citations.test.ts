@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { citations } from "../src/checks/citations";
+import { compileTarget } from "../src/core/schema";
 import { check, document, index, schema } from "./fixtures";
 
 const parent = "/FRR/ABC/data/all/DEF/ABC-DEF-ONE";
@@ -14,13 +15,13 @@ test("exact, nested and stale names, qualifications and repeated mentions in var
   const fields = {
     notes: [phrase + " (if applicable)"],
     following_information: [phrase],
-    following_information_bullets: [phrase],
+    following_categories: [{ name: "Example", description: phrase }],
   };
   Object.assign(r, { notes: [phrase, phrase], varies_by_class: { a: fields } });
   expect(validate(index(d))).toEqual([]);
   fields.notes[0] = phrase + " (Old Name)";
   fields.following_information[0] = "ABC-DEF-ONE (Old Name)";
-  fields.following_information_bullets[0] = "KSI-ABC-ONE and KSI-ABC-ONE (Old)";
+  fields.following_categories[0]!.description = "KSI-ABC-ONE and KSI-ABC-ONE (Old)";
   const issues = validate(index(d));
   expect(issues.map((i) => i.expected)).toEqual([
     phrase,
@@ -33,6 +34,21 @@ test("exact, nested and stale names, qualifications and repeated mentions in var
     at: { pointer: parent + "/varies_by_class/a/following_information/0" },
     related: [{ pointer: parent + "/name" }],
   });
+  expect(issues.slice(2).map((i) => i.at.pointer)).toEqual(
+    Array(2).fill(parent + "/varies_by_class/a/following_categories/0/description"),
+  );
+});
+
+test("common categories locate stale names and unknown IDs in their own fields", () => {
+  const d = document();
+  Object.assign(d.KSI.ABC.indicators["KSI-ABC-ONE"], {
+    following_categories: [{ name: "ABC-DEF-ONE (Old)", description: "See XYZ-XYZ-OLD." }],
+  });
+  const path = "/KSI/ABC/indicators/KSI-ABC-ONE/following_categories/0/";
+  expect(validate(index(d))).toMatchObject([
+    { code: "citation-name", expected: "ABC-DEF-ONE (Delivery)", at: { pointer: path + "name" } },
+    { code: "unknown-citation", actual: "XYZ-XYZ-OLD", at: { pointer: path + "description" } },
+  ]);
 });
 
 test("notification names, targets and notes need names, address strings are literal", () => {
@@ -76,9 +92,40 @@ test("schema titles and flow strings require existence only, history stays out",
   ]);
 });
 
+test("supersedes records historical rules without making retired IDs valid citations", async () => {
+  const d = document();
+  d.info.version = "34";
+  const prior = { last_version: "33", id: "XYZ-DEF-OLD", name: "Earlier Rule" };
+  const other = { ...prior, id: "XYZ-DEF-TWO", name: "Second Rule" };
+  Object.assign(rule(d), { supersedes: [prior, other] });
+  expect((await check(d)).result.findings).toEqual([]);
+  Object.assign(rule(d), { notes: [prior.id] });
+  expect(validate(index(d))).toMatchObject([
+    { code: "unknown-citation", actual: prior.id, at: { pointer: parent + "/notes/0" } },
+  ]);
+});
+
+test("supersedes requires complete, distinct historical rule entries", () => {
+  const valid = compileTarget({ $defs: schema.$defs, $ref: "#/$defs/frr_requirement" }, () => {});
+  const current = rule(document());
+  const prior = { last_version: "2026.06.24.01", id: "XYZ-DEF-OLD", name: "Earlier Rule" };
+  expect(valid(current)).toBe(true);
+  expect(valid({ ...current, supersedes: [prior] })).toBe(true);
+  for (const supersedes of [
+    [],
+    [prior, prior],
+    [{ version: "33", id: prior.id, name: prior.name }],
+    [{ ...prior, last_version: "v33" }],
+    [{ ...prior, id: "KSI-DEF-OLD" }],
+    [{ ...prior, name: " " }],
+    [{ ...prior, extra: true }],
+  ])
+    expect(valid({ ...current, supersedes }), JSON.stringify(supersedes)).toBe(false);
+});
+
 test("current FRR and KSI citations resolve locally, then in the configured base only", async () => {
   const base = document(),
-    overlay = document();
+    overlay = document(true);
   const group = overlay.FRR.ABC.data.all.DEF;
   const extra = {
     ...rule(overlay),
@@ -87,6 +134,7 @@ test("current FRR and KSI citations resolve locally, then in the configured base
   };
   Object.assign(group, { "ABC-DEF-TWO": extra });
   Reflect.deleteProperty(group, "ABC-DEF-ONE");
+  overlay.FRR.ABC.info.subsets.DEF.display_order = ["ABC-DEF-TWO"];
   Reflect.deleteProperty(overlay.KSI.ABC.indicators, "KSI-ABC-ONE");
   expect((await check(base, overlay)).result.findings).toEqual([]);
   extra.notes[0] = "ABC-DEF-ONE (Old Name) and KSI-ABC-ONE Timeliness.";
@@ -102,7 +150,7 @@ test("current FRR and KSI citations resolve locally, then in the configured base
       related: [{ sourceId: "main" }],
     },
   ]);
-  const pilot = document();
+  const pilot = document(true);
   rule(pilot).name = "Pilot";
   pilot.KSI.ABC.indicators["KSI-ABC-ONE"].name = "New";
   Object.assign(pilot.FRR.ABC.data.all.DEF, { "ABC-DEF-TWO": extra });

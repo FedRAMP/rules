@@ -22,9 +22,11 @@ export const rule = {
   name: "Delivery",
   statement: content.statement,
   varies_by_class: undefined,
+  following_categories: undefined,
   notes: undefined,
   force: content.force,
   affects: ["Providers"],
+  designation: undefined,
   artifacts: undefined,
   schema: undefined,
   timeframe_type: undefined,
@@ -38,18 +40,19 @@ export const indicator = {
   statement: content.statement,
   controls: [],
   updated,
+  following_categories: undefined,
   force: content.force,
 };
+export type Profiles = Record<string, Record<string, string[]>>;
 export const applicability = {
-  types: ["20x"],
-  paths: ["Program"],
-  classes: ["A", "B"],
-  affects: ["Providers"],
+  stakeholder: "Providers",
+  profiles: { "20x": { Program: ["A", "B"] } } as Profiles,
 };
 export const subset = {
   name: "Service",
   description: "Service requirements.",
   applicability,
+  display_order: ["ABC-DEF-ONE"],
 };
 const header = {
   name: "Example",
@@ -71,10 +74,10 @@ function sourceRule(name: string, b: string[], c: string[], d: string[]) {
   };
 }
 
-function processInfo() {
+function processInfo(web_name: string, id: string) {
   return {
     name: "Controls",
-    web_name: "controls",
+    web_name,
     purpose: "Control lists.",
     effective: {},
     rev5: {
@@ -83,11 +86,10 @@ function processInfo() {
           name: "Baseline",
           description: "Baseline controls.",
           applicability: {
-            types: ["Rev5"],
-            paths: ["Agency"],
-            classes: ["B", "C", "D"],
-            affects: ["Providers"],
+            stakeholder: "Providers",
+            profiles: { Rev5: { Agency: ["B", "C", "D"] } },
           },
+          display_order: [id],
         },
       },
     },
@@ -101,11 +103,11 @@ export function rev5() {
   return {
     FRR: {
       FRC: {
-        info: processInfo(),
+        info: processInfo("baseline", "FRC-CSF-BSL"),
         data: { rev5: { CSF: { "FRC-CSF-BSL": required } } },
       },
       IVV: {
-        info: processInfo(),
+        info: processInfo("annual", "IVV-CSF-AIA"),
         data: { rev5: { CSF: { "IVV-CSF-AIA": annual } } },
       },
     },
@@ -132,7 +134,7 @@ export function rev5() {
   };
 }
 
-export function document() {
+export function document(overlay = false) {
   const controls = rev5();
   return structuredClone({
     info: {
@@ -143,12 +145,13 @@ export function document() {
       meta: {
         generated: false,
         baseline: "Example",
+        overlay: overlay || undefined,
         source: "local",
         profiles: { "20x": ["a", "b"] },
       },
     },
     FRD: {
-      info: { ...header, effective: {} },
+      info: { ...header, web_name: "definitions", effective: {} },
       data: {
         all: {
           "FRD-ONE": {

@@ -1,6 +1,6 @@
 import { child, object } from "../core/json";
 import type { Diagnostic, Location } from "../core/types";
-import { fields, type RecordCheck } from "../fedramp/records";
+import { entries, fields, type RecordCheck } from "../fedramp/records";
 
 // 13A–I. These two local Rev5 lists are authoritative for B–D.
 // Membership is always read from the input. There is no pilot fallback.
@@ -188,3 +188,57 @@ export function controls(schema: unknown): RecordCheck {
     return issues;
   };
 }
+
+// NIST SP 800-53 Rev. 5, Table 1. References may extend beyond local CTL coverage.
+const families = new Set("ac at au ca cm cp ia ir ma mp pe pl pm ps pt ra sa sc si sr".split(" "));
+
+export const controlReferences: RecordCheck = ({ source, rules, indicators, controls }) => {
+  const issues: Diagnostic[] = [];
+  for (const record of [...rules, ...indicators]) {
+    const list = record.fields.controls;
+    if (!Array.isArray(list)) continue;
+    for (const [i, id] of list.entries()) {
+      if (typeof id !== "string") continue;
+      const match = /^([a-z]{2})-(\d+)(?:\.(\d+))?$/.exec(id);
+      if (!match) continue; // structural pattern is enforced by the schema
+      if (families.has(match[1]!) && !match[2]!.startsWith("0") && !match[3]?.startsWith("0"))
+        continue;
+      issues.push({
+        code: "invalid-control-reference",
+        severity: "error",
+        at: source.at(record.pointer + "/controls/" + i),
+        actual: id,
+        expected: "NIST family and unpadded positive numbers",
+        message: record.id + " uses an invalid control reference.",
+        correction: "Check the family, control and enhancement numbers, for example ac-2.1.",
+      });
+    }
+  }
+  for (const control of controls) {
+    const variants = entries(control.fields.varies_by_class, control.pointer + "/varies_by_class");
+    for (const item of [control, ...variants]) {
+      const list = item.fields.parameters;
+      if (!Array.isArray(list)) continue;
+      const seen = new Map<string, Location>();
+      for (const [i, parameter] of list.entries()) {
+        const id = fields(parameter).parameterId;
+        if (typeof id !== "string") continue;
+        const at = source.at(item.pointer + "/parameters/" + i + "/parameterId");
+        const first = seen.get(id);
+        if (!first) seen.set(id, at);
+        else
+          issues.push({
+            code: "duplicate-parameter",
+            severity: "error",
+            at,
+            related: [first],
+            expected: "one occurrence per parameters array",
+            actual: id,
+            message: control.id + " repeats a parameterId.",
+            correction: "Review the values and keep one entry for this parameter in this array.",
+          });
+      }
+    }
+  }
+  return issues;
+};

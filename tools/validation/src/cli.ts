@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import { parseArgs } from "node:util";
-import { runRules, renderText } from "./index";
+import { renderRules, renderText } from "./core/render";
+import { runRules } from "./index";
 import type { Operation } from "./repairs/run";
 import type { OutputSuite } from "./suites/outputs";
 import type { Selection } from "./suites/tools";
@@ -44,7 +45,6 @@ async function main() {
       seed: { type: "string" },
       budget: { type: "string" },
       case: { type: "string" },
-      accept: { type: "string" },
     },
     allowPositionals: true,
   });
@@ -176,8 +176,10 @@ async function main() {
   if (suite === "rules") {
     if (Object.keys(values).some((k) => k !== "format" && k !== "config"))
       throw new Error("The rules suite accepts only --config and --format.");
+    const start = performance.now();
     const report = await runRules(values.config);
-    emit(report.result, () => renderText(report, terminal));
+    const elapsedMs = performance.now() - start;
+    emit(report.result, () => renderRules(report, elapsedMs, terminal));
     return;
   }
   const output = {
@@ -218,7 +220,6 @@ async function main() {
     seed: integer(values.seed),
     budget: integer(values.budget),
     only: values.case,
-    approve: values.accept,
   });
   emit(report.result, () => renderTools(report, terminal));
 }

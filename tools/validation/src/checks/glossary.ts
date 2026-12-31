@@ -1,4 +1,4 @@
-import type { Diagnostic } from "../core/types";
+import type { Diagnostic, Location } from "../core/types";
 import type { Records, RecordCheck } from "../fedramp/records";
 
 // 12A. Canonical mixed case is editorial policy. Keep acronyms intact.
@@ -32,10 +32,33 @@ export const titles: RecordCheck = ({ source, definitions }) => {
   return issues;
 };
 
-// Only local phrases can introduce a new ambiguity. Ignore every inherited
-// alias of an ID replaced by a local definition (2E, 12B).
 export function glossary(local: Records, base?: Records) {
   const issues: Diagnostic[] = [];
+  // Compare the stored aliases directly. The lookup index folds case and includes the term.
+  for (const { id, fields, pointer } of local.definitions) {
+    if (!Array.isArray(fields.alts)) continue;
+    const seen = new Map<string, Location>();
+    for (const [i, alias] of fields.alts.entries()) {
+      if (typeof alias !== "string") continue;
+      const at = local.source.at(pointer + "/alts/" + i);
+      const first = seen.get(alias);
+      if (!first) seen.set(alias, at);
+      else
+        issues.push({
+          code: "duplicate-alias",
+          severity: "error",
+          at,
+          related: [first],
+          expected: "one occurrence per alts array",
+          actual: alias,
+          message: id + " repeats an alias.",
+          correction: "Remove the repeated alias from this definition's alts array.",
+        });
+    }
+  }
+
+  // Only local phrases can introduce a new ambiguity. Ignore every inherited
+  // alias of an ID replaced by a local definition (2E, 12B).
   const replaced = new Set(local.definitions.map((d) => d.id));
   for (const [phrase, claims] of local.claims) {
     const inherited = base?.claims.get(phrase)?.filter((c) => !replaced.has(c.id)) ?? [];

@@ -126,6 +126,8 @@ async function execute(
 export type Session = {
   raw: Finding[];
   toolsProject?: string;
+  toolsTests?: string;
+  outputBase?: string;
   schema?: Snapshot;
   ordering?: Snapshot;
   sources: Map<string, Snapshot>;
@@ -168,11 +170,12 @@ export async function run(
   }
   const load = createLoader(result, files);
   const { snapshot } = load("config", resolve(configPath), "config");
-  const config = snapshot && configure(configPath, snapshot, result.failures, defaultOrdering);
+  const config =
+    snapshot && configure(configPath, snapshot, result.failures, defaultOrdering, consolidatedOnly);
   if (config) {
     const schema = load("schema", config.schema, "schema").snapshot;
     const ordering =
-      !consolidatedOnly && config.ordering
+      config.ordering && (!consolidatedOnly || checks.some((c) => c.requires.includes("ordering")))
         ? load("ordering", config.ordering, "ordering").snapshot
         : undefined;
     const prepared = await prepare(checks, schema, result, ordering, !!config.ordering);
@@ -182,6 +185,8 @@ export async function run(
     session = {
       raw: result.findings,
       toolsProject: config.toolsProject,
+      toolsTests: config.toolsTests,
+      outputBase: config.outputBase,
       schema,
       ordering,
       sources: readable,
@@ -213,7 +218,6 @@ export async function run(
       },
     };
     for (const { id, path, role, base } of config.sources) {
-      if (consolidatedOnly && role !== "consolidated") continue;
       const { input, snapshot: source } = load(id, path, role, base);
       if (source) readable.set(id, source);
       if (base && !readable.has(base)) {

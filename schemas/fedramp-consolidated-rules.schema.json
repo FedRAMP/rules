@@ -13,6 +13,7 @@
         "description": { "type": "string" },
         "version": { "$ref": "#/$defs/rules_version" },
         "last_updated": { "type": "string", "format": "date" },
+        "adopt_by": { "type": "string", "format": "date" },
         "meta": {
           "type": "object",
           "required": ["generated", "baseline", "source", "profiles"],
@@ -264,39 +265,78 @@
     },
     "frr_subset_definition": {
       "type": "object",
-      "required": ["name", "description", "applicability"],
+      "required": ["name", "description", "applicability", "display_order"],
       "properties": {
         "name": { "type": "string" },
         "description": { "type": "string" },
-        "applicability": { "$ref": "#/$defs/frr_subset_applicability" }
+        "applicability": { "$ref": "#/$defs/frr_subset_applicability" },
+        "display_order": {
+          "description": "Every rule ID covered by this subset declaration, in the intended display order.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/frr_requirement_id" },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "frr_subset_profiles": {
+      "description": "Classes grouped by certification type and path. An empty object denotes a subset independent of certification profiles.",
+      "type": "object",
+      "properties": {
+        "20x": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "Program": {
+              "type": "array",
+              "items": { "enum": ["A", "B", "C", "D"] },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "Rev5": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "Program": {
+              "type": "array",
+              "items": { "enum": ["B", "C", "D"] },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "Agency": {
+              "type": "array",
+              "items": { "enum": ["B", "C", "D"] },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "A-130": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "Agency": {
+              "type": "array",
+              "items": { "enum": ["G"] },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        }
       },
       "additionalProperties": false
     },
     "frr_subset_applicability": {
       "type": "object",
-      "required": ["types", "paths", "classes", "affects"],
+      "required": ["stakeholder", "profiles"],
       "properties": {
-        "types": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/certification_type" },
-          "uniqueItems": true
-        },
-        "paths": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/certification_path" },
-          "uniqueItems": true
-        },
-        "classes": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/class_name" },
-          "uniqueItems": true
-        },
-        "affects": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/affected_party" },
-          "minItems": 1,
-          "uniqueItems": true
-        }
+        "stakeholder": { "$ref": "#/$defs/affected_party" },
+        "profiles": { "$ref": "#/$defs/frr_subset_profiles" }
       },
       "additionalProperties": false
     },
@@ -313,8 +353,12 @@
                 "applicability": {
                   "type": "object",
                   "properties": {
-                    "types": { "const": ["20x"] },
-                    "paths": { "const": ["Program"] }
+                    "profiles": {
+                      "type": "object",
+                      "required": ["20x"],
+                      "properties": { "20x": true },
+                      "additionalProperties": false
+                    }
                   }
                 }
               }
@@ -451,7 +495,7 @@
         "date": { "$ref": "#/$defs/effective_dates" },
         "comments": { "type": "array", "items": { "type": "string" } },
         "warnings": { "type": "array", "items": { "type": "string" } },
-        "signup_url": { "type": "string" }
+        "signup_url": { "$ref": "#/$defs/http_url" }
       },
       "additionalProperties": false
     },
@@ -494,6 +538,21 @@
       "items": { "type": "string" },
       "minItems": 1
     },
+    "following_categories": {
+      "description": "Ordered categories introduced by a rule or indicator statement. Each name is paired with its explanation. The statement determines which categories apply.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "pattern": "\\S" },
+          "description": { "type": "string", "pattern": "\\S" }
+        },
+        "additionalProperties": false
+      }
+    },
     "frd_definition": {
       "type": "object",
       "required": ["term", "definition", "alts", "updated"],
@@ -502,6 +561,7 @@
         "definition": { "type": "string" },
         "notes": { "$ref": "#/$defs/notes" },
         "tag": { "type": "string" },
+        "acronym": { "type": "string" },
         "alts": { "type": "array", "items": { "type": "string" } },
         "common": { "type": "boolean" },
         "reference": { "type": "string" },
@@ -545,7 +605,8 @@
             "a": { "$ref": "#/$defs/frr_requirement_level" },
             "b": { "$ref": "#/$defs/frr_requirement_level" },
             "c": { "$ref": "#/$defs/frr_requirement_level" },
-            "d": { "$ref": "#/$defs/frr_requirement_level" }
+            "d": { "$ref": "#/$defs/frr_requirement_level" },
+            "g": { "$ref": "#/$defs/frr_requirement_level" }
           },
           "additionalProperties": false
         },
@@ -553,10 +614,7 @@
           "type": "array",
           "items": { "type": "string" }
         },
-        "following_information_bullets": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
+        "following_categories": { "$ref": "#/$defs/following_categories" },
         "danger": { "type": "string" },
         "notes": { "$ref": "#/$defs/notes" },
         "reference": { "type": "string" },
@@ -574,6 +632,7 @@
           "minItems": 1,
           "uniqueItems": true
         },
+        "designation": { "$ref": "#/$defs/frr_designation" },
         "artifacts": { "$ref": "#/$defs/artifacts" },
         "schema": { "$ref": "#/$defs/rule_schema" },
         "examples": {
@@ -595,18 +654,45 @@
         "timeframe_num_max": { "$ref": "#/$defs/positive_number" },
         "notification": {
           "type": "array",
+          "minItems": 1,
           "items": {
             "type": "object",
             "required": ["party", "method", "target", "name"],
             "properties": {
               "party": { "$ref": "#/$defs/notification_party" },
               "method": { "$ref": "#/$defs/notification_method" },
-              "target": { "type": "string" },
-              "name": { "type": "string" },
+              "target": { "type": "string", "pattern": "\\S" },
+              "name": { "type": "string", "pattern": "\\S" },
               "notes": { "$ref": "#/$defs/notes" },
               "url": { "type": "string", "format": "uri" },
               "optional": { "type": "boolean" }
             },
+            "allOf": [
+              {
+                "if": {
+                  "properties": { "method": { "enum": ["web", "form"] } },
+                  "required": ["method"]
+                },
+                "then": {
+                  "properties": { "target": { "$ref": "#/$defs/http_url" } }
+                }
+              },
+              {
+                "if": {
+                  "properties": { "method": { "const": "email" } },
+                  "required": ["method"]
+                },
+                "then": {
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "format": "email",
+                      "pattern": "^[^\\s@:]+@[^\\s@]+$"
+                    }
+                  }
+                }
+              }
+            ],
             "additionalProperties": false
           }
         },
@@ -616,10 +702,42 @@
           "uniqueItems": true
         },
         "updated": { "$ref": "#/$defs/updated_list" },
+        "supersedes": {
+          "description": "Historical rules replaced or incorporated into this rule and removed as standalone rules. Each entry identifies a rule by its ID and official name in the last version in which it appeared independently. Supersession does not imply that every previous requirement was retained unchanged.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": ["last_version", "id", "name"],
+            "properties": {
+              "last_version": {
+                "description": "The last version in which the rule appeared as a standalone rule under this ID and name.",
+                "$ref": "#/$defs/history_version"
+              },
+              "id": { "$ref": "#/$defs/frr_requirement_id" },
+              "name": { "type": "string", "pattern": "\\S" }
+            },
+            "additionalProperties": false
+          }
+        },
         "rev5_controls_list": { "$ref": "#/$defs/rev5_controls_list" },
         "pain_timeframes": { "$ref": "#/$defs/pain_timeframes" }
       },
       "additionalProperties": false,
+      "if": {
+        "required": ["affects"],
+        "properties": {
+          "affects": {
+            "type": "array",
+            "contains": {
+              "$ref": "#/$defs/affected_party",
+              "not": { "enum": ["Agency Providers", "Providers", "Advisors", "Assessors"] }
+            }
+          }
+        }
+      },
+      "then": { "properties": { "designation": false } },
       "anyOf": [
         {
           "required": ["statement", "force"],
@@ -640,10 +758,7 @@
           "type": "array",
           "items": { "type": "string" }
         },
-        "following_information_bullets": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
+        "following_categories": { "$ref": "#/$defs/following_categories" },
         "force": { "$ref": "#/$defs/force_enum" },
         "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
@@ -716,10 +831,7 @@
           "type": "array",
           "items": { "type": "string" }
         },
-        "following_information_bullets": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
+        "following_categories": { "$ref": "#/$defs/following_categories" },
         "force": { "$ref": "#/$defs/force_enum" },
         "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
@@ -951,6 +1063,11 @@
       "description": "Defines the force of a requirement.",
       "enum": ["MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY"]
     },
+    "frr_designation": {
+      "type": "string",
+      "description": "FedRAMP rule designation as defined in FRD-BAR, FRD-CAR, and FRD-DVR.",
+      "enum": ["BAR", "DVR", "CAR"]
+    },
     "applicability_key": {
       "type": "string",
       "enum": ["all", "20x", "rev5"]
@@ -988,6 +1105,11 @@
         "Agency Providers",
         "Everyone"
       ]
+    },
+    "http_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:\\[[0-9A-Fa-f:.]+\\]|[^\\s:/?#@\\\\]+)(?::[0-9]+)?(?:[/?#][^\\s\\\\]*)?$"
     },
     "notification_method": {
       "type": "string",
@@ -1104,7 +1226,7 @@
     },
     "effective_rule_content": {
       "type": "object",
-      "propertyNames": { "not": { "const": "note" } },
+      "propertyNames": { "not": { "enum": ["note", "following_information_bullets"] } },
       "required": ["statement", "force"],
       "properties": {
         "statement": { "type": "string" },
@@ -1112,10 +1234,7 @@
           "type": "array",
           "items": { "type": "string" }
         },
-        "following_information_bullets": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
+        "following_categories": { "$ref": "#/$defs/following_categories" },
         "force": { "$ref": "#/$defs/force_enum" },
         "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
@@ -1160,10 +1279,7 @@
           "type": "array",
           "items": { "type": "string" }
         },
-        "following_information_bullets": {
-          "type": "array",
-          "items": { "type": "string" }
-        },
+        "following_categories": { "$ref": "#/$defs/following_categories" },
         "force": { "$ref": "#/$defs/force_enum" },
         "notes": { "$ref": "#/$defs/notes" },
         "schema": { "$ref": "#/$defs/rule_schema" },
